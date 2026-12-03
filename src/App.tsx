@@ -1,84 +1,16 @@
-import { useEffect, useState } from 'react'
 import { Github } from 'lucide-react'
-import type { OilMotionManifest } from './types'
 import { useMotionInput } from './hooks/useMotionInput'
 import { HeroStage } from './components/HeroStage'
 import { ScrollFoldStage } from './components/ScrollFoldStage'
-import { OilMotionInspector } from './components/OilMotionInspector'
+import { VectorWorkshop } from './components/VectorWorkshop'
 import { PipelineSection } from './components/PipelineSection'
 
-const FALLBACK_MANIFEST: OilMotionManifest = {
-  pipeline: 'oil-motion-dahon-p10',
-  boy: {
-    url: '/assets/boy-portrait.webp',
-    bytes: 69556,
-    viewBoxWidth: 864,
-    viewBoxHeight: 1152,
-    leftEye: { cx: 515.0, cy: 116.0, rx: 9.2, ry: 9.8 },
-    rightEye: { cx: 564.0, cy: 112.0, rx: 9.2, ry: 9.8 },
-  },
-  clips: {
-    spin: {
-      id: 'spin',
-      spriteUrl: '/assets/dahon-spin-sprite.webp',
-      greenUrl: '/assets/dahon-spin-green.webp',
-      cols: 8,
-      rows: 8,
-      frames: 64,
-      frameWidth: 360,
-      frameHeight: 360,
-      greenFrameWidth: 180,
-      greenFrameHeight: 180,
-      spriteBytes: 789918,
-      greenBytes: 158260,
-      sourceFps: 24,
-      interpolatedFps: 48,
-      sourceResolution: '480x480',
-      chromaKeyHex: '#4bc053',
-      trimWindowSec: [0, 4.25],
-    },
-    fold: {
-      id: 'fold',
-      spriteUrl: '/assets/dahon-fold-sprite.webp',
-      greenUrl: '/assets/dahon-fold-green.webp',
-      cols: 8,
-      rows: 8,
-      frames: 64,
-      frameWidth: 360,
-      frameHeight: 360,
-      greenFrameWidth: 180,
-      greenFrameHeight: 180,
-      spriteBytes: 1065308,
-      greenBytes: 215626,
-      sourceFps: 24,
-      interpolatedFps: 48,
-      sourceResolution: '480x480',
-      chromaKeyHex: '#4bc053',
-      trimWindowSec: [0, 3.92],
-    },
-  },
-}
-
 export function App() {
-  const [manifest, setManifest] = useState<OilMotionManifest>(FALLBACK_MANIFEST)
   const motion = useMotionInput()
-
-  useEffect(() => {
-    fetch('/assets/manifest.json')
-      .then((res) => (res.ok ? res.json() : null))
-      .then((data: OilMotionManifest | null) => {
-        if (data?.boy?.viewBoxWidth && data?.clips?.spin && data?.clips?.fold) {
-          setManifest(data)
-        }
-      })
-      .catch(() => {
-        // Keep embedded fallback
-      })
-  }, [])
 
   return (
     <div className="min-h-screen flex flex-col bg-white text-[#111111]">
-      {/* Ultra-minimal floating top bar matching oiloil.org */}
+      {/* Ultra-minimal floating top bar */}
       <header className="fixed top-0 left-0 right-0 z-50 h-14 bg-white/75 backdrop-blur-md">
         <div className="max-w-[1140px] mx-auto h-full px-6 sm:px-10 flex items-center justify-between text-[12px]">
           <a
@@ -91,13 +23,13 @@ export function App() {
 
           <nav className="flex items-center gap-6 text-[#777777]">
             <a href="#fold-stage" className="hidden sm:inline hover:text-[#111111] transition-colors">
-              滚动折叠
+              矢量折叠
             </a>
-            <a href="#inspector" className="hidden sm:inline hover:text-[#111111] transition-colors">
-              透视台
+            <a href="#workshop" className="hidden sm:inline hover:text-[#111111] transition-colors">
+              简笔工坊
             </a>
             <a href="#pipeline" className="hidden sm:inline hover:text-[#111111] transition-colors">
-              流水线
+              架构
             </a>
             <a
               href="https://github.com/sup-lh/douyin-dahon-p10-motion"
@@ -114,7 +46,6 @@ export function App() {
 
       <main className="flex-1">
         <HeroStage
-          manifest={manifest}
           mode={motion.mode}
           nx={motion.nx}
           ny={motion.ny}
@@ -127,17 +58,17 @@ export function App() {
           onRequestGyro={motion.requestGyroPermission}
         />
 
-        <ScrollFoldStage foldClip={manifest.clips.fold} />
+        <ScrollFoldStage />
 
-        <OilMotionInspector manifest={manifest} />
+        <VectorWorkshop />
 
-        <PipelineSection manifest={manifest} />
+        <PipelineSection />
       </main>
 
       <footer className="bg-white border-t border-[#111111]/8 py-8 px-6 sm:px-10">
         <div className="max-w-[1140px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] font-mono-tech text-[#9A9A9A]">
-          <span>DAHON P10 × OIL MOTION</span>
-          <span>Seedream 5.5 · MiniMax H3 Fast · Optical Flow · Canvas Sprite</span>
+          <span>DAHON P10 × PURE VECTOR LINE ART</span>
+          <span>Pure SVG · 2.5D Parametric Kinematics · ∞ DPI Sharp</span>
         </div>
       </footer>
     </div>

@@ -1,52 +1,49 @@
 import { useEffect, useRef, useState } from 'react'
-import type { ClipAssetMeta } from '../types'
-import { SpriteCanvas } from './SpriteCanvas'
-
-interface ScrollFoldStageProps {
-  foldClip: ClipAssetMeta
-}
+import { DahonBikeSvg } from './DahonBikeSvg'
 
 const FOLD_BEATS = [
   {
     id: 'unfolded',
-    range: [0, 0.28] as const,
+    range: [0, 0.25] as const,
     step: '01',
     title: '展开骑行态',
-    subtitle: '手绘日系编辑风 · 复古头灯',
-    desc: '参考插画男孩同一画风由 Seedream 5.5 绘制绿幕整车：细炭黑墨线、银灰海豚弧形主梁、橙色折叠扣与车头圆灯。',
+    subtitle: '纯矢量 2.5D 简笔画 · 无限放大不模糊',
+    desc: '海豚弧形主梁、橙色折叠扣、20 寸小轮与复古圆头灯全部由纯数学坐标实时投影为等宽墨线 SVG。',
   },
   {
     id: 'seatpost',
-    range: [0.28, 0.56] as const,
+    range: [0.25, 0.52] as const,
     step: '02',
-    title: '座管快拆下沉',
-    subtitle: '首尾帧 AI 自动推演机械顺序',
-    desc: '随页面向下滚动，黑色座管先顺滑压入车架，纵向高度自然收拢，复古头灯依旧亮着暖光。',
+    title: '座管沿立管轴线下沉',
+    subtitle: '阶段 1 · 纵向高度顺滑收拢',
+    desc: '随页面向下滚动，黑色座管沿 73° 座管轴线顺滑压入车架，车座平稳落低。',
+  },
+  {
+    id: 'stem',
+    range: [0.52, 0.78] as const,
+    step: '03',
+    title: '高位立管 162° 向下折合',
+    subtitle: '阶段 2 · 车把贴合前叉收起',
+    desc: '折叠立管绕立管铰链向下顺滑折合至前轮一侧，车头复古圆头灯依旧亮着温暖微光。',
   },
   {
     id: 'hinge',
-    range: [0.56, 0.8] as const,
-    step: '03',
-    title: '立管收折 · 主梁对折',
-    subtitle: '48fps 光流补帧消除断层',
-    desc: '高位立管顺势向下折合，银灰海豚主梁沿橙色中置铰链平滑对折，每一帧墨线与辐条都清晰连贯。',
-  },
-  {
-    id: 'folded',
-    range: [0.8, 1.01] as const,
+    range: [0.78, 1.01] as const,
     step: '04',
-    title: '紧凑折叠态',
-    subtitle: '双轮平行并拢 · 支脚稳立',
-    desc: '尾帧锁定同一手绘插画笔触与色彩，精确收拢为双轮并排形态，同理可继续串联首尾帧做一镜到底。',
+    title: '海豚主梁 172° 中置对折',
+    subtitle: '阶段 3 · 双轮平行并拢 · 脚撑落位',
+    desc: '整套前车架绕橙色中置折叠铰链旋转 172°，前后双轮精准平行并拢，任意拖拽仍可 360° 观察清晰线条。',
   },
 ]
 
-export function ScrollFoldStage({ foldClip }: ScrollFoldStageProps) {
+export function ScrollFoldStage() {
   const sectionRef = useRef<HTMLElement>(null)
   const targetProgressRef = useRef(0)
   const smoothProgressRef = useRef(0)
   const [progress, setProgress] = useState(0)
   const [manualOverride, setManualOverride] = useState(false)
+  const [yawOffset, setYawOffset] = useState(0)
+  const dragRef = useRef<{ active: boolean; lastX: number }>({ active: false, lastX: 0 })
 
   useEffect(() => {
     const onScroll = () => {
@@ -78,7 +75,6 @@ export function ScrollFoldStage({ foldClip }: ScrollFoldStageProps) {
     return () => cancelAnimationFrame(rafId)
   }, [])
 
-  const frameIndex = Math.round(progress * (foldClip.frames - 1))
   const activeBeatIndex = Math.max(
     0,
     FOLD_BEATS.findIndex((b) => progress >= b.range[0] && progress < b.range[1]),
@@ -90,6 +86,9 @@ export function ScrollFoldStage({ foldClip }: ScrollFoldStageProps) {
     targetProgressRef.current = p
     window.setTimeout(() => setManualOverride(false), 1800)
   }
+
+  // Gentle editorial camera drift during folding so user sees the 3D hinge depth clearly
+  const autoYaw = -152 + progress * 34 + yawOffset
 
   return (
     <section
@@ -103,37 +102,55 @@ export function ScrollFoldStage({ foldClip }: ScrollFoldStageProps) {
           <div className="flex flex-wrap items-baseline justify-between gap-4 pb-8 border-b border-white/10">
             <div className="flex items-baseline gap-4">
               <span className="font-mono-tech text-xs text-white/35">01</span>
-              <h2 className="text-2xl sm:text-4xl font-bold tracking-tight">滚动折叠大行 P10</h2>
+              <h2 className="text-2xl sm:text-4xl font-bold tracking-tight">滚动矢量折叠大行 P10</h2>
             </div>
             <div className="font-mono-tech text-xs text-white/45 flex items-center gap-4">
               <span>{Math.round(progress * 100)}%</span>
-              <span>
-                FRAME {String(frameIndex + 1).padStart(2, '0')} / {foldClip.frames}
-              </span>
+              <span>SVG · ∞ DPI</span>
             </div>
           </div>
 
           <div className="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-            {/* Left: Borderless Floating Bike on Pure Dark Stage */}
+            {/* Left: Borderless Floating Pure-SVG Bike on Pure Dark Stage */}
             <div className="lg:col-span-7 flex flex-col items-center">
-              <div className="relative w-full max-w-[460px] aspect-square flex items-center justify-center">
-                <div
-                  className="pointer-events-none absolute bottom-10 w-[64%] h-10 rounded-[100%]"
-                  style={{
-                    background:
-                      'radial-gradient(ellipse at center, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0) 74%)',
+              <div
+                onPointerDown={(e) => {
+                  dragRef.current = { active: true, lastX: e.clientX }
+                  ;(e.currentTarget as HTMLDivElement).setPointerCapture(e.pointerId)
+                }}
+                onPointerMove={(e) => {
+                  if (!dragRef.current.active) return
+                  const dx = e.clientX - dragRef.current.lastX
+                  dragRef.current.lastX = e.clientX
+                  setYawOffset((prev) => prev + dx * 0.65)
+                }}
+                onPointerUp={() => {
+                  dragRef.current.active = false
+                }}
+                title="左右拖拽可从任意角度观察矢量折叠结构"
+                className="relative w-full max-w-[500px] aspect-[400/360] flex items-center justify-center cursor-grab active:cursor-grabbing select-none"
+              >
+                <DahonBikeSvg
+                  pose={{
+                    yawDeg: autoYaw,
+                    pitchDeg: 10,
+                    steerDeg: 0,
+                    foldProgress: progress,
                   }}
-                />
-                <SpriteCanvas
-                  clip={foldClip}
-                  frameIndex={frameIndex}
-                  ariaLabel="大行 P10 随页面滚动从展开态变形为折叠态"
-                  className="relative z-10 w-[92%] h-[92%] object-contain"
+                  theme="dark"
+                  visualStyle="editorial"
+                  headlightOn={true}
+                  beamPitch={0.04}
+                  showGroundLine={true}
+                  ariaLabel="纯矢量大行 P10 随页面滚动三段机械折叠动画"
+                  className="w-full h-full"
                 />
               </div>
 
               <div className="mt-2 w-full max-w-[380px] flex items-center gap-3">
-                <span className="shrink-0 whitespace-nowrap font-mono-tech text-[11px] text-white/40">展开</span>
+                <span className="shrink-0 whitespace-nowrap font-mono-tech text-[11px] text-white/40">
+                  展开
+                </span>
                 <input
                   type="range"
                   min={0}
@@ -143,7 +160,9 @@ export function ScrollFoldStage({ foldClip }: ScrollFoldStageProps) {
                   aria-label="手动拖动大行 P10 折叠进度"
                   className="w-full accent-white cursor-pointer"
                 />
-                <span className="shrink-0 whitespace-nowrap font-mono-tech text-[11px] text-white/40">折叠</span>
+                <span className="shrink-0 whitespace-nowrap font-mono-tech text-[11px] text-white/40">
+                  折叠
+                </span>
               </div>
             </div>
 

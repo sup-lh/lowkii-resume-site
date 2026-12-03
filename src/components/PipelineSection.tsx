@@ -1,43 +1,28 @@
-import type { OilMotionManifest } from '../types'
-
-interface PipelineSectionProps {
-  manifest: OilMotionManifest
-}
-
-export function PipelineSection({ manifest }: PipelineSectionProps) {
-  const spin = manifest.clips.spin
-  const fold = manifest.clips.fold
-
+export function PipelineSection() {
   const rows = [
     {
       num: '01',
-      name: 'AI 同画风生图（人物 + 手绘车头头灯首尾帧）',
-      spec: 'Seedream 5.5 · 1K',
-      note: '全身极简插画男孩（留白眼眶透明底）+ 同笔触参考绘制的大行 P10 复古头灯左转/右转/折叠三帧',
+      name: '统一纯矢量简笔画语言（人 + 车）',
+      spec: 'Pure SVG · ∞ DPI',
+      note: '男孩与大行 P10 共用同一套等宽炭黑圆头笔触与纸面遮挡填充，任意缩放与 4K/Retina 屏均零发虚',
     },
     {
       num: '02',
-      name: 'AI 首尾帧绿幕视频',
-      spec: `MiniMax H3 Fast · ${spin.sourceResolution}`,
-      note: '生成车头带头灯左→正→右平滑转向与展开→折叠两段 5 秒绿幕视频，保持手绘线条稳定',
+      name: '2.5D 参数化骨架投影引擎',
+      spec: 'Rodrigues 3D → 2D SVG',
+      note: '在 3D 坐标系定义海豚主梁、橙色折叠扣、20 寸轮组、高立管与圆头灯，按真实相机深度画家算法排序',
     },
     {
       num: '03',
-      name: '光流补帧（MCI 双向运动估计）',
-      spec: `${spin.sourceFps}fps → ${spin.interpolatedFps}fps`,
-      note: 'ffmpeg minterpolate 补帧后等距采样精准 64 帧，彻底消除 7 帧卡顿',
+      name: '男孩视线微转 × 车头头灯实时转向',
+      spec: '60fps Spring Kinematics',
+      note: '男孩墨点瞳孔与头部轻微跟随光标，单车前叉、车把与复古头灯绕头管轴真实转向并投射暖色光锥',
     },
     {
       num: '04',
-      name: 'RGB 绿差抠图 + 逐帧头灯追踪',
-      spec: `${spin.chromaKeyHex} / ${fold.chromaKeyHex}`,
-      note: '基于 G - max(R, B) 完整保留细墨线与暖光灯罩，自动追踪 64 帧头灯中心坐标',
-    },
-    {
-      num: '05',
-      name: 'WebP 雪碧图 + 视线与头灯双联动',
-      spec: `${(spin.spriteBytes / 1024).toFixed(0)} KB / ${(fold.spriteBytes / 1024).toFixed(0)} KB`,
-      note: '男孩墨点瞳孔与车头复古暖光束实时跟随光标，点击车身可开关头灯',
+      name: '真实三段机械铰链折叠 + SVG 导出',
+      spec: 'Seatpost · Stem · Hinge',
+      note: '滚动连续驱动座管下沉、立管 162° 折合与主梁 172° 对折，工坊支持任意视角一键导出独立 .svg 文件',
     },
   ]
 
@@ -47,7 +32,7 @@ export function PipelineSection({ manifest }: PipelineSectionProps) {
         <div className="flex items-baseline gap-4 pb-6 border-b border-[#111111]/10">
           <span className="font-mono-tech text-xs text-[#9A9A9A]">03</span>
           <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#111111]">
-            实现流水线
+            纯矢量架构说明
           </h2>
         </div>
 
