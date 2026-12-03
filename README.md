@@ -1,18 +1,17 @@
-# DAHON P10 × Oil Motion — AI 首尾帧网页交互动画
+# Lowkii — 个人主页与交互式架构履历
 
-> 基于抖音视频《[如何用 AI 视频做有趣的交互动画？](https://v.douyin.com/KfTawjv7ZyY/)》（Oil Motion Skill 思路）完整落地：以 **3D 潮玩手办风骑行男孩 + 大行 P10 折叠自行车** 为主题，零 3D 建模，通过 **AI 生图 → AI 首尾帧绿幕视频 → 光流补帧 → RGB 绿差抠图去溢色 → 雪碧图压缩** 全链路，打造跟随鼠标、苹果官网式滚动折叠、以及重力感应的丝滑网页交互体验。
+延续瑞士方格纸与手绘插画气质的极简个人主页，融合 `aesthetic-worlds`（React Bits `TargetCursor` / `Magnet`）、`diffused-dot-dashboard`（5×7 逐点波纹点阵数字与细线圆点时间轴）与 `quiet-precision-workbench`（比较型比例标尺与降噪排印）的精髓。
 
-## 核心功能与音频要点对照
+## 设计与交互亮点
 
-| 模块 | 对应抖音音频要点 | 实现说明 |
-| --- | --- | --- |
-| **男孩眼球实时追踪** | 静态人物留白眼眶 + 前端绘制跟随鼠标的眼珠 + 手搭在标题上 | `Seedream 5.5` 生成原生透明底 3D 潮玩骑行男生（纯白留空眼眶），前端 `<svg viewBox="0 0 1024 1024">` 精准裁剪双瞳孔，支持鼠标/触控/重力感应追随、自然眨眼与「查看留白原图」开关 |
-| **大行 P10 360° 伪 3D 旋转** | AI 绿幕视频切帧 + 抠图 + 光流补帧 + 雪碧图，流畅度媲美 3D 建模 | `MiniMax H3 Fast (768p)` 生成 360° 绿幕旋转视频，经 `minterpolate` 48fps 光流补帧与绿差抠图打包为单张 `8×8 = 64` 帧透明 WebP 雪碧图，随鼠标/拖拽/重力丝滑转动 |
-| **苹果官网风滚动折叠** | 首帧（展开）+ 尾帧（折叠/爆炸图）生视频，页面滚动逐帧驱动 | 同款 3D 潮玩大行 P10 展开态 → 折叠态首尾帧动画，Sticky 280vh 滚动舞台 1:1 绑定折叠进度，同步浮现 4 阶段机械结构解说 |
-| **Oil Motion 雪碧图透视台** | 左半屏完整雪碧图高亮当前帧 + 右半屏实时结果 + 原始绿幕对比 | 交互式左右对照工作台：支持直接悬停/点击雪碧图任意格子选帧、一键切换「64 帧光流补帧 vs 7 帧卡顿对比」「透明抠图 vs 原始绿幕」「鼠标 / 自动 / 重力倾斜模拟」 |
-| **本地自动化处理流水线** | 切帧、绿幕抠图、光流补帧、压缩打雪碧图脚本化 | 内置 [`scripts/oil_motion_pipeline.py`](./scripts/oil_motion_pipeline.py)，一键复现全部视频处理与 `manifest.json` 导出 |
+- **统一艺术衬线排印**：Hero 采用 `Instrument Serif` 正斜体混排与克制奶油黄 / 焦橙点缀，搭配错落遮罩上浮入场动效。
+- **DOM 焦点吸附光标与微磁吸**：基于 `TargetCursor` 的弹簧取景角标光标与 `Magnet` 物理微磁吸。
+- **大曲面呼吸视窗与阻尼滚动**：上下建筑弧面随 `Lenis` 阻尼滚动速度弹性呼吸，顶部弧线本身作为焦橙滚动进度轨道，全页铺设无缝漫射画廊天光。
+- **5×7 点阵数字语言**：核心指标采用独立 `DotMatrixNumber` 组件，滚入视口或切换数据时触发逐点对角波纹点亮。
+- **小男孩 × 大行 P10 微型小窗破格插画**：人物与单车物理探出微型 `1px` 画窗四边，悬停时原地通电点亮（写字楼亮灯、路灯与车灯开启、深圳湾车轮转动、咖啡热气升起）。
+- **四套差异化项目阅读幕**：点击任意代表作推开纯白侧滑阅读层，分别提供双栏拓扑对照、V1→V3 细线圆点演进轴、Before/After 效率压降比例尺与线上产品矩阵 × 五大中台复用底座。
 
-## 本地运行
+## 本地开发与构建
 
 ```bash
 npm install
@@ -23,23 +22,4 @@ npm run dev
 
 ```bash
 npm run build
-npm run preview
 ```
-
-## 复现素材处理流水线
-
-如果你有自己的绿幕首尾帧 AI 视频，可直接运行内置脚本生成透明 WebP 雪碧图与清单：
-
-```bash
-python3 scripts/oil_motion_pipeline.py \
-  --boy /path/to/boy-transparent.png \
-  --spin /path/to/spin-greenscreen.mp4 \
-  --fold /path/to/fold-greenscreen.mp4 \
-  --out public/assets
-```
-
-依赖：`python3`、`numpy`、`ffmpeg`、`ffprobe`、`cwebp`。
-
-## 文档
-
-- 完整音频要点拆解与工程映射：[docs/audio-analysis.md](./docs/audio-analysis.md)

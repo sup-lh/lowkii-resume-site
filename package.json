@@ -1,14 +1,16 @@
 {
-  "name": "douyin-dahon-p10-motion",
+  "name": "lowkii-resume-site",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.1.0",
   "type": "module",
+  "description": "Lowkii® — 林辉个人主页与交互式架构履历",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
     "preview": "vite preview"
   },
   "dependencies": {
+    "lenis": "^1.3.30",
     "lucide-react": "^0.511.0",
     "react": "^19.1.0",
     "react-dom": "^19.1.0"

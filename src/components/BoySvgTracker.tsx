@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import type { InputMode } from '../types'
 
 interface BoySvgTrackerProps {
+  active?: boolean
   mode: InputMode
   clientX: number
   clientY: number
@@ -23,6 +24,7 @@ const LEFT_EYE = { cx: 112, cy: 66, r: 11.2 }
 const RIGHT_EYE = { cx: 141, cy: 67.5, r: 11.2 }
 
 export function BoySvgTracker({
+  active = true,
   mode,
   clientX,
   clientY,
@@ -37,6 +39,7 @@ export function BoySvgTracker({
   const [blinking, setBlinking] = useState(false)
 
   useEffect(() => {
+    if (!active) return
     const maxEye = 4.6
 
     if (mode === 'gravity') {
@@ -82,24 +85,43 @@ export function BoySvgTracker({
       ry: right.y,
       headRot: hdx * 2.8,
     }
-  }, [mode, clientX, clientY, nx, ny])
+  }, [active, mode, clientX, clientY, nx, ny])
 
   useEffect(() => {
+    if (!active) return
+    const reduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (reduced) return
+
     let rafId = 0
     const tick = () => {
       const c = currentRef.current
       const t = targetRef.current
-      c.lx += (t.lx - c.lx) * 0.22
-      c.ly += (t.ly - c.ly) * 0.22
-      c.rx += (t.rx - c.rx) * 0.22
-      c.ry += (t.ry - c.ry) * 0.22
-      c.headRot += (t.headRot - c.headRot) * 0.1
-      setState({ ...c })
+      const dlx = t.lx - c.lx
+      const dly = t.ly - c.ly
+      const drx = t.rx - c.rx
+      const dry = t.ry - c.ry
+      const dh = t.headRot - c.headRot
+      if (
+        Math.abs(dlx) > 0.005 ||
+        Math.abs(dly) > 0.005 ||
+        Math.abs(drx) > 0.005 ||
+        Math.abs(dry) > 0.005 ||
+        Math.abs(dh) > 0.005
+      ) {
+        c.lx += dlx * 0.22
+        c.ly += dly * 0.22
+        c.rx += drx * 0.22
+        c.ry += dry * 0.22
+        c.headRot += dh * 0.1
+        setState({ ...c })
+      }
       rafId = requestAnimationFrame(tick)
     }
     rafId = requestAnimationFrame(tick)
     return () => cancelAnimationFrame(rafId)
-  }, [])
+  }, [active])
 
   // Natural blinking
   useEffect(() => {
@@ -129,7 +151,6 @@ export function BoySvgTracker({
     <div
       ref={containerRef}
       onClick={triggerManualBlink}
-      title="点击眨眼"
       className={`relative select-none cursor-pointer ${className}`}
     >
       <svg

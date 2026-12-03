@@ -160,9 +160,14 @@ export function DahonBikeSvg({
         </g>
       )}
 
-      {/* Directional warm headlight cone behind bike if pointing away, or layered cleanly */}
-      {showBeam && sideStrength > 0.12 && (
-        <g opacity={Math.min(1, sideStrength * 1.15)}>
+      {/* Directional warm headlight cone with smooth 180ms optical fade */}
+      {sideStrength > 0.12 && (
+        <g
+          style={{
+            opacity: showBeam ? Math.min(1, sideStrength * 1.15) : 0,
+            transition: 'opacity 180ms ease-out',
+          }}
+        >
           <polygon
             points={`${p1x},${p1y} ${p2x},${p2y} ${p3x},${p3y} ${p4x},${p4y}`}
             fill={`url(#${gradId})`}
@@ -241,18 +246,22 @@ export function DahonBikeSvg({
       </g>
 
       {/* Warm round headlight lens glow bloom */}
-      {showBeam && (
-        <g className="pointer-events-none">
-          <circle
-            cx={hl.x}
-            cy={hl.y}
-            r={16 + frontStrength * 18}
-            fill={`url(#${haloId})`}
-            opacity={0.72 + frontStrength * 0.25}
-          />
-          <circle cx={hl.x} cy={hl.y} r={4.2 + frontStrength * 1.6} fill={palette.lensCore} opacity={0.9} />
-        </g>
-      )}
+      <g
+        className="pointer-events-none"
+        style={{
+          opacity: showBeam ? 1 : 0,
+          transition: 'opacity 180ms ease-out',
+        }}
+      >
+        <circle
+          cx={hl.x}
+          cy={hl.y}
+          r={16 + frontStrength * 18}
+          fill={`url(#${haloId})`}
+          opacity={0.72 + frontStrength * 0.25}
+        />
+        <circle cx={hl.x} cy={hl.y} r={4.2 + frontStrength * 1.6} fill={palette.lensCore} opacity={0.9} />
+      </g>
 
       {/* Optional skeleton/hinge kinematics overlay for Vector Workshop */}
       {visualStyle === 'skeleton' && (

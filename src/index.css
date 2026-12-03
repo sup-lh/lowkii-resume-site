@@ -1,52 +1,376 @@
 @import "tailwindcss";
 
+:root {
+  --paper: #fdfdfb;
+  --surface: #ffffff;
+  --surface-muted: #f9f9f7;
+  --ink: #141414;
+  --ink-secondary: #4a4a4a;
+  --ink-muted: #767676;
+  --ink-faint: #9e9e9e;
+  --rule: rgba(20, 20, 20, 0.09);
+  --rule-strong: rgba(20, 20, 20, 0.18);
+  --rule-subtle: rgba(20, 20, 20, 0.055);
+  --butter: #ffe382;
+  --butter-soft: #fff8dc;
+  --ember: #ff6b1a;
+  --ember-soft: #fff3eb;
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 @layer base {
   html {
-    scroll-behavior: smooth;
-    font-family: "Helvetica Neue", -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Hiragino Sans GB", sans-serif;
-    background-color: #ffffff;
-    color: #141414;
+    font-family:
+      "Helvetica Neue",
+      -apple-system,
+      BlinkMacSystemFont,
+      "PingFang SC",
+      "Noto Sans SC",
+      "Hiragino Sans GB",
+      sans-serif;
+    background-color: var(--paper);
+    color: var(--ink);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    text-rendering: optimizeLegibility;
+    -webkit-tap-highlight-color: transparent;
   }
 
   .font-mono-tech {
-    font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Monaco, Consolas, monospace;
+    font-family:
+      ui-monospace,
+      SFMono-Regular,
+      "SF Mono",
+      Menlo,
+      Monaco,
+      Consolas,
+      monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .font-display-sans {
+    font-family:
+      "Space Grotesk",
+      "Helvetica Neue",
+      -apple-system,
+      BlinkMacSystemFont,
+      sans-serif;
+  }
+
+  .font-display-serif {
+    font-family:
+      "Instrument Serif",
+      "Playfair Display",
+      Georgia,
+      "Times New Roman",
+      serif;
   }
 }
 
-/* Crisp Swiss architectural graph paper matching oiloil.org airy lightness */
+/* Masked kinetic line entrance for Hero display headline */
+@keyframes heroLineRise {
+  from {
+    transform: translateY(108%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.hero-line-mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.22em;
+  margin-bottom: -0.22em;
+}
+
+.hero-line-rise {
+  display: inline-block;
+  animation: heroLineRise 680ms var(--ease-editorial) both;
+}
+
+/* Fountain-pen handwritten signature draw-in */
+@keyframes penSignDraw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes penDotPop {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.pen-sign-stroke {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation-name: penSignDraw;
+  animation-timing-function: var(--ease-editorial);
+  animation-fill-mode: both;
+}
+
+.pen-sign-dot {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: penDotPop 240ms var(--ease-editorial) both;
+}
+
+/* Gentle continuous ambient micro-motion for boy+bike scenes */
+@keyframes lighthousePulse {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.12);
+  }
+}
+
+@keyframes steamFloat {
+  0%, 100% {
+    transform: translateY(0);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translateY(-2.5px);
+    opacity: 0.85;
+  }
+}
+
+.scene-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: lighthousePulse 2.8s ease-in-out infinite;
+}
+
+.scene-float {
+  animation: steamFloat 3s ease-in-out infinite;
+}
+
+/* Miniature Window Breakout — In-place "Comes Alive" hover transitions (zero float, zero tilt) */
+@keyframes wheelSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes wireSignal {
+  from {
+    stroke-dashoffset: 32;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes windDrift {
+  0%, 100% {
+    transform: translateX(0);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translateX(-4px);
+    opacity: 0.9;
+  }
+}
+
+.scene-win-frame {
+  fill: #f6f4ec;
+  stroke: rgba(20, 20, 20, 0.16);
+  transition:
+    fill 280ms ease-out,
+    stroke 280ms ease-out;
+}
+
+.group:hover .scene-win-frame {
+  fill: #fcf7e5;
+  stroke: rgba(20, 20, 20, 0.28);
+}
+
+.scene-on-hover {
+  opacity: 0;
+  transition: opacity 240ms ease-out;
+}
+
+.group:hover .scene-on-hover,
+.scene-always-on .scene-on-hover {
+  opacity: 1;
+}
+
+.scene-lit-fill {
+  fill: #ffffff;
+  transition: fill 240ms ease-out;
+}
+
+.group:hover .scene-lit-fill,
+.scene-always-on .scene-lit-fill {
+  fill: #ffe382;
+}
+
+.group:hover .scene-lit-fill-d1,
+.scene-always-on .scene-lit-fill-d1 {
+  fill: #ffe382;
+  transition-delay: 60ms;
+}
+
+.group:hover .scene-lit-fill-d2,
+.scene-always-on .scene-lit-fill-d2 {
+  fill: #ffe382;
+  transition-delay: 130ms;
+}
+
+.scene-spokes {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.group:hover .scene-spokes,
+.scene-always-on .scene-spokes {
+  animation: wheelSpin 1.15s linear infinite;
+}
+
+.scene-wire-active {
+  opacity: 0;
+  stroke-dasharray: 6 6;
+  transition: opacity 220ms ease-out;
+}
+
+.group:hover .scene-wire-active,
+.scene-always-on .scene-wire-active {
+  opacity: 1;
+  animation: wireSignal 0.9s linear infinite;
+}
+
+.scene-wind {
+  opacity: 0;
+  transition: opacity 220ms ease-out;
+}
+
+.group:hover .scene-wind,
+.scene-always-on .scene-wind {
+  opacity: 1;
+  animation: windDrift 1.1s ease-in-out infinite;
+}
+
+.scene-steam {
+  opacity: 0.22;
+  transition: opacity 260ms ease-out;
+}
+
+.group:hover .scene-steam,
+.scene-always-on .scene-steam {
+  opacity: 0.85;
+  animation: steamFloat 2.1s ease-in-out infinite;
+}
+
+/* On touch / narrow mobile devices (where hover doesn't exist), gently illuminate the Boy & Bike scenes */
+@media (hover: none), (max-width: 767px) {
+  .scene-win-frame {
+    fill: #faf6e6;
+    stroke: rgba(20, 20, 20, 0.2);
+  }
+  .scene-on-hover {
+    opacity: 0.92;
+  }
+  .scene-lit-fill,
+  .scene-lit-fill-d1,
+  .scene-lit-fill-d2 {
+    fill: #ffe382;
+  }
+  .scene-steam {
+    opacity: 0.72;
+    animation: steamFloat 2.4s ease-in-out infinite;
+  }
+}
+
+/* Crisp Swiss architectural graph paper lines (transparent so AmbientDaylight glows seamlessly beneath) */
 .graph-paper {
-  background-color: #ffffff;
+  background-color: transparent;
   background-image:
-    linear-gradient(to right, rgba(0, 0, 0, 0.032) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(0, 0, 0, 0.032) 1px, transparent 1px);
+    linear-gradient(to right, rgba(20, 20, 20, 0.034) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(20, 20, 20, 0.034) 1px, transparent 1px);
   background-size: 40px 40px;
 }
 
-/* Signature hollow outlined watermark numerals & wordmark from oiloil.org */
+/* Delicate editorial butter-yellow brush highlight for Hero art word */
+.hero-butter-accent {
+  position: relative;
+  z-index: 0;
+}
+
+.hero-butter-accent::after {
+  content: "";
+  position: absolute;
+  left: -0.02em;
+  right: 0.02em;
+  bottom: 0.14em;
+  height: 0.12em;
+  background: var(--butter);
+  z-index: -1;
+  border-radius: 2px;
+  transform-origin: left center;
+  animation: oilHighlightSweep 460ms var(--ease-editorial) 360ms both;
+}
+
+/* Barely perceptible gallery paper micro-grain (zero network cost) */
+.paper-grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.022'/%3E%3C/svg%3E");
+}
+
+/* Signature hollow outlined watermark numerals & wordmark */
 .oil-outline-num {
   color: transparent;
-  -webkit-text-stroke: 1.15px rgba(20, 20, 20, 0.14);
+  -webkit-text-stroke: 1.1px rgba(20, 20, 20, 0.13);
   font-weight: 700;
   line-height: 0.85;
   letter-spacing: -0.04em;
   user-select: none;
   pointer-events: none;
+  font-variant-numeric: tabular-nums;
 }
 
 .oil-outline-num-lg {
   color: transparent;
-  -webkit-text-stroke: 1.2px rgba(20, 20, 20, 0.085);
+  -webkit-text-stroke: 1.15px rgba(20, 20, 20, 0.08);
   font-weight: 700;
   line-height: 0.82;
   letter-spacing: -0.05em;
   user-select: none;
   pointer-events: none;
+  font-variant-numeric: tabular-nums;
 }
 
-/* Signature warm butter-yellow active tab highlighter from oiloil.org */
+/* Signature warm butter-yellow active tab highlighter with crisp left-to-right brush sweep */
+@keyframes oilHighlightSweep {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
 .oil-tab-active {
   position: relative;
-  color: #141414;
+  color: var(--ink);
 }
 
 .oil-tab-active::after {
@@ -56,7 +380,149 @@
   right: -3px;
   bottom: 2px;
   height: 11px;
-  background: #FFE382;
+  background: var(--butter);
   z-index: -1;
   border-radius: 2px;
+  transform-origin: left center;
+  animation: oilHighlightSweep 260ms var(--ease-editorial) both;
+}
+
+/* Quiet editorial disclosure panel (no abrupt height jump) */
+.disclosure-grid {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 260ms var(--ease-editorial),
+    opacity 200ms ease-out;
+}
+
+.disclosure-grid[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.disclosure-inner {
+  overflow: hidden;
+}
+
+/* Subtle tab content cross-settle */
+@keyframes tabSettle {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.tab-panel-settle {
+  animation: tabSettle 220ms var(--ease-editorial) both;
+}
+
+/* Calm architectural signal pulse along 1px blueprint trace */
+@keyframes blueprintSignal {
+  0% {
+    stroke-dashoffset: 120;
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.9;
+  }
+  84% {
+    opacity: 0.9;
+  }
+  100% {
+    stroke-dashoffset: -120;
+    opacity: 0;
+  }
+}
+
+.blueprint-pulse-line {
+  stroke-dasharray: 28 212;
+  animation: blueprintSignal 3.4s linear infinite;
+}
+
+/* Ephemeral whisper micro-feedback (auto fades after interaction) */
+@keyframes whisperFade {
+  0% {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  16% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  78% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-2px);
+  }
+}
+
+.ephemeral-whisper {
+  animation: whisperFade 1.6s var(--ease-editorial) forwards;
+}
+
+/* Serene slide-over reading drawer */
+@keyframes drawerBackdropIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes drawerSheetIn {
+  from {
+    transform: translateX(28px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.drawer-backdrop {
+  animation: drawerBackdropIn 200ms ease-out both;
+}
+
+.drawer-sheet {
+  animation: drawerSheetIn 260ms var(--ease-editorial) both;
+}
+
+/* Focus ring discipline */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline: 1.5px solid var(--ink);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .oil-tab-active::after,
+  .tab-panel-settle,
+  .blueprint-pulse-line,
+  .ephemeral-whisper,
+  .pen-sign-stroke,
+  .pen-sign-dot {
+    animation: none !important;
+  }
+  .pen-sign-stroke {
+    stroke-dashoffset: 0 !important;
+  }
+  .disclosure-grid {
+    transition: none !important;
+  }
 }

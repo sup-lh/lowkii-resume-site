@@ -1,86 +1,231 @@
-import { useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import Lenis from 'lenis'
 import { Github } from 'lucide-react'
-import { RESUME_PROFILE } from './data/resumeData'
+import { RESUME_PROFILE, RESUME_PROJECTS } from './data/resumeData'
 import { useMotionInput } from './hooks/useMotionInput'
+import { AmbientDaylight } from './components/AmbientDaylight'
 import { ContactSection } from './components/ContactSection'
+import { CurvedViewportFrame } from './components/CurvedViewportFrame'
+import { DetailDrawer, type DrawerItem } from './components/DetailDrawer'
 import { HeroStage } from './components/HeroStage'
-import { ResumeShowcase, type ShowcaseTab } from './components/ResumeShowcase'
+import { LowkiiWordmark2D } from './components/LowkiiWordmark2D'
+import Magnet from './components/reactbits/Magnet'
+import TargetCursor from './components/reactbits/TargetCursor'
 import { ScrollRail } from './components/ScrollRail'
+import { StorySections } from './components/StorySections'
+
+type SectionId = 'hero' | 'works' | 'journey' | 'contact'
+
+const NAV_ITEMS: { id: Exclude<SectionId, 'hero'>; label: string }[] = [
+  { id: 'works', label: '代表作' },
+  { id: 'journey', label: '经历' },
+  { id: 'contact', label: '联系' },
+]
 
 export function App() {
   const motion = useMotionInput()
-  const [activeTab, setActiveTab] = useState<ShowcaseTab>('projects')
+  const [activeSection, setActiveSection] = useState<SectionId>('hero')
+  const [scrolled, setScrolled] = useState(false)
+  const [drawerItem, setDrawerItem] = useState<DrawerItem | null>(null)
+  const [headlightOn, setHeadlightOn] = useState(true)
+  const lenisRef = useRef<Lenis | null>(null)
 
-  const jumpToTab = (tab: ShowcaseTab) => {
-    setActiveTab(tab)
-    const el = document.getElementById('showcase')
-    if (el) {
+  const scrollLockRef = useRef<{ active: boolean; timer: number | null }>({
+    active: false,
+    timer: null,
+  })
+
+  // Weighted damped inertial scroll via Lenis on desktop fine-pointer devices
+  // (keeps mobile touch devices on 100% native 120Hz iOS/Android momentum scrolling)
+  useEffect(() => {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const desktopPointer = window.matchMedia(
+      '(hover: hover) and (pointer: fine) and (min-width: 768px)',
+    ).matches
+    if (reduced || !desktopPointer) return
+
+    const lenis = new Lenis({
+      lerp: 0.145,
+      wheelMultiplier: 1.05,
+      touchMultiplier: 1.25,
+      smoothWheel: true,
+    })
+    lenisRef.current = lenis
+
+    let rafId = 0
+    const raf = (time: number) => {
+      lenis.raf(time)
+      rafId = requestAnimationFrame(raf)
+    }
+    rafId = requestAnimationFrame(raf)
+
+    return () => {
+      cancelAnimationFrame(rafId)
+      lenis.destroy()
+      lenisRef.current = null
+    }
+  }, [])
+
+  // Pause Lenis while slide-over reading drawer is open so drawer scrolls natively
+  useEffect(() => {
+    if (!lenisRef.current) return
+    if (drawerItem) {
+      lenisRef.current.stop()
+    } else {
+      lenisRef.current.start()
+    }
+  }, [drawerItem])
+
+  const engageScrollLock = (target: SectionId) => {
+    setActiveSection(target)
+    scrollLockRef.current.active = true
+    if (scrollLockRef.current.timer) {
+      window.clearTimeout(scrollLockRef.current.timer)
+    }
+    scrollLockRef.current.timer = window.setTimeout(() => {
+      scrollLockRef.current.active = false
+      scrollLockRef.current.timer = null
+    }, 1150)
+  }
+
+  useEffect(() => {
+    const releaseOnUserInput = () => {
+      scrollLockRef.current.active = false
+    }
+
+    const onScroll = () => {
+      const y = window.scrollY
+      setScrolled(y > 24)
+      if (scrollLockRef.current.active) return
+
+      const probe = y + window.innerHeight * 0.35
+      const ordered: SectionId[] = ['contact', 'journey', 'works', 'hero']
+      for (const id of ordered) {
+        const el = document.getElementById(id)
+        if (el && probe >= el.offsetTop) {
+          setActiveSection(id)
+          return
+        }
+      }
+      setActiveSection('hero')
+    }
+
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('wheel', releaseOnUserInput, { passive: true })
+    window.addEventListener('touchstart', releaseOnUserInput, { passive: true })
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('wheel', releaseOnUserInput)
+      window.removeEventListener('touchstart', releaseOnUserInput)
+    }
+  }, [])
+
+  const jumpTo = (id: SectionId) => {
+    engageScrollLock(id)
+    const el = document.getElementById(id)
+    if (!el) return
+    if (lenisRef.current) {
+      lenisRef.current.scrollTo(el, { offset: id === 'hero' ? 0 : -56, duration: 0.9 })
+    } else {
       el.scrollIntoView({ behavior: 'smooth', block: 'start' })
     }
   }
 
-  return (
-    <div className="min-h-screen flex flex-col bg-white text-[#141414] graph-paper">
-      {/* Ultra-minimal floating top bar aligned to exact 780px editorial column (matching oiloil.org) */}
-      <header className="fixed top-0 left-0 right-0 z-50 h-16 bg-white/75 backdrop-blur-md">
-        <div className="max-w-[780px] mx-auto h-full px-6 sm:px-4 flex items-center justify-between text-[12px]">
-          <a
-            href="#hero"
-            className="inline-flex items-center gap-2 font-mono-tech tracking-[0.12em] text-[#555555] hover:text-[#141414] transition-colors"
-          >
-            <span className="w-1.5 h-1.5 rounded-full border border-[#888888]" />
-            <span>{RESUME_PROFILE.upperHandle}®</span>
-          </a>
+  const handleStepProject = useCallback((delta: number) => {
+    setDrawerItem((curr) => {
+      if (!curr || curr.kind !== 'project') return curr
+      const idx = RESUME_PROJECTS.findIndex((p) => p.id === curr.project.id)
+      const nextIdx = (idx + delta + RESUME_PROJECTS.length) % RESUME_PROJECTS.length
+      return { kind: 'project', project: RESUME_PROJECTS[nextIdx] }
+    })
+  }, [])
 
-          <nav className="flex items-center gap-5 sm:gap-6 text-[#777777]">
-            <button
-              type="button"
-              onClick={() => jumpToTab('projects')}
-              className={`hidden sm:inline transition-colors cursor-pointer ${
-                activeTab === 'projects'
-                  ? 'text-[#141414] font-medium'
-                  : 'hover:text-[#141414]'
-              }`}
-            >
-              项目
-            </button>
-            <button
-              type="button"
-              onClick={() => jumpToTab('experience')}
-              className={`hidden sm:inline transition-colors cursor-pointer ${
-                activeTab === 'experience'
-                  ? 'text-[#141414] font-medium'
-                  : 'hover:text-[#141414]'
-              }`}
-            >
-              经历
-            </button>
-            <button
-              type="button"
-              onClick={() => jumpToTab('skills')}
-              className={`hidden sm:inline transition-colors cursor-pointer ${
-                activeTab === 'skills'
-                  ? 'text-[#141414] font-medium'
-                  : 'hover:text-[#141414]'
-              }`}
-            >
-              技能
-            </button>
+  return (
+    <div className="relative min-h-screen flex flex-col text-[var(--ink)] overflow-x-clip">
+      {/* Seamless full-viewport drifting gallery daylight wash (cursor reflection linked to bike headlight) */}
+      <AmbientDaylight cursorLightOn={headlightOn} />
+
+      {/* Custom spring-physics DOM-snapping viewfinder cursor */}
+      <TargetCursor
+        targetSelector=".cursor-target"
+        cursorColor="rgba(20, 20, 20, 0.45)"
+        cursorColorOnTarget="#141414"
+        spinDuration={0}
+        hoverDuration={0.18}
+        size={22}
+        cornerSize={6}
+        thickness={1.4}
+        dotSize={3.5}
+        padding={5}
+        blendMode="normal"
+        showLabel={true}
+        clickEffect={true}
+      />
+
+      {/* Living top & bottom curved architectural viewport frame + gliding top-arc progress bead */}
+      <CurvedViewportFrame />
+
+      {/* Barely perceptible gallery paper micro-grain */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 z-40 paper-grain"
+      />
+
+      {/* Floating top bar nestled calmly below the curved top aperture */}
+      <header
+        className={`fixed top-2 sm:top-3 left-0 right-0 z-50 h-13 sm:h-14 transition-[background-color] duration-200 ${
+          scrolled ? 'bg-[var(--paper)]/80 backdrop-blur-md' : 'bg-transparent'
+        }`}
+      >
+        <div className="max-w-[780px] mx-auto h-full px-5 sm:px-4 flex items-center justify-between text-[12.5px] sm:text-[13px]">
+          <Magnet padding={36} magnetStrength={4} maxOffset={4}>
             <a
-              href="#contact"
-              className="hidden sm:inline hover:text-[#141414] transition-colors"
+              href="#hero"
+              onClick={(e) => {
+                e.preventDefault()
+                jumpTo('hero')
+              }}
+              aria-label="Lowkii 回到顶部"
+              className="cursor-target inline-flex items-center py-1 px-1.5 -ml-1.5 text-[var(--ink)] hover:opacity-75 transition-opacity"
             >
-              联系
+              <LowkiiWordmark2D variant="nav" className="w-[64px] sm:w-[74px] h-[20px] sm:h-[23px]" />
             </a>
-            <a
-              href={RESUME_PROFILE.githubUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-1.5 font-mono-tech text-[11px] text-[#555555] hover:text-[#141414] transition-colors"
-            >
-              <Github className="w-3.5 h-3.5" />
-              <span>github.com/sup-lh</span>
-            </a>
+          </Magnet>
+
+          <nav className="flex items-center gap-3.5 sm:gap-5 text-[var(--ink-muted)]">
+            {NAV_ITEMS.map((item) => (
+              <a
+                key={item.id}
+                href={`#${item.id}`}
+                onClick={(e) => {
+                  e.preventDefault()
+                  jumpTo(item.id)
+                }}
+                className={`cursor-target py-1 px-0.5 sm:px-1 transition-colors ${
+                  activeSection === item.id
+                    ? 'text-[var(--ink)] font-medium'
+                    : 'hover:text-[var(--ink)]'
+                }`}
+              >
+                {item.label}
+              </a>
+            ))}
+
+            <span className="inline-block w-px h-3.5 bg-[var(--rule-strong)]" />
+
+            <Magnet padding={34} magnetStrength={4} maxOffset={4}>
+              <a
+                href={RESUME_PROFILE.githubUrl}
+                target="_blank"
+                rel="noreferrer"
+                aria-label="GitHub"
+                data-cursor-label="GH"
+                className="cursor-target inline-flex items-center p-1 text-[var(--ink-secondary)] hover:text-[var(--ink)] transition-colors"
+              >
+                <Github className="w-4 h-4" />
+              </a>
+            </Magnet>
           </nav>
         </div>
       </header>
@@ -88,19 +233,35 @@ export function App() {
       {/* Far-left vertical scroll progress rail (00 -> 99) */}
       <ScrollRail />
 
-      <main className="flex-1">
+      {/* Transparent graph-paper layer sitting right over AmbientDaylight so grid stays razor crisp */}
+      <main className="relative z-10 flex-1 graph-paper">
         <HeroStage
           mode={motion.mode}
           nx={motion.nx}
           ny={motion.ny}
           clientX={motion.clientX}
           clientY={motion.clientY}
+          headlightOn={headlightOn}
+          onToggleHeadlight={() => setHeadlightOn((v) => !v)}
+          onExploreClick={() => jumpTo('works')}
         />
 
-        <ResumeShowcase activeTab={activeTab} onTabChange={setActiveTab} />
+        <StorySections
+          onOpenProject={(project) => setDrawerItem({ kind: 'project', project })}
+          onOpenExperience={(experience) =>
+            setDrawerItem({ kind: 'experience', experience })
+          }
+        />
 
         <ContactSection />
       </main>
+
+      {/* Pure slide-over reading sheet with 4 bespoke project modules */}
+      <DetailDrawer
+        item={drawerItem}
+        onClose={() => setDrawerItem(null)}
+        onSelectProject={handleStepProject}
+      />
     </div>
   )
 }

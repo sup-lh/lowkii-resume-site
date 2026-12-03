@@ -14,6 +14,9 @@ export interface ResumeProject {
   shortTitle: string
   title: string
   roleTag: string
+  oneLiner: string
+  heroMetric: string
+  heroMetricLabel: string
   summary: string
   bullets: string[]
   subItemsTitle?: string
@@ -56,15 +59,15 @@ export interface ResumeSkill {
 }
 
 export const RESUME_PROFILE = {
-  name: '林辉',
-  spacedName: '林 辉',
+  name: 'Lowkii',
+  spacedName: 'LOWKII',
   handle: 'Lowkii',
   upperHandle: 'LOWKII',
-  enSignature: 'LIN HUI / LOWKII',
+  enSignature: 'LOWKII',
   heroLines: ['Lowkii', 'builds', 'agents.'] as const,
   heroRoleLine: 'AI ARCHITECT / FDE LEAD / FULL-STACK',
   tagline: 'AI 应用架构师 & Agent 工程师｜Go / Java 全栈 · RAG & Multi-Agent · 企业级 AI 交付',
-  bio: '林辉，常驻深圳。Go / Java 全栈背景，深耕 RAG、Multi-Agent 与企业级 AI 落地。从 0→1 独立交付商业化 AI SaaS 矩阵，到带队 9 人飞书生态 FDE 团队规模化交付，专注把复杂 AI 系统真正做进生产闭环。',
+  bio: 'Lowkii，常驻深圳。Go / Java 全栈背景，深耕 RAG、Multi-Agent 与企业级 AI 落地。从 0→1 独立交付商业化 AI SaaS 矩阵，到带队 9 人飞书生态 FDE 团队规模化交付，专注把复杂 AI 系统真正做进生产闭环。',
   bioPills: [
     'Shenzhen',
     'AI Architect',
@@ -75,8 +78,6 @@ export const RESUME_PROFILE = {
   ],
   location: '深圳',
   email: 'suplin00001@gmail.com',
-  phone: '17304096155',
-  phoneDisplay: '173-0409-6155',
   githubUrl: 'https://github.com/sup-lh',
   githubHandle: '@sup-lh',
   education: {
@@ -93,6 +94,9 @@ export const RESUME_PROJECTS: ResumeProject[] = [
     shortTitle: '企业级私有化 AI 集成交付',
     title: '企业级私有化 AI 落地与多系统集成交付',
     roleTag: 'FDE 负责人｜澎尼科技 / GL.iNet / 什方智造 / 莎诺 / 柯达尔',
+    oneLiner: '攻克内网隔离与异构系统割裂，沉淀 1 小时级财务与审批复刻套件。',
+    heroMetric: 'MAU 616',
+    heroMetricLabel: '5+ 企业标准复刻',
     summary:
       '面向中大型制造、出海硬件与品牌企业的内网隔离、云端算力延迟与异构系统割裂痛点，以架构选型权衡与标准化复刻套件实现规模化生产落地。',
     highlightMetrics: ['澎尼 AI 月活 156', 'GL.iNet MAU 616', '1 小时级套件复用 5+ 企业'],
@@ -154,6 +158,9 @@ export const RESUME_PROJECTS: ResumeProject[] = [
     shortTitle: '白鹿会 RAG 三代架构演进',
     title: '白鹿会 · 企业级 RAG 知识库三代架构演进',
     roleTag: '独立架构与全栈研发｜自研 Web → 飞书智能体 → 混合扩展',
+    oneLiner: '围绕真实组织运维能力，主导 Go + pgvector 自研到零运维混合架构的三代演进。',
+    heroMetric: 'V1 → V3',
+    heroMetricLabel: '三代生产级演进',
     summary:
       '面向 6 年跨境头部社群（原系统仅支持标题搜索、会员使用率 <10%），完整主导「自研独立站 → 零运维智能体 → 混合扩展规划」三代生产架构权衡。',
     highlightMetrics: ['Go + pgvector 自研', '三轨意图路由', '零运维迁移 & 混合架构'],
@@ -215,6 +222,9 @@ export const RESUME_PROJECTS: ResumeProject[] = [
     shortTitle: '跨境 Multi-Agent 选品系统',
     title: '跨境电商 Multi-Agent 选品决策与多模态生产系统',
     roleTag: '核心架构师｜一方蔚 / 氦星科技 / 云泽电子（Beelink）',
+    oneLiner: '以硬规则熔断与四角色 AI 圆桌盲审，把选品决策从数小时压进 15 分钟。',
+    heroMetric: '30% → 60%',
+    heroMetricLabel: '选品判断成功率',
     summary:
       '解决头部跨境卖家选品调研耗时长、超长提示词上下文失真及商品套图合规不可控痛点，经多轮范式收敛构建可溯源、可评估的生产级体系。',
     highlightMetrics: ['选品成功率 30% → 60%', '决策 2-3h → 10-15min', 'Prompt 调优 2 周 → 2 天'],
@@ -275,6 +285,9 @@ export const RESUME_PROJECTS: ResumeProject[] = [
     shortTitle: '智能笔尖 AI SaaS 矩阵',
     title: '智能笔尖 aibijian.com｜AI 内容创作 SaaS 矩阵',
     roleTag: '独立负责人｜产品 / 分布式全栈 / 商业化',
+    oneLiner: '3 人团队从 0→1 交付 5 款商业化 AI SaaS 与五大复用中台，1 分钟成稿。',
+    heroMetric: '20w+/月',
+    heroMetricLabel: '1.5w+ 注册用户',
     summary:
       '面向自媒体创作者与中小企业的一站式 AI 内容生产 SaaS，打通「选题 → 写作 → 配图 → 排版 → 多平台分发」全流程，单篇产出压缩至 1 分钟内。',
     highlightMetrics: ['1.5w+ 注册用户', '20w+/月 GMV', '五大中台 100% 复用'],
