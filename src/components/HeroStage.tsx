@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { RESUME_PROFILE } from '../data/resumeData'
 import type { InputMode } from '../types'
 import { BoySvgTracker } from './BoySvgTracker'
 import { DahonBikeSvg } from './DahonBikeSvg'
@@ -9,11 +10,7 @@ interface HeroStageProps {
   ny: number
   clientX: number
   clientY: number
-  simTiltX: number
-  simTiltY: number
-  setSimTilt: (x: number, y: number) => void
-  onSelectMode: (mode: InputMode) => void
-  onRequestGyro: () => void
+  onExploreClick?: () => void
 }
 
 export function HeroStage({
@@ -22,14 +19,14 @@ export function HeroStage({
   ny,
   clientX,
   clientY,
+  onExploreClick,
 }: HeroStageProps) {
   const bikeStageRef = useRef<HTMLDivElement>(null)
   const [headlightOn, setHeadlightOn] = useState(true)
 
-  // Just like oiloil.org's cozy seated dog:
-  // The Dahon P10 stays calmly parked right beside the boy's legs (base yaw -134°, tiny ±3° micro-sway only),
-  // while ONLY the front steering assembly (handlebar + front wheel + glowing vintage round headlight)
-  // gently turns ±24° toward the mouse cursor!
+  // Calmly parked Dahon P10 beside the doodle boy's crossed legs (±4° micro-sway),
+  // while ONLY the front steering assembly (handlebar + front wheel + warm round headlight)
+  // softly steers toward the mouse cursor.
   const BASE_YAW = -126
   const currentYawRef = useRef(BASE_YAW)
   const targetYawRef = useRef(BASE_YAW)
@@ -64,7 +61,6 @@ export function HeroStage({
     const dy = clientY - cy
 
     const norm = Math.max(-1, Math.min(1, Math.atan2(dx, 320) / (Math.PI * 0.42)))
-    // Body stays calmly parked (±4° whisper sway); handlebar + glowing round headlight smoothly steer left ↔ front ↔ right-front!
     targetYawRef.current = BASE_YAW + norm * 4
     targetSteerRef.current = -10 - norm * 32
     targetPitchRef.current = Math.max(-0.26, Math.min(0.28, dy / 460))
@@ -88,68 +84,67 @@ export function HeroStage({
     return () => cancelAnimationFrame(rafId)
   }, [])
 
+  const [line1, line2, line3] = RESUME_PROFILE.heroLines
+
   return (
     <section
       id="hero"
-      className="relative min-h-screen flex flex-col justify-center overflow-hidden graph-paper"
+      className="relative min-h-screen flex flex-col justify-center overflow-hidden"
     >
       {/* Whisper-soft warm oiloil.org corner ambient wash */}
       <div
-        className="pointer-events-none absolute -top-36 -left-36 w-[540px] h-[540px] rounded-full opacity-60 blur-3xl"
+        className="pointer-events-none absolute -top-36 -left-36 w-[560px] h-[560px] rounded-full opacity-65 blur-3xl"
         style={{
-          background: 'radial-gradient(circle, rgba(255,244,210,0.85) 0%, rgba(255,255,255,0) 70%)',
+          background:
+            'radial-gradient(circle, rgba(255,244,205,0.9) 0%, rgba(255,255,255,0) 70%)',
         }}
       />
       <div
-        className="pointer-events-none absolute -bottom-44 -right-32 w-[600px] h-[600px] rounded-full opacity-55 blur-3xl"
+        className="pointer-events-none absolute -bottom-44 -right-32 w-[620px] h-[620px] rounded-full opacity-55 blur-3xl"
         style={{
-          background: 'radial-gradient(circle, rgba(255,238,200,0.8) 0%, rgba(255,255,255,0) 70%)',
+          background:
+            'radial-gradient(circle, rgba(255,238,195,0.85) 0%, rgba(255,255,255,0) 70%)',
         }}
       />
 
-      {/* Minimal vertical section index on far left edge (exact oiloil.org signature) */}
-      <div className="hidden xl:flex flex-col items-center gap-3 fixed left-6 top-1/2 -translate-y-1/2 z-30 pointer-events-none">
-        <span className="w-px h-24 bg-[#111111]/12" />
-        <span className="font-mono-tech text-[10px] tracking-widest text-[#111111]/35">00</span>
-      </div>
-
-      {/* Tight Centered 780px Editorial Poster Stage (matching oiloil.org's exact 756px visual frame!) */}
-      <div className="relative z-10 w-full max-w-[780px] mx-auto px-6 sm:px-4 pt-16 pb-10">
+      {/* Tight Centered 780px Editorial Poster Stage (exact oiloil.org visual proportions) */}
+      <div className="relative z-10 w-full max-w-[780px] mx-auto px-6 sm:px-4 pt-20 pb-12">
         <div className="relative">
           {/* LEFT: Monumental Swiss Typography */}
           <div className="relative z-10 select-none">
             <h1
               className="font-bold text-[#141414]"
               style={{
-                fontSize: 'clamp(64px, 9.8vw, 138px)',
+                fontSize: 'clamp(62px, 9.2vw, 130px)',
                 lineHeight: 0.92,
                 letterSpacing: '-0.045em',
               }}
             >
               <span className="inline-flex items-start">
-                Ride
+                {line1}
                 <span className="text-[0.17em] font-medium ml-1 mt-[0.18em] tracking-normal text-[#141414]/85 leading-none">
                   ®
                 </span>
               </span>
               <br />
-              <span>Dahon</span>
+              <span>{line2}</span>
               <br />
-              <span>P10.</span>
+              <span>{line3}</span>
             </h1>
 
             <div className="mt-7 flex flex-wrap items-baseline gap-x-5 gap-y-1">
               <span className="text-[15px] font-semibold tracking-[0.3em] text-[#141414]">
-                大行 P10
+                {RESUME_PROFILE.spacedName}
               </span>
               <span className="font-mono-tech text-[11px] tracking-[0.16em] uppercase text-[#9A9A9A]">
-                FOLDING BIKE / PURE SVG / INTERACTIVE
+                {RESUME_PROFILE.heroRoleLine}
               </span>
             </div>
 
             <div className="mt-16">
               <a
-                href="#fold-stage"
+                href="#showcase"
+                onClick={onExploreClick}
                 className="inline-flex items-center gap-2 text-[12px] tracking-[0.14em] text-[#9A9A9A] hover:text-[#141414] transition-colors"
               >
                 <span>↓</span>
@@ -159,10 +154,9 @@ export function HeroStage({
           </div>
 
           {/* RIGHT-NESTLED COMPANION GROUP:
-              Stick-figure Boy leaning right onto "Dahon" + Cozy Minimalist Dahon P10 nestled right at his legs! */}
-          <div className="relative mt-8 md:mt-0 md:absolute md:left-[355px] md:top-[106px] flex items-end pointer-events-auto">
-            {/* Airy Witty Doodle Boy — short bent arm presses directly against the "n" of "Dahon" */}
-            <div className="relative z-20 w-[188px] sm:w-[210px] aspect-[220/380] shrink-0">
+              Doodle Boy leaning palm gently against "builds" + Cozy Minimalist Dahon P10 parked at his feet */}
+          <div className="relative mt-8 md:mt-0 md:absolute md:left-[318px] md:top-[96px] flex items-end pointer-events-auto">
+            <div className="relative z-20 w-[184px] sm:w-[206px] aspect-[220/380] shrink-0">
               <BoySvgTracker
                 mode={mode}
                 clientX={clientX}
@@ -172,11 +166,10 @@ export function HeroStage({
               />
             </div>
 
-            {/* Cozy Minimalist Doodle Dahon P10 nestled snugly right beside his crossed legs & feet */}
             <div
               ref={bikeStageRef}
               onClick={() => setHeadlightOn((v) => !v)}
-              className="relative z-10 w-[225px] sm:w-[250px] aspect-[400/360] -ml-[72px] -mb-[16px] shrink-0 flex items-end justify-center cursor-pointer select-none"
+              className="relative z-10 w-[220px] sm:w-[244px] aspect-[400/360] -ml-[72px] -mb-[16px] shrink-0 flex items-end justify-center cursor-pointer select-none"
               title="移动鼠标让车头与头灯轻柔跟随 · 点击开关头灯"
             >
               <DahonBikeSvg

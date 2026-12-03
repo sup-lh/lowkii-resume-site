@@ -5,7 +5,7 @@
     scroll-behavior: smooth;
     font-family: "Helvetica Neue", -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Hiragino Sans GB", sans-serif;
     background-color: #ffffff;
-    color: #111111;
+    color: #141414;
   }
 
   .font-mono-tech {
@@ -22,13 +22,41 @@
   background-size: 40px 40px;
 }
 
-.checker-alpha {
-  background-color: #141518;
-  background-image:
-    linear-gradient(45deg, #1d1f24 25%, transparent 25%),
-    linear-gradient(-45deg, #1d1f24 25%, transparent 25%),
-    linear-gradient(45deg, transparent 75%, #1d1f24 75%),
-    linear-gradient(-45deg, transparent 75%, #1d1f24 75%);
-  background-size: 16px 16px;
-  background-position: 0 0, 0 8px, 8px -8px, -8px 0px;
+/* Signature hollow outlined watermark numerals & wordmark from oiloil.org */
+.oil-outline-num {
+  color: transparent;
+  -webkit-text-stroke: 1.15px rgba(20, 20, 20, 0.14);
+  font-weight: 700;
+  line-height: 0.85;
+  letter-spacing: -0.04em;
+  user-select: none;
+  pointer-events: none;
+}
+
+.oil-outline-num-lg {
+  color: transparent;
+  -webkit-text-stroke: 1.2px rgba(20, 20, 20, 0.085);
+  font-weight: 700;
+  line-height: 0.82;
+  letter-spacing: -0.05em;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* Signature warm butter-yellow active tab highlighter from oiloil.org */
+.oil-tab-active {
+  position: relative;
+  color: #141414;
+}
+
+.oil-tab-active::after {
+  content: "";
+  position: absolute;
+  left: -3px;
+  right: -3px;
+  bottom: 2px;
+  height: 11px;
+  background: #FFE382;
+  z-index: -1;
+  border-radius: 2px;
 }
