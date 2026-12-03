@@ -19,8 +19,42 @@
       type="image/svg+xml"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='1' y='1' width='30' height='30' rx='8' fill='%23FDFDFB' stroke='%23141414' stroke-opacity='0.16' stroke-width='1.2'/%3E%3Cpath d='M 14.2 7.2 C 12.8 13 10.6 19.2 9.4 24.2 C 13 24.5 17.6 24 22.6 23' fill='none' stroke='%23141414' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='22.6' cy='10.2' r='2.7' fill='%23FF6B1A'/%3E%3C/svg%3E"
     />
+    <style>
+      #blind-boot {
+        position: fixed;
+        inset: 0;
+        z-index: 100;
+        background-color: #f4f1e8;
+        background-image:
+          linear-gradient(
+            90deg,
+            transparent 0,
+            transparent calc(18% - 1px),
+            rgba(20, 20, 20, 0.042) calc(18% - 1px),
+            rgba(20, 20, 20, 0.042) 18%,
+            transparent 18%,
+            transparent calc(82% - 1px),
+            rgba(20, 20, 20, 0.042) calc(82% - 1px),
+            rgba(20, 20, 20, 0.042) 82%,
+            transparent 82%
+          ),
+          repeating-linear-gradient(
+            180deg,
+            #f8f6f0 0,
+            #f4f1e8 calc(12.5vh - 2px),
+            #ece8dc calc(12.5vh - 1px),
+            rgba(20, 20, 20, 0.068) 12.5vh
+          );
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #blind-boot {
+          display: none;
+        }
+      }
+    </style>
   </head>
   <body class="bg-[var(--paper)] text-[var(--ink)] antialiased selection:bg-[#FFE382] selection:text-[#141414]">
+    <div id="blind-boot" aria-hidden="true"></div>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

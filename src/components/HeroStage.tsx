@@ -13,6 +13,8 @@ interface HeroStageProps {
   headlightOn: boolean
   onToggleHeadlight: () => void
   onExploreClick?: () => void
+  /** Starts the serif line rise once the Venetian blinds lift (default true) */
+  revealed?: boolean
 }
 
 export function HeroStage({
@@ -24,6 +26,7 @@ export function HeroStage({
   headlightOn,
   onToggleHeadlight,
   onExploreClick,
+  revealed = true,
 }: HeroStageProps) {
   const sectionRef = useRef<HTMLElement>(null)
   const bikeStageRef = useRef<HTMLDivElement>(null)
@@ -149,7 +152,10 @@ export function HeroStage({
               <span className="hero-line-mask">
                 <span
                   className="hero-line-rise tracking-[-0.03em]"
-                  style={{ animationDelay: '40ms' }}
+                  style={{
+                    animationDelay: '80ms',
+                    animationPlayState: revealed ? 'running' : 'paused',
+                  }}
                 >
                   Lowkii
                 </span>
@@ -158,7 +164,10 @@ export function HeroStage({
               <span className="hero-line-mask">
                 <span
                   className="hero-line-rise hero-butter-accent italic tracking-[-0.02em] pr-3"
-                  style={{ animationDelay: '150ms' }}
+                  style={{
+                    animationDelay: '190ms',
+                    animationPlayState: revealed ? 'running' : 'paused',
+                  }}
                 >
                   builds
                 </span>
@@ -167,7 +176,10 @@ export function HeroStage({
               <span className="hero-line-mask">
                 <span
                   className="hero-line-rise tracking-[-0.03em]"
-                  style={{ animationDelay: '260ms' }}
+                  style={{
+                    animationDelay: '300ms',
+                    animationPlayState: revealed ? 'running' : 'paused',
+                  }}
                 >
                   agents
                   <span className="text-[var(--ember)]">.</span>

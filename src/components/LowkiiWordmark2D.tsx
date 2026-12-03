@@ -28,11 +28,14 @@ const PEN_STROKES = [
 interface LowkiiWordmark2DProps {
   variant?: 'nav' | 'watermark'
   className?: string
+  /** Controls whether the nav pen draw-in animation runs (default true) */
+  play?: boolean
 }
 
 export function LowkiiWordmark2D({
   variant = 'nav',
   className = '',
+  play = true,
 }: LowkiiWordmark2DProps) {
   if (variant === 'watermark') {
     return (
@@ -90,6 +93,7 @@ export function LowkiiWordmark2D({
             style={{
               animationDelay: s.delay,
               animationDuration: s.dur,
+              animationPlayState: play ? 'running' : 'paused',
             }}
           />
         ))}
@@ -103,7 +107,10 @@ export function LowkiiWordmark2D({
         stroke="currentColor"
         strokeWidth={1.4}
         className="pen-sign-dot"
-        style={{ animationDelay: '1080ms' }}
+        style={{
+          animationDelay: '1080ms',
+          animationPlayState: play ? 'running' : 'paused',
+        }}
       />
       <circle
         cx={162}
@@ -111,7 +118,10 @@ export function LowkiiWordmark2D({
         r={2.5}
         fill="#FF6B1A"
         className="pen-sign-dot"
-        style={{ animationDelay: '1160ms' }}
+        style={{
+          animationDelay: '1160ms',
+          animationPlayState: play ? 'running' : 'paused',
+        }}
       />
     </svg>
   )

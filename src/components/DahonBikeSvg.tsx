@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+import { useId, useMemo } from 'react'
 import {
   buildDahonSvgScene,
   DARK_GALLERY_PALETTE,
@@ -87,9 +87,10 @@ export function DahonBikeSvg({
   const ray2x = hl.x + Math.cos(beamAngle + 0.14) * rayLen
   const ray2y = hl.y + Math.sin(beamAngle + 0.14) * rayLen
 
-  const gradId = `dahon-beam-${theme}-${visualStyle}`
-  const haloId = `dahon-halo-${theme}-${visualStyle}`
-  const blurId = `dahon-blur-${theme}-${visualStyle}`
+  const uid = useId().replace(/:/g, '')
+  const gradId = `dahon-beam-${uid}`
+  const haloId = `dahon-halo-${uid}`
+  const blurId = `dahon-blur-${uid}`
 
   return (
     <svg

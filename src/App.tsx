@@ -1,18 +1,33 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react'
 import Lenis from 'lenis'
 import { Github } from 'lucide-react'
 import { RESUME_PROFILE, RESUME_PROJECTS } from './data/resumeData'
 import { useMotionInput } from './hooks/useMotionInput'
 import { AmbientDaylight } from './components/AmbientDaylight'
-import { ContactSection } from './components/ContactSection'
 import { CurvedViewportFrame } from './components/CurvedViewportFrame'
-import { DetailDrawer, type DrawerItem } from './components/DetailDrawer'
+import type { DrawerItem } from './components/DetailDrawer'
 import { HeroStage } from './components/HeroStage'
 import { LowkiiWordmark2D } from './components/LowkiiWordmark2D'
 import Magnet from './components/reactbits/Magnet'
 import TargetCursor from './components/reactbits/TargetCursor'
 import { ScrollRail } from './components/ScrollRail'
-import { StorySections } from './components/StorySections'
+import { VenetianBlindLoader } from './components/VenetianBlindLoader'
+
+// True code-split lazy loading for below-the-fold sections & reading drawer
+const storySectionsPromise = import('./components/StorySections').then((m) => ({
+  default: m.StorySections,
+}))
+const contactSectionPromise = import('./components/ContactSection').then((m) => ({
+  default: m.ContactSection,
+}))
+
+const StorySections = lazy(() => storySectionsPromise)
+const ContactSection = lazy(() => contactSectionPromise)
+const DetailDrawer = lazy(() =>
+  import('./components/DetailDrawer').then((m) => ({ default: m.DetailDrawer })),
+)
+
+const initialChunksReady = Promise.all([storySectionsPromise, contactSectionPromise])
 
 type SectionId = 'hero' | 'works' | 'journey' | 'contact'
 
@@ -28,6 +43,7 @@ export function App() {
   const [scrolled, setScrolled] = useState(false)
   const [drawerItem, setDrawerItem] = useState<DrawerItem | null>(null)
   const [headlightOn, setHeadlightOn] = useState(true)
+  const [revealed, setRevealed] = useState(false)
   const lenisRef = useRef<Lenis | null>(null)
 
   const scrollLockRef = useRef<{ active: boolean; timer: number | null }>({
@@ -66,15 +82,24 @@ export function App() {
     }
   }, [])
 
-  // Pause Lenis while slide-over reading drawer is open so drawer scrolls natively
+  // Pause Lenis while Venetian blinds are closed or slide-over reading drawer is open
   useEffect(() => {
     if (!lenisRef.current) return
-    if (drawerItem) {
+    if (drawerItem || !revealed) {
       lenisRef.current.stop()
     } else {
       lenisRef.current.start()
     }
-  }, [drawerItem])
+  }, [drawerItem, revealed])
+
+  // Prefetch DetailDrawer quietly after reveal so opening any work row feels instantaneous
+  useEffect(() => {
+    if (!revealed) return
+    const timer = window.setTimeout(() => {
+      void import('./components/DetailDrawer')
+    }, 600)
+    return () => window.clearTimeout(timer)
+  }, [revealed])
 
   const engageScrollLock = (target: SectionId) => {
     setActiveSection(target)
@@ -141,8 +166,18 @@ export function App() {
     })
   }, [])
 
+  const handleRevealStart = useCallback(() => {
+    setRevealed(true)
+  }, [])
+
   return (
     <div className="relative min-h-screen flex flex-col text-[var(--ink)] overflow-x-clip">
+      {/* Architectural Venetian blind preloader driven by real loading progress + Dahon P10 unfolding */}
+      <VenetianBlindLoader
+        chunksReady={initialChunksReady}
+        onRevealStart={handleRevealStart}
+      />
+
       {/* Seamless full-viewport drifting gallery daylight wash (cursor reflection linked to bike headlight) */}
       <AmbientDaylight cursorLightOn={headlightOn} />
 
@@ -189,7 +224,11 @@ export function App() {
               aria-label="Lowkii 回到顶部"
               className="cursor-target inline-flex items-center py-1 px-1.5 -ml-1.5 text-[var(--ink)] hover:opacity-75 transition-opacity"
             >
-              <LowkiiWordmark2D variant="nav" className="w-[64px] sm:w-[74px] h-[20px] sm:h-[23px]" />
+              <LowkiiWordmark2D
+                variant="nav"
+                play={revealed}
+                className="w-[64px] sm:w-[74px] h-[20px] sm:h-[23px]"
+              />
             </a>
           </Magnet>
 
@@ -244,24 +283,31 @@ export function App() {
           headlightOn={headlightOn}
           onToggleHeadlight={() => setHeadlightOn((v) => !v)}
           onExploreClick={() => jumpTo('works')}
+          revealed={revealed}
         />
 
-        <StorySections
-          onOpenProject={(project) => setDrawerItem({ kind: 'project', project })}
-          onOpenExperience={(experience) =>
-            setDrawerItem({ kind: 'experience', experience })
-          }
-        />
+        <Suspense fallback={null}>
+          <StorySections
+            onOpenProject={(project) => setDrawerItem({ kind: 'project', project })}
+            onOpenExperience={(experience) =>
+              setDrawerItem({ kind: 'experience', experience })
+            }
+          />
 
-        <ContactSection />
+          <ContactSection />
+        </Suspense>
       </main>
 
-      {/* Pure slide-over reading sheet with 4 bespoke project modules */}
-      <DetailDrawer
-        item={drawerItem}
-        onClose={() => setDrawerItem(null)}
-        onSelectProject={handleStepProject}
-      />
+      {/* Pure slide-over reading sheet with 4 bespoke project modules (lazy loaded) */}
+      {drawerItem && (
+        <Suspense fallback={null}>
+          <DetailDrawer
+            item={drawerItem}
+            onClose={() => setDrawerItem(null)}
+            onSelectProject={handleStepProject}
+          />
+        </Suspense>
+      )}
     </div>
   )
 }
