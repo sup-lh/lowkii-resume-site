@@ -11,7 +11,7 @@ import { LowkiiWordmark2D } from './components/LowkiiWordmark2D'
 import Magnet from './components/reactbits/Magnet'
 import TargetCursor from './components/reactbits/TargetCursor'
 import { ScrollRail } from './components/ScrollRail'
-import { VenetianBlindLoader } from './components/VenetianBlindLoader'
+import { PageCurtainLoader } from './components/PageCurtainLoader'
 
 // True code-split lazy loading for below-the-fold sections & reading drawer
 const storySectionsPromise = import('./components/StorySections').then((m) => ({
@@ -172,8 +172,8 @@ export function App() {
 
   return (
     <div className="relative min-h-screen flex flex-col text-[var(--ink)] overflow-x-clip">
-      {/* Architectural Venetian blind preloader driven by real loading progress + Dahon P10 unfolding */}
-      <VenetianBlindLoader
+      {/* Seamless warm gallery-paper curved curtain driven by real loading progress + Dahon P10 unfolding */}
+      <PageCurtainLoader
         chunksReady={initialChunksReady}
         onRevealStart={handleRevealStart}
       />
