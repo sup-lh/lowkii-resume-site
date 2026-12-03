@@ -12,8 +12,8 @@ const FOLD_BEATS = [
     range: [0, 0.28] as const,
     step: '01',
     title: '展开骑行态',
-    subtitle: 'DAHON P10 经典海豚弧形主梁',
-    desc: '首帧由 Seedream 5.5 生成纯绿幕整车：20 寸城市轮组、橙色花鼓、10 速后拨与中央折叠扣清晰还原。',
+    subtitle: '手绘日系编辑风 · 复古头灯',
+    desc: '参考插画男孩同一画风由 Seedream 5.5 绘制绿幕整车：细炭黑墨线、银灰海豚弧形主梁、橙色折叠扣与车头圆灯。',
   },
   {
     id: 'seatpost',
@@ -21,7 +21,7 @@ const FOLD_BEATS = [
     step: '02',
     title: '座管快拆下沉',
     subtitle: '首尾帧 AI 自动推演机械顺序',
-    desc: '随页面向下滚动，黑色座管先顺滑压入橙色座管夹，纵向高度自然收拢。',
+    desc: '随页面向下滚动，黑色座管先顺滑压入车架，纵向高度自然收拢，复古头灯依旧亮着暖光。',
   },
   {
     id: 'hinge',
@@ -29,15 +29,15 @@ const FOLD_BEATS = [
     step: '03',
     title: '立管收折 · 主梁对折',
     subtitle: '48fps 光流补帧消除断层',
-    desc: '高位立管向下折合，钛银弧形主梁沿中置铰链平滑对折，每个中间角度都清晰连贯。',
+    desc: '高位立管顺势向下折合，银灰海豚主梁沿橙色中置铰链平滑对折，每一帧墨线与辐条都清晰连贯。',
   },
   {
     id: 'folded',
     range: [0.8, 1.01] as const,
     step: '04',
     title: '紧凑折叠态',
-    subtitle: '双轮平行并拢 · 一提即走',
-    desc: '尾帧参考首帧锁定外观一致，精确收拢为双轮并排形态，同理可继续串联首尾帧做一镜到底。',
+    subtitle: '双轮平行并拢 · 支脚稳立',
+    desc: '尾帧锁定同一手绘插画笔触与色彩，精确收拢为双轮并排形态，同理可继续串联首尾帧做一镜到底。',
   },
 ]
 
@@ -133,7 +133,7 @@ export function ScrollFoldStage({ foldClip }: ScrollFoldStageProps) {
               </div>
 
               <div className="mt-2 w-full max-w-[380px] flex items-center gap-3">
-                <span className="font-mono-tech text-[11px] text-white/40">展开</span>
+                <span className="shrink-0 whitespace-nowrap font-mono-tech text-[11px] text-white/40">展开</span>
                 <input
                   type="range"
                   min={0}
@@ -143,7 +143,7 @@ export function ScrollFoldStage({ foldClip }: ScrollFoldStageProps) {
                   aria-label="手动拖动大行 P10 折叠进度"
                   className="w-full accent-white cursor-pointer"
                 />
-                <span className="font-mono-tech text-[11px] text-white/40">折叠</span>
+                <span className="shrink-0 whitespace-nowrap font-mono-tech text-[11px] text-white/40">折叠</span>
               </div>
             </div>
 

@@ -11,15 +11,15 @@ export function PipelineSection({ manifest }: PipelineSectionProps) {
   const rows = [
     {
       num: '01',
-      name: 'AI 生图（透明人物 + 绿幕首尾帧）',
+      name: 'AI 同画风生图（人物 + 手绘车头头灯首尾帧）',
       spec: 'Seedream 5.5 · 1K',
-      note: '清爽全身极简插画男孩（留白眼眶透明 PNG）+ 大行 P10 绿幕展开/折叠双参考帧',
+      note: '全身极简插画男孩（留白眼眶透明底）+ 同笔触参考绘制的大行 P10 复古头灯左转/右转/折叠三帧',
     },
     {
       num: '02',
       name: 'AI 首尾帧绿幕视频',
       spec: `MiniMax H3 Fast · ${spin.sourceResolution}`,
-      note: '生成 360° 水平旋转与展开→折叠两段 5 秒绿幕视频，保持高一致性',
+      note: '生成车头带头灯左→正→右平滑转向与展开→折叠两段 5 秒绿幕视频，保持手绘线条稳定',
     },
     {
       num: '03',
@@ -29,15 +29,15 @@ export function PipelineSection({ manifest }: PipelineSectionProps) {
     },
     {
       num: '04',
-      name: 'RGB 绿差抠图 + 去溢色',
+      name: 'RGB 绿差抠图 + 逐帧头灯追踪',
       spec: `${spin.chromaKeyHex} / ${fold.chromaKeyHex}`,
-      note: '基于 G - max(R, B) 保留钛银车架与辐条细节，纯白/暗色背景均零绿边',
+      note: '基于 G - max(R, B) 完整保留细墨线与暖光灯罩，自动追踪 64 帧头灯中心坐标',
     },
     {
       num: '05',
-      name: 'WebP 雪碧图 + 360° 极角交互',
+      name: 'WebP 雪碧图 + 视线与头灯双联动',
       spec: `${(spin.spriteBytes / 1024).toFixed(0)} KB / ${(fold.spriteBytes / 1024).toFixed(0)} KB`,
-      note: 'Canvas 零闪烁按格裁剪，atan2 最短弧长插值实现丝滑 360° 跟随',
+      note: '男孩墨点瞳孔与车头复古暖光束实时跟随光标，点击车身可开关头灯',
     },
   ]
 

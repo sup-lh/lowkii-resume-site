@@ -34,17 +34,13 @@ export function OilMotionInspector({ manifest }: OilMotionInspectorProps) {
       const dt = Math.min(0.05, (now - lastTs) / 1000)
       lastTs = now
       const speed = 15
-      if (clipKey === 'spin') {
-        pos = (pos + dt * speed) % clip.frames
-      } else {
-        pos += dir * dt * speed
-        if (pos >= clip.frames - 1) {
-          pos = clip.frames - 1
-          dir = -1
-        } else if (pos <= 0) {
-          pos = 0
-          dir = 1
-        }
+      pos += dir * dt * speed
+      if (pos >= clip.frames - 1) {
+        pos = clip.frames - 1
+        dir = -1
+      } else if (pos <= 0) {
+        pos = 0
+        dir = 1
       }
       setRawFrame(Math.round(pos))
       rafId = requestAnimationFrame(tick)
@@ -90,7 +86,7 @@ export function OilMotionInspector({ manifest }: OilMotionInspectorProps) {
                   : 'border-transparent text-[#9A9A9A] hover:text-[#111111]'
               }`}
             >
-              360° 旋转
+              车头转向 + 头灯
             </button>
             <button
               type="button"
@@ -156,7 +152,7 @@ export function OilMotionInspector({ manifest }: OilMotionInspectorProps) {
                     : 'hover:text-[#111111]'
                 }`}
               >
-                {m === 'auto' ? '自动播放' : m === 'mouse' ? '鼠标极角' : '重力倾角'}
+                {m === 'auto' ? '自动播放' : m === 'mouse' ? '鼠标滑动' : '重力倾角'}
               </button>
             ))}
           </div>
@@ -230,15 +226,8 @@ export function OilMotionInspector({ manifest }: OilMotionInspectorProps) {
               onPointerMove={(e) => {
                 if (driver !== 'mouse') return
                 const rect = e.currentTarget.getBoundingClientRect()
-                if (clipKey === 'spin') {
-                  const dx = e.clientX - (rect.left + rect.width / 2)
-                  const dy = e.clientY - (rect.top + rect.height / 2)
-                  const deg = ((Math.atan2(dy, dx) * 180) / Math.PI + 360) % 360
-                  setRawFrame(Math.round((deg / 360) * clip.frames) % clip.frames)
-                } else {
-                  const norm = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width))
-                  setRawFrame(Math.round(norm * (clip.frames - 1)))
-                }
+                const norm = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width))
+                setRawFrame(Math.round(norm * (clip.frames - 1)))
               }}
               className={`relative aspect-square w-full rounded-xl flex items-center justify-center overflow-hidden border transition-colors ${
                 showGreenScreen

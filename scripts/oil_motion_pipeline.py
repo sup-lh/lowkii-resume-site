@@ -166,6 +166,51 @@ def tile_frames(frames: np.ndarray, cols: int, rows: int) -> np.ndarray:
     return grid.reshape((rows * h, cols * w, c))
 
 
+def detect_headlight_path(rgba_frames: np.ndarray) -> list[dict[str, float]]:
+    """
+    Detect the glowing warm cream-amber round headlight lens center (normalized 0..1)
+    for every frame in (N, H, W, 4) RGBA frames, then apply gentle temporal smoothing.
+    """
+    n, h, w, _ = rgba_frames.shape
+    y0, y1 = int(h * 0.30), int(h * 0.56)
+    x0, x1 = int(w * 0.22), int(w * 0.78)
+
+    xs = np.full(n, np.nan, dtype=np.float64)
+    ys = np.full(n, np.nan, dtype=np.float64)
+
+    yy, xx = np.mgrid[y0:y1, x0:x1]
+    for i in range(n):
+        patch = rgba_frames[i, y0:y1, x0:x1].astype(np.float32)
+        r, g, b, a = patch[..., 0], patch[..., 1], patch[..., 2], patch[..., 3]
+        # Warm glowing cream-amber lens: bright R & G, clearly warmer than B
+        warmth = (r - b) * 0.6 + (g - b) * 0.4
+        mask = (a > 180) & (r > 215) & (g > 195) & (warmth > 22)
+        if mask.sum() < 8:
+            # Slightly relaxed fallback
+            mask = (a > 160) & (r > 195) & (g > 175) & (warmth > 14)
+        if mask.sum() >= 4:
+            weights = np.clip((r + g - 350.0) * warmth, 1.0, None)[mask]
+            xs[i] = float((xx[mask] * weights).sum() / weights.sum()) / w
+            ys[i] = float((yy[mask] * weights).sum() / weights.sum()) / h
+
+    # Fill any NaNs via linear interpolation
+    valid = ~np.isnan(xs)
+    if valid.any():
+        idx = np.arange(n)
+        xs = np.interp(idx, idx[valid], xs[valid])
+        ys = np.interp(idx, idx[valid], ys[valid])
+    else:
+        xs[:] = 0.5
+        ys[:] = 0.44
+
+    # Smooth gently (kernel of 5 with edge padding) to remove 1-pixel jitter
+    k = np.array([0.15, 0.22, 0.26, 0.22, 0.15])
+    xs_s = np.convolve(np.pad(xs, 2, mode="edge"), k, mode="valid")
+    ys_s = np.convolve(np.pad(ys, 2, mode="edge"), k, mode="valid")
+
+    return [{"x": round(float(x), 4), "y": round(float(y), 4)} for x, y in zip(xs_s, ys_s)]
+
+
 def process_clip(
     name: str,
     input_video: Path,
@@ -177,6 +222,7 @@ def process_clip(
     start_sec: float = 0.0,
     end_sec: float | None = None,
     interpolate_fps: int = 48,
+    track_headlight: bool = False,
 ) -> Dict[str, Any]:
     meta = probe_video(input_video)
     total_frames = cols * rows
@@ -259,7 +305,7 @@ def process_clip(
     write_raw_to_webp(alpha_sheet, "rgba", alpha_webp, quality=86, alpha_q=96)
     write_raw_to_webp(green_sheet, "rgb24", green_webp, quality=78, alpha_q=85)
 
-    return {
+    result: Dict[str, Any] = {
         "id": name,
         "spriteUrl": f"/assets/dahon-{name}-sprite.webp",
         "greenUrl": f"/assets/dahon-{name}-green.webp",
@@ -278,6 +324,9 @@ def process_clip(
         "chromaKeyHex": bg_hex,
         "trimWindowSec": [round(start_sec, 2), round(effective_end, 2)],
     }
+    if track_headlight:
+        result["headlightPath"] = detect_headlight_path(selected_rgba)
+    return result
 
 
 def process_portrait(src_png: Path, out_dir: Path, size: int = 800) -> Dict[str, Any]:
@@ -312,17 +361,30 @@ def process_portrait(src_png: Path, out_dir: Path, size: int = 800) -> Dict[str,
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Oil Motion Sprite Sheet Pipeline")
-    parser.add_argument("--boy", required=True, type=Path, help="Transparent boy portrait PNG")
-    parser.add_argument("--spin", required=True, type=Path, help="360 spin green-screen MP4")
+    parser.add_argument("--boy", type=Path, help="Transparent boy portrait PNG (omit to keep existing manifest boy)")
+    parser.add_argument("--spin", required=True, type=Path, help="Steering/spin green-screen MP4")
     parser.add_argument("--fold", required=True, type=Path, help="Unfold->fold green-screen MP4")
+    parser.add_argument("--spin-end", type=float, default=None, help="Optional trim end seconds for spin/steer")
+    parser.add_argument("--fold-end", type=float, default=4.0, help="Optional trim end seconds for fold")
     parser.add_argument("--out", required=True, type=Path, help="Output assets directory")
     args = parser.parse_args()
 
     args.out.mkdir(parents=True, exist_ok=True)
+    manifest_path = args.out / "manifest.json"
 
-    boy_meta = process_portrait(args.boy, args.out)
-    spin_meta = process_clip("spin", args.spin, args.out, start_sec=0.0, end_sec=None)
-    fold_meta = process_clip("fold", args.fold, args.out, start_sec=0.0, end_sec=4.35)
+    if args.boy is not None:
+        boy_meta = process_portrait(args.boy, args.out)
+    elif manifest_path.exists():
+        boy_meta = json.loads(manifest_path.read_text(encoding="utf-8"))["boy"]
+    else:
+        raise RuntimeError("--boy is required when manifest.json does not exist yet")
+
+    spin_meta = process_clip(
+        "spin", args.spin, args.out, start_sec=0.0, end_sec=args.spin_end, track_headlight=True
+    )
+    fold_meta = process_clip(
+        "fold", args.fold, args.out, start_sec=0.0, end_sec=args.fold_end, track_headlight=False
+    )
 
     manifest = {
         "pipeline": "oil-motion-dahon-p10",
@@ -332,10 +394,10 @@ def main() -> None:
             "fold": fold_meta,
         },
     }
-    manifest_path = args.out / "manifest.json"
     manifest_path.write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"\nWrote {manifest_path}")
-    print(json.dumps(manifest, indent=2, ensure_ascii=False))
+    print(f"spin: {spin_meta['spriteBytes']}B alpha, {spin_meta['greenBytes']}B green, headlight points={len(spin_meta.get('headlightPath', []))}")
+    print(f"fold: {fold_meta['spriteBytes']}B alpha, {fold_meta['greenBytes']}B green")
 
 
 if __name__ == "__main__":

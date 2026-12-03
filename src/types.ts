@@ -14,6 +14,11 @@ export interface BoyAssetMeta {
   rightEye: EyeSocket
 }
 
+export interface HeadlightPoint {
+  x: number
+  y: number
+}
+
 export interface ClipAssetMeta {
   id: 'spin' | 'fold'
   spriteUrl: string
@@ -32,6 +37,7 @@ export interface ClipAssetMeta {
   sourceResolution: string
   chromaKeyHex: string
   trimWindowSec: [number, number]
+  headlightPath?: HeadlightPoint[]
 }
 
 export interface OilMotionManifest {
