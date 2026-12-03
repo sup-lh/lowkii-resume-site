@@ -174,7 +174,7 @@ export function App() {
 
       {/* Floating top bar nestled calmly below the curved top aperture */}
       <header
-        className={`fixed top-2 sm:top-3 left-0 right-0 z-50 h-13 sm:h-14 transition-[background-color] duration-200 ${
+        className={`fixed top-3 sm:top-4 left-0 right-0 z-50 h-13 sm:h-14 transition-[background-color] duration-200 ${
           scrolled ? 'bg-[var(--paper)]/80 backdrop-blur-md' : 'bg-transparent'
         }`}
       >

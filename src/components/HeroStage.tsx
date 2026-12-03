@@ -135,17 +135,16 @@ export function HeroStage({
       id="hero"
       className="relative min-h-[100svh] flex flex-col justify-center overflow-visible"
     >
-      {/* Tight Centered 780px Editorial Poster Stage */}
-      <div className="relative z-10 w-full max-w-[780px] mx-auto px-5 sm:px-4 pt-20 sm:pt-24 pb-10 sm:pb-16">
-        <div className="relative">
-          {/* LEFT: Unified Editorial Art Serif Typography (Instrument Serif Roman + Italic) */}
+      {/* Editorial Poster Stage:
+          - Mobile (< 640px): Pure, serene centered Boy + Dahon P10 illustration + bottom scroll cue (no cramped Hero text stack)
+          - Tablet & Desktop (>= 640px): Iconic side-by-side poster with Boy's palm gently resting beside "builds" */}
+      <div className="relative z-10 w-full max-w-[780px] mx-auto px-5 sm:px-6 md:px-4 pt-20 sm:pt-24 pb-12 sm:pb-16">
+        <div className="relative sm:mx-auto sm:w-[530px] md:w-[630px] lg:w-full">
+          {/* LEFT: Unified Editorial Art Serif Typography (hidden visually on < 640px mobile, kept accessible via sr-only) */}
           <div className="relative z-10 select-none">
             <h1
-              className="font-display-serif font-normal text-[var(--ink)]"
-              style={{
-                fontSize: 'clamp(70px, 11.2vw, 156px)',
-                lineHeight: 0.85,
-              }}
+              className="sr-only sm:not-sr-only font-display-serif font-normal text-[var(--ink)] sm:text-[96px] md:text-[118px] lg:text-[152px]"
+              style={{ lineHeight: 0.85 }}
             >
               <span className="hero-line-mask">
                 <span
@@ -176,7 +175,8 @@ export function HeroStage({
               </span>
             </h1>
 
-            <div className="mt-8 sm:mt-14 md:mt-20">
+            {/* Desktop & Tablet scroll cue tucked below headline */}
+            <div className="hidden sm:block sm:mt-10 md:mt-14 lg:mt-20">
               <Magnet padding={44} magnetStrength={4} maxOffset={5}>
                 <a
                   href="#works"
@@ -196,10 +196,11 @@ export function HeroStage({
             </div>
           </div>
 
-          {/* RIGHT-NESTLED COMPANION GROUP:
-              Doodle Boy leaning palm gently against "builds" + Cozy Minimalist Dahon P10 parked at his feet */}
-          <div className="relative mt-4 md:mt-0 md:absolute md:left-[316px] md:top-[104px] flex items-end justify-center md:justify-start pointer-events-auto">
-            <div className="relative z-20 w-[152px] sm:w-[206px] aspect-[220/380] shrink-0">
+          {/* COMPANION GROUP:
+              - Mobile (< 640px): Generous centered Boy + Dahon P10 poster centerpiece
+              - Tablet & Desktop (>= 640px): Nestled right beside "builds" with palm aligned cleanly */}
+          <div className="relative flex items-end justify-center translate-x-3 sm:translate-x-0 sm:justify-start sm:absolute sm:left-[218px] sm:top-[56px] md:left-[262px] md:top-[76px] lg:left-[316px] lg:top-[102px] pointer-events-auto">
+            <div className="relative z-20 w-[176px] sm:w-[154px] md:w-[178px] lg:w-[206px] aspect-[220/380] shrink-0">
               <BoySvgTracker
                 active={isVisible}
                 mode={mode}
@@ -223,7 +224,7 @@ export function HeroStage({
                   handleToggleHeadlight()
                 }
               }}
-              className="cursor-target relative z-10 w-[184px] sm:w-[234px] aspect-[400/360] -ml-[38px] sm:-ml-[52px] -mb-[12px] sm:-mb-[16px] shrink-0 flex items-end justify-center cursor-pointer select-none"
+              className="cursor-target relative z-10 w-[202px] sm:w-[178px] md:w-[206px] lg:w-[234px] aspect-[400/360] -ml-[44px] sm:-ml-[38px] md:-ml-[44px] lg:-ml-[52px] -mb-[14px] sm:-mb-[12px] md:-mb-[14px] lg:-mb-[16px] shrink-0 flex items-end justify-center cursor-pointer select-none"
             >
               {whisper && (
                 <span
@@ -249,6 +250,21 @@ export function HeroStage({
                 className="w-full h-full"
               />
             </div>
+          </div>
+
+          {/* Mobile-only centered bottom scroll cue below the Boy + Bike illustration */}
+          <div className="sm:hidden mt-14 flex justify-center">
+            <a
+              href="#works"
+              onClick={(e) => {
+                e.preventDefault()
+                onExploreClick?.()
+              }}
+              className="inline-flex items-center gap-2 py-2 px-3 text-[13px] tracking-[0.14em] text-[var(--ink-faint)] active:text-[var(--ink)] transition-colors"
+            >
+              <span>↓</span>
+              <span>往下滑</span>
+            </a>
           </div>
         </div>
       </div>
