@@ -83,14 +83,14 @@ export interface DahonPalette {
 }
 
 export const LIGHT_EDITORIAL_PALETTE: DahonPalette = {
-  ink: '#161618',
+  ink: '#1A1A1C',
   paper: '#FFFFFF',
-  frameFill: '#FFFFFF',
+  frameFill: '#FFFDF7',
   tireFill: '#FFFFFF',
-  darkFill: '#232325',
-  accent: '#FF6B1A',
-  spoke: 'rgba(22,22,24,0.22)',
-  lensGlow: '#FFE17D',
+  darkFill: '#FFFFFF',
+  accent: '#FF8A2B',
+  spoke: 'rgba(26,26,28,0.18)',
+  lensGlow: '#FFE27A',
   lensCore: '#FFFDF4',
 }
 
@@ -370,7 +370,7 @@ export function buildDahonSvgScene(
     })
   }
 
-  /** Airy minimalist 简笔画 wheel: crisp double outline ring + only 4 whisper-thin spokes + orange hub dot */
+  /** Airy doodle 简笔画 wheel: crisp clean single-stroke ring + 3 whisper-thin spokes + tiny warm orange hub dot */
   const pushWheel = (
     idPrefix: string,
     centerLocal: Vec3,
@@ -379,8 +379,7 @@ export function buildDahonSvgScene(
   ) => {
     const segs = 32
     const outerPts: Vec2[] = []
-    const innerPts: Vec2[] = []
-    const innerR = radius - 3.6
+    const innerR = radius - 2.6
 
     for (let i = 0; i < segs; i++) {
       const a = (i / segs) * Math.PI * 2
@@ -393,28 +392,19 @@ export function buildDahonSvgScene(
           }),
         ),
       )
-      innerPts.push(
-        project(
-          tf({
-            x: centerLocal.x + Math.cos(a) * innerR,
-            y: centerLocal.y + Math.sin(a) * innerR,
-            z: centerLocal.z,
-          }),
-        ),
-      )
     }
 
     const center2 = project(tf(centerLocal))
 
-    // Just 4 airy minimalist spokes (clean cross / diamond rhythm, zero visual clutter)
-    for (let s = 0; s < 4; s++) {
-      const a = wheelSpinRad + (s / 4) * Math.PI * 2 + Math.PI / 4
+    // Just 3 whisper-thin doodle spokes
+    for (let s = 0; s < 3; s++) {
+      const a = wheelSpinRad + (s / 3) * Math.PI * 2 + 0.35
       const rimPt = tf({
         x: centerLocal.x + Math.cos(a) * innerR,
         y: centerLocal.y + Math.sin(a) * innerR,
         z: centerLocal.z,
       })
-      pushLine(`${idPrefix}-spoke`, tf(centerLocal), rimPt, palette.spoke, 1.15, -0.4)
+      pushLine(`${idPrefix}-spoke`, tf(centerLocal), rimPt, palette.spoke, 1.1, -0.4)
     }
 
     const buildLoop = (pts: Vec2[]) =>
@@ -425,40 +415,28 @@ export function buildDahonSvgScene(
         .join(' ') +
       ' Z'
 
-    // Clean airy paper-filled tire ring with crisp charcoal pen outline (matching Noritake/MUJI line art!)
-    const tirePath = `${buildLoop(outerPts)} ${buildLoop([...innerPts].reverse())}`
+    // Clean airy single-line circle tire (pure doodle lightness matching the stick-figure boy!)
     elements.push({
       id: nextId(`${idPrefix}-tire`),
       depth: center2.z,
       kind: 'path',
-      d: tirePath,
-      fill: isWire ? 'none' : palette.tireFill,
+      d: buildLoop(outerPts),
+      fill: 'none',
       stroke: palette.ink,
-      strokeWidth: 2.35,
+      strokeWidth: 3.1,
     })
 
-    // Subtle edge-on tread thickness when wheel turns near edge-on
-    const wheelNormal = projectDir(
-      sub(tf({ x: centerLocal.x, y: centerLocal.y, z: centerLocal.z + 1 }), tf(centerLocal)),
-    )
-    const edgeOn = Math.max(0, 1 - Math.abs(wheelNormal.z) * 2.2)
-    if (edgeOn > 0.08) {
-      const topW = tf({ x: centerLocal.x, y: centerLocal.y + radius, z: centerLocal.z })
-      const botW = tf({ x: centerLocal.x, y: centerLocal.y - radius, z: centerLocal.z })
-      pushTube(`${idPrefix}-tread`, [topW, botW], 2.0 + edgeOn * 2.5, palette.tireFill, 2.2, 0.2)
-    }
-
-    // Minimalist signature Dahon P10 orange hub circle
+    // Tiny signature warm orange hub dot
     elements.push({
       id: nextId(`${idPrefix}-hub`),
       depth: center2.z + 2.0,
       kind: 'circle',
       cx: center2.x,
       cy: center2.y,
-      r: 5.4,
+      r: 4.5,
       fill: isWire ? 'none' : palette.accent,
       stroke: palette.ink,
-      strokeWidth: 2.0,
+      strokeWidth: 1.9,
     })
   }
 
@@ -596,11 +574,11 @@ export function buildDahonSvgScene(
     1.0,
   )
 
-  // ==================== 5. VINTAGE ROUND HEADLIGHT (STEERS WITH HANDLEBAR!) ====================
+  // ==================== 5. CUTE VINTAGE ROUND HEADLIGHT (STEERS WITH HANDLEBAR!) ====================
   const lampRearLocal: Vec3 = { x: 40.5, y: 55.0, z: 0 }
   const lampFrontLocal: Vec3 = { x: 47.0, y: 55.4, z: 0 }
 
-  pushTube('lamp-body', [tfSteer(lampRearLocal), tfSteer(lampFrontLocal)], 6.8, palette.darkFill, 2.2, 1.3)
+  pushTube('lamp-body', [tfSteer(lampRearLocal), tfSteer(lampFrontLocal)], 7.2, palette.frameFill, 2.2, 1.3)
 
   const lampFrontW = tfSteer(lampFrontLocal)
   const lampAimW = tfSteerDir({ x: 1, y: 0, z: 0 })

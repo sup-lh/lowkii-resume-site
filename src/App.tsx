@@ -10,9 +10,9 @@ export function App() {
 
   return (
     <div className="min-h-screen flex flex-col bg-white text-[#111111]">
-      {/* Ultra-minimal floating top bar */}
-      <header className="fixed top-0 left-0 right-0 z-50 h-14 bg-white/75 backdrop-blur-md">
-        <div className="max-w-[1140px] mx-auto h-full px-6 sm:px-10 flex items-center justify-between text-[12px]">
+      {/* Ultra-minimal floating top bar aligned to the exact 780px editorial column (matching oiloil.org) */}
+      <header className="fixed top-0 left-0 right-0 z-50 h-16 bg-white/70 backdrop-blur-md">
+        <div className="max-w-[780px] mx-auto h-full px-6 sm:px-4 flex items-center justify-between text-[12px]">
           <a
             href="#hero"
             className="inline-flex items-center gap-2 font-mono-tech tracking-[0.12em] text-[#555555] hover:text-[#111111] transition-colors"

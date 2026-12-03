@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import type { InputMode } from '../types'
 import { BoySvgTracker } from './BoySvgTracker'
-import { DahonBikeSvg, type BikeVisualStyle } from './DahonBikeSvg'
+import { DahonBikeSvg } from './DahonBikeSvg'
 
 interface HeroStageProps {
   mode: InputMode
@@ -22,49 +22,34 @@ export function HeroStage({
   ny,
   clientX,
   clientY,
-  simTiltX,
-  simTiltY,
-  setSimTilt,
-  onSelectMode,
-  onRequestGyro,
 }: HeroStageProps) {
   const bikeStageRef = useRef<HTMLDivElement>(null)
   const [headlightOn, setHeadlightOn] = useState(true)
-  const [visualStyle, setVisualStyle] = useState<BikeVisualStyle>('editorial')
 
-  // Calm, poised front-left 3/4 stance nestled right beside the boy:
-  // Body stays grounded (gentle ±10° yaw sway) while front handlebar + headlight steer smoothly (±26°)!
-  const BASE_YAW = -132
+  // Just like oiloil.org's cozy seated dog:
+  // The Dahon P10 stays calmly parked right beside the boy's legs (base yaw -134°, tiny ±3° micro-sway only),
+  // while ONLY the front steering assembly (handlebar + front wheel + glowing vintage round headlight)
+  // gently turns ±24° toward the mouse cursor!
+  const BASE_YAW = -126
   const currentYawRef = useRef(BASE_YAW)
   const targetYawRef = useRef(BASE_YAW)
-  const currentSteerRef = useRef(8)
-  const targetSteerRef = useRef(8)
-  const currentPitchRef = useRef(0.03)
-  const targetPitchRef = useRef(0.03)
-
-  const dragRef = useRef<{ active: boolean; startX: number; lastX: number; moved: boolean }>({
-    active: false,
-    startX: 0,
-    lastX: 0,
-    moved: false,
-  })
+  const currentSteerRef = useRef(0)
+  const targetSteerRef = useRef(0)
+  const currentPitchRef = useRef(0.02)
+  const targetPitchRef = useRef(0.02)
 
   const [pose, setPose] = useState({
     yawDeg: BASE_YAW,
-    steerDeg: 8,
-    beamPitch: 0.03,
+    steerDeg: 0,
+    beamPitch: 0.02,
   })
 
-  // Restrained, intimate cursor tracking:
-  // Bike body stays grounded (-142° .. -122°); handlebar + front wheel + round headlight steer gently (+26° .. -26°)
   useEffect(() => {
-    if (dragRef.current.active) return
-
     if (mode === 'gravity') {
       const clamped = Math.max(-1, Math.min(1, nx))
-      targetYawRef.current = BASE_YAW + clamped * 10
-      targetSteerRef.current = -clamped * 26
-      targetPitchRef.current = Math.max(-0.32, Math.min(0.32, ny * 0.32))
+      targetYawRef.current = BASE_YAW + clamped * 4
+      targetSteerRef.current = -10 - clamped * 32
+      targetPitchRef.current = Math.max(-0.26, Math.min(0.26, ny * 0.26))
       return
     }
 
@@ -74,18 +59,17 @@ export function HeroStage({
     if (rect.width === 0 || rect.height === 0) return
 
     const cx = rect.left + rect.width * 0.5
-    const cy = rect.top + rect.height * 0.48
+    const cy = rect.top + rect.height * 0.45
     const dx = clientX - cx
     const dy = clientY - cy
 
-    // Smooth gentle response [-1 .. +1]
     const norm = Math.max(-1, Math.min(1, Math.atan2(dx, 320) / (Math.PI * 0.42)))
-    targetYawRef.current = BASE_YAW + norm * 10
-    targetSteerRef.current = -norm * 26
-    targetPitchRef.current = Math.max(-0.34, Math.min(0.34, dy / 420))
+    // Body stays calmly parked (±4° whisper sway); handlebar + glowing round headlight smoothly steer left ↔ front ↔ right-front!
+    targetYawRef.current = BASE_YAW + norm * 4
+    targetSteerRef.current = -10 - norm * 32
+    targetPitchRef.current = Math.max(-0.26, Math.min(0.28, dy / 460))
   }, [mode, clientX, clientY, nx, ny])
 
-  // Calm 60fps spring interpolation
   useEffect(() => {
     let rafId = 0
     const tick = () => {
@@ -104,53 +88,47 @@ export function HeroStage({
     return () => cancelAnimationFrame(rafId)
   }, [])
 
-  const cycleStyle = () => {
-    setVisualStyle((prev) =>
-      prev === 'editorial' ? 'mono' : prev === 'mono' ? 'skeleton' : 'editorial',
-    )
-  }
-
   return (
     <section
       id="hero"
       className="relative min-h-screen flex flex-col justify-center overflow-hidden graph-paper"
     >
-      {/* Whisper-soft warm gallery ambient wash */}
+      {/* Whisper-soft warm oiloil.org corner ambient wash */}
       <div
-        className="pointer-events-none absolute -top-40 -left-40 w-[560px] h-[560px] rounded-full opacity-50 blur-3xl"
+        className="pointer-events-none absolute -top-36 -left-36 w-[540px] h-[540px] rounded-full opacity-60 blur-3xl"
         style={{
-          background: 'radial-gradient(circle, rgba(255,244,214,0.8) 0%, rgba(255,255,255,0) 70%)',
+          background: 'radial-gradient(circle, rgba(255,244,210,0.85) 0%, rgba(255,255,255,0) 70%)',
         }}
       />
       <div
-        className="pointer-events-none absolute -bottom-44 -right-32 w-[620px] h-[620px] rounded-full opacity-45 blur-3xl"
+        className="pointer-events-none absolute -bottom-44 -right-32 w-[600px] h-[600px] rounded-full opacity-55 blur-3xl"
         style={{
-          background: 'radial-gradient(circle, rgba(255,238,205,0.75) 0%, rgba(255,255,255,0) 70%)',
+          background: 'radial-gradient(circle, rgba(255,238,200,0.8) 0%, rgba(255,255,255,0) 70%)',
         }}
       />
 
-      {/* Minimal vertical section index on far left edge */}
+      {/* Minimal vertical section index on far left edge (exact oiloil.org signature) */}
       <div className="hidden xl:flex flex-col items-center gap-3 fixed left-6 top-1/2 -translate-y-1/2 z-30 pointer-events-none">
         <span className="w-px h-24 bg-[#111111]/12" />
         <span className="font-mono-tech text-[10px] tracking-widest text-[#111111]/35">00</span>
       </div>
 
-      {/* Main Borderless Unified Poster Composition */}
-      <div className="relative z-10 w-full max-w-[1120px] mx-auto px-6 sm:px-10 pt-20 pb-14">
-        <div className="relative flex flex-col lg:flex-row items-center lg:items-end justify-center">
-          {/* LEFT: Giant Swiss Typography Block */}
-          <div className="relative z-10 shrink-0 text-left self-start lg:self-end lg:pb-12">
+      {/* Tight Centered 780px Editorial Poster Stage (matching oiloil.org's exact 756px visual frame!) */}
+      <div className="relative z-10 w-full max-w-[780px] mx-auto px-6 sm:px-4 pt-16 pb-10">
+        <div className="relative">
+          {/* LEFT: Monumental Swiss Typography */}
+          <div className="relative z-10 select-none">
             <h1
-              className="font-bold text-[#111111] select-none"
+              className="font-bold text-[#141414]"
               style={{
-                fontSize: 'clamp(64px, 8.6vw, 134px)',
-                lineHeight: 0.9,
+                fontSize: 'clamp(64px, 9.8vw, 138px)',
+                lineHeight: 0.92,
                 letterSpacing: '-0.045em',
               }}
             >
               <span className="inline-flex items-start">
                 Ride
-                <span className="text-[0.18em] font-medium ml-1 mt-[0.18em] tracking-normal text-[#111111]/80 leading-none">
+                <span className="text-[0.17em] font-medium ml-1 mt-[0.18em] tracking-normal text-[#141414]/85 leading-none">
                   ®
                 </span>
               </span>
@@ -160,96 +138,56 @@ export function HeroStage({
               <span>P10.</span>
             </h1>
 
-            <div className="mt-7 flex flex-wrap items-baseline gap-x-4 gap-y-1">
-              <span className="text-[15px] font-semibold tracking-[0.28em] text-[#111111]">
+            <div className="mt-7 flex flex-wrap items-baseline gap-x-5 gap-y-1">
+              <span className="text-[15px] font-semibold tracking-[0.3em] text-[#141414]">
                 大行 P10
               </span>
               <span className="font-mono-tech text-[11px] tracking-[0.16em] uppercase text-[#9A9A9A]">
-                PURE SVG / LINE ART / HEADLIGHT
+                FOLDING BIKE / PURE SVG / INTERACTIVE
               </span>
             </div>
 
-            <div className="mt-10">
+            <div className="mt-16">
               <a
                 href="#fold-stage"
-                className="inline-flex items-center gap-2 text-[12px] tracking-[0.12em] text-[#9A9A9A] hover:text-[#111111] transition-colors"
+                className="inline-flex items-center gap-2 text-[12px] tracking-[0.14em] text-[#9A9A9A] hover:text-[#141414] transition-colors"
               >
                 <span>↓</span>
-                <span>往下滑 · 矢量折叠</span>
+                <span>往下滑</span>
               </a>
             </div>
           </div>
 
-          {/* CENTER + RIGHT: Tightly Coupled Boy + Dahon P10 sharing ONE unified editorial ground line */}
-          <div className="relative flex items-end justify-center mt-8 lg:mt-0 lg:-ml-11">
-            {/* Single unified ground baseline tying Boy and Dahon P10 into one shared floor */}
-            <div
-              className="pointer-events-none absolute bottom-[22px] left-[20%] right-[4%] h-[1px] z-0"
-              style={{
-                background:
-                  'linear-gradient(90deg, rgba(22,22,24,0) 0%, rgba(22,22,24,0.16) 14%, rgba(22,22,24,0.16) 86%, rgba(22,22,24,0) 100%)',
-              }}
-            />
-            <div
-              className="pointer-events-none absolute bottom-[18px] left-[26%] right-[10%] h-[9px] rounded-[100%] z-0"
-              style={{
-                background:
-                  'radial-gradient(ellipse at center, rgba(22,22,24,0.07) 0%, rgba(22,22,24,0) 76%)',
-              }}
-            />
-
-            {/* Pure-SVG Minimalist Boy — right palm rests right against the edge of "Dahon" */}
-            <div className="relative z-20 w-[235px] sm:w-[295px] lg:w-[345px] shrink-0 lg:translate-y-1">
+          {/* RIGHT-NESTLED COMPANION GROUP:
+              Stick-figure Boy leaning right onto "Dahon" + Cozy Minimalist Dahon P10 nestled right at his legs! */}
+          <div className="relative mt-8 md:mt-0 md:absolute md:left-[355px] md:top-[106px] flex items-end pointer-events-auto">
+            {/* Airy Witty Doodle Boy — short bent arm presses directly against the "n" of "Dahon" */}
+            <div className="relative z-20 w-[188px] sm:w-[210px] aspect-[220/380] shrink-0">
               <BoySvgTracker
                 mode={mode}
                 clientX={clientX}
                 clientY={clientY}
                 nx={nx}
                 ny={ny}
-                mono={visualStyle === 'mono'}
               />
             </div>
 
-            {/* Pure-SVG Minimalist Dahon P10 nestled tightly beside the boy on the exact same floor */}
+            {/* Cozy Minimalist Doodle Dahon P10 nestled snugly right beside his crossed legs & feet */}
             <div
               ref={bikeStageRef}
-              onPointerDown={(e) => {
-                dragRef.current = {
-                  active: true,
-                  startX: e.clientX,
-                  lastX: e.clientX,
-                  moved: false,
-                }
-                ;(e.currentTarget as HTMLDivElement).setPointerCapture(e.pointerId)
-              }}
-              onPointerMove={(e) => {
-                if (!dragRef.current.active) return
-                const dx = e.clientX - dragRef.current.lastX
-                dragRef.current.lastX = e.clientX
-                if (Math.abs(e.clientX - dragRef.current.startX) > 6) {
-                  dragRef.current.moved = true
-                }
-                targetYawRef.current += dx * 0.6
-              }}
-              onPointerUp={() => {
-                const wasClick = dragRef.current.active && !dragRef.current.moved
-                dragRef.current.active = false
-                if (wasClick) {
-                  setHeadlightOn((v) => !v)
-                }
-              }}
-              className="relative z-10 w-[250px] sm:w-[310px] lg:w-[360px] aspect-[400/360] -ml-28 sm:-ml-36 lg:-ml-40 -mb-[26px] shrink-0 flex items-end justify-center cursor-pointer select-none"
-              title="移动鼠标让车头与头灯轻柔转向跟随 · 拖拽可旋转 · 点击开关头灯"
+              onClick={() => setHeadlightOn((v) => !v)}
+              className="relative z-10 w-[225px] sm:w-[250px] aspect-[400/360] -ml-[72px] -mb-[16px] shrink-0 flex items-end justify-center cursor-pointer select-none"
+              title="移动鼠标让车头与头灯轻柔跟随 · 点击开关头灯"
             >
               <DahonBikeSvg
                 pose={{
                   yawDeg: pose.yawDeg,
-                  pitchDeg: 6,
+                  pitchDeg: 5,
                   steerDeg: pose.steerDeg,
                   foldProgress: 0,
                 }}
                 theme="light"
-                visualStyle={visualStyle}
+                visualStyle="editorial"
                 headlightOn={headlightOn}
                 beamPitch={pose.beamPitch}
                 showGroundLine={false}
@@ -258,82 +196,6 @@ export function HeroStage({
             </div>
           </div>
         </div>
-      </div>
-
-      {/* Whisper-quiet bottom-right utility controls */}
-      <div className="relative z-20 max-w-[1120px] w-full mx-auto px-6 sm:px-10 pb-6 flex flex-wrap items-center justify-end gap-4 text-[11px] font-mono-tech text-[#9A9A9A]">
-        <button
-          type="button"
-          onClick={() => setHeadlightOn((v) => !v)}
-          className={`inline-flex items-center gap-1.5 transition-colors cursor-pointer ${
-            headlightOn ? 'text-[#111111]' : 'hover:text-[#111111]'
-          }`}
-        >
-          <span
-            className={`w-1.5 h-1.5 rounded-full transition-colors ${
-              headlightOn ? 'bg-[#F59E0B] shadow-[0_0_6px_rgba(245,158,11,0.85)]' : 'bg-[#CCCCCC]'
-            }`}
-          />
-          <span>头灯 {headlightOn ? '开' : '关'}</span>
-        </button>
-        <span className="text-[#111111]/15">/</span>
-        <button
-          type="button"
-          onClick={cycleStyle}
-          className="hover:text-[#111111] transition-colors cursor-pointer"
-        >
-          {visualStyle === 'editorial'
-            ? '画风：橙色点缀'
-            : visualStyle === 'mono'
-              ? '画风：纯黑白简笔'
-              : '画风：骨架铰链'}
-        </button>
-        <span className="text-[#111111]/15">/</span>
-        <button
-          type="button"
-          onClick={() => onSelectMode('pointer')}
-          className={`transition-colors cursor-pointer ${
-            mode === 'pointer' ? 'text-[#111111] font-semibold' : 'hover:text-[#111111]'
-          }`}
-        >
-          鼠标跟随
-        </button>
-        <button
-          type="button"
-          onClick={onRequestGyro}
-          className={`transition-colors cursor-pointer ${
-            mode === 'gravity' ? 'text-[#111111] font-semibold' : 'hover:text-[#111111]'
-          }`}
-        >
-          重力感应
-        </button>
-
-        {mode === 'gravity' && (
-          <div className="flex items-center gap-3 pl-2 border-l border-[#111111]/15">
-            <label className="flex items-center gap-1.5">
-              <span>X</span>
-              <input
-                type="range"
-                min={-45}
-                max={45}
-                value={Math.round(simTiltX)}
-                onChange={(e) => setSimTilt(Number(e.target.value), simTiltY)}
-                className="w-20 accent-[#111111]"
-              />
-            </label>
-            <label className="flex items-center gap-1.5">
-              <span>Y</span>
-              <input
-                type="range"
-                min={-45}
-                max={45}
-                value={Math.round(simTiltY)}
-                onChange={(e) => setSimTilt(simTiltX, Number(e.target.value))}
-                className="w-20 accent-[#111111]"
-              />
-            </label>
-          </div>
-        )}
       </div>
     </section>
   )
