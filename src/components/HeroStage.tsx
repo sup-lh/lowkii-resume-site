@@ -32,13 +32,15 @@ export function HeroStage({
   const [headlightOn, setHeadlightOn] = useState(true)
   const [visualStyle, setVisualStyle] = useState<BikeVisualStyle>('editorial')
 
-  // Initial photogenic front-left 3/4 stance (dolphin frame + orange clasp + headlight gently facing boy)
-  const currentYawRef = useRef(-138)
-  const targetYawRef = useRef(-138)
-  const currentSteerRef = useRef(18)
-  const targetSteerRef = useRef(18)
-  const currentPitchRef = useRef(0.04)
-  const targetPitchRef = useRef(0.04)
+  // Calm, poised front-left 3/4 stance nestled right beside the boy:
+  // Body stays grounded (gentle ±10° yaw sway) while front handlebar + headlight steer smoothly (±26°)!
+  const BASE_YAW = -132
+  const currentYawRef = useRef(BASE_YAW)
+  const targetYawRef = useRef(BASE_YAW)
+  const currentSteerRef = useRef(8)
+  const targetSteerRef = useRef(8)
+  const currentPitchRef = useRef(0.03)
+  const targetPitchRef = useRef(0.03)
 
   const dragRef = useRef<{ active: boolean; startX: number; lastX: number; moved: boolean }>({
     active: false,
@@ -48,20 +50,21 @@ export function HeroStage({
   })
 
   const [pose, setPose] = useState({
-    yawDeg: -138,
-    steerDeg: 18,
-    beamPitch: 0.04,
+    yawDeg: BASE_YAW,
+    steerDeg: 8,
+    beamPitch: 0.03,
   })
 
-  // Track cursor azimuth -> body gracefully pivots (-148°..-32°) while front fork + handlebar + headlight lead the turn (+32°..-32°)
+  // Restrained, intimate cursor tracking:
+  // Bike body stays grounded (-142° .. -122°); handlebar + front wheel + round headlight steer gently (+26° .. -26°)
   useEffect(() => {
     if (dragRef.current.active) return
 
     if (mode === 'gravity') {
       const clamped = Math.max(-1, Math.min(1, nx))
-      targetYawRef.current = -90 + clamped * 56
-      targetSteerRef.current = -clamped * 32
-      targetPitchRef.current = Math.max(-0.45, Math.min(0.45, ny * 0.45))
+      targetYawRef.current = BASE_YAW + clamped * 10
+      targetSteerRef.current = -clamped * 26
+      targetPitchRef.current = Math.max(-0.32, Math.min(0.32, ny * 0.32))
       return
     }
 
@@ -75,21 +78,20 @@ export function HeroStage({
     const dx = clientX - cx
     const dy = clientY - cy
 
-    // Smooth azimuth [-1 (left) .. 0 (front) .. +1 (right)]
-    const norm = Math.max(-1, Math.min(1, Math.atan2(dx, 220) / (Math.PI * 0.42)))
-    targetYawRef.current = -90 + norm * 58
-    // Front fork + handlebar + round headlight physically steer to lead the gaze!
-    targetSteerRef.current = -norm * 30
-    targetPitchRef.current = Math.max(-0.45, Math.min(0.48, dy / 340))
+    // Smooth gentle response [-1 .. +1]
+    const norm = Math.max(-1, Math.min(1, Math.atan2(dx, 320) / (Math.PI * 0.42)))
+    targetYawRef.current = BASE_YAW + norm * 10
+    targetSteerRef.current = -norm * 26
+    targetPitchRef.current = Math.max(-0.34, Math.min(0.34, dy / 420))
   }, [mode, clientX, clientY, nx, ny])
 
-  // Silky 60fps spring interpolation for infinite-sharpness vector projection
+  // Calm 60fps spring interpolation
   useEffect(() => {
     let rafId = 0
     const tick = () => {
-      currentYawRef.current += (targetYawRef.current - currentYawRef.current) * 0.13
-      currentSteerRef.current += (targetSteerRef.current - currentSteerRef.current) * 0.16
-      currentPitchRef.current += (targetPitchRef.current - currentPitchRef.current) * 0.14
+      currentYawRef.current += (targetYawRef.current - currentYawRef.current) * 0.1
+      currentSteerRef.current += (targetSteerRef.current - currentSteerRef.current) * 0.13
+      currentPitchRef.current += (targetPitchRef.current - currentPitchRef.current) * 0.12
 
       setPose({
         yawDeg: currentYawRef.current,
@@ -133,8 +135,8 @@ export function HeroStage({
         <span className="font-mono-tech text-[10px] tracking-widest text-[#111111]/35">00</span>
       </div>
 
-      {/* Main Borderless Poster Composition */}
-      <div className="relative z-10 w-full max-w-[1140px] mx-auto px-6 sm:px-10 pt-20 pb-14">
+      {/* Main Borderless Unified Poster Composition */}
+      <div className="relative z-10 w-full max-w-[1120px] mx-auto px-6 sm:px-10 pt-20 pb-14">
         <div className="relative flex flex-col lg:flex-row items-center lg:items-end justify-center">
           {/* LEFT: Giant Swiss Typography Block */}
           <div className="relative z-10 shrink-0 text-left self-start lg:self-end lg:pb-12">
@@ -163,7 +165,7 @@ export function HeroStage({
                 大行 P10
               </span>
               <span className="font-mono-tech text-[11px] tracking-[0.16em] uppercase text-[#9A9A9A]">
-                PURE SVG / 2.5D LINE ART / HEADLIGHT
+                PURE SVG / LINE ART / HEADLIGHT
               </span>
             </div>
 
@@ -178,10 +180,26 @@ export function HeroStage({
             </div>
           </div>
 
-          {/* CENTER + RIGHT: Pure-SVG Minimalist Boy + Pure-SVG 2.5D Dahon P10 with tracking headlight */}
-          <div className="relative flex items-end justify-center mt-8 lg:mt-0 lg:-ml-16">
-            {/* Pure-SVG Minimalist Boy — right palm rests directly on the edge of "Dahon" */}
-            <div className="relative z-20 w-[235px] sm:w-[295px] lg:w-[350px] shrink-0 lg:mb-2 lg:translate-y-4">
+          {/* CENTER + RIGHT: Tightly Coupled Boy + Dahon P10 sharing ONE unified editorial ground line */}
+          <div className="relative flex items-end justify-center mt-8 lg:mt-0 lg:-ml-11">
+            {/* Single unified ground baseline tying Boy and Dahon P10 into one shared floor */}
+            <div
+              className="pointer-events-none absolute bottom-[22px] left-[20%] right-[4%] h-[1px] z-0"
+              style={{
+                background:
+                  'linear-gradient(90deg, rgba(22,22,24,0) 0%, rgba(22,22,24,0.16) 14%, rgba(22,22,24,0.16) 86%, rgba(22,22,24,0) 100%)',
+              }}
+            />
+            <div
+              className="pointer-events-none absolute bottom-[18px] left-[26%] right-[10%] h-[9px] rounded-[100%] z-0"
+              style={{
+                background:
+                  'radial-gradient(ellipse at center, rgba(22,22,24,0.07) 0%, rgba(22,22,24,0) 76%)',
+              }}
+            />
+
+            {/* Pure-SVG Minimalist Boy — right palm rests right against the edge of "Dahon" */}
+            <div className="relative z-20 w-[235px] sm:w-[295px] lg:w-[345px] shrink-0 lg:translate-y-1">
               <BoySvgTracker
                 mode={mode}
                 clientX={clientX}
@@ -192,7 +210,7 @@ export function HeroStage({
               />
             </div>
 
-            {/* Pure-SVG 2.5D Dahon P10 — handlebar & vintage round headlight steer smoothly toward cursor */}
+            {/* Pure-SVG Minimalist Dahon P10 nestled tightly beside the boy on the exact same floor */}
             <div
               ref={bikeStageRef}
               onPointerDown={(e) => {
@@ -211,7 +229,7 @@ export function HeroStage({
                 if (Math.abs(e.clientX - dragRef.current.startX) > 6) {
                   dragRef.current.moved = true
                 }
-                targetYawRef.current += dx * 0.7
+                targetYawRef.current += dx * 0.6
               }}
               onPointerUp={() => {
                 const wasClick = dragRef.current.active && !dragRef.current.moved
@@ -220,13 +238,13 @@ export function HeroStage({
                   setHeadlightOn((v) => !v)
                 }
               }}
-              className="relative z-10 w-[265px] sm:w-[335px] lg:w-[400px] aspect-[400/360] -ml-14 sm:-ml-16 lg:-ml-16 lg:mb-0 shrink-0 flex items-end justify-center cursor-pointer select-none"
-              title="移动鼠标让车头与头灯转向跟随 · 拖拽可 360° 旋转 · 点击开关头灯"
+              className="relative z-10 w-[250px] sm:w-[310px] lg:w-[360px] aspect-[400/360] -ml-28 sm:-ml-36 lg:-ml-40 -mb-[26px] shrink-0 flex items-end justify-center cursor-pointer select-none"
+              title="移动鼠标让车头与头灯轻柔转向跟随 · 拖拽可旋转 · 点击开关头灯"
             >
               <DahonBikeSvg
                 pose={{
                   yawDeg: pose.yawDeg,
-                  pitchDeg: 7,
+                  pitchDeg: 6,
                   steerDeg: pose.steerDeg,
                   foldProgress: 0,
                 }}
@@ -234,7 +252,7 @@ export function HeroStage({
                 visualStyle={visualStyle}
                 headlightOn={headlightOn}
                 beamPitch={pose.beamPitch}
-                showGroundLine={true}
+                showGroundLine={false}
                 className="w-full h-full"
               />
             </div>
@@ -243,7 +261,7 @@ export function HeroStage({
       </div>
 
       {/* Whisper-quiet bottom-right utility controls */}
-      <div className="relative z-20 max-w-[1140px] w-full mx-auto px-6 sm:px-10 pb-6 flex flex-wrap items-center justify-end gap-4 text-[11px] font-mono-tech text-[#9A9A9A]">
+      <div className="relative z-20 max-w-[1120px] w-full mx-auto px-6 sm:px-10 pb-6 flex flex-wrap items-center justify-end gap-4 text-[11px] font-mono-tech text-[#9A9A9A]">
         <button
           type="button"
           onClick={() => setHeadlightOn((v) => !v)}

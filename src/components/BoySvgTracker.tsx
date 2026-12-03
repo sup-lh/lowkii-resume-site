@@ -105,9 +105,9 @@ export function BoySvgTracker({
       ly: left.y,
       rx: right.x,
       ry: right.y,
-      headRot: hdx * 4.2,
-      headTx: hdx * 2.8,
-      headTy: hdy * 1.9,
+      headRot: hdx * 2.6,
+      headTx: hdx * 1.8,
+      headTy: hdy * 1.2,
     }
   }, [mode, clientX, clientY, nx, ny])
 
@@ -184,20 +184,7 @@ export function BoySvgTracker({
           </clipPath>
         </defs>
 
-        {/* Whisper-light editorial ground baseline under sneakers */}
-        <g opacity={0.14}>
-          <ellipse cx={224} cy={456} rx={52} ry={3.8} fill={ink} />
-          <line
-            x1={164}
-            y1={457}
-            x2={284}
-            y2={457}
-            stroke={ink}
-            strokeWidth={1.1}
-            strokeLinecap="round"
-            strokeDasharray="2 6"
-          />
-        </g>
+        {/* Ground baseline is rendered unified across Boy + Bike in HeroStage */}
 
         <g stroke={ink} strokeLinecap="round" strokeLinejoin="round">
           {/* ==================== BACK LEG & SNEAKER (LEFT FOOT STEPPED SLIGHTLY RIGHT) ==================== */}
