@@ -146,7 +146,7 @@ export function HeroStage({
           {/* LEFT: Unified Editorial Art Serif Typography (hidden visually on < 640px mobile, kept accessible via sr-only) */}
           <div className="relative z-10 select-none">
             <h1
-              className="sr-only sm:not-sr-only font-display-serif font-normal text-[var(--ink)] sm:text-[96px] md:text-[118px] lg:text-[152px]"
+              className="pointer-events-none sr-only sm:not-sr-only font-display-serif font-normal text-[var(--ink)] sm:text-[96px] md:text-[118px] lg:text-[152px]"
               style={{ lineHeight: 0.85 }}
             >
               <span className="hero-line-mask">
@@ -211,7 +211,7 @@ export function HeroStage({
           {/* COMPANION GROUP:
               - Mobile (< 640px): Generous centered Boy + Dahon P10 poster centerpiece
               - Tablet & Desktop (>= 640px): Nestled right beside "builds" with palm aligned cleanly */}
-          <div className="relative flex items-end justify-center translate-x-3 sm:translate-x-0 sm:justify-start sm:absolute sm:left-[218px] sm:top-[56px] md:left-[262px] md:top-[76px] lg:left-[316px] lg:top-[102px] pointer-events-auto">
+          <div className="relative z-20 flex items-end justify-center translate-x-3 sm:translate-x-0 sm:justify-start sm:absolute sm:left-[218px] sm:top-[56px] md:left-[262px] md:top-[76px] lg:left-[316px] lg:top-[102px] pointer-events-auto">
             <div className="relative z-20 w-[176px] sm:w-[154px] md:w-[178px] lg:w-[206px] aspect-[220/380] shrink-0">
               <BoySvgTracker
                 active={isVisible}
