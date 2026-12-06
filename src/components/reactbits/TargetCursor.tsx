@@ -165,7 +165,14 @@ const TargetCursor = ({
       const dt = last ? Math.min(0.05, (now - last) / 1000) : 1 / 60;
       last = now;
 
-      if (target && !target.isConnected) lockOn(null);
+      if (
+        target &&
+        (!target.isConnected ||
+          !target.matches(s.targetSelector) ||
+          getComputedStyle(target).pointerEvents === 'none')
+      ) {
+        lockOn(null);
+      }
       const rect = target ? target.getBoundingClientRect() : null;
       const locked = !!rect && pointer.inside;
       const snapW = 4.6 / s.hoverDuration;

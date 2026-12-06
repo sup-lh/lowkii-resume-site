@@ -29,6 +29,7 @@ const GLYPH_MAP: Record<string, string[]> = {
   'A': ['01110', '10001', '10001', '11111', '10001', '10001', '10001'],
   'U': ['10001', '10001', '10001', '10001', '10001', '10001', '01110'],
   '→': ['00000', '00100', '00010', '11111', '00010', '00100', '00000'],
+  '/': ['00001', '00010', '00010', '00100', '01000', '01000', '10000'],
   ' ': ['00', '00', '00', '00', '00', '00', '00'],
 }
 
@@ -47,7 +48,7 @@ export interface DotMatrixNumberProps {
   ariaLabel?: string
 }
 
-const ACCENT_CHARS = new Set(['+', '%', '→', '×'])
+const ACCENT_CHARS = new Set(['+', '%', '→', '×', '/'])
 
 export const DotMatrixNumber: React.FC<DotMatrixNumberProps> = ({
   value,

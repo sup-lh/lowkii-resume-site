@@ -131,90 +131,8 @@ export function BoyBikeScene({
 }: BoyBikeSceneProps) {
   const rootClass = `${alwaysLit ? 'scene-always-on ' : ''}${className}`
 
-  // 01: Tech Park Gate — Building roof & Boy's head break OUT top; Dahon P10 rear wheel breaks OUT left & bottom
-  if (id === 'enterprise-private-integration') {
-    return (
-      <svg viewBox="0 0 200 116" className={rootClass} fill="none" aria-hidden="true">
-        {/* Miniature 1px window frame deliberately smaller than subjects */}
-        {framed && (
-          <rect x={28} y={34} width={144} height={62} rx={6} className="scene-win-frame" strokeWidth={1} />
-        )}
-
-        <g stroke={INK} strokeLinecap="round" strokeLinejoin="round">
-          {/* Enterprise Tech Park Building — roof breaks 22px ABOVE top frame (y=12 < 34) & right edge */}
-          <rect x={130} y={12} width={48} height={86} rx={5} fill="#FFFFFF" strokeWidth={1.85} />
-          <rect x={139} y={24} width={11} height={11} rx={2} className="scene-lit-fill" strokeWidth={1.45} />
-          <rect x={157} y={24} width={11} height={11} rx={2} className="scene-lit-fill scene-lit-fill-d1" strokeWidth={1.45} />
-          <rect x={139} y={45} width={29} height={16} rx={3} className="scene-lit-fill scene-lit-fill-d2" strokeWidth={1.45} />
-          <circle cx={153.5} cy={53} r={2.5} fill={ORANGE} stroke="none" className="scene-on-hover" />
-          {/* Door */}
-          <path d="M 148 98 L 148 78 L 160 78 L 160 98" strokeWidth={1.55} />
-
-          {/* Parked Dahon P10 — rear wheel breaks OUT left of frame (x=13 < 28) & below bottom (y=105 > 96) */}
-          <MiniDahon x={38} y={92} scale={1.02} />
-
-          {/* Boy — head & 3 hairs break 20px ABOVE top frame (y=14 < 34) */}
-          <DoodleHead cx={94} cy={31} scale={0.84} />
-          <path d="M 88 45 L 87 74 L 101 74 L 100 45 Z" fill="#FFFFFF" strokeWidth={1.85} />
-          <path d="M 90 74 L 87 101 M 98 74 L 104 101" strokeWidth={1.85} />
-          {/* Arms holding bridge cable into building */}
-          <path d="M 100 54 C 110 55 118 56 130 56" strokeWidth={1.8} />
-          <path d="M 102 54.5 C 112 55.5 120 56 129 56" stroke={ORANGE} strokeWidth={2.1} className="scene-wire-active" />
-          <path d="M 88 56 C 80 62 74 64 68 62" strokeWidth={1.7} />
-        </g>
-      </svg>
-    )
-  }
-
-  // 02: Night Streetlamp Bench — Lamp arch & Boy break ABOVE top; Dahon P10 breaks OUT left & bottom
-  if (id === 'bailu-rag-platform') {
-    return (
-      <svg viewBox="0 0 200 116" className={rootClass} fill="none" aria-hidden="true">
-        {framed && (
-          <rect x={28} y={34} width={144} height={62} rx={6} className="scene-win-frame" strokeWidth={1} />
-        )}
-
-        <g stroke={INK} strokeLinecap="round" strokeLinejoin="round">
-          {/* Streetlamp arching 25px ABOVE top edge (y=9 < 34) */}
-          <path d="M 164 100 L 164 16 C 164 8 148 8 141 15" strokeWidth={1.85} />
-          <path d="M 136 16 L 147 16 L 145 20.5 L 138 20.5 Z" className="scene-lit-fill" strokeWidth={1.45} />
-          {/* Warm streetlamp light cone turns ON on hover */}
-          <path
-            d="M 138 21 L 116 74 L 160 74 L 145 21 Z"
-            fill={YELLOW}
-            fillOpacity={0.42}
-            stroke="none"
-            className="scene-on-hover"
-          />
-
-          {/* Park bench */}
-          <path d="M 96 78 L 154 78 M 101 78 L 101 100 M 149 78 L 149 100 M 101 64 L 151 64" strokeWidth={1.75} />
-
-          {/* Boy sitting & reading — head breaks out above top frame */}
-          <DoodleHead cx={125} cy={35} scale={0.82} />
-          <path d="M 119 48 L 119 76 L 132 76 L 131 48 Z" fill="#FFFFFF" strokeWidth={1.8} />
-          <path d="M 122 76 L 116 102 M 129 76 L 135 102" strokeWidth={1.8} />
-
-          {/* Open book lights up warm butter-yellow on hover */}
-          <path d="M 104 62 L 116 58 L 116 69 L 104 72 Z" className="scene-lit-fill" strokeWidth={1.5} />
-          <path d="M 116 58 L 128 62 L 128 72 L 116 69 Z" className="scene-lit-fill scene-lit-fill-d1" strokeWidth={1.5} />
-
-          {/* Floating knowledge sparks appear on hover */}
-          <g className="scene-on-hover">
-            <circle cx={96} cy={40} r={2.4} fill={ORANGE} stroke="none" />
-            <circle cx={85} cy={30} r={2} fill={INK} stroke="none" />
-            <path d="M 85 30 L 96 40" strokeWidth={1.1} strokeOpacity={0.5} strokeDasharray="2 2" />
-          </g>
-
-          {/* Parked Dahon P10 breaking OUT left & bottom; headlight clicks ON on hover */}
-          <MiniDahon x={40} y={92} scale={1.02} headlightOnHover={true} />
-        </g>
-      </svg>
-    )
-  }
-
-  // 03: Shenzhen Bay Seawall — Bridge pylon, Boy's head & Lighthouse break ABOVE top; Wheels break BELOW bottom & spin on hover!
-  if (id === 'crossborder-ai-system') {
+  // 01: FDE Delivery Engine — Shenzhen Bay Seawall Lighthouse guiding the peloton; wheels spin & beam lights on hover
+  if (id === 'fde-delivery-engine' || id === 'crossborder-ai-system') {
     return (
       <svg viewBox="0 0 200 116" className={rootClass} fill="none" aria-hidden="true">
         {framed && (
@@ -257,6 +175,88 @@ export function BoyBikeScene({
           <g className="scene-wind" strokeWidth={1.35}>
             <path d="M 52 44 L 66 44 M 46 53 L 60 53" />
           </g>
+        </g>
+      </svg>
+    )
+  }
+
+  // 02: Enterprise Tech Park Gate — Building roof & Boy's head break OUT top; Dahon P10 rear wheel breaks OUT left & bottom
+  if (id === 'enterprise-ai-systems' || id === 'enterprise-private-integration') {
+    return (
+      <svg viewBox="0 0 200 116" className={rootClass} fill="none" aria-hidden="true">
+        {/* Miniature 1px window frame deliberately smaller than subjects */}
+        {framed && (
+          <rect x={28} y={34} width={144} height={62} rx={6} className="scene-win-frame" strokeWidth={1} />
+        )}
+
+        <g stroke={INK} strokeLinecap="round" strokeLinejoin="round">
+          {/* Enterprise Tech Park Building — roof breaks 22px ABOVE top frame (y=12 < 34) & right edge */}
+          <rect x={130} y={12} width={48} height={86} rx={5} fill="#FFFFFF" strokeWidth={1.85} />
+          <rect x={139} y={24} width={11} height={11} rx={2} className="scene-lit-fill" strokeWidth={1.45} />
+          <rect x={157} y={24} width={11} height={11} rx={2} className="scene-lit-fill scene-lit-fill-d1" strokeWidth={1.45} />
+          <rect x={139} y={45} width={29} height={16} rx={3} className="scene-lit-fill scene-lit-fill-d2" strokeWidth={1.45} />
+          <circle cx={153.5} cy={53} r={2.5} fill={ORANGE} stroke="none" className="scene-on-hover" />
+          {/* Door */}
+          <path d="M 148 98 L 148 78 L 160 78 L 160 98" strokeWidth={1.55} />
+
+          {/* Parked Dahon P10 — rear wheel breaks OUT left of frame (x=13 < 28) & below bottom (y=105 > 96) */}
+          <MiniDahon x={38} y={92} scale={1.02} />
+
+          {/* Boy — head & 3 hairs break 20px ABOVE top frame (y=14 < 34) */}
+          <DoodleHead cx={94} cy={31} scale={0.84} />
+          <path d="M 88 45 L 87 74 L 101 74 L 100 45 Z" fill="#FFFFFF" strokeWidth={1.85} />
+          <path d="M 90 74 L 87 101 M 98 74 L 104 101" strokeWidth={1.85} />
+          {/* Arms holding bridge cable into building */}
+          <path d="M 100 54 C 110 55 118 56 130 56" strokeWidth={1.8} />
+          <path d="M 102 54.5 C 112 55.5 120 56 129 56" stroke={ORANGE} strokeWidth={2.1} className="scene-wire-active" />
+          <path d="M 88 56 C 80 62 74 64 68 62" strokeWidth={1.7} />
+        </g>
+      </svg>
+    )
+  }
+
+  // 03: Night Streetlamp Bench — Lamp arch & Boy break ABOVE top; Dahon P10 breaks OUT left & bottom
+  if (id === 'rag-multiagent-craft' || id === 'bailu-rag-platform') {
+    return (
+      <svg viewBox="0 0 200 116" className={rootClass} fill="none" aria-hidden="true">
+        {framed && (
+          <rect x={28} y={34} width={144} height={62} rx={6} className="scene-win-frame" strokeWidth={1} />
+        )}
+
+        <g stroke={INK} strokeLinecap="round" strokeLinejoin="round">
+          {/* Streetlamp arching 25px ABOVE top edge (y=9 < 34) */}
+          <path d="M 164 100 L 164 16 C 164 8 148 8 141 15" strokeWidth={1.85} />
+          <path d="M 136 16 L 147 16 L 145 20.5 L 138 20.5 Z" className="scene-lit-fill" strokeWidth={1.45} />
+          {/* Warm streetlamp light cone turns ON on hover */}
+          <path
+            d="M 138 21 L 116 74 L 160 74 L 145 21 Z"
+            fill={YELLOW}
+            fillOpacity={0.42}
+            stroke="none"
+            className="scene-on-hover"
+          />
+
+          {/* Park bench */}
+          <path d="M 96 78 L 154 78 M 101 78 L 101 100 M 149 78 L 149 100 M 101 64 L 151 64" strokeWidth={1.75} />
+
+          {/* Boy sitting & reading — head breaks out above top frame */}
+          <DoodleHead cx={125} cy={35} scale={0.82} />
+          <path d="M 119 48 L 119 76 L 132 76 L 131 48 Z" fill="#FFFFFF" strokeWidth={1.8} />
+          <path d="M 122 76 L 116 102 M 129 76 L 135 102" strokeWidth={1.8} />
+
+          {/* Open book lights up warm butter-yellow on hover */}
+          <path d="M 104 62 L 116 58 L 116 69 L 104 72 Z" className="scene-lit-fill" strokeWidth={1.5} />
+          <path d="M 116 58 L 128 62 L 128 72 L 116 69 Z" className="scene-lit-fill scene-lit-fill-d1" strokeWidth={1.5} />
+
+          {/* Floating knowledge sparks appear on hover */}
+          <g className="scene-on-hover">
+            <circle cx={96} cy={40} r={2.4} fill={ORANGE} stroke="none" />
+            <circle cx={85} cy={30} r={2} fill={INK} stroke="none" />
+            <path d="M 85 30 L 96 40" strokeWidth={1.1} strokeOpacity={0.5} strokeDasharray="2 2" />
+          </g>
+
+          {/* Parked Dahon P10 breaking OUT left & bottom; headlight clicks ON on hover */}
+          <MiniDahon x={40} y={92} scale={1.02} headlightOnHover={true} />
         </g>
       </svg>
     )

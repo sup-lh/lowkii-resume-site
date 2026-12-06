@@ -37,6 +37,14 @@ export function ContactSection() {
       external: true,
       cursorLabel: 'OPEN',
     },
+    {
+      key: 'llms',
+      label: 'LLMs',
+      value: '/llms.txt · AI Agent 结构化索引',
+      href: '/llms.txt',
+      external: true,
+      cursorLabel: 'READ',
+    },
   ]
 
   return (
@@ -45,12 +53,12 @@ export function ContactSection() {
       className="relative scroll-mt-20 sm:scroll-mt-24 pt-16 sm:pt-20 pb-24 sm:pb-32 px-5 sm:px-4 overflow-hidden"
     >
       <div className="relative max-w-[780px] mx-auto">
-        {/* Top-right giant hollow "03" watermark */}
+        {/* Top-right giant hollow "04" watermark */}
         <span
           aria-hidden="true"
           className="oil-outline-num-lg hidden sm:block absolute -top-12 right-0 text-[152px] z-0"
         >
-          03
+          04
         </span>
 
         <div className="relative z-10 mb-10">

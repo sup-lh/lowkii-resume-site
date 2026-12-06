@@ -1,7 +1,7 @@
 import { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react'
 import Lenis from 'lenis'
 import { Github } from 'lucide-react'
-import { RESUME_PROFILE, RESUME_PROJECTS } from './data/resumeData'
+import { RESUME_PROFILE } from './data/resumeData'
 import { useMotionInput } from './hooks/useMotionInput'
 import { AmbientDaylight } from './components/AmbientDaylight'
 import { CurvedViewportFrame } from './components/CurvedViewportFrame'
@@ -29,11 +29,12 @@ const DetailDrawer = lazy(() =>
 
 const initialChunksReady = Promise.all([storySectionsPromise, contactSectionPromise])
 
-type SectionId = 'hero' | 'works' | 'journey' | 'contact'
+type SectionId = 'hero' | 'works' | 'how-i-build' | 'journey' | 'contact'
 
 const NAV_ITEMS: { id: Exclude<SectionId, 'hero'>; label: string }[] = [
-  { id: 'works', label: '代表作' },
-  { id: 'journey', label: '经历' },
+  { id: 'works', label: '作品' },
+  { id: 'how-i-build', label: '构建观' },
+  { id: 'journey', label: '轨迹' },
   { id: 'contact', label: '联系' },
 ]
 
@@ -42,6 +43,7 @@ export function App() {
   const [activeSection, setActiveSection] = useState<SectionId>('hero')
   const [scrolled, setScrolled] = useState(false)
   const [drawerItem, setDrawerItem] = useState<DrawerItem | null>(null)
+  const [monographOpen, setMonographOpen] = useState(false)
   const [headlightOn, setHeadlightOn] = useState(true)
   const [revealed, setRevealed] = useState(false)
   const lenisRef = useRef<Lenis | null>(null)
@@ -82,15 +84,15 @@ export function App() {
     }
   }, [])
 
-  // Pause Lenis while Venetian blinds are closed or slide-over reading drawer is open
+  // Pause Lenis while curtain is closed, monograph book is open, or experience drawer is open
   useEffect(() => {
     if (!lenisRef.current) return
-    if (drawerItem || !revealed) {
+    if (drawerItem || monographOpen || !revealed) {
       lenisRef.current.stop()
     } else {
       lenisRef.current.start()
     }
-  }, [drawerItem, revealed])
+  }, [drawerItem, monographOpen, revealed])
 
   // Prefetch DetailDrawer quietly after reveal so opening any work row feels instantaneous
   useEffect(() => {
@@ -124,7 +126,7 @@ export function App() {
       if (scrollLockRef.current.active) return
 
       const probe = y + window.innerHeight * 0.35
-      const ordered: SectionId[] = ['contact', 'journey', 'works', 'hero']
+      const ordered: SectionId[] = ['contact', 'journey', 'how-i-build', 'works', 'hero']
       for (const id of ordered) {
         const el = document.getElementById(id)
         if (el && probe >= el.offsetTop) {
@@ -156,15 +158,6 @@ export function App() {
       el.scrollIntoView({ behavior: 'smooth', block: 'start' })
     }
   }
-
-  const handleStepProject = useCallback((delta: number) => {
-    setDrawerItem((curr) => {
-      if (!curr || curr.kind !== 'project') return curr
-      const idx = RESUME_PROJECTS.findIndex((p) => p.id === curr.project.id)
-      const nextIdx = (idx + delta + RESUME_PROJECTS.length) % RESUME_PROJECTS.length
-      return { kind: 'project', project: RESUME_PROJECTS[nextIdx] }
-    })
-  }, [])
 
   const handleRevealStart = useCallback(() => {
     setRevealed(true)
@@ -213,7 +206,7 @@ export function App() {
           scrolled ? 'bg-[var(--paper)]/80 backdrop-blur-md' : 'bg-transparent'
         }`}
       >
-        <div className="max-w-[780px] mx-auto h-full px-5 sm:px-4 flex items-center justify-between text-[12.5px] sm:text-[13px]">
+        <div className="max-w-[780px] mx-auto h-full px-4 flex items-center justify-between text-[12px] sm:text-[13px]">
           <Magnet padding={36} magnetStrength={4} maxOffset={4}>
             <a
               href="#hero"
@@ -222,17 +215,17 @@ export function App() {
                 jumpTo('hero')
               }}
               aria-label="Lowkii 回到顶部"
-              className="cursor-target inline-flex items-center py-1 px-1.5 -ml-1.5 text-[var(--ink)] hover:opacity-75 transition-opacity"
+              className="cursor-target inline-flex items-center py-1 px-1.5 -ml-1.5 text-[var(--ink)] hover:opacity-75 transition-opacity shrink-0"
             >
               <LowkiiWordmark2D
                 variant="nav"
                 play={revealed}
-                className="w-[64px] sm:w-[74px] h-[20px] sm:h-[23px]"
+                className="w-[58px] sm:w-[74px] h-[18px] sm:h-[23px]"
               />
             </a>
           </Magnet>
 
-          <nav className="flex items-center gap-3.5 sm:gap-5 text-[var(--ink-muted)]">
+          <nav className="flex items-center gap-2.5 sm:gap-5 text-[var(--ink-muted)] whitespace-nowrap">
             {NAV_ITEMS.map((item) => (
               <a
                 key={item.id}
@@ -272,8 +265,10 @@ export function App() {
       {/* Far-left vertical scroll progress rail (00 -> 99) */}
       <ScrollRail />
 
-      {/* Transparent graph-paper layer sitting right over AmbientDaylight so grid stays razor crisp */}
-      <main className="relative z-10 flex-1 graph-paper">
+      {/* Transparent graph-paper layer sitting right over AmbientDaylight (elevates above header when 3D book opens) */}
+      <main
+        className={`relative flex-1 graph-paper ${monographOpen ? 'z-[65]' : 'z-10'}`}
+      >
         <HeroStage
           mode={motion.mode}
           nx={motion.nx}
@@ -288,7 +283,7 @@ export function App() {
 
         <Suspense fallback={null}>
           <StorySections
-            onOpenProject={(project) => setDrawerItem({ kind: 'project', project })}
+            onMonographOpenChange={setMonographOpen}
             onOpenExperience={(experience) =>
               setDrawerItem({ kind: 'experience', experience })
             }
@@ -298,13 +293,15 @@ export function App() {
         </Suspense>
       </main>
 
-      {/* Pure slide-over reading sheet with 4 bespoke project modules (lazy loaded) */}
+      {/* Wide bottom architectural folio sheet for Experience stage-by-stage archive */}
       {drawerItem && (
         <Suspense fallback={null}>
           <DetailDrawer
             item={drawerItem}
             onClose={() => setDrawerItem(null)}
-            onSelectProject={handleStepProject}
+            onSelectExperienceItem={(experience) =>
+              setDrawerItem({ kind: 'experience', experience })
+            }
           />
         </Suspense>
       )}

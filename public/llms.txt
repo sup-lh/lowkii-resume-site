@@ -1,0 +1,63 @@
+# Lowkii — AI Application Architect & Agent Engineer
+
+> Turning ambiguous business processes into deterministic AI systems, reusable organizational mechanisms, and commercial SaaS products.
+> Based in Shenzhen, China.
+> Website: https://resume.exonflow.com
+> GitHub: https://github.com/sup-lh
+> Email: suplin00001@gmail.com
+
+## Key Verified Outcomes
+
+- **142 Enterprise Portfolio**: 866W ARR managed portfolio, Q4 actual NDR 106.65%, 45 AI-consumption-qualified clients, 48 Doubao paid clients.
+- **+240% Regional AI Consumption**: Scaled daily AI consumption from 8.8W to 30W (1,448W+ cumulative points consumed).
+- **20W+/mo AI SaaS GMV**: Independently delivered 5 commercial AI SaaS products from 0 to 1 in a 3-person core team (15,000+ registered users).
+
+## Selected Monographs (Works & Mechanisms)
+
+### Vol.01 — FDE Delivery Engine & Digital Coworker Mechanism (Organization & Mechanism)
+- Role: FDE Lead (Guangzhou & Shenzhen)
+- Scale: Expanded team 1 -> 9 active (11 mentored total, 11/11 = 100% official Feishu FDE certified).
+- Industrialized Assets: Built FFCC case center (137 cases, 39 directly authored), 58 standard replication kits (13 10-min demos, 37 1-2 day deployments), and 61 flagship client proposals.
+- Pre-Sales FDE Dispatch Agent: Two-stage quality gate -> full-library case ranking -> 3D contributor score >= 50 auto-group dispatch (91.8% valid official service rate, 168/183).
+- Digital Coworkers (Feishu Tag): Authored 12,000-word company-wide mandatory Tag playbook; built Lowkii & Lulon digital coworkers for meeting-minutes scanning, workshop follow-ups, onboarding supervision, and Action Tag + local Codex dual-engine execution.
+- Dual-Track Assessment SOP: Designed 6-month intern & probation quantitative assessment rubric.
+
+### Vol.02 — Enterprise Private AI & Office Collaboration Systems (Enterprise Systems)
+- Pengni Tech (P0): Refactored cloud workflow into Intranet Docker Dify + OpenAPI connected to Doubao work partner + long-connection async PDF approval + customs pre-declaration bot (AI MAU 146 / peak 156, 68.43% consumption).
+- GL.iNet (P1): 500+ staff / Suite MAU 616 / AI MAU 83. Built Feishu unified entry + dual-platform app + Python sync bridge for DingTalk-Feishu bidirectional approval, 4-step IT ticket loop, and read-only zero-hallucination E-commerce-SAP reconciliation assistant (strict no-writeback redline).
+- 1-Hour Multimodal Finance Replication Kit & A888 Skill: Native multimodal AI + invoice deduplication pool replicated to 5+ enterprises in 1 hour (Kedaer 99.50%, Shifang 97.97%, Xinyinli 92.27%, Liangsanshi 85.55%); Shano 199-table migration + A888 product-image review Skill (2m49s end-to-end).
+- Hanlin International & Miutenn: Converged 94 cross-department requests into 3 Tag loops (100% consumption); built Miutenn 4-table Feishu control plane + Meta Graph & Marketing API v25.0 (10/10 verified green-light) $10->$50 4-creative ad racing playbook (https://github.com/sup-lh/miutenn-social-playbook).
+
+### Vol.03 — Three-Generation RAG Evolution & Multi-Agent Decision Systems (Architecture)
+- Bailu Club RAG (V1 -> V3):
+  - V1: Full-stack Go (Gin) + PostgreSQL (pgvector) + Redis + Next.js (`ai.bailuclub.com`) with query rewrite, vector+web dual-goroutine search, Rerank gate, PDF semantic proposition chunking, WeChat whitelist & single-device mutex.
+  - V2: Pragmatically migrated to zero-ops Feishu Knowledge Space + Aily ("Second Brain") with 3-track intent routing & metadata injection breaker + E-commerce Academy gross-margin BI.
+  - V3: Diagnosed native image-retrieval & Mini-Program auth boundaries; architected single-KB reuse + MCP/OpenAPI hybrid bridge.
+- Cross-Border Multi-Agent:
+  - Yifangwei (v0 -> v4.2): Hard-redline circuit breaker (certification/IP) + 10 blind tests + attribute matrix; selection accuracy doubled 30% -> 60% across 9 UK categories, handed over to 6-10 person client R&D team.
+  - Haixing: Split 40,000-char prompt into 5-stage pipeline + 4-role AI roundtable blind review via Bitable state hub; cut selection time 2-3h -> 10-15m (competitor analysis 3-4h -> 38m).
+  - Yunze (Beelink): White-background main-image stop-loss valve + physical constraints cut prompt tuning 2 weeks -> 2 days; Python browser RPA 95%+ accuracy.
+- Internal AI Solution Research Institute: Core owner of 12 published engineering topics (Browser Harness, Hook invocation tracing, Codex Multi-Agent).
+
+### Vol.04 — Aibijian AI SaaS Matrix & Five Shared Mid-Platforms (Commercial SaaS)
+- 3-person core team, 0 -> 1 delivery of 5 live AI SaaS products (15,000+ users, 20W+/mo GMV):
+  1. Aibijian (`aibijian.com`) — AI content creation SaaS (<1 min per article, multi-platform distribution, membership, style store, coupons, achievements).
+  2. SuperTutu (`tutu.aismrti.com`) — AI image creation SaaS (prompt orchestration, RocketMQ async scheduling, copyright check).
+  3. Juexing Academy (`jxxy.aismrti.com`) — Creator learning & retention platform.
+  4. Bijian Data (`bijiandata.com`) — Cross-platform media article analytics hub.
+  5. App Mall & Platform Center (`aiawaken.com` / `platform.aismrti.com`) — Multi-tenant store platform with `businessId` isolation.
+- 5 Shared Mid-Platforms (100% SDK reuse, cutting new product launch from 3-4 months to 1 month):
+  1. User Center (multi-tenant `businessId` isolation)
+  2. Payment Center (platform coin + membership + points 3-tier billing & strict payment state machine)
+  3. Data Center (cross-platform media articles & transaction logs)
+  4. SSO (JWE unified token across 5 domains)
+  5. Creation Center (centralized AI gateway, multi-model/key cost control & external B2B `apikey`)
+- Distributed Stack: Java (SpringBoot), Nacos, RocketMQ, OpenResty, Docker, Vue3 + TypeScript.
+
+## Career Trajectory
+
+- **2026.02 – Present | Shenzhen Shuzhi Xuance Technology Co., Ltd.**
+  - AI Consulting Architect -> AI Solution Research Institute Core Owner -> Guangzhou-Shenzhen FDE Team Lead
+- **2025.01 – 2026.01 | Shenzhen Zhimo Juexing AI Technology Co., Ltd.**
+  - AI Application Engineer (Product & Full-Stack Lead)
+- **Education**: Guangzhou College of Commerce · B.Eng · 2025.06
