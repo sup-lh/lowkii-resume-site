@@ -63,9 +63,20 @@
   .font-display-serif {
     font-family:
       "Instrument Serif",
+      "Noto Serif SC",
+      "Songti SC",
       "Playfair Display",
       Georgia,
       "Times New Roman",
+      serif;
+  }
+
+  .font-serif-cn {
+    font-family:
+      "Noto Serif SC",
+      "Songti SC",
+      "STSong",
+      Georgia,
       serif;
   }
 }
