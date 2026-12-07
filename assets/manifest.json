@@ -1,0 +1,247 @@
+{
+  "asset": "models/twinring-pad.glb",
+  "designId": "B3-3 Twin-Ring Studio Memo Pad",
+  "generator": "Blender 5.3.0",
+  "dracoCompressed": true,
+  "fileSizeBytes": 79916,
+  "fileSizeKB": 78.04,
+  "withinBudget1_5MB": true,
+  "totalVertices": 8578,
+  "totalTriangles": 16590,
+  "boundingBoxMetersYUp": {
+    "widthX": 0.2432,
+    "heightY": 0.2834,
+    "depthZ": 0.0354,
+    "minY": -0.0
+  },
+  "materialSlots": [
+    "Mat_Brushed_Brass",
+    "Mat_Cotton_Cover",
+    "Mat_Cover_Art",
+    "Mat_Memo_Slip",
+    "Mat_Paper_Block",
+    "Mat_Tab_01",
+    "Mat_Tab_02",
+    "Mat_Tab_03",
+    "Mat_Tab_04",
+    "Mat_Tab_05",
+    "Mat_Vellum_Sheet"
+  ],
+  "nodes": [
+    {
+      "name": "TwinRingPad_Root",
+      "type": "EMPTY",
+      "parent": null
+    },
+    {
+      "name": "Back_Assembly",
+      "type": "EMPTY",
+      "parent": "TwinRingPad_Root"
+    },
+    {
+      "name": "Back_Cover_Board",
+      "type": "MESH",
+      "parent": "Back_Assembly",
+      "vertices": 168,
+      "triangles": 332,
+      "materials": [
+        "Mat_Cotton_Cover"
+      ]
+    },
+    {
+      "name": "Pages_Block",
+      "type": "MESH",
+      "parent": "Back_Assembly",
+      "vertices": 112,
+      "triangles": 220,
+      "materials": [
+        "Mat_Paper_Block"
+      ]
+    },
+    {
+      "name": "TwinRing_Spine",
+      "type": "EMPTY",
+      "parent": "TwinRingPad_Root"
+    },
+    {
+      "name": "TwinRing_Upper",
+      "type": "MESH",
+      "parent": "TwinRing_Spine",
+      "vertices": 2240,
+      "triangles": 4480,
+      "materials": [
+        "Mat_Brushed_Brass"
+      ]
+    },
+    {
+      "name": "TwinRing_Lower",
+      "type": "MESH",
+      "parent": "TwinRing_Spine",
+      "vertices": 2240,
+      "triangles": 4480,
+      "materials": [
+        "Mat_Brushed_Brass"
+      ]
+    },
+    {
+      "name": "Front_Cover_Pivot",
+      "type": "EMPTY",
+      "parent": "TwinRingPad_Root"
+    },
+    {
+      "name": "Front_Cover_Board",
+      "type": "MESH",
+      "parent": "Front_Cover_Pivot",
+      "vertices": 744,
+      "triangles": 1388,
+      "materials": [
+        "Mat_Cotton_Cover"
+      ]
+    },
+    {
+      "name": "Front_Cover_Art_Plate",
+      "type": "MESH",
+      "parent": "Front_Cover_Pivot",
+      "vertices": 4,
+      "triangles": 2,
+      "materials": [
+        "Mat_Cover_Art"
+      ]
+    },
+    {
+      "name": "Paperclip_Pivot",
+      "type": "EMPTY",
+      "parent": "TwinRingPad_Root"
+    },
+    {
+      "name": "Brass_Paperclip",
+      "type": "MESH",
+      "parent": "Paperclip_Pivot",
+      "vertices": 360,
+      "triangles": 716,
+      "materials": [
+        "Mat_Brushed_Brass"
+      ]
+    },
+    {
+      "name": "Sticky_Memo_Slip",
+      "type": "MESH",
+      "parent": "Paperclip_Pivot",
+      "vertices": 25,
+      "triangles": 32,
+      "materials": [
+        "Mat_Memo_Slip"
+      ]
+    },
+    {
+      "name": "Sheets_Pivot_Group",
+      "type": "EMPTY",
+      "parent": "TwinRingPad_Root"
+    },
+    {
+      "name": "Vellum_Sheet_01",
+      "type": "MESH",
+      "parent": "Sheets_Pivot_Group",
+      "vertices": 425,
+      "triangles": 768,
+      "materials": [
+        "Mat_Vellum_Sheet"
+      ]
+    },
+    {
+      "name": "Vellum_Sheet_02",
+      "type": "MESH",
+      "parent": "Sheets_Pivot_Group",
+      "vertices": 425,
+      "triangles": 768,
+      "materials": [
+        "Mat_Vellum_Sheet"
+      ]
+    },
+    {
+      "name": "Vellum_Sheet_03",
+      "type": "MESH",
+      "parent": "Sheets_Pivot_Group",
+      "vertices": 425,
+      "triangles": 768,
+      "materials": [
+        "Mat_Vellum_Sheet"
+      ]
+    },
+    {
+      "name": "Vellum_Sheet_04",
+      "type": "MESH",
+      "parent": "Sheets_Pivot_Group",
+      "vertices": 425,
+      "triangles": 768,
+      "materials": [
+        "Mat_Vellum_Sheet"
+      ]
+    },
+    {
+      "name": "Vellum_Sheet_05",
+      "type": "MESH",
+      "parent": "Sheets_Pivot_Group",
+      "vertices": 425,
+      "triangles": 768,
+      "materials": [
+        "Mat_Vellum_Sheet"
+      ]
+    },
+    {
+      "name": "Index_Tabs_Group",
+      "type": "EMPTY",
+      "parent": "TwinRingPad_Root"
+    },
+    {
+      "name": "Index_Tab_01",
+      "type": "MESH",
+      "parent": "Index_Tabs_Group",
+      "vertices": 112,
+      "triangles": 220,
+      "materials": [
+        "Mat_Tab_01"
+      ]
+    },
+    {
+      "name": "Index_Tab_02",
+      "type": "MESH",
+      "parent": "Index_Tabs_Group",
+      "vertices": 112,
+      "triangles": 220,
+      "materials": [
+        "Mat_Tab_02"
+      ]
+    },
+    {
+      "name": "Index_Tab_03",
+      "type": "MESH",
+      "parent": "Index_Tabs_Group",
+      "vertices": 112,
+      "triangles": 220,
+      "materials": [
+        "Mat_Tab_03"
+      ]
+    },
+    {
+      "name": "Index_Tab_04",
+      "type": "MESH",
+      "parent": "Index_Tabs_Group",
+      "vertices": 112,
+      "triangles": 220,
+      "materials": [
+        "Mat_Tab_04"
+      ]
+    },
+    {
+      "name": "Index_Tab_05",
+      "type": "MESH",
+      "parent": "Index_Tabs_Group",
+      "vertices": 112,
+      "triangles": 220,
+      "materials": [
+        "Mat_Tab_05"
+      ]
+    }
+  ]
+}

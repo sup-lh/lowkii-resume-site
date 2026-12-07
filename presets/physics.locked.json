@@ -1,0 +1,45 @@
+{
+  "_locked": false,
+  "_note": "Phase 0 baseline for B3-3 Twin-Ring Memo Pad — tuned & locked by TD via Tweakpane in Phase 2",
+  "shelf": {
+    "spacingX": 0.236,
+    "baseY": 0.0,
+    "idleYawDeg": -6,
+    "hoverSlideZ": 0.024,
+    "hoverLiftY": 0.004
+  },
+  "extract": {
+    "durationSec": 0.72,
+    "ease": "power3.inOut",
+    "inspectPos": [0.0, 0.012, 0.32],
+    "inspectRotDeg": [-3, -15, -1.5]
+  },
+  "tabs": {
+    "hoverPopOutX": 0.0085,
+    "hoverDurationSec": 0.24
+  },
+  "spread180": {
+    "openDurationSec": 0.78,
+    "coverOpenAngleDeg": -178,
+    "tableTiltXDeg": -56,
+    "ease": "power2.inOut"
+  },
+  "deskFlip360": {
+    "foldDurationSec": 0.85,
+    "coverFoldAngleDeg": -338,
+    "easelTiltXDeg": -12
+  },
+  "vellum": {
+    "pageTurnDurationSec": 0.68,
+    "pageCurlStrength": 0.34,
+    "cornerPeelHover": 0.14
+  },
+  "camera": {
+    "fovDesktop": 32,
+    "fovMobile": 44,
+    "shelfPos": [0.0, 0.22, 2.28],
+    "inspectPos": [0.0, 0.16, 0.94],
+    "spreadPos": [0.0, 0.62, 0.70],
+    "deskFlipPos": [0.0, 0.19, 0.84]
+  }
+}

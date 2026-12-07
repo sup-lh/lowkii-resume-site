@@ -1,0 +1,72 @@
+{
+  "_locked": false,
+  "_note": "Phase 3A curated CC0 Cleveland Museum paintings & painting-matched 3D lighting per pad",
+  "cases": {
+    "fde-engine": {
+      "backgroundImage": "/backgrounds/01-fde-engine.jpg",
+      "paintingCredit": "A. Bierstadt · Mount Starr King, Yosemite (CC0)",
+      "washColor": "#F3DFCE",
+      "manuscriptBgLight": "linear-gradient(155deg, #FBF7EE 0%, #F4E9D8 100%)",
+      "manuscriptBgDark": "linear-gradient(155deg, #171614 0%, #1F1C18 100%)",
+      "keyColor": "#FFF3DE",
+      "fillColor": "#C9D7EA",
+      "rimColor": "#F5D7A4",
+      "envIntensity": 0.92
+    },
+    "enterprise-private-ai": {
+      "backgroundImage": "/backgrounds/02-enterprise-private-ai.jpg",
+      "paintingCredit": "A. Bierstadt · Fir Trees and Storm Clouds (CC0)",
+      "washColor": "#E5E3DD",
+      "manuscriptBgLight": "linear-gradient(155deg, #F5F6F8 0%, #E7EBF0 100%)",
+      "manuscriptBgDark": "linear-gradient(155deg, #12151B 0%, #1A1F28 100%)",
+      "keyColor": "#EEF4FF",
+      "fillColor": "#9FB0CC",
+      "rimColor": "#E2E9F5",
+      "envIntensity": 1.05
+    },
+    "rag-multi-agent": {
+      "backgroundImage": "/backgrounds/03-rag-multi-agent.jpg",
+      "paintingCredit": "F. E. Church · Twilight in the Wilderness (CC0)",
+      "washColor": "#F2DDD0",
+      "manuscriptBgLight": "linear-gradient(155deg, #FBF4EE 0%, #F3E0D2 100%)",
+      "manuscriptBgDark": "linear-gradient(155deg, #1B1310 0%, #261813 100%)",
+      "keyColor": "#FFE0C2",
+      "fillColor": "#D99575",
+      "rimColor": "#FFB07A",
+      "envIntensity": 0.96
+    },
+    "smart-nib-matrix": {
+      "backgroundImage": "/backgrounds/04-smart-nib-matrix.jpg",
+      "paintingCredit": "C. Monet · Low Tide at Pourville, 1882 (CC0)",
+      "washColor": "#DCE4EF",
+      "manuscriptBgLight": "linear-gradient(155deg, #F3F7FB 0%, #E2ECF5 100%)",
+      "manuscriptBgDark": "linear-gradient(155deg, #101720 0%, #162230 100%)",
+      "keyColor": "#F5F9FF",
+      "fillColor": "#93B7D9",
+      "rimColor": "#FCE7C5",
+      "envIntensity": 0.98
+    },
+    "career-chronicle": {
+      "backgroundImage": "/backgrounds/05-career-chronicle.jpg",
+      "paintingCredit": "J.-B.-C. Corot · Pond at Ville-d'Avray (CC0)",
+      "washColor": "#E2E9DC",
+      "manuscriptBgLight": "linear-gradient(155deg, #F6F8F3 0%, #E7EDE1 100%)",
+      "manuscriptBgDark": "linear-gradient(155deg, #131814 0%, #1B221C 100%)",
+      "keyColor": "#F7FBE8",
+      "fillColor": "#AEC0AA",
+      "rimColor": "#E9E3C8",
+      "envIntensity": 0.92
+    },
+    "builder-manifesto": {
+      "backgroundImage": "/backgrounds/06-builder-manifesto.jpg",
+      "paintingCredit": "J. F. Kensett · View near Newport (CC0)",
+      "washColor": "#E8E7E3",
+      "manuscriptBgLight": "linear-gradient(155deg, #FAF8F3 0%, #ECE8DF 100%)",
+      "manuscriptBgDark": "linear-gradient(155deg, #151514 0%, #1E1D1B 100%)",
+      "keyColor": "#FFF8ED",
+      "fillColor": "#CFD6DC",
+      "rimColor": "#F2E6D2",
+      "envIntensity": 0.94
+    }
+  }
+}

@@ -7,21 +7,36 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test:spec": "vitest run qa/interaction.machine.test.ts",
+    "qa:telemetry": "playwright test qa/telemetry.spec.ts",
+    "qa:filmstrip": "playwright test qa/filmstrip.spec.ts",
+    "qa:all": "npm run test:spec && playwright test"
   },
   "dependencies": {
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.2",
+    "@xstate/react": "^6.1.0",
+    "gsap": "^3.15.1",
     "lenis": "^1.3.30",
     "lucide-react": "^0.511.0",
     "react": "^19.1.0",
-    "react-dom": "^19.1.0"
+    "react-dom": "^19.1.0",
+    "three": "^0.187.0",
+    "tweakpane": "^4.0.5",
+    "xstate": "^5.33.5"
   },
   "devDependencies": {
+    "@playwright/test": "^1.65.2",
     "@tailwindcss/vite": "^4.1.4",
+    "@types/node": "^26.6.11",
     "@types/react": "^19.1.2",
     "@types/react-dom": "^19.1.2",
+    "@types/three": "^0.187.0",
     "@vitejs/plugin-react": "^4.4.1",
     "tailwindcss": "^4.1.4",
     "typescript": "~5.8.3",
-    "vite": "^6.3.5"
+    "vite": "^6.3.5",
+    "vitest": "^5.1.2"
   }
 }

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "version": "1.0.0",
+  "phaseGate": "lowkii.exonflow.com — Swiss Archival Box 3D Gallery",
+  "assetLimits": {
+    "maxSingleGlbBytes": 1572864,
+    "idealSingleGlbBytes": 614400,
+    "maxTrianglesPerBox": 18000,
+    "maxTextureResolution": 2048
+  },
+  "runtimeLimits": {
+    "desktopMinFps": 55,
+    "targetFps": 60,
+    "maxDrawCalls": 60,
+    "maxActiveWebGLCanvases": 1,
+    "maxInitialTtiMs": 2500
+  },
+  "framingLimits": {
+    "minSafeMarginRatio": 0.14,
+    "allowClippedBounds": false
+  }
+}
