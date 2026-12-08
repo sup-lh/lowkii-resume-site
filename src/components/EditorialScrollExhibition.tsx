@@ -29,16 +29,6 @@ function OpeningSlide({
         style={{ backgroundColor: 'rgba(20, 20, 19, 0.06)' }}
       />
 
-      <motion.div
-        initial={{ opacity: 0, y: 12 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.48, delay: 0.08, ease: EASE_CURTAIN }}
-        className="mb-8 inline-flex items-center gap-2.5 font-mono-tech text-[clamp(11.5px,0.85vw,14px)] tracking-[0.15em] uppercase text-[#78756E]"
-      >
-        <span className="text-[#C46444]">✳</span>
-        <span>LOWKII · FIELD NOTES · 2025 — 2026</span>
-      </motion.div>
-
       <LowkiiSignature
         animated={playSignature}
         className="w-[clamp(260px,26vw,480px)] h-auto"
@@ -50,35 +40,53 @@ function OpeningSlide({
         transition={{ duration: 0.55, delay: 0.16, ease: EASE_CURTAIN }}
         className="mt-10 text-center max-w-[1040px] space-y-5"
       >
-        <h1 className="font-serif-cn text-[clamp(26px,2.5vw,48px)] font-semibold tracking-[-0.015em] leading-[1.3]">
-          AI 应用架构师 · FDE 团队负责人 · Agent 系统构建者
+        <h1 className="font-serif-cn text-[clamp(26px,2.5vw,48px)] font-semibold tracking-[-0.015em] leading-[1.3] [text-wrap:balance]">
+          AI 应用架构师 · FDE 负责人 · 独立构建者
         </h1>
-        <p className="text-[clamp(16px,1.2vw,21px)] leading-[1.85] text-[#55534E] max-w-[54ch] mx-auto">
-          过去两年横跨 3 人 C 端 AI SaaS 与 142 家 B 端企业交付，把一线系统架构、取舍与组织机制整理成六篇实录。
+        <p className="text-[clamp(16px,1.18vw,20px)] leading-[1.85] text-[#55534E] max-w-[44ch] mx-auto [text-wrap:balance]">
+          兼顾 0→1 商业化 AI 产品与 142 家企业生产交付，用六篇实录记下这两年的架构与取舍。
         </p>
+      </motion.div>
+
+      {/* Quiet 3-Second Executive Proof Strip (Zero cards, 1px hairline anchor) */}
+      <motion.div
+        initial={{ opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.55, delay: 0.24, ease: EASE_CURTAIN }}
+        style={{ borderColor: 'rgba(20, 20, 19, 0.10)' }}
+        className="mt-11 pt-7 border-t w-full max-w-[780px] grid grid-cols-3 gap-6 text-center"
+      >
+        {[
+          { value: '142 家', label: '866 万 ARR 老客服务盘' },
+          { value: '20W+/月', label: '3 人 0→1 五款 AI SaaS' },
+          { value: '1→9 人', label: '广深 FDE 认证梯队' },
+        ].map((item) => (
+          <div key={item.label}>
+            <div className="font-display-serif text-[clamp(24px,2vw,34px)] leading-tight text-[#141413] tabular-nums">
+              {item.value}
+            </div>
+            <div className="mt-1 text-[clamp(12px,0.84vw,13.5px)] text-[#78756E]">
+              {item.label}
+            </div>
+          </div>
+        ))}
       </motion.div>
 
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ duration: 0.55, delay: 0.28, ease: EASE_CURTAIN }}
+        transition={{ duration: 0.55, delay: 0.3, ease: EASE_CURTAIN }}
         style={{ borderColor: 'rgba(20, 20, 19, 0.08)' }}
-        className="absolute bottom-9 inset-x-10 max-w-[1720px] mx-auto pt-4 border-t flex items-center justify-between gap-6 font-mono-tech text-[clamp(12px,0.88vw,14.5px)] text-[#78756E]"
+        className="absolute bottom-9 inset-x-10 max-w-[1720px] mx-auto pt-4 border-t flex items-center justify-between gap-6 font-mono-tech text-[clamp(12px,0.85vw,13.5px)] text-[#78756E]"
       >
-        <div className="flex items-center gap-6">
-          <span>广深 FDE 1→9 人</span>
-          <span className="opacity-35">/</span>
-          <span>142 家 · 866 万 ARR</span>
-          <span className="opacity-35">/</span>
-          <span>5 款线上 AI SaaS</span>
-        </div>
+        <span>林辉 · Lowkii · 深圳</span>
 
         <button
           type="button"
           onClick={onGoNext}
           className="cursor-pointer inline-flex items-center gap-2 text-[#141413] hover:opacity-65 transition-opacity"
         >
-          <span>轻滚一下启幕</span>
+          <span>轻滚启幕</span>
           <ArrowDown className="w-3.5 h-3.5" />
         </button>
       </motion.div>
@@ -98,6 +106,17 @@ function ChapterSlide({
 }) {
   const { theme } = chapter
   const stageRef = useRef<HTMLDivElement>(null)
+  const [copiedEmail, setCopiedEmail] = useState(false)
+
+  const handleCopyStageEmail = async () => {
+    try {
+      await navigator.clipboard.writeText('suplin00001@gmail.com')
+      setCopiedEmail(true)
+      window.setTimeout(() => setCopiedEmail(false), 2000)
+    } catch {
+      window.location.href = 'mailto:suplin00001@gmail.com'
+    }
+  }
 
   // Subtle 3-Plane Counter-Parallax inspired by Awwwards SOTM (-0.65x / +0.2x / +0.6x)
   const rawX = useMotionValue(0)
@@ -169,21 +188,19 @@ function ChapterSlide({
             className="col-span-7 space-y-6 2xl:space-y-8 will-change-transform"
           >
             <div
-              className="inline-flex items-center gap-2.5 font-mono-tech text-[clamp(12px,0.88vw,14.5px)] tracking-[0.12em] uppercase"
+              className="inline-flex items-center gap-2 font-mono-tech text-[clamp(12px,0.88vw,14px)] tracking-[0.14em]"
               style={{ color: theme.accent }}
             >
               <span>✳</span>
-              <span>
-                {chapter.index} / 06 · {chapter.subtitle}
-              </span>
+              <span>{chapter.index} / 06</span>
             </div>
 
-            <div className="space-y-2">
-              <h2 className="font-serif-cn text-[clamp(35px,3.35vw,66px)] font-semibold leading-[1.16] tracking-[-0.02em] [text-wrap:balance]">
+            <div className="space-y-2.5">
+              <h2 className="font-serif-cn text-[clamp(36px,3.5vw,68px)] font-semibold leading-[1.16] tracking-[-0.02em] [text-wrap:balance]">
                 {chapter.title}
               </h2>
               <div
-                className="font-display-serif italic text-[clamp(22px,1.9vw,36px)] leading-snug"
+                className="font-display-serif italic text-[clamp(22px,1.9vw,34px)] leading-snug"
                 style={{ color: theme.muted }}
               >
                 {chapter.englishTitle}
@@ -191,15 +208,15 @@ function ChapterSlide({
             </div>
 
             <p
-              className="text-[clamp(15.5px,1.18vw,21px)] leading-[1.85] max-w-[44ch]"
+              className="text-[clamp(16px,1.2vw,21px)] leading-[1.88] max-w-[42ch]"
               style={{ color: theme.body }}
             >
               {chapter.oneLiner}
             </p>
 
-            {/* 3-Column Serif Figures with Still-style 340ms quiet roll-in */}
+            {/* 3-Column Serif Figures with quiet roll-in */}
             <div
-              className="grid grid-cols-3 gap-6 2xl:gap-10 pt-5 border-t max-w-[760px]"
+              className="grid grid-cols-3 gap-6 2xl:gap-10 pt-6 border-t max-w-[740px]"
               style={{ borderColor: theme.rule }}
             >
               {chapter.heroFigures.map((fig) => (
@@ -215,68 +232,51 @@ function ChapterSlide({
               ))}
             </div>
 
-            {/* Quiet Claude Code Monospace Trace */}
-            <div
-              className="max-w-[760px] rounded-[10px] border px-4 py-3 2xl:px-5 2xl:py-4 font-mono-tech text-[clamp(12px,0.88vw,14.5px)] leading-[1.74] space-y-1"
-              style={{
-                backgroundColor: theme.terminalBg,
-                borderColor: theme.terminalBorder,
-              }}
-            >
-              <div style={{ color: theme.muted }}>
-                <span style={{ color: theme.accent }}>$</span> {chapter.traceCmd}
-              </div>
-              {chapter.traceLines.map((line) => (
-                <div key={line} className="truncate" style={{ color: theme.body }}>
-                  {line}
-                </div>
-              ))}
-            </div>
-
-            {/* Single Editorial CTA */}
-            <div className="pt-1 flex items-center gap-6">
+            {/* Single Quiet Editorial CTA (+ Direct 1-Click Copy Email on Contact Finale Beat 6) */}
+            <div className="pt-2 flex flex-wrap items-center gap-4">
               <button
                 type="button"
                 onClick={() => onOpenChapter(chapter.id)}
-                className="cursor-pointer inline-flex items-center gap-2.5 px-6 py-3 2xl:px-7 2xl:py-3.5 rounded-[8px] text-[clamp(14px,1vw,17px)] font-medium transition-opacity hover:opacity-85"
+                className="group cursor-pointer inline-flex items-center gap-2.5 px-6 py-3 2xl:px-7 2xl:py-3.5 rounded-[4px] text-[clamp(14px,1vw,16.5px)] font-medium transition-opacity hover:opacity-85"
                 style={{
                   backgroundColor: theme.text,
                   color: theme.bg,
                 }}
               >
-                <span>阅读本章完整实录</span>
-                <ArrowRight className="w-4 h-4" />
+                <span>{chapter.id === 'builder-manifesto' ? '阅读四条工程判断' : '阅读完整实录'}</span>
+                <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5" />
               </button>
 
-              <span
-                className="font-mono-tech text-[clamp(12px,0.85vw,14px)]"
-                style={{ color: theme.muted }}
-              >
-                内含 4 组详录与定制插画
-              </span>
+              {chapter.id === 'builder-manifesto' ? (
+                <button
+                  type="button"
+                  onClick={handleCopyStageEmail}
+                  className="cursor-pointer inline-flex items-center gap-2 px-5 py-3 2xl:px-6 2xl:py-3.5 rounded-[4px] border font-mono-tech text-[clamp(12.5px,0.9vw,14.5px)] transition-opacity hover:opacity-80"
+                  style={{
+                    borderColor: theme.ruleStrong,
+                    color: copiedEmail ? theme.accent : theme.text,
+                  }}
+                >
+                  <span>{copiedEmail ? '已复制邮箱 ✓' : 'suplin00001@gmail.com'}</span>
+                </button>
+              ) : null}
             </div>
           </motion.div>
 
-          {/* Plane 3: Right Bespoke Claude Editorial Art Plate (Soft forward parallax) */}
+          {/* Plane 3: Right Bespoke Editorial Art Plate (Soft forward parallax, zero caption clutter) */}
           <motion.div
             initial={{ opacity: 0, y: 24, scale: 1.04 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             transition={{ duration: 0.62, delay: 0.16, ease: EASE_CURTAIN }}
             style={{ x: artX, y: artY }}
-            className="col-span-5 flex flex-col items-center justify-center will-change-transform"
+            className="col-span-5 flex items-center justify-center will-change-transform"
           >
             <img
               src={chapter.heroPlate}
               alt={chapter.heroPlateAlt}
               draggable={false}
-              className="block w-full max-w-[clamp(330px,31vw,600px)] aspect-square object-contain select-none pointer-events-none"
+              className="block w-full max-w-[clamp(340px,32vw,620px)] aspect-square object-contain select-none pointer-events-none"
             />
-            <div
-              className="mt-5 font-mono-tech text-[clamp(10.5px,0.78vw,13px)] tracking-[0.14em] uppercase"
-              style={{ color: theme.muted }}
-            >
-              {chapter.heroPlateCaption}
-            </div>
           </motion.div>
         </div>
       </div>
@@ -288,6 +288,18 @@ function ChapterSlide({
    BEAT 7: Staggered Wave-Rise 6-Column Claude Gallery Wall
    ============================================================================ */
 function GalleryWallSlide({ onOpenChapter }: { onOpenChapter: (slug: string) => void }) {
+  const [copiedFooterEmail, setCopiedFooterEmail] = useState(false)
+
+  const handleCopyFooterEmail = async () => {
+    try {
+      await navigator.clipboard.writeText('suplin00001@gmail.com')
+      setCopiedFooterEmail(true)
+      window.setTimeout(() => setCopiedFooterEmail(false), 2000)
+    } catch {
+      window.location.href = 'mailto:suplin00001@gmail.com'
+    }
+  }
+
   return (
     <div
       className="relative w-full h-full flex flex-col justify-between pl-10 pr-16 lg:pl-16 lg:pr-24 2xl:pl-20 2xl:pr-28 pt-20 pb-8 overflow-hidden"
@@ -298,83 +310,70 @@ function GalleryWallSlide({ onOpenChapter }: { onOpenChapter: (slug: string) => 
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.48, delay: 0.1, ease: EASE_CURTAIN }}
-          className="flex items-end justify-between gap-6 mb-9"
+          className="mb-8"
         >
-          <div>
-            <div className="inline-flex items-center gap-2 font-mono-tech text-[clamp(11.5px,0.85vw,14px)] tracking-[0.14em] uppercase text-[#C46444] mb-2">
-              <span>✳</span>
-              <span>FIELD NOTES CATALOGUE · 01 — 06</span>
-            </div>
-            <h2 className="font-serif-cn text-[clamp(28px,2.6vw,48px)] font-semibold tracking-[-0.015em]">
-              六章工程实录总览
-            </h2>
+          <div className="inline-flex items-center gap-2 font-mono-tech text-[clamp(11.5px,0.85vw,13.5px)] tracking-[0.14em] text-[#C46444] mb-2">
+            <span>✳</span>
+            <span>01 — 06</span>
           </div>
-          <p className="text-[clamp(14px,1vw,17px)] text-[#78756E]">
-            点击任意一幅展板，直接进入该章完整图文交付实录
-          </p>
+          <h2 className="font-serif-cn text-[clamp(28px,2.5vw,44px)] font-semibold tracking-[-0.015em]">
+            六章工程实录
+          </h2>
         </motion.div>
 
-        {/* Crisp Staggered Wave-Rise 6-Column Exhibition Wall */}
-        <div className="grid grid-cols-3 xl:grid-cols-6 gap-4 lg:gap-5 2xl:gap-6">
+        {/* Seamless 0px Hairline 6-Column Exhibition Wall (Zero hover float/lift, in-place quiet feedback) */}
+        <div
+          className="grid grid-cols-3 xl:grid-cols-6 border"
+          style={{ borderColor: 'rgba(20, 20, 19, 0.12)' }}
+        >
           {EDITORIAL_CHAPTERS.map((chapter, idx) => (
             <motion.button
               key={chapter.id}
               type="button"
               onClick={() => onOpenChapter(chapter.id)}
-              initial={{ opacity: 0, y: 46, scale: 0.96 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
+              initial={{ opacity: 0, y: 36 }}
+              animate={{ opacity: 1, y: 0 }}
               transition={{
-                duration: 0.54,
-                delay: 0.14 + idx * 0.055,
+                duration: 0.52,
+                delay: 0.12 + idx * 0.05,
                 ease: EASE_CURTAIN,
               }}
               style={{
                 backgroundColor: chapter.theme.bg,
                 color: chapter.theme.text,
-                borderColor: chapter.theme.isDark
-                  ? 'rgba(255,255,255,0.08)'
-                  : 'rgba(20,20,19,0.10)',
+                borderColor: 'rgba(20, 20, 19, 0.10)',
               }}
-              className="group cursor-pointer text-left rounded-[14px] border p-5 lg:p-6 2xl:p-7 flex flex-col justify-between h-[clamp(400px,54vh,640px)] transition-transform duration-300 ease-out hover:-translate-y-1.5"
+              className={`group cursor-pointer text-left p-5 lg:p-6 2xl:p-7 flex flex-col justify-between h-[clamp(390px,54vh,620px)] ${
+                idx > 0 ? 'xl:border-l' : ''
+              } ${idx % 3 !== 0 ? 'border-l xl:border-l' : ''} ${
+                idx >= 3 ? 'border-t xl:border-t-0' : ''
+              }`}
             >
-              <div className="flex items-baseline justify-between gap-2">
+              <div className="flex items-center justify-between gap-2">
                 <span
-                  className="font-mono-tech text-[12.5px] tracking-[0.10em]"
+                  className="font-mono-tech text-[12px] tracking-[0.10em]"
                   style={{ color: chapter.theme.accent }}
                 >
                   {chapter.index}
                 </span>
-                <span
-                  className="font-display-serif italic text-[15px] opacity-60"
-                  style={{ color: chapter.theme.text }}
-                >
-                  {chapter.roman}
-                </span>
+                <ArrowRight className="w-3.5 h-3.5 opacity-0 -translate-x-1 transition-all duration-300 group-hover:opacity-70 group-hover:translate-x-0" />
               </div>
 
-              <div className="my-auto py-3 flex items-center justify-center">
+              <div className="my-auto py-4 flex items-center justify-center">
                 <img
                   src={chapter.heroPlate}
                   alt={chapter.heroPlateAlt}
                   draggable={false}
-                  className="w-[clamp(124px,11.2vw,220px)] aspect-square object-contain select-none pointer-events-none"
+                  className="w-[clamp(124px,11.2vw,216px)] aspect-square object-contain select-none pointer-events-none"
                 />
               </div>
 
               <div
-                className="space-y-2 pt-4 border-t"
+                className="pt-4 border-t"
                 style={{ borderColor: chapter.theme.rule }}
               >
-                <div className="font-serif-cn text-[clamp(14.5px,1.02vw,19px)] font-semibold leading-snug [text-wrap:balance]">
+                <div className="font-serif-cn text-[clamp(14.5px,1vw,18px)] font-semibold leading-[1.42] transition-opacity duration-200 group-hover:opacity-75">
                   {chapter.title}
-                </div>
-                <div
-                  className="font-mono-tech text-[clamp(11px,0.8vw,13.5px)] truncate"
-                  style={{ color: chapter.theme.muted }}
-                >
-                  {chapter.heroFigures[0].value}
-                  {chapter.heroFigures[0].unit ?? ''} · {chapter.heroFigures[1].value}
-                  {chapter.heroFigures[1].unit ?? ''}
                 </div>
               </div>
             </motion.button>
@@ -383,11 +382,11 @@ function GalleryWallSlide({ onOpenChapter }: { onOpenChapter: (slug: string) => 
       </div>
 
       <footer
-        className="max-w-[1740px] w-full mx-auto pt-5 border-t flex flex-wrap items-center justify-between gap-4 font-mono-tech text-[clamp(12px,0.85vw,14px)] text-[#78756E]"
+        className="max-w-[1740px] w-full mx-auto pt-5 border-t flex flex-wrap items-center justify-between gap-4 font-mono-tech text-[clamp(12px,0.85vw,13.5px)] text-[#78756E]"
         style={{ borderColor: 'rgba(20, 20, 19, 0.10)' }}
       >
-        <div>Lowkii · 深圳 · 2 家公司 · 25 项可核对一线交付实录</div>
-        <div className="flex flex-wrap items-center gap-5">
+        <div>林辉 · Lowkii · 深圳</div>
+        <div className="flex flex-wrap items-center gap-6">
           <a
             href="https://resume.exonflow.com"
             target="_blank"
@@ -395,15 +394,6 @@ function GalleryWallSlide({ onOpenChapter }: { onOpenChapter: (slug: string) => 
             className="inline-flex items-center gap-1 text-[#141413] hover:opacity-65 transition-opacity"
           >
             <span>经典单栏简历</span>
-            <ArrowUpRight className="w-3.5 h-3.5" />
-          </a>
-          <a
-            href="/llms.txt"
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-1 text-[#141413] hover:opacity-65 transition-opacity"
-          >
-            <span>/llms.txt</span>
             <ArrowUpRight className="w-3.5 h-3.5" />
           </a>
           <a
@@ -416,11 +406,21 @@ function GalleryWallSlide({ onOpenChapter }: { onOpenChapter: (slug: string) => 
             <ArrowUpRight className="w-3.5 h-3.5" />
           </a>
           <a
-            href="mailto:suplin00001@gmail.com"
-            className="text-[#141413] hover:opacity-65 transition-opacity"
+            href="/llms.txt"
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-1 text-[#78756E] hover:text-[#141413] transition-colors"
           >
-            suplin00001@gmail.com
+            <span>/llms.txt</span>
+            <ArrowUpRight className="w-3.5 h-3.5" />
           </a>
+          <button
+            type="button"
+            onClick={handleCopyFooterEmail}
+            className="cursor-pointer text-[#141413] hover:opacity-65 transition-opacity"
+          >
+            {copiedFooterEmail ? '已复制邮箱 ✓' : 'suplin00001@gmail.com'}
+          </button>
         </div>
       </footer>
     </div>
@@ -678,40 +678,29 @@ export function EditorialScrollExhibition({
             <LowkiiSignature className="w-[76px] 2xl:w-[86px] h-auto" />
           </motion.button>
 
-          <div
-            className="hidden md:flex items-center gap-2 font-mono-tech text-[clamp(11px,0.8vw,13px)] tracking-[0.09em] uppercase transition-opacity duration-300"
-            style={{ opacity: activeChapter ? 0.65 : 0 }}
-          >
-            <span style={{ color: activeChapter?.theme.accent ?? '#C46444' }}>✳</span>
-            <span>
-              {activeChapter ? `${activeChapter.code} · ${activeChapter.englishTitle}` : ''}
-            </span>
-          </div>
-
-          <nav className="flex items-center gap-6 lg:gap-7 font-mono-tech text-[clamp(11.5px,0.82vw,13px)] tracking-[0.06em]">
+          <nav className="flex items-center gap-7 lg:gap-8 text-[clamp(12.5px,0.85vw,13.5px)] tracking-[0.02em]">
             <button
               type="button"
               onClick={() => goToBeat(TOTAL_BEATS)}
-              className="cursor-pointer opacity-70 hover:opacity-100 transition-opacity"
+              className="cursor-pointer opacity-65 hover:opacity-100 transition-opacity"
             >
-              [ 目录 ]
+              目录
             </button>
-            <a
-              href="/llms.txt"
-              target="_blank"
-              rel="noreferrer"
-              className="opacity-70 hover:opacity-100 transition-opacity"
-            >
-              [ /LLMS.TXT ]
-            </a>
             <a
               href="https://resume.exonflow.com"
               target="_blank"
               rel="noreferrer"
-              className="opacity-70 hover:opacity-100 transition-opacity"
+              className="opacity-65 hover:opacity-100 transition-opacity"
             >
-              [ 经典简历 ]
+              经典简历
             </a>
+            <button
+              type="button"
+              onClick={() => goToBeat(6)}
+              className="cursor-pointer opacity-80 hover:opacity-100 transition-opacity font-medium"
+            >
+              联系我
+            </button>
           </nav>
         </header>
       ) : null}
@@ -798,39 +787,49 @@ export function EditorialScrollExhibition({
          ==================================================================== */}
       <div className="md:hidden w-full">
         <section className="min-h-[88svh] bg-[#FAF9F5] text-[#141413] px-6 pt-6 pb-14 flex flex-col justify-between">
-          <div className="flex items-center justify-between font-mono-tech text-[11px] text-[#78756E]">
-            <span>LOWKII · 2025—2026</span>
-            <div className="flex items-center gap-4">
-              <a href="/llms.txt" target="_blank" rel="noreferrer" className="text-[#141413]">
-                [ /LLMS.TXT ]
-              </a>
+          <div className="flex items-center justify-between text-[12px] text-[#78756E]">
+            <span>林辉 · 深圳</span>
+            <div className="flex items-center gap-5">
               <a
                 href="https://resume.exonflow.com"
                 target="_blank"
                 rel="noreferrer"
                 className="text-[#141413]"
               >
-                [ 经典简历 ]
+                经典简历
+              </a>
+              <a href="#mob-contact" className="text-[#141413] font-medium">
+                联系我
               </a>
             </div>
           </div>
 
-          <div className="my-auto py-12 flex flex-col items-center text-center">
-            <div className="inline-flex items-center gap-2 font-mono-tech text-[11px] tracking-[0.12em] text-[#78756E] mb-6">
-              <span className="text-[#C46444]">✳</span>
-              <span>LOWKII · FIELD NOTES</span>
-            </div>
-            <LowkiiSignature animated className="w-[210px] h-auto mb-7" />
-            <h1 className="font-serif-cn text-[23px] font-semibold leading-[1.35] mb-3">
-              AI 应用架构师 · FDE 负责人
+          <div className="my-auto py-10 flex flex-col items-center text-center">
+            <LowkiiSignature animated className="w-[216px] h-auto mb-7" />
+            <h1 className="font-serif-cn text-[23px] font-semibold leading-[1.35] mb-3 [text-wrap:balance]">
+              AI 应用架构师 · 独立构建者
             </h1>
-            <p className="text-[14.5px] leading-[1.82] text-[#55534E] max-w-[34ch]">
-              两年横跨 3 人 C 端 AI SaaS 与 142 家 B 端企业交付，把一线系统架构、取舍与组织机制整理成六篇实录。
+            <p className="text-[14.5px] leading-[1.82] text-[#55534E] max-w-[32ch] [text-wrap:balance]">
+              兼顾 0→1 商业化 AI 产品与 142 家企业生产交付，用六篇实录记下这两年的架构与取舍。
             </p>
+            <div className="mt-7 pt-5 border-t border-black/10 w-full grid grid-cols-3 gap-2 text-center">
+              <div>
+                <div className="font-display-serif text-[20px]">142 家</div>
+                <div className="text-[11px] text-[#78756E]">866 万 ARR</div>
+              </div>
+              <div>
+                <div className="font-display-serif text-[20px]">20W+/月</div>
+                <div className="text-[11px] text-[#78756E]">5 款 SaaS</div>
+              </div>
+              <div>
+                <div className="font-display-serif text-[20px]">1→9 人</div>
+                <div className="text-[11px] text-[#78756E]">FDE 梯队</div>
+              </div>
+            </div>
           </div>
 
           <div className="pt-4 border-t border-black/10 flex items-center justify-between font-mono-tech text-[11px] text-[#78756E]">
-            <span>6 章实录 · 25 项交付</span>
+            <span>2025 — 2026</span>
             <span className="text-[#141413]">下滑浏览 ↓</span>
           </div>
         </section>
@@ -925,8 +924,14 @@ export function EditorialScrollExhibition({
           </motion.section>
         ))}
 
-        <footer className="bg-[#FAF9F5] text-[#141413] px-6 py-10 border-t border-black/10 space-y-4 font-mono-tech text-[12px]">
-          <LowkiiSignature className="w-[68px] h-[21px]" />
+        <footer
+          id="mob-contact"
+          className="bg-[#FAF9F5] text-[#141413] px-6 py-10 border-t border-black/10 space-y-4 font-mono-tech text-[12px]"
+        >
+          <div className="flex items-center justify-between">
+            <LowkiiSignature className="w-[68px] h-[21px]" />
+            <span className="text-[#78756E]">林辉 · 深圳</span>
+          </div>
           <div className="flex flex-wrap gap-x-5 gap-y-2 text-[#55534E]">
             <a href="https://resume.exonflow.com" target="_blank" rel="noreferrer">
               经典单栏简历

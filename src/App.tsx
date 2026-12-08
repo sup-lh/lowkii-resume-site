@@ -19,7 +19,8 @@ function readSlugFromUrl(): string | null {
   if (typeof window === 'undefined') return null
   const m = window.location.pathname.match(/^\/note\/([a-z0-9-]+)\/?$/i)
   if (!m) return null
-  const slug = m[1].toLowerCase()
+  const raw = m[1].toLowerCase()
+  const slug = raw === 'career-chronicle' ? 'independent-craft' : raw
   return EDITORIAL_CHAPTERS.some((c) => c.id === slug) ? slug : null
 }
 
@@ -71,7 +72,7 @@ export function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen bg-[#FAF9F5] text-[#141413] selection:bg-[#E8D5C4] selection:text-[#141413]">
+      <div className="min-h-screen overflow-x-clip bg-[#FAF9F5] text-[#141413] selection:bg-[#E8D5C4] selection:text-[#141413]">
         <EditorialScrollExhibition
           detailOpen={Boolean(activeChapter)}
           onOpenChapter={openChapter}

@@ -5,9 +5,9 @@ import { resolve } from 'node:path'
 const ALL_CHAPTERS = [
   { slug: 'fde-engine', file: 'detail-01-still-fde', scrollY: 540 },
   { slug: 'enterprise-private-ai', file: 'detail-02-iso-blueprint', scrollY: 620 },
-  { slug: 'rag-multi-agent', file: 'detail-03-twoink-spine', scrollY: 620 },
-  { slug: 'smart-nib-matrix', file: 'detail-04-swiss-bento', scrollY: 560 },
-  { slug: 'career-chronicle', file: 'detail-05-chronicle-timeline', scrollY: 600 },
+  { slug: 'smart-nib-matrix', file: 'detail-03-swiss-bento', scrollY: 560 },
+  { slug: 'rag-multi-agent', file: 'detail-04-twoink-spine', scrollY: 620 },
+  { slug: 'independent-craft', file: 'detail-05-craft-archive', scrollY: 600 },
   { slug: 'builder-manifesto', file: 'detail-06-ddb-manifesto', scrollY: 660 },
 ] as const
 
@@ -46,6 +46,13 @@ test.describe('Claude Editorial Discrete Deck + 6-Order UI-Vault Monograph QA', 
     await page.mouse.wheel(0, 120)
     await page.waitForTimeout(820)
     expect(await page.evaluate(() => window.__EDITORIAL_DEBUG__?.getBeat())).toBe(2)
+
+    // Test top-nav "联系我" quick jump -> Beat 6 (direct 1-click email button visible on main stage!)
+    await page.getByRole('button', { name: '联系我' }).click()
+    await page.waitForTimeout(820)
+    expect(await page.evaluate(() => window.__EDITORIAL_DEBUG__?.getBeat())).toBe(6)
+    await expect(page.getByRole('button', { name: 'suplin00001@gmail.com' })).toBeVisible()
+    await page.screenshot({ path: resolve(outDir, '01b-stage-note-06-contact.png') })
 
     // Jump to Beat 7 -> Staggered Wave-Rise Gallery Wall
     await page.evaluate(() => window.__EDITORIAL_DEBUG__?.jumpToBeat(7))

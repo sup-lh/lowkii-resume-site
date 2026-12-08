@@ -140,9 +140,6 @@ export function EditorialDetailView({
           >
             <ArrowLeft className="w-4 h-4" />
             <span>返回展厅</span>
-            <span className="hidden sm:inline font-mono-tech text-[11.5px] opacity-50 ml-1">
-              [ESC]
-            </span>
           </button>
 
           <div
@@ -197,7 +194,7 @@ export function EditorialDetailView({
               className="font-mono-tech text-[11px] tracking-[0.12em] uppercase"
               style={{ color: theme.muted }}
             >
-              {chapter.code} · VOL.{chapter.roman}
+              {chapter.code}
             </div>
           </div>
 
@@ -280,13 +277,11 @@ export function EditorialDetailView({
             {/* Full-Measure Editorial Title Header */}
             <div className="pb-9 sm:pb-11 border-b space-y-3" style={{ borderColor: theme.rule }}>
               <div
-                className="inline-flex items-center gap-2.5 font-mono-tech text-[clamp(11.5px,0.85vw,13.5px)] tracking-[0.12em] uppercase"
+                className="inline-flex items-center gap-2 font-mono-tech text-[clamp(11.5px,0.85vw,13px)] tracking-[0.12em] uppercase"
                 style={{ color: theme.accent }}
               >
                 <span>✳</span>
-                <span>
-                  {chapter.code} · {chapter.subtitle}
-                </span>
+                <span>{chapter.code}</span>
               </div>
 
               <div className="flex flex-col md:flex-row md:items-baseline md:justify-between gap-2 md:gap-8">
@@ -318,13 +313,13 @@ export function EditorialDetailView({
                     style={{ borderColor: theme.rule }}
                   >
                     {[
-                      { k: 'ROLE · 职责定位', v: '广深 FDE 团队负责人' },
-                      { k: 'SCOPE · 所在坐标', v: '华南 T0 飞书生态伙伴' },
-                      { k: 'TENURE · 履职区间', v: '2026.08 — 至今' },
+                      { k: '职责定位', v: '广深 FDE 团队负责人' },
+                      { k: '所在坐标', v: '华南 T0 飞书生态伙伴' },
+                      { k: '履职区间', v: '2026.08 — 至今' },
                     ].map((meta) => (
                       <div key={meta.k}>
                         <div
-                          className="font-mono-tech text-[10.5px] tracking-[0.09em] uppercase mb-1.5"
+                          className="text-[11.5px] mb-1.5"
                           style={{ color: theme.muted }}
                         >
                           {meta.k}
@@ -358,7 +353,7 @@ export function EditorialDetailView({
               {/* Right 5 Cols: Authentic Claude Code Dispatch + 4-Item Quick-Jump Ledger */}
               <div className="lg:col-span-5 space-y-6">
                 <div
-                  className="rounded-[9px] border px-4 py-3.5 font-mono-tech text-[clamp(11.5px,0.82vw,13px)] leading-[1.72] space-y-1"
+                  className="rounded-[4px] border px-4 py-3.5 font-mono-tech text-[clamp(11.5px,0.82vw,13px)] leading-[1.72] space-y-1"
                   style={{
                     backgroundColor: theme.terminalBg,
                     borderColor: theme.terminalBorder,
@@ -421,13 +416,13 @@ export function EditorialDetailView({
             style={{ borderColor: theme.ruleStrong }}
           >
             {[
-              { label: '架构机制 · ARCHITECTURE', rows: chapter.specs.architecture },
-              { label: '关键实绩 · METRICS', rows: chapter.specs.metrics },
-              { label: '交付沉淀 · DELIVERABLES', rows: chapter.specs.deliverables },
+              { label: '架构机制', rows: chapter.specs.architecture },
+              { label: '关键实绩', rows: chapter.specs.metrics },
+              { label: '交付沉淀', rows: chapter.specs.deliverables },
             ].map((col) => (
               <div key={col.label}>
                 <div
-                  className="font-mono-tech text-[11.5px] tracking-[0.10em] uppercase mb-4"
+                  className="text-[12.5px] font-medium tracking-[0.04em] mb-4"
                   style={{ color: theme.muted }}
                 >
                   {col.label}
@@ -444,7 +439,7 @@ export function EditorialDetailView({
             ))}
           </section>
 
-          {/* Visual Next-Chapter Swatch Preview Card (Feels like turning into the next paper world) */}
+          {/* Visual Next-Chapter Swatch Band (0px Swiss hairline, zero card lift) */}
           {nextChapter ? (
             <button
               type="button"
@@ -452,16 +447,16 @@ export function EditorialDetailView({
               style={{
                 backgroundColor: nextChapter.theme.bg,
                 color: nextChapter.theme.text,
-                borderColor: nextChapter.theme.rule,
+                borderColor: nextChapter.theme.ruleStrong,
               }}
-              className="mt-14 cursor-pointer w-full text-left rounded-[12px] border px-6 sm:px-8 py-6 flex items-center justify-between gap-6 transition-transform duration-300 ease-out hover:-translate-y-0.5"
+              className="group mt-14 cursor-pointer w-full text-left border px-6 sm:px-8 py-6 flex items-center justify-between gap-6"
             >
               <div className="space-y-1.5 min-w-0">
                 <div
-                  className="font-mono-tech text-[11px] tracking-[0.12em] uppercase"
+                  className="font-mono-tech text-[11px] tracking-[0.10em]"
                   style={{ color: nextChapter.theme.accent }}
                 >
-                  NEXT CHAPTER · {nextChapter.code}
+                  下一章 · {nextChapter.code}
                 </div>
                 <div className="font-serif-cn text-[22px] sm:text-[26px] font-semibold leading-snug">
                   {nextChapter.title}
@@ -481,7 +476,7 @@ export function EditorialDetailView({
                   draggable={false}
                   className="hidden sm:block w-[78px] h-[78px] object-contain select-none pointer-events-none"
                 />
-                <ArrowRight className="w-5 h-5 opacity-75" />
+                <ArrowRight className="w-5 h-5 opacity-75 transition-transform duration-300 group-hover:translate-x-1" />
               </div>
             </button>
           ) : null}

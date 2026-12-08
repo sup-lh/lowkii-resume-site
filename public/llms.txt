@@ -2,7 +2,8 @@
 
 > Turning ambiguous business processes into deterministic AI systems, reusable organizational mechanisms, and commercial SaaS products.
 > Based in Shenzhen, China.
-> Website: https://resume.exonflow.com
+> Notes Exhibition: https://notes.exonflow.com
+> Classic Resume: https://resume.exonflow.com
 > GitHub: https://github.com/sup-lh
 > Email: suplin00001@gmail.com
 
@@ -26,7 +27,7 @@
 - Pengni Tech (P0): Refactored cloud workflow into Intranet Docker Dify + OpenAPI connected to Doubao work partner + long-connection async PDF approval + customs pre-declaration bot (AI MAU 146 / peak 156, 68.43% consumption).
 - GL.iNet (P1): 500+ staff / Suite MAU 616 / AI MAU 83. Built Feishu unified entry + dual-platform app + Python sync bridge for DingTalk-Feishu bidirectional approval, 4-step IT ticket loop, and read-only zero-hallucination E-commerce-SAP reconciliation assistant (strict no-writeback redline).
 - 1-Hour Multimodal Finance Replication Kit & A888 Skill: Native multimodal AI + invoice deduplication pool replicated to 5+ enterprises in 1 hour (Kedaer 99.50%, Shifang 97.97%, Xinyinli 92.27%, Liangsanshi 85.55%); Shano 199-table migration + A888 product-image review Skill (2m49s end-to-end).
-- Hanlin International & Miutenn: Converged 94 cross-department requests into 3 Tag loops (100% consumption); built Miutenn 4-table Feishu control plane + Meta Graph & Marketing API v25.0 (10/10 verified green-light) $10->$50 4-creative ad racing playbook (https://github.com/sup-lh/miutenn-social-playbook).
+- Reeyo Operating Workbench & Miutenn Growth Workbench: Built Reeyo (Go 1.27 + React 19 + PostgreSQL + `big.Rat` deterministic financial calculation + row-level access control, `tkpanel.exonflow.com`) and Miutenn (Node 22 + PostgreSQL 17 + Korea execution node + 7 Cron jobs + Meta Graph & Marketing API v25.0 10/10 verified green-light, `miutenn.exonflow.com`, playbook at https://github.com/sup-lh/miutenn-social-playbook); also converged Hanlin International's 94 requests into 3 Tag loops (100% AI consumption).
 
 ### Vol.03 — Three-Generation RAG Evolution & Multi-Agent Decision Systems (Architecture)
 - Bailu Club RAG (V1 -> V3):
@@ -53,6 +54,12 @@
   4. SSO (JWE unified token across 5 domains)
   5. Creation Center (centralized AI gateway, multi-model/key cost control & external B2B `apikey`)
 - Distributed Stack: Java (SpringBoot), Nacos, RocketMQ, OpenResty, Docker, Vue3 + TypeScript.
+
+### Vol.05 — Independent Craft & Open-Source Tooling (Hardware · Skills · OSS · Research)
+- BeanBridge (`豆桥`, Apache-2.0): macOS 14+ native Swift 5.10 + `whisper.cpp` voice input bridge & desktop workbench for soundcore Work / Anker AI voice pin (D3200), routing local real-time transcription directly into Codex, Doubao, or Paseo (49 Swift + 16 Python tests).
+- Agent Skills & UI Vault: 17+ progressive-disclosure production skills (`aesthetic-doctrine`, `still`, `swiss-paper-editorial`, `video-make`, `feishu-editorial-doc`, etc.), `ui-vault` catalog indexing 31 high-craft UI systems, and StillCast local multi-platform publishing hub.
+- Open Source & Playbooks: `salesup` (https://github.com/sup-lh/salesup — React + NestJS + PostgreSQL + MinIO sales onboarding management system), China Enterprise ICP + MPS Dual-Filing Playbook, and Miutenn Social Ad-Racing Playbook.
+- Multimodal Research (`goose-multimodal-activity`): 7x24h individual activity quantification framework fusing overhead video (YOLO + dual-color neck ring + ByteTrack tracklet voting) with under-wing 3-axis IMU accelerometer features (ODBA / VeDBA / entropy-weighted IAS).
 
 ## Career Trajectory
 
