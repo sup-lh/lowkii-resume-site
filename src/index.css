@@ -105,13 +105,27 @@
   animation: heroLineRise 680ms var(--ease-editorial) both;
 }
 
-/* Fountain-pen handwritten signature draw-in */
+/* Fountain-pen handwritten signature draw-in (zero-dot clean start) */
 @keyframes penSignDraw {
   from {
     stroke-dashoffset: 1;
   }
   to {
     stroke-dashoffset: 0;
+  }
+}
+
+@keyframes penSignDrawClean {
+  0% {
+    stroke-dashoffset: 1.06;
+    opacity: 0;
+  }
+  2% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
   }
 }
 
@@ -130,6 +144,15 @@
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
   animation-name: penSignDraw;
+  animation-timing-function: var(--ease-editorial);
+  animation-fill-mode: both;
+}
+
+.pen-sign-stroke-clean {
+  stroke-dasharray: 1.06;
+  stroke-dashoffset: 1.06;
+  opacity: 0;
+  animation-name: penSignDrawClean;
   animation-timing-function: var(--ease-editorial);
   animation-fill-mode: both;
 }
