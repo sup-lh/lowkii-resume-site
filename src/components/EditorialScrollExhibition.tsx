@@ -15,23 +15,25 @@ const CURTAIN_DURATION = 0.68
 function InlineMetric({ metric }: { metric: RecordMetric }) {
   const arrowParts = metric.value.includes('→') ? metric.value.split('→') : null
   return (
-    <div className="font-display-serif text-[28px] lg:text-[34px] leading-[1.08] tracking-[-0.015em] mb-1">
+    <div className="font-display-serif text-[clamp(32px,2.75vw,52px)] leading-[1.05] tracking-[-0.015em] mb-1.5">
       {metric.prefix ? (
-        <span className="font-sans text-[18px] font-normal opacity-60 mr-0.5 align-[2px]">
+        <span className="font-sans text-[clamp(18px,1.5vw,27px)] font-normal opacity-60 mr-0.5 align-[2px]">
           {metric.prefix}
         </span>
       ) : null}
       {arrowParts ? (
         <>
           {arrowParts[0]}
-          <span className="font-sans text-[18px] font-light opacity-45 mx-1 align-[2px]">→</span>
+          <span className="font-sans text-[clamp(18px,1.5vw,26px)] font-light opacity-45 mx-1 align-[2px]">
+            →
+          </span>
           {arrowParts[1]}
         </>
       ) : (
         metric.value
       )}
       {metric.unit ? (
-        <span className="font-sans text-[13.5px] font-medium opacity-75 ml-0.5">
+        <span className="font-sans text-[clamp(14px,1.08vw,19px)] font-medium opacity-75 ml-0.5">
           {metric.unit}
         </span>
       ) : null}
@@ -63,7 +65,7 @@ function OpeningSlide({
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.48, delay: 0.08, ease: EASE_CURTAIN }}
-        className="mb-7 inline-flex items-center gap-2.5 font-mono-tech text-[11.5px] tracking-[0.14em] uppercase text-[#78756E]"
+        className="mb-8 inline-flex items-center gap-2.5 font-mono-tech text-[clamp(11.5px,0.85vw,14px)] tracking-[0.15em] uppercase text-[#78756E]"
       >
         <span className="text-[#C46444]">✳</span>
         <span>LOWKII · FIELD NOTES · 2025 — 2026</span>
@@ -71,19 +73,19 @@ function OpeningSlide({
 
       <LowkiiSignature
         animated={playSignature}
-        className="w-[240px] sm:w-[300px] lg:w-[340px] h-auto"
+        className="w-[clamp(260px,26vw,480px)] h-auto"
       />
 
       <motion.div
         initial={{ opacity: 0, y: 14 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.55, delay: 0.16, ease: EASE_CURTAIN }}
-        className="mt-8 text-center max-w-[740px] space-y-4"
+        className="mt-10 text-center max-w-[1040px] space-y-5"
       >
-        <h1 className="font-serif-cn text-[24px] sm:text-[28px] lg:text-[31px] font-semibold tracking-[-0.015em] leading-[1.35]">
+        <h1 className="font-serif-cn text-[clamp(26px,2.5vw,48px)] font-semibold tracking-[-0.015em] leading-[1.3]">
           AI 应用架构师 · FDE 团队负责人 · Agent 系统构建者
         </h1>
-        <p className="text-[15px] sm:text-[16px] leading-[1.85] text-[#55534E] max-w-[54ch] mx-auto">
+        <p className="text-[clamp(16px,1.2vw,21px)] leading-[1.85] text-[#55534E] max-w-[54ch] mx-auto">
           过去两年横跨 3 人 C 端 AI SaaS 与 142 家 B 端企业交付，把一线系统架构、取舍与组织机制整理成六篇实录。
         </p>
       </motion.div>
@@ -93,7 +95,7 @@ function OpeningSlide({
         animate={{ opacity: 1 }}
         transition={{ duration: 0.55, delay: 0.28, ease: EASE_CURTAIN }}
         style={{ borderColor: 'rgba(20, 20, 19, 0.08)' }}
-        className="absolute bottom-8 inset-x-10 max-w-[1120px] mx-auto pt-4 border-t flex items-center justify-between gap-6 font-mono-tech text-[11.5px] text-[#78756E]"
+        className="absolute bottom-9 inset-x-10 max-w-[1720px] mx-auto pt-4 border-t flex items-center justify-between gap-6 font-mono-tech text-[clamp(12px,0.88vw,14.5px)] text-[#78756E]"
       >
         <div className="flex items-center gap-6">
           <span>广深 FDE 1→9 人</span>
@@ -147,29 +149,29 @@ function ChapterSlide({
         style={{ backgroundColor: theme.ruleStrong }}
       />
 
-      <div className="relative w-full max-w-[1180px] mx-auto pl-8 pr-16 lg:pl-14 lg:pr-24 pt-12 pb-6">
+      <div className="relative w-full max-w-[1720px] mx-auto pl-10 pr-16 lg:pl-16 lg:pr-24 2xl:pl-20 2xl:pr-28 pt-12 pb-6">
         {/* Background Giant Ghost Numeral */}
         <motion.div
           initial={{ opacity: 0, y: 28 }}
           animate={{ opacity: 0.045, y: 0 }}
           transition={{ duration: 0.65, delay: 0.06, ease: EASE_CURTAIN }}
           aria-hidden="true"
-          className="pointer-events-none select-none absolute -top-12 right-12 lg:right-20 font-display-serif italic text-[220px] xl:text-[280px] leading-none"
+          className="pointer-events-none select-none absolute -top-20 right-14 lg:right-24 font-display-serif italic text-[clamp(240px,22vw,420px)] leading-none"
           style={{ color: theme.text }}
         >
           {chapter.index}
         </motion.div>
 
-        <div className="relative z-10 grid grid-cols-12 gap-8 lg:gap-12 items-center">
+        <div className="relative z-10 grid grid-cols-12 gap-10 lg:gap-14 2xl:gap-20 items-center">
           {/* Left Editorial Column */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.52, delay: 0.14, ease: EASE_CURTAIN }}
-            className="col-span-7 space-y-5 lg:space-y-6"
+            className="col-span-7 space-y-6 2xl:space-y-8"
           >
             <div
-              className="inline-flex items-center gap-2.5 font-mono-tech text-[11.5px] tracking-[0.11em] uppercase"
+              className="inline-flex items-center gap-2.5 font-mono-tech text-[clamp(12px,0.88vw,14.5px)] tracking-[0.12em] uppercase"
               style={{ color: theme.accent }}
             >
               <span>✳</span>
@@ -178,12 +180,12 @@ function ChapterSlide({
               </span>
             </div>
 
-            <div className="space-y-1.5">
-              <h2 className="font-serif-cn text-[32px] lg:text-[38px] xl:text-[42px] font-semibold leading-[1.2] tracking-[-0.02em] [text-wrap:balance]">
+            <div className="space-y-2">
+              <h2 className="font-serif-cn text-[clamp(35px,3.35vw,66px)] font-semibold leading-[1.16] tracking-[-0.02em] [text-wrap:balance]">
                 {chapter.title}
               </h2>
               <div
-                className="font-display-serif italic text-[22px] lg:text-[25px] leading-snug"
+                className="font-display-serif italic text-[clamp(22px,1.9vw,36px)] leading-snug"
                 style={{ color: theme.muted }}
               >
                 {chapter.englishTitle}
@@ -191,7 +193,7 @@ function ChapterSlide({
             </div>
 
             <p
-              className="text-[15px] lg:text-[16px] leading-[1.85] max-w-[48ch]"
+              className="text-[clamp(15.5px,1.18vw,21px)] leading-[1.85] max-w-[44ch]"
               style={{ color: theme.body }}
             >
               {chapter.oneLiner}
@@ -199,13 +201,16 @@ function ChapterSlide({
 
             {/* 3-Column Serif Figures */}
             <div
-              className="grid grid-cols-3 gap-5 pt-4 border-t max-w-[540px]"
+              className="grid grid-cols-3 gap-6 2xl:gap-10 pt-5 border-t max-w-[760px]"
               style={{ borderColor: theme.rule }}
             >
               {chapter.heroFigures.map((fig) => (
                 <div key={fig.label}>
                   <InlineMetric metric={fig} />
-                  <div className="text-[11.5px] leading-[1.4]" style={{ color: theme.muted }}>
+                  <div
+                    className="text-[clamp(12px,0.88vw,14.5px)] leading-[1.45]"
+                    style={{ color: theme.muted }}
+                  >
                     {fig.label}
                   </div>
                 </div>
@@ -214,7 +219,7 @@ function ChapterSlide({
 
             {/* Quiet Claude Code Monospace Trace */}
             <div
-              className="max-w-[540px] rounded-[8px] border px-4 py-2.5 font-mono-tech text-[11.5px] leading-[1.68] space-y-0.5"
+              className="max-w-[760px] rounded-[10px] border px-4 py-3 2xl:px-5 2xl:py-4 font-mono-tech text-[clamp(12px,0.88vw,14.5px)] leading-[1.74] space-y-1"
               style={{
                 backgroundColor: theme.terminalBg,
                 borderColor: theme.terminalBorder,
@@ -231,11 +236,11 @@ function ChapterSlide({
             </div>
 
             {/* Single Editorial CTA */}
-            <div className="pt-1 flex items-center gap-5">
+            <div className="pt-1 flex items-center gap-6">
               <button
                 type="button"
                 onClick={() => onOpenChapter(chapter.id)}
-                className="cursor-pointer inline-flex items-center gap-2.5 px-5 py-2.5 rounded-[7px] text-[13.5px] font-medium transition-opacity hover:opacity-85"
+                className="cursor-pointer inline-flex items-center gap-2.5 px-6 py-3 2xl:px-7 2xl:py-3.5 rounded-[8px] text-[clamp(14px,1vw,17px)] font-medium transition-opacity hover:opacity-85"
                 style={{
                   backgroundColor: theme.text,
                   color: theme.bg,
@@ -245,7 +250,10 @@ function ChapterSlide({
                 <ArrowRight className="w-4 h-4" />
               </button>
 
-              <span className="font-mono-tech text-[11.5px]" style={{ color: theme.muted }}>
+              <span
+                className="font-mono-tech text-[clamp(12px,0.85vw,14px)]"
+                style={{ color: theme.muted }}
+              >
                 内含 4 组详录与定制插画
               </span>
             </div>
@@ -262,10 +270,10 @@ function ChapterSlide({
               src={chapter.heroPlate}
               alt={chapter.heroPlateAlt}
               draggable={false}
-              className="block w-full max-w-[320px] lg:max-w-[400px] xl:max-w-[430px] aspect-square object-contain select-none pointer-events-none"
+              className="block w-full max-w-[clamp(330px,31vw,600px)] aspect-square object-contain select-none pointer-events-none"
             />
             <div
-              className="mt-4 font-mono-tech text-[10.5px] tracking-[0.14em] uppercase"
+              className="mt-5 font-mono-tech text-[clamp(10.5px,0.78vw,13px)] tracking-[0.14em] uppercase"
               style={{ color: theme.muted }}
             >
               {chapter.heroPlateCaption}
@@ -283,32 +291,32 @@ function ChapterSlide({
 function GalleryWallSlide({ onOpenChapter }: { onOpenChapter: (slug: string) => void }) {
   return (
     <div
-      className="relative w-full h-full flex flex-col justify-between pl-8 pr-16 lg:pl-14 lg:pr-24 pt-20 pb-8 overflow-hidden"
+      className="relative w-full h-full flex flex-col justify-between pl-10 pr-16 lg:pl-16 lg:pr-24 2xl:pl-20 2xl:pr-28 pt-20 pb-8 overflow-hidden"
       style={{ backgroundColor: '#FAF9F5', color: '#141413' }}
     >
-      <div className="max-w-[1160px] w-full mx-auto flex-1 flex flex-col justify-center">
+      <div className="max-w-[1740px] w-full mx-auto flex-1 flex flex-col justify-center">
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.48, delay: 0.1, ease: EASE_CURTAIN }}
-          className="flex items-end justify-between gap-6 mb-7"
+          className="flex items-end justify-between gap-6 mb-9"
         >
           <div>
-            <div className="inline-flex items-center gap-2 font-mono-tech text-[11px] tracking-[0.14em] uppercase text-[#C46444] mb-2">
+            <div className="inline-flex items-center gap-2 font-mono-tech text-[clamp(11.5px,0.85vw,14px)] tracking-[0.14em] uppercase text-[#C46444] mb-2">
               <span>✳</span>
               <span>FIELD NOTES CATALOGUE · 01 — 06</span>
             </div>
-            <h2 className="font-serif-cn text-[28px] lg:text-[34px] font-semibold tracking-[-0.015em]">
+            <h2 className="font-serif-cn text-[clamp(28px,2.6vw,48px)] font-semibold tracking-[-0.015em]">
               六章工程实录总览
             </h2>
           </div>
-          <p className="text-[13.5px] text-[#78756E]">
+          <p className="text-[clamp(14px,1vw,17px)] text-[#78756E]">
             点击任意一幅展板，直接进入该章完整图文交付实录
           </p>
         </motion.div>
 
         {/* Crisp Staggered Wave-Rise 6-Column Exhibition Wall */}
-        <div className="grid grid-cols-3 xl:grid-cols-6 gap-3.5 lg:gap-4">
+        <div className="grid grid-cols-3 xl:grid-cols-6 gap-4 lg:gap-5 2xl:gap-6">
           {EDITORIAL_CHAPTERS.map((chapter, idx) => (
             <motion.button
               key={chapter.id}
@@ -328,17 +336,17 @@ function GalleryWallSlide({ onOpenChapter }: { onOpenChapter: (slug: string) => 
                   ? 'rgba(255,255,255,0.08)'
                   : 'rgba(20,20,19,0.10)',
               }}
-              className="group cursor-pointer text-left rounded-[12px] border p-4 lg:p-5 flex flex-col justify-between h-[370px] lg:h-[420px] transition-transform duration-300 ease-out hover:-translate-y-1.5"
+              className="group cursor-pointer text-left rounded-[14px] border p-5 lg:p-6 2xl:p-7 flex flex-col justify-between h-[clamp(400px,54vh,640px)] transition-transform duration-300 ease-out hover:-translate-y-1.5"
             >
               <div className="flex items-baseline justify-between gap-2">
                 <span
-                  className="font-mono-tech text-[11px] tracking-[0.10em]"
+                  className="font-mono-tech text-[12.5px] tracking-[0.10em]"
                   style={{ color: chapter.theme.accent }}
                 >
                   {chapter.index}
                 </span>
                 <span
-                  className="font-display-serif italic text-[13px] opacity-60"
+                  className="font-display-serif italic text-[15px] opacity-60"
                   style={{ color: chapter.theme.text }}
                 >
                   {chapter.roman}
@@ -350,19 +358,19 @@ function GalleryWallSlide({ onOpenChapter }: { onOpenChapter: (slug: string) => 
                   src={chapter.heroPlate}
                   alt={chapter.heroPlateAlt}
                   draggable={false}
-                  className="w-[120px] lg:w-[144px] aspect-square object-contain select-none pointer-events-none"
+                  className="w-[clamp(124px,11.2vw,220px)] aspect-square object-contain select-none pointer-events-none"
                 />
               </div>
 
               <div
-                className="space-y-1.5 pt-3 border-t"
+                className="space-y-2 pt-4 border-t"
                 style={{ borderColor: chapter.theme.rule }}
               >
-                <div className="font-serif-cn text-[14.5px] lg:text-[15.5px] font-semibold leading-snug">
+                <div className="font-serif-cn text-[clamp(14.5px,1.02vw,19px)] font-semibold leading-snug [text-wrap:balance]">
                   {chapter.title}
                 </div>
                 <div
-                  className="font-mono-tech text-[11px] truncate"
+                  className="font-mono-tech text-[clamp(11px,0.8vw,13.5px)] truncate"
                   style={{ color: chapter.theme.muted }}
                 >
                   {chapter.heroFigures[0].value}
@@ -376,7 +384,7 @@ function GalleryWallSlide({ onOpenChapter }: { onOpenChapter: (slug: string) => 
       </div>
 
       <footer
-        className="max-w-[1160px] w-full mx-auto pt-5 border-t flex flex-wrap items-center justify-between gap-4 font-mono-tech text-[11.5px] text-[#78756E]"
+        className="max-w-[1740px] w-full mx-auto pt-5 border-t flex flex-wrap items-center justify-between gap-4 font-mono-tech text-[clamp(12px,0.85vw,14px)] text-[#78756E]"
         style={{ borderColor: 'rgba(20, 20, 19, 0.10)' }}
       >
         <div>Lowkii · 深圳 · 2 家公司 · 25 项可核对一线交付实录</div>
@@ -650,7 +658,7 @@ export function EditorialScrollExhibition({
          ==================================================================== */}
       {!detailOpen ? (
         <header
-          className="hidden md:flex fixed top-0 inset-x-0 z-30 h-14 px-8 lg:px-10 items-center justify-between transition-colors duration-400"
+          className="hidden md:flex fixed top-0 inset-x-0 z-30 h-16 px-10 lg:px-14 2xl:px-16 items-center justify-between transition-colors duration-400"
           style={{
             color: navIsDark ? '#F2EFE6' : '#141413',
           }}
@@ -668,11 +676,11 @@ export function EditorialScrollExhibition({
             style={{ pointerEvents: activeBeat > 0 ? 'auto' : 'none' }}
             className="cursor-pointer inline-flex items-center py-1 hover:opacity-70"
           >
-            <LowkiiSignature className="w-[70px] h-[21px]" />
+            <LowkiiSignature className="w-[76px] 2xl:w-[86px] h-auto" />
           </motion.button>
 
           <div
-            className="hidden md:flex items-center gap-2 font-mono-tech text-[11px] tracking-[0.09em] uppercase transition-opacity duration-300"
+            className="hidden md:flex items-center gap-2 font-mono-tech text-[clamp(11px,0.8vw,13px)] tracking-[0.09em] uppercase transition-opacity duration-300"
             style={{ opacity: activeChapter ? 0.65 : 0 }}
           >
             <span style={{ color: activeChapter?.theme.accent ?? '#C46444' }}>✳</span>
@@ -681,7 +689,7 @@ export function EditorialScrollExhibition({
             </span>
           </div>
 
-          <nav className="flex items-center gap-5 lg:gap-6 font-mono-tech text-[11.5px] tracking-[0.06em]">
+          <nav className="flex items-center gap-6 lg:gap-7 font-mono-tech text-[clamp(11.5px,0.82vw,13px)] tracking-[0.06em]">
             <button
               type="button"
               onClick={() => goToBeat(TOTAL_BEATS)}

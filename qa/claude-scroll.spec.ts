@@ -94,6 +94,23 @@ test.describe('Claude Editorial Discrete Deck + Scrollable Monograph Detail QA',
     await page.waitForTimeout(450)
     expect(new URL(page.url()).pathname).toBe('/')
 
+    // 6.5 Large External Monitor 2200x1240 Visual Scale Audit
+    await page.setViewportSize({ width: 2200, height: 1240 })
+    await page.evaluate(() => window.__EDITORIAL_DEBUG__?.jumpToBeat(1))
+    await page.waitForTimeout(820)
+    await page.screenshot({ path: resolve(outDir, '08-bigscreen-2200-note-01.png') })
+
+    await page.evaluate(() => window.__EDITORIAL_DEBUG__?.jumpToBeat(7))
+    await page.waitForTimeout(1050)
+    await page.screenshot({ path: resolve(outDir, '09-bigscreen-2200-gallery.png') })
+
+    await page.evaluate(() => window.__EDITORIAL_DEBUG__?.openChapter('fde-engine'))
+    await page.waitForTimeout(550)
+    await page.screenshot({ path: resolve(outDir, '10-bigscreen-2200-detail.png') })
+
+    await page.keyboard.press('Escape')
+    await page.waitForTimeout(350)
+
     // 7. Mobile 390x844 Zero Overflow
     await page.setViewportSize({ width: 390, height: 844 })
     await page.goto('/', { waitUntil: 'networkidle' })
