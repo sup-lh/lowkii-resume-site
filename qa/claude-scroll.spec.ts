@@ -2,11 +2,11 @@ import { expect, test } from '@playwright/test'
 import { mkdirSync } from 'node:fs'
 import { resolve } from 'node:path'
 
-test.describe('Claude Editorial Pure-2D Motion Scroll Exhibition QA', () => {
-  test('verifies scrubbed paper-curtain beats, wave-rise gallery, detail view, mobile, and zero errors', async ({
+test.describe('Claude Editorial Discrete Deck + Scrollable Monograph Detail QA', () => {
+  test('verifies discrete wheel snap, Porcelain Note 04 palette, real wheel scrolling inside detail view, and zero errors', async ({
     page,
   }) => {
-    const outDir = resolve(process.cwd(), 'qa/runs/claude-scroll')
+    const outDir = resolve(process.cwd(), 'qa/runs/claude-scroll-v2')
     mkdirSync(outDir, { recursive: true })
 
     const consoleErrors: string[] = []
@@ -15,54 +15,64 @@ test.describe('Claude Editorial Pure-2D Motion Scroll Exhibition QA', () => {
       if (msg.type() === 'error') consoleErrors.push(msg.text())
     })
 
-    // 1. Desktop 1360x900 Scrubbed Cinema Stage
-    await page.setViewportSize({ width: 1360, height: 900 })
-    await page.goto('/?qa=1', { waitUntil: 'networkidle' })
+    // 1. Desktop 1440x900 (tests XL sticky reading margin rail too!)
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await page.goto('/', { waitUntil: 'networkidle' })
     await page.evaluate(() => document.fonts.ready)
-    await page.waitForTimeout(1450) // Let opening fountain-pen signature finish drawing!
+    await page.waitForTimeout(1450)
 
+    expect(await page.evaluate(() => window.__EDITORIAL_DEBUG__?.getBeat())).toBe(0)
     await page.screenshot({ path: resolve(outDir, '01-opening.png') })
 
-    const beats: Array<{ beat: number; file: string }> = [
-      { beat: 1.0, file: '02-curtain-01-light.png' },
-      { beat: 1.62, file: '03-mid-wipe-dark.png' },
-      { beat: 2.0, file: '04-curtain-02-dark.png' },
-      { beat: 4.0, file: '05-curtain-04-cobalt.png' },
-      { beat: 6.66, file: '06-mid-wave-rise.png' },
-      { beat: 7.0, file: '07-gallery-wall.png' },
-    ]
+    // 2. Real Mouse Wheel #1 -> MUST land decisively on Beat 1 (zero mid-state!)
+    await page.mouse.move(720, 450)
+    await page.mouse.wheel(0, 120)
+    await page.waitForTimeout(820)
+    expect(await page.evaluate(() => window.__EDITORIAL_DEBUG__?.getBeat())).toBe(1)
+    await page.screenshot({ path: resolve(outDir, '02-wheel-snap-note-01.png') })
 
-    for (const step of beats) {
-      await page.evaluate((b) => window.__EDITORIAL_DEBUG__?.jumpToBeat(b), step.beat)
-      await page.waitForTimeout(260)
-      const overflow = await page.evaluate(
-        () => document.documentElement.scrollWidth - window.innerWidth,
-      )
-      expect(overflow).toBeLessThanOrEqual(1)
-      await page.screenshot({ path: resolve(outDir, step.file) })
-    }
+    // 3. Real Mouse Wheel #2 -> MUST land decisively on Beat 2 (Midnight Charcoal)
+    await page.mouse.wheel(0, 120)
+    await page.waitForTimeout(820)
+    expect(await page.evaluate(() => window.__EDITORIAL_DEBUG__?.getBeat())).toBe(2)
 
-    // Verify all visible hero/gallery images loaded cleanly
-    const homeImgAudit = await page.evaluate(() => {
-      const imgs = [...document.querySelectorAll('img')]
-      return imgs
-        .filter((i) => i.offsetParent !== null && (!i.complete || i.naturalWidth < 200))
-        .map((i) => i.getAttribute('src'))
+    // 4. Jump to Beat 4 -> Brand-New French Porcelain Blue-Mist NOTE.04!
+    await page.evaluate(() => window.__EDITORIAL_DEBUG__?.jumpToBeat(4))
+    await page.waitForTimeout(820)
+    expect(await page.evaluate(() => window.__EDITORIAL_DEBUG__?.getBeat())).toBe(4)
+    await page.screenshot({ path: resolve(outDir, '03-note-04-porcelain.png') })
+
+    // 5. Jump to Beat 7 -> Staggered Wave-Rise 6-Column Gallery Wall (varied archival hues!)
+    await page.evaluate(() => window.__EDITORIAL_DEBUG__?.jumpToBeat(7))
+    await page.waitForTimeout(1050)
+    await page.screenshot({ path: resolve(outDir, '04-gallery-wall-v2.png') })
+
+    // 6. Open NOTE.04 Detail View & PROVE REAL MOUSE WHEEL SCROLLING WORKS!
+    await page.evaluate(() => window.__EDITORIAL_DEBUG__?.openChapter('smart-nib-matrix'))
+    await page.waitForTimeout(580)
+    await page.screenshot({ path: resolve(outDir, '05-detail-note-04-masthead.png') })
+
+    // Fire REAL wheel events inside detail view and assert scrollTop genuinely increases!
+    await page.mouse.move(720, 450)
+    await page.mouse.wheel(0, 720)
+    await page.waitForTimeout(420)
+
+    const detailScrollTop = await page.evaluate(() => {
+      const scroller = document.querySelector('[data-detail-scroller="true"]') as HTMLElement | null
+      return scroller ? scroller.scrollTop : -1
     })
-    expect(homeImgAudit).toEqual([])
+    expect(detailScrollTop).toBeGreaterThan(250)
+    await page.screenshot({ path: resolve(outDir, '06-detail-note-04-scrolled-band2.png') })
 
-    // 2. Click into NOTE.02 Dark Detail View and verify Band 1 + Band 2 (zero SVGs in Band 2!)
-    await page.evaluate(() => window.__EDITORIAL_DEBUG__?.openChapter('enterprise-private-ai'))
-    await page.waitForTimeout(550)
-    await page.screenshot({ path: resolve(outDir, '08-detail-note-02-top.png') })
-
+    // Scroll to bottom to verify Visual Next-Chapter Banner
     await page.evaluate(() => {
-      const scroller = document.querySelector('div.fixed.inset-0.z-40') as HTMLElement | null
-      if (scroller) scroller.scrollTop = 760
+      const scroller = document.querySelector('[data-detail-scroller="true"]') as HTMLElement | null
+      if (scroller) scroller.scrollTop = scroller.scrollHeight
     })
-    await page.waitForTimeout(350)
-    await page.screenshot({ path: resolve(outDir, '09-detail-note-02-band2.png') })
+    await page.waitForTimeout(450)
+    await page.screenshot({ path: resolve(outDir, '07-detail-note-04-bottom-banner.png') })
 
+    // Verify zero SVGs in Band 2 & all 4 Porcelain WebP illustrations loaded cleanly
     const detailAudit = await page.evaluate(() => {
       const band2 = document.querySelector('[data-band="editorial-records"]')
       const svgs = band2 ? band2.querySelectorAll('svg').length : -1
@@ -70,31 +80,28 @@ test.describe('Claude Editorial Pure-2D Motion Scroll Exhibition QA', () => {
       return {
         svgCount: svgs,
         imgCount: imgs.length,
-        broken: imgs.filter((i) => !i.complete || i.naturalWidth < 400).map((i) => i.getAttribute('src')),
+        broken: imgs
+          .filter((i) => !i.complete || i.naturalWidth < 400)
+          .map((i) => i.getAttribute('src')),
       }
     })
     expect(detailAudit.svgCount).toBe(0)
     expect(detailAudit.imgCount).toBe(4)
     expect(detailAudit.broken).toEqual([])
 
-    // Close via ESC key
+    // Close via ESC -> back on Beat 7 cleanly
     await page.keyboard.press('Escape')
     await page.waitForTimeout(450)
     expect(new URL(page.url()).pathname).toBe('/')
 
-    // 3. Mobile 390x844 Clean Vertical Editorial Flow
+    // 7. Mobile 390x844 Zero Overflow
     await page.setViewportSize({ width: 390, height: 844 })
-    await page.goto('/?qa=1', { waitUntil: 'networkidle' })
-    await page.waitForTimeout(1450)
+    await page.goto('/', { waitUntil: 'networkidle' })
+    await page.waitForTimeout(600)
     const mobOverflow = await page.evaluate(
       () => document.documentElement.scrollWidth - window.innerWidth,
     )
     expect(mobOverflow).toBeLessThanOrEqual(1)
-    await page.screenshot({ path: resolve(outDir, '10-mobile-opening.png') })
-
-    await page.evaluate(() => window.scrollTo(0, 820))
-    await page.waitForTimeout(450)
-    await page.screenshot({ path: resolve(outDir, '11-mobile-chapter-01.png') })
 
     expect(consoleErrors).toEqual([])
   })

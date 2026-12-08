@@ -36,6 +36,7 @@ export interface EditorialChapter {
     isDark: boolean
     bg: string
     bgSubtle: string
+    paperWash: string
     text: string
     body: string
     muted: string
@@ -83,6 +84,7 @@ export const EDITORIAL_CHAPTERS: readonly EditorialChapter[] = [
       isDark: false,
       bg: '#FAF9F5',
       bgSubtle: '#F2EFE6',
+      paperWash: 'radial-gradient(circle at 76% 44%, rgba(204, 120, 92, 0.085) 0%, rgba(242, 236, 224, 0.45) 44%, transparent 74%)',
       text: '#141413',
       body: '#484743',
       muted: '#78756E',
@@ -189,6 +191,7 @@ export const EDITORIAL_CHAPTERS: readonly EditorialChapter[] = [
       isDark: true,
       bg: '#191820',
       bgSubtle: '#22202B',
+      paperWash: 'radial-gradient(circle at 76% 44%, rgba(223, 148, 112, 0.11) 0%, rgba(44, 41, 56, 0.35) 44%, transparent 72%)',
       text: '#F2EFE6',
       body: 'rgba(242, 239, 230, 0.78)',
       muted: 'rgba(242, 239, 230, 0.52)',
@@ -295,6 +298,7 @@ export const EDITORIAL_CHAPTERS: readonly EditorialChapter[] = [
       isDark: false,
       bg: '#F6EDE4',
       bgSubtle: '#EDE1D5',
+      paperWash: 'radial-gradient(circle at 76% 44%, rgba(198, 102, 66, 0.10) 0%, rgba(235, 218, 200, 0.45) 45%, transparent 74%)',
       text: '#1E1916',
       body: '#51463F',
       muted: '#817369',
@@ -398,17 +402,18 @@ export const EDITORIAL_CHAPTERS: readonly EditorialChapter[] = [
       { value: '5×5', label: '5 款上线产品 × 5 大共享中台' },
     ],
     theme: {
-      isDark: true,
-      bg: '#151E2D',
-      bgSubtle: '#1D293D',
-      text: '#EDF1F7',
-      body: 'rgba(237, 241, 247, 0.78)',
-      muted: 'rgba(237, 241, 247, 0.54)',
-      rule: 'rgba(237, 241, 247, 0.13)',
-      ruleStrong: 'rgba(237, 241, 247, 0.24)',
-      accent: '#8CB3E2',
-      terminalBg: 'rgba(237, 241, 247, 0.045)',
-      terminalBorder: 'rgba(237, 241, 247, 0.13)',
+      isDark: false,
+      bg: '#E6ECF2',
+      bgSubtle: '#DCE5EE',
+      paperWash: 'radial-gradient(circle at 76% 44%, rgba(78, 119, 172, 0.11) 0%, rgba(214, 225, 238, 0.5) 46%, transparent 74%)',
+      text: '#182334',
+      body: '#415067',
+      muted: '#697A92',
+      rule: 'rgba(24, 35, 52, 0.11)',
+      ruleStrong: 'rgba(24, 35, 52, 0.20)',
+      accent: '#426B9E',
+      terminalBg: 'rgba(24, 35, 52, 0.04)',
+      terminalBorder: 'rgba(24, 35, 52, 0.11)',
     },
     records: [
       {
@@ -507,6 +512,7 @@ export const EDITORIAL_CHAPTERS: readonly EditorialChapter[] = [
       isDark: false,
       bg: '#EEF2E8',
       bgSubtle: '#E3EAE0',
+      paperWash: 'radial-gradient(circle at 76% 44%, rgba(86, 115, 75, 0.10) 0%, rgba(220, 230, 212, 0.45) 46%, transparent 74%)',
       text: '#191D17',
       body: '#434C3E',
       muted: '#6E7A67',
@@ -613,6 +619,7 @@ export const EDITORIAL_CHAPTERS: readonly EditorialChapter[] = [
       isDark: true,
       bg: '#18181A',
       bgSubtle: '#222225',
+      paperWash: 'radial-gradient(circle at 76% 44%, rgba(223, 191, 128, 0.10) 0%, rgba(42, 41, 46, 0.35) 44%, transparent 72%)',
       text: '#F2EEE6',
       body: 'rgba(242, 238, 230, 0.78)',
       muted: 'rgba(242, 238, 230, 0.52)',
