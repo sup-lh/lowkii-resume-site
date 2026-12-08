@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { AnimatePresence } from 'motion/react'
+import { AnimatePresence, MotionConfig } from 'motion/react'
 import { EDITORIAL_CHAPTERS } from './data/editorialChapters'
 import { EditorialScrollExhibition } from './components/EditorialScrollExhibition'
 import { EditorialDetailView } from './components/EditorialDetailView'
@@ -70,26 +70,28 @@ export function App() {
   }, [openChapter, closeDetail])
 
   return (
-    <div className="min-h-screen bg-[#FAF9F5] text-[#141413] selection:bg-[#E8D5C4] selection:text-[#141413]">
-      <EditorialScrollExhibition
-        detailOpen={Boolean(activeChapter)}
-        onOpenChapter={openChapter}
-        onControllerRef={(ctrl) => {
-          ctrlRef.current = ctrl
-        }}
-      />
+    <MotionConfig reducedMotion="user">
+      <div className="min-h-screen bg-[#FAF9F5] text-[#141413] selection:bg-[#E8D5C4] selection:text-[#141413]">
+        <EditorialScrollExhibition
+          detailOpen={Boolean(activeChapter)}
+          onOpenChapter={openChapter}
+          onControllerRef={(ctrl) => {
+            ctrlRef.current = ctrl
+          }}
+        />
 
-      <AnimatePresence mode="wait">
-        {activeChapter ? (
-          <EditorialDetailView
-            key={activeChapter.id}
-            chapter={activeChapter}
-            onClose={closeDetail}
-            onSelectChapter={openChapter}
-          />
-        ) : null}
-      </AnimatePresence>
-    </div>
+        <AnimatePresence mode="wait">
+          {activeChapter ? (
+            <EditorialDetailView
+              key={activeChapter.id}
+              chapter={activeChapter}
+              onClose={closeDetail}
+              onSelectChapter={openChapter}
+            />
+          ) : null}
+        </AnimatePresence>
+      </div>
+    </MotionConfig>
   )
 }
 

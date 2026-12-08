@@ -1,42 +1,18 @@
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { motion } from 'motion/react'
 import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react'
 import {
   EDITORIAL_CHAPTERS,
   type EditorialChapter,
-  type RecordMetric,
 } from '../data/editorialChapters'
+import { AnimatedMetricValue } from './AnimatedMetricValue'
+import { ChapterEditorialBand } from './ChapterEditorialBands'
 import { LowkiiSignature } from './LowkiiSignature'
 
 const EASE_EDITORIAL: [number, number, number, number] = [0.22, 1, 0.36, 1]
 
-function MetricValue({ metric }: { metric: RecordMetric }) {
-  const arrowParts = metric.value.includes('→') ? metric.value.split('→') : null
-  return (
-    <div className="font-display-serif text-[clamp(28px,2.3vw,40px)] leading-[1.08] tracking-[-0.015em] mb-1.5">
-      {metric.prefix ? (
-        <span className="font-sans text-[clamp(18px,1.35vw,23px)] font-normal opacity-65 mr-0.5 align-[2px]">
-          {metric.prefix}
-        </span>
-      ) : null}
-      {arrowParts ? (
-        <>
-          {arrowParts[0]}
-          <span className="font-sans text-[clamp(17px,1.3vw,22px)] font-light opacity-45 mx-1 align-[2px]">
-            →
-          </span>
-          {arrowParts[1]}
-        </>
-      ) : (
-        metric.value
-      )}
-      {metric.unit ? (
-        <span className="font-sans text-[clamp(13.5px,0.95vw,16px)] font-medium opacity-75 ml-0.5">
-          {metric.unit}
-        </span>
-      ) : null}
-    </div>
-  )
+function getRelativeTop(scroller: HTMLElement, target: HTMLElement): number {
+  return target.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop
 }
 
 interface EditorialDetailViewProps {
@@ -82,7 +58,11 @@ export function EditorialDetailView({
     return () => window.removeEventListener('keydown', onKeyDown)
   }, [onClose])
 
-  // Track smooth native scroll position & active reading anchor
+  const registerSectionRef = useCallback((id: string, el: HTMLElement | null) => {
+    sectionRefs.current[id] = el
+  }, [])
+
+  // Track smooth native scroll position & active reading anchor (accurate across nested relative bands)
   const handleScroll = () => {
     const el = scrollerRef.current
     if (!el) return
@@ -92,10 +72,14 @@ export function EditorialDetailView({
     const probeY = el.scrollTop + 210
     const orderedIds = ['overview', 'rec-0', 'rec-1', 'rec-2', 'rec-3', 'colophon']
     let current = 'overview'
-    for (const id of orderedIds) {
-      const target = sectionRefs.current[id]
-      if (target && target.offsetTop <= probeY) {
-        current = id
+    if (el.scrollTop + el.clientHeight >= el.scrollHeight - 24) {
+      current = 'colophon'
+    } else {
+      for (const id of orderedIds) {
+        const target = sectionRefs.current[id]
+        if (target && getRelativeTop(el, target) <= probeY) {
+          current = id
+        }
       }
     }
     setActiveAnchor(current)
@@ -106,7 +90,7 @@ export function EditorialDetailView({
     const target = sectionRefs.current[id]
     if (!scroller || !target) return
     scroller.scrollTo({
-      top: Math.max(0, target.offsetTop - 80),
+      top: Math.max(0, getRelativeTop(scroller, target) - 84),
       behavior: 'smooth',
     })
   }
@@ -217,7 +201,7 @@ export function EditorialDetailView({
             </div>
           </div>
 
-          <nav aria-label="本章阅读目录" className="space-y-3 border-l pl-4" style={{ borderColor: theme.rule }}>
+          <nav aria-label="本章阅读目录" className="relative space-y-3 border-l pl-4" style={{ borderColor: theme.rule }}>
             {[
               { id: 'overview', num: '00', label: '本章导语' },
               ...chapter.records.map((r, i) => ({
@@ -233,10 +217,18 @@ export function EditorialDetailView({
                   key={navItem.id}
                   type="button"
                   onClick={() => jumpToAnchor(navItem.id)}
-                  className="cursor-pointer block w-full text-left py-0.5 transition-opacity hover:opacity-100"
+                  className="relative cursor-pointer block w-full text-left py-0.5 transition-opacity hover:opacity-100"
                   style={{ opacity: isAct ? 1 : 0.48 }}
                 >
-                  <div className="flex items-baseline gap-2.5 text-[13px] leading-snug">
+                  {isAct ? (
+                    <motion.span
+                      layoutId="detail-toc-ridge"
+                      transition={{ type: 'spring', stiffness: 460, damping: 36, mass: 0.7 }}
+                      className="absolute -left-[17px] top-0.5 bottom-0.5 w-[2px]"
+                      style={{ backgroundColor: theme.accent }}
+                    />
+                  ) : null}
+                  <div className="flex items-baseline gap-2 text-[12.5px] leading-snug">
                     <span
                       className="font-mono-tech text-[11px] shrink-0"
                       style={{ color: isAct ? theme.accent : theme.muted }}
@@ -320,22 +312,47 @@ export function EditorialDetailView({
                   {chapter.longDescription}
                 </p>
 
-                <div
-                  className="grid grid-cols-3 gap-6 pt-6 border-t"
-                  style={{ borderColor: theme.rule }}
-                >
-                  {chapter.heroFigures.map((fig) => (
-                    <div key={fig.label}>
-                      <MetricValue metric={fig} />
-                      <div
-                        className="text-[clamp(12px,0.85vw,13.5px)] leading-[1.45]"
-                        style={{ color: theme.muted }}
-                      >
-                        {fig.label}
+                {chapter.id === 'fde-engine' ? (
+                  <div
+                    className="grid grid-cols-1 sm:grid-cols-3 gap-5 pt-6 border-t"
+                    style={{ borderColor: theme.rule }}
+                  >
+                    {[
+                      { k: 'ROLE · 职责定位', v: '广深 FDE 团队负责人' },
+                      { k: 'SCOPE · 所在坐标', v: '华南 T0 飞书生态伙伴' },
+                      { k: 'TENURE · 履职区间', v: '2026.08 — 至今' },
+                    ].map((meta) => (
+                      <div key={meta.k}>
+                        <div
+                          className="font-mono-tech text-[10.5px] tracking-[0.09em] uppercase mb-1.5"
+                          style={{ color: theme.muted }}
+                        >
+                          {meta.k}
+                        </div>
+                        <div className="font-serif-cn text-[16px] font-medium leading-snug">
+                          {meta.v}
+                        </div>
                       </div>
-                    </div>
-                  ))}
-                </div>
+                    ))}
+                  </div>
+                ) : (
+                  <div
+                    className="grid grid-cols-3 gap-6 pt-6 border-t"
+                    style={{ borderColor: theme.rule }}
+                  >
+                    {chapter.heroFigures.map((fig) => (
+                      <div key={fig.label}>
+                        <AnimatedMetricValue metric={fig} roll size="detail" />
+                        <div
+                          className="text-[clamp(12px,0.85vw,13.5px)] leading-[1.45]"
+                          style={{ color: theme.muted }}
+                        >
+                          {fig.label}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
               </div>
 
               {/* Right 5 Cols: Authentic Claude Code Dispatch + 4-Item Quick-Jump Ledger */}
@@ -385,111 +402,13 @@ export function EditorialDetailView({
           </section>
 
           {/* ====================================================================
-              BAND 2: 4 Alternating Handcrafted Editorial Plates
+              BAND 2: Chapter-Native Editorial Archetype (One Mother-Body, Six Native Orders)
               All 4 illustrations appear FRESH here (Zero duplicate, Zero SVG, Zero hover)
              ==================================================================== */}
-          <section data-band="editorial-records" className="pt-14 sm:pt-18" aria-label="关键交付记录">
-            <div className="flex items-baseline justify-between gap-4 mb-2">
-              <h2 className="font-serif-cn text-[clamp(21px,1.5vw,26px)] font-semibold tracking-[-0.01em]">
-                关键交付记录
-              </h2>
-              <span
-                className="text-[clamp(12.5px,0.88vw,14px)] tracking-[0.03em]"
-                style={{ color: theme.muted }}
-              >
-                四组一线实录 · 真实可核对指标
-              </span>
-            </div>
-
-            <div className="flex flex-col">
-              {chapter.records.map((item, rIdx) => {
-                const isReversed = rIdx % 2 === 1
-                return (
-                  <motion.article
-                    key={item.heading}
-                    ref={(el) => {
-                      sectionRefs.current[`rec-${rIdx}`] = el
-                    }}
-                    initial={{ opacity: 0, y: 18 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: 0.15 }}
-                    transition={{ duration: 0.52, ease: EASE_EDITORIAL }}
-                    className={`grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-16 items-center py-16 sm:py-20 lg:py-24 ${
-                      rIdx < chapter.records.length - 1 ? 'border-b' : ''
-                    }`}
-                    style={{ borderColor: theme.rule }}
-                  >
-                    {/* Copy Column (7 cols — generous proportional reading rhythm) */}
-                    <div
-                      className={`md:col-span-7 max-w-[660px] ${
-                        isReversed ? 'md:order-2 md:pl-4' : 'md:order-1'
-                      }`}
-                    >
-                      <div className="inline-flex items-center gap-2.5 text-[clamp(12.5px,0.9vw,14.5px)] mb-4">
-                        <span
-                          className="font-mono-tech tracking-[0.08em] font-medium"
-                          style={{ color: theme.accent }}
-                        >
-                          0{rIdx + 1}
-                        </span>
-                        <span style={{ color: theme.muted }}>{item.indexTag}</span>
-                      </div>
-
-                      <h3 className="font-serif-cn text-[clamp(25px,2.2vw,39px)] font-semibold leading-[1.26] tracking-[-0.015em] mb-5 [text-wrap:balance]">
-                        {item.heading}
-                      </h3>
-
-                      <p
-                        className="text-[clamp(15.5px,1.12vw,19px)] leading-[1.88] mb-8"
-                        style={{ color: theme.body }}
-                      >
-                        {item.body}
-                      </p>
-
-                      <div
-                        className="flex flex-wrap gap-x-8 gap-y-4 pt-6 border-t"
-                        style={{ borderColor: theme.rule }}
-                      >
-                        {item.metrics.map((m) => (
-                          <div key={`${item.heading}-${m.label}`} className="min-w-[100px]">
-                            <MetricValue metric={m} />
-                            <div
-                              className="text-[clamp(12px,0.85vw,13.5px)] leading-[1.4]"
-                              style={{ color: theme.muted }}
-                            >
-                              {m.label}
-                            </div>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-
-                    {/* Visual Plate Column (5 cols — quiet museum watermark numeral + zero-box transparent WebP) */}
-                    <div
-                      className={`md:col-span-5 relative flex items-center justify-center py-4 ${
-                        isReversed ? 'md:order-1' : 'md:order-2'
-                      }`}
-                    >
-                      <span
-                        aria-hidden="true"
-                        className="pointer-events-none select-none absolute -top-3 right-2 font-display-serif italic text-[clamp(84px,6.5vw,120px)] leading-none opacity-[0.06]"
-                        style={{ color: theme.text }}
-                      >
-                        0{rIdx + 1}
-                      </span>
-                      <img
-                        src={item.illustration}
-                        alt={item.illustrationAlt}
-                        loading={rIdx < 2 ? 'eager' : 'lazy'}
-                        draggable={false}
-                        className="relative z-10 block w-full max-w-[clamp(260px,26vw,460px)] aspect-square object-contain select-none pointer-events-none"
-                      />
-                    </div>
-                  </motion.article>
-                )
-              })}
-            </div>
-          </section>
+          <ChapterEditorialBand
+            chapter={chapter}
+            registerSectionRef={registerSectionRef}
+          />
 
           {/* ====================================================================
               BAND 3: Architectural Spec Ledger + Visual Next-Chapter Color Banner

@@ -1,45 +1,13 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { AnimatePresence, motion } from 'motion/react'
+import { AnimatePresence, motion, useMotionValue, useSpring, useTransform } from 'motion/react'
 import { ArrowDown, ArrowRight, ArrowUpRight } from 'lucide-react'
-import {
-  EDITORIAL_CHAPTERS,
-  type EditorialChapter,
-  type RecordMetric,
-} from '../data/editorialChapters'
+import { EDITORIAL_CHAPTERS, type EditorialChapter } from '../data/editorialChapters'
+import { AnimatedMetricValue } from './AnimatedMetricValue'
 import { LowkiiSignature } from './LowkiiSignature'
 
 const TOTAL_BEATS = 7 // 0 = Opening, 1..6 = 6 Chapters, 7 = 6-Col Gallery Wall
 const EASE_CURTAIN: [number, number, number, number] = [0.22, 1, 0.36, 1]
 const CURTAIN_DURATION = 0.68
-
-function InlineMetric({ metric }: { metric: RecordMetric }) {
-  const arrowParts = metric.value.includes('→') ? metric.value.split('→') : null
-  return (
-    <div className="font-display-serif text-[clamp(32px,2.75vw,52px)] leading-[1.05] tracking-[-0.015em] mb-1.5">
-      {metric.prefix ? (
-        <span className="font-sans text-[clamp(18px,1.5vw,27px)] font-normal opacity-60 mr-0.5 align-[2px]">
-          {metric.prefix}
-        </span>
-      ) : null}
-      {arrowParts ? (
-        <>
-          {arrowParts[0]}
-          <span className="font-sans text-[clamp(18px,1.5vw,26px)] font-light opacity-45 mx-1 align-[2px]">
-            →
-          </span>
-          {arrowParts[1]}
-        </>
-      ) : (
-        metric.value
-      )}
-      {metric.unit ? (
-        <span className="font-sans text-[clamp(14px,1.08vw,19px)] font-medium opacity-75 ml-0.5">
-          {metric.unit}
-        </span>
-      ) : null}
-    </div>
-  )
-}
 
 /* ============================================================================
    BEAT 0: Opening Archival Curtain + Handwritten Fountain-Pen Signature
@@ -129,9 +97,38 @@ function ChapterSlide({
   onOpenChapter: (slug: string) => void
 }) {
   const { theme } = chapter
+  const stageRef = useRef<HTMLDivElement>(null)
+
+  // Subtle 3-Plane Counter-Parallax inspired by Awwwards SOTM (-0.65x / +0.2x / +0.6x)
+  const rawX = useMotionValue(0)
+  const rawY = useMotionValue(0)
+  const px = useSpring(rawX, { stiffness: 120, damping: 24, mass: 0.6 })
+  const py = useSpring(rawY, { stiffness: 120, damping: 24, mass: 0.6 })
+
+  const ghostX = useTransform(px, (v) => v * -14)
+  const ghostY = useTransform(py, (v) => v * -10)
+  const copyX = useTransform(px, (v) => v * 3)
+  const copyY = useTransform(py, (v) => v * 2.5)
+  const artX = useTransform(px, (v) => v * 11)
+  const artY = useTransform(py, (v) => v * 8)
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const rect = stageRef.current?.getBoundingClientRect()
+    if (!rect) return
+    rawX.set(((e.clientX - rect.left) / rect.width - 0.5) * 2)
+    rawY.set(((e.clientY - rect.top) / rect.height - 0.5) * 2)
+  }
+
+  const handleMouseLeave = () => {
+    rawX.set(0)
+    rawY.set(0)
+  }
 
   return (
     <div
+      ref={stageRef}
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
       className="relative w-full h-full flex items-center justify-center overflow-hidden"
       style={{
         backgroundColor: theme.bg,
@@ -150,25 +147,26 @@ function ChapterSlide({
       />
 
       <div className="relative w-full max-w-[1720px] mx-auto pl-10 pr-16 lg:pl-16 lg:pr-24 2xl:pl-20 2xl:pr-28 pt-12 pb-6">
-        {/* Background Giant Ghost Numeral */}
+        {/* Plane 1: Background Giant Ghost Numeral (Counter-drifts opposite foreground) */}
         <motion.div
           initial={{ opacity: 0, y: 28 }}
           animate={{ opacity: 0.045, y: 0 }}
           transition={{ duration: 0.65, delay: 0.06, ease: EASE_CURTAIN }}
+          style={{ x: ghostX, y: ghostY, color: theme.text }}
           aria-hidden="true"
-          className="pointer-events-none select-none absolute -top-20 right-14 lg:right-24 font-display-serif italic text-[clamp(240px,22vw,420px)] leading-none"
-          style={{ color: theme.text }}
+          className="pointer-events-none select-none absolute -top-20 right-14 lg:right-24 font-display-serif italic text-[clamp(240px,22vw,420px)] leading-none will-change-transform"
         >
           {chapter.index}
         </motion.div>
 
         <div className="relative z-10 grid grid-cols-12 gap-10 lg:gap-14 2xl:gap-20 items-center">
-          {/* Left Editorial Column */}
+          {/* Plane 2: Left Editorial Column */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.52, delay: 0.14, ease: EASE_CURTAIN }}
-            className="col-span-7 space-y-6 2xl:space-y-8"
+            style={{ x: copyX, y: copyY }}
+            className="col-span-7 space-y-6 2xl:space-y-8 will-change-transform"
           >
             <div
               className="inline-flex items-center gap-2.5 font-mono-tech text-[clamp(12px,0.88vw,14.5px)] tracking-[0.12em] uppercase"
@@ -199,14 +197,14 @@ function ChapterSlide({
               {chapter.oneLiner}
             </p>
 
-            {/* 3-Column Serif Figures */}
+            {/* 3-Column Serif Figures with Still-style 340ms quiet roll-in */}
             <div
               className="grid grid-cols-3 gap-6 2xl:gap-10 pt-5 border-t max-w-[760px]"
               style={{ borderColor: theme.rule }}
             >
               {chapter.heroFigures.map((fig) => (
                 <div key={fig.label}>
-                  <InlineMetric metric={fig} />
+                  <AnimatedMetricValue metric={fig} roll size="stage" />
                   <div
                     className="text-[clamp(12px,0.88vw,14.5px)] leading-[1.45]"
                     style={{ color: theme.muted }}
@@ -259,12 +257,13 @@ function ChapterSlide({
             </div>
           </motion.div>
 
-          {/* Right Bespoke Claude Editorial Art Plate */}
+          {/* Plane 3: Right Bespoke Claude Editorial Art Plate (Soft forward parallax) */}
           <motion.div
-            initial={{ opacity: 0, y: 26, scale: 0.96 }}
+            initial={{ opacity: 0, y: 24, scale: 1.04 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            transition={{ duration: 0.58, delay: 0.18, ease: EASE_CURTAIN }}
-            className="col-span-5 flex flex-col items-center justify-center"
+            transition={{ duration: 0.62, delay: 0.16, ease: EASE_CURTAIN }}
+            style={{ x: artX, y: artY }}
+            className="col-span-5 flex flex-col items-center justify-center will-change-transform"
           >
             <img
               src={chapter.heroPlate}
