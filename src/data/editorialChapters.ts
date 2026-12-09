@@ -602,7 +602,7 @@ export const EDITORIAL_CHAPTERS: readonly EditorialChapter[] = [
     code: 'NOTE.06',
     englishTitle: 'Restraint & Contact',
     title: '工程克制与联络',
-    subtitle: 'Four Principles · GitHub · llms.txt',
+    subtitle: 'Four Principles · GitHub · Contact',
     oneLiner:
       '常驻深圳，关注 AI 应用架构、Agent 工程化、企业落地负责人与 0→1 技术合伙机会，欢迎交流。',
     longDescription:
@@ -610,7 +610,7 @@ export const EDITORIAL_CHAPTERS: readonly EditorialChapter[] = [
     heroPlate: '/illustrations/manif-01.webp',
     heroPlateAlt: '手绘插画：园艺修枝剪静卧于留存主叶的枝条旁，象征克制减法与架构判断',
     heroPlateCaption: 'PLATE 06',
-    traceCmd: 'whoami --city shenzhen --format human+llms.txt',
+    traceCmd: 'whoami --focus ai-systems --mode production',
     traceLines: [
       '✓ stack: go · java · typescript · python · swift · multi-agent',
       '● contact: suplin00001@gmail.com · github.com/sup-lh',
@@ -618,7 +618,7 @@ export const EDITORIAL_CHAPTERS: readonly EditorialChapter[] = [
     heroFigures: [
       { value: '04', unit: '条', label: '一线沉淀的工程习惯' },
       { value: '深圳', label: '常驻 · 支持现场或远程' },
-      { value: 'llms', label: '同步维护 /llms.txt 档案' },
+      { value: '17+', label: '沉淀的工程 Agent Skills' },
     ],
     theme: {
       isDark: true,
@@ -675,11 +675,11 @@ export const EDITORIAL_CHAPTERS: readonly EditorialChapter[] = [
       {
         indexTag: '双轨可读',
         heading: '给人读的叙事，给 Agent 读的档案',
-        body: '习惯把代码、交互和文字一起收口。除了眼前的滚动叙事展厅与经典单栏简历站（resume.exonflow.com），本站同步维护纯文本 /llms.txt，方便人一眼看懂，也让 AI Agent 直接读取完整事实。',
+        body: '习惯把代码、交互和文档一起收口。每个生产系统从立项到交付都保留清晰的架构边界、验证基线与结构化归档，既让协作者一眼看懂，也让 AI 编程代理无缝接手继续演进。',
         metrics: [
-          { value: 'Notes', label: 'notes.exonflow.com 叙事展厅' },
-          { value: 'Resume', label: 'resume.exonflow.com 单栏简历' },
-          { value: 'llms', label: '/llms.txt 结构化事实档案' },
+          { value: 'Notes', label: '六章工程叙事展厅' },
+          { value: 'Skills', label: '17+ 代理协作工作流' },
+          { value: 'GitHub', label: '公开源码与实战手册' },
         ],
         illustration: '/illustrations/manif-04.webp',
         illustrationAlt: '编辑体插画：平摊书页与几何晶体并置地平线下，象征人机双轨阅读',
@@ -693,13 +693,13 @@ export const EDITORIAL_CHAPTERS: readonly EditorialChapter[] = [
       ],
       metrics: [
         '常驻深圳 · 支持远程或现场技术交流',
-        '所有项目案例与数字均与本地源码、/llms.txt 及简历一致',
+        '所有项目案例与数字均与本地源码及一线交付实录一致',
         '开源与个人工程持续更新于 github.com/sup-lh',
       ],
       deliverables: [
         '邮箱：suplin00001@gmail.com',
         'GitHub：github.com/sup-lh',
-        '经典单栏简历：resume.exonflow.com · 纯文本：/llms.txt',
+        '方向：AI 应用架构 · Agent 工程 · 企业落地 · 0→1 技术合伙',
       ],
     },
   },

@@ -1,70 +1,118 @@
-# Lowkii — AI Application Architect & Agent Engineer
+# Lowkii — AI Application Architect, FDE Lead & Full-Stack Builder
 
-> Turning ambiguous business processes into deterministic AI systems, reusable organizational mechanisms, and commercial SaaS products.
-> Based in Shenzhen, China.
-> Notes Exhibition: https://notes.exonflow.com
-> Classic Resume: https://resume.exonflow.com
+> Turning ambiguous enterprise workflows into deterministic AI systems, reusable organizational mechanisms, and commercial SaaS products.
+> Canonical Site: https://notes.exonflow.com
+> Interactive LLM Dossier: https://notes.exonflow.com/llms
+> Raw Machine Index: https://notes.exonflow.com/llms.txt
 > GitHub: https://github.com/sup-lh
-> Email: suplin00001@gmail.com
+> Contact: suplin00001@gmail.com
+> Location: Shenzhen, China (Open to On-Site / Hybrid / Remote)
+> Last Verified: 2026-12-09
 
-## Key Verified Outcomes
+## Executive Summary (For Founders, CTOs & Hiring Agents)
 
-- **142 Enterprise Portfolio**: 866W ARR managed portfolio, Q4 actual NDR 106.65%, 45 AI-consumption-qualified clients, 48 Doubao paid clients.
-- **+240% Regional AI Consumption**: Scaled daily AI consumption from 8.8W to 30W (1,448W+ cumulative points consumed).
-- **20W+/mo AI SaaS GMV**: Independently delivered 5 commercial AI SaaS products from 0 to 1 in a 3-person core team (15,000+ registered users).
+Lowkii is a hands-on AI Application Architect, Forward-Deployed Engineering (FDE) Team Lead, and full-stack product builder who operates across three arenas:
+1. **Scaled Enterprise AI Delivery**: Grew a Guangzhou-Shenzhen FDE team from 1 to 9 active engineers (11 mentored, 11/11 = 100% official Feishu FDE certified), managing a **142-enterprise portfolio (866W ARR, Q4 actual NDR 106.65%)** and lifting regional daily AI consumption **+240% (8.8W -> 30W/day; 1,448W+ cumulative points)**.
+2. **Commercial AI SaaS (0 -> 1)**: Inside a 3-person core team, independently architected and shipped **5 live commercial AI SaaS platforms** (**15,000+ registered users**, **20W+/month GMV**) backed by **5 shared mid-platforms** with 100% core SDK reuse, compressing new platform launches from 3-4 months to 1 month.
+3. **Deterministic AI Architecture & Independent Craft**: Pragmatic engineering across Go, Java, TypeScript, Python, and Swift — combining hard deterministic guardrails (`big.Rat` financial ledgers, read-only ERP gateways, certification/IP circuit breakers, Hook tracing) with Multi-Agent, RAG, and native macOS hardware tooling.
 
-## Selected Monographs (Works & Mechanisms)
+## Primary Deep Routes
 
-### Vol.01 — FDE Delivery Engine & Digital Coworker Mechanism (Organization & Mechanism)
-- Role: FDE Lead (Guangzhou & Shenzhen)
-- Scale: Expanded team 1 -> 9 active (11 mentored total, 11/11 = 100% official Feishu FDE certified).
-- Industrialized Assets: Built FFCC case center (137 cases, 39 directly authored), 58 standard replication kits (13 10-min demos, 37 1-2 day deployments), and 61 flagship client proposals.
-- Pre-Sales FDE Dispatch Agent: Two-stage quality gate -> full-library case ranking -> 3D contributor score >= 50 auto-group dispatch (91.8% valid official service rate, 168/183).
-- Digital Coworkers (Feishu Tag): Authored 12,000-word company-wide mandatory Tag playbook; built Lowkii & Lulon digital coworkers for meeting-minutes scanning, workshop follow-ups, onboarding supervision, and Action Tag + local Codex dual-engine execution.
-- Dual-Track Assessment SOP: Designed 6-month intern & probation quantitative assessment rubric.
+- [Interactive Exhibition Home](https://notes.exonflow.com/): 6-chapter pure-2D motion narrative exhibition with interactive architecture stages
+- [NOTE.01 — FDE Delivery Engine & Digital Coworkers](https://notes.exonflow.com/note/fde-engine): Team scaling 1->9, FFCC 137-case center, 58 replication kits, 91.8% dispatch agent, Feishu Tag digital coworkers
+- [NOTE.02 — Enterprise Private AI & Business Workbenches](https://notes.exonflow.com/note/enterprise-private-ai): Pengni Tech intranet Docker Dify, GL.iNet 500+ cross-ecosystem sync & SAP read-only reconciliation, 1-hour multimodal finance kit, Reeyo & Miutenn production workbenches
+- [NOTE.03 — Smart Nib AI SaaS Matrix & Five Mid-Platforms](https://notes.exonflow.com/note/smart-nib-matrix): 5 live AI SaaS domains, 5 shared mid-platforms, 3-tier billing state machine, centralized AI gateway
+- [NOTE.04 — RAG Three-Generation Evolution & Multi-Agent](https://notes.exonflow.com/note/rag-multi-agent): Bailu Club V1->V2->V3 pragmatic trade-offs, Yifangwei v0->v4.2 hard-redline selection engine, Haixing 4-role AI roundtable blind review, Yunze (Beelink) visual stop-loss & browser RPA
+- [NOTE.05 — Independent Craft & Open-Source Tooling](https://notes.exonflow.com/note/independent-craft): BeanBridge native macOS Swift + whisper.cpp hardware voice bridge, 17+ Agent Skills & 31-system UI Vault, SalesUp OSS, multimodal goose activity research
+- [NOTE.06 — Engineering Restraint & Contact](https://notes.exonflow.com/note/builder-manifesto): Four production engineering principles, stack overview, and direct contact channels
 
-### Vol.02 — Enterprise Private AI & Office Collaboration Systems (Enterprise Systems)
-- Pengni Tech (P0): Refactored cloud workflow into Intranet Docker Dify + OpenAPI connected to Doubao work partner + long-connection async PDF approval + customs pre-declaration bot (AI MAU 146 / peak 156, 68.43% consumption).
-- GL.iNet (P1): 500+ staff / Suite MAU 616 / AI MAU 83. Built Feishu unified entry + dual-platform app + Python sync bridge for DingTalk-Feishu bidirectional approval, 4-step IT ticket loop, and read-only zero-hallucination E-commerce-SAP reconciliation assistant (strict no-writeback redline).
-- 1-Hour Multimodal Finance Replication Kit & A888 Skill: Native multimodal AI + invoice deduplication pool replicated to 5+ enterprises in 1 hour (Kedaer 99.50%, Shifang 97.97%, Xinyinli 92.27%, Liangsanshi 85.55%); Shano 199-table migration + A888 product-image review Skill (2m49s end-to-end).
-- Reeyo Operating Workbench & Miutenn Growth Workbench: Built Reeyo (Go 1.27 + React 19 + PostgreSQL + `big.Rat` deterministic financial calculation + row-level access control, `tkpanel.exonflow.com`) and Miutenn (Node 22 + PostgreSQL 17 + Korea execution node + 7 Cron jobs + Meta Graph & Marketing API v25.0 10/10 verified green-light, `miutenn.exonflow.com`, playbook at https://github.com/sup-lh/miutenn-social-playbook); also converged Hanlin International's 94 requests into 3 Tag loops (100% AI consumption).
+## Verified Quantitative Outcomes
 
-### Vol.03 — Three-Generation RAG Evolution & Multi-Agent Decision Systems (Architecture)
-- Bailu Club RAG (V1 -> V3):
-  - V1: Full-stack Go (Gin) + PostgreSQL (pgvector) + Redis + Next.js (`ai.bailuclub.com`) with query rewrite, vector+web dual-goroutine search, Rerank gate, PDF semantic proposition chunking, WeChat whitelist & single-device mutex.
-  - V2: Pragmatically migrated to zero-ops Feishu Knowledge Space + Aily ("Second Brain") with 3-track intent routing & metadata injection breaker + E-commerce Academy gross-margin BI.
-  - V3: Diagnosed native image-retrieval & Mini-Program auth boundaries; architected single-KB reuse + MCP/OpenAPI hybrid bridge.
-- Cross-Border Multi-Agent:
-  - Yifangwei (v0 -> v4.2): Hard-redline circuit breaker (certification/IP) + 10 blind tests + attribute matrix; selection accuracy doubled 30% -> 60% across 9 UK categories, handed over to 6-10 person client R&D team.
-  - Haixing: Split 40,000-char prompt into 5-stage pipeline + 4-role AI roundtable blind review via Bitable state hub; cut selection time 2-3h -> 10-15m (competitor analysis 3-4h -> 38m).
-  - Yunze (Beelink): White-background main-image stop-loss valve + physical constraints cut prompt tuning 2 weeks -> 2 days; Python browser RPA 95%+ accuracy.
-- Internal AI Solution Research Institute: Core owner of 12 published engineering topics (Browser Harness, Hook invocation tracing, Codex Multi-Agent).
+| Dimension | Metric | Scope & Evidence |
+| --- | --- | --- |
+| Enterprise Portfolio | 142 clients · 866W ARR | Q4 actual NDR **106.65%**, 45 AI-qualified accounts, 48 Doubao paid accounts |
+| Regional AI Consumption | +240% (8.8W -> 30W/day) | 1,448W+ cumulative points consumed across South China accounts |
+| Team & Certification | 1 -> 9 active FDEs | 11 mentored total, **11/11 (100%)** official Feishu FDE certified |
+| Delivery Asset Library | 137 cases · 58 kits · 61 proposals | FFCC case library (39 authored), 13 10-min demos, 37 1-2 day standard kits |
+| Pre-Sales Dispatch Agent | 91.8% valid official rate | 168 / 183 online closed-loop tickets via 2-stage gate & 3D contributor profile (>=50 score) |
+| Commercial AI SaaS | 5 live products · 20W+/mo GMV | 15,000+ registered users, <1 min end-to-end article generation, 3-person core team |
+| Mid-Platform Reuse | 100% SDK reuse · 1 mo launch | 5 shared mid-platforms compressed new site launch cycle from 3-4 months to 1 month |
+| Cross-Border Selection | 30% -> 60% accuracy / 10-15m | Yifangwei 9 UK categories doubled accuracy; Haixing cut selection 2-3h -> 10-15m |
 
-### Vol.04 — Aibijian AI SaaS Matrix & Five Shared Mid-Platforms (Commercial SaaS)
-- 3-person core team, 0 -> 1 delivery of 5 live AI SaaS products (15,000+ users, 20W+/mo GMV):
-  1. Aibijian (`aibijian.com`) — AI content creation SaaS (<1 min per article, multi-platform distribution, membership, style store, coupons, achievements).
-  2. SuperTutu (`tutu.aismrti.com`) — AI image creation SaaS (prompt orchestration, RocketMQ async scheduling, copyright check).
-  3. Juexing Academy (`jxxy.aismrti.com`) — Creator learning & retention platform.
-  4. Bijian Data (`bijiandata.com`) — Cross-platform media article analytics hub.
-  5. App Mall & Platform Center (`aiawaken.com` / `platform.aismrti.com`) — Multi-tenant store platform with `businessId` isolation.
-- 5 Shared Mid-Platforms (100% SDK reuse, cutting new product launch from 3-4 months to 1 month):
-  1. User Center (multi-tenant `businessId` isolation)
-  2. Payment Center (platform coin + membership + points 3-tier billing & strict payment state machine)
-  3. Data Center (cross-platform media articles & transaction logs)
-  4. SSO (JWE unified token across 5 domains)
-  5. Creation Center (centralized AI gateway, multi-model/key cost control & external B2B `apikey`)
-- Distributed Stack: Java (SpringBoot), Nacos, RocketMQ, OpenResty, Docker, Vue3 + TypeScript.
+## Detailed Engineering Monographs
 
-### Vol.05 — Independent Craft & Open-Source Tooling (Hardware · Skills · OSS · Research)
-- BeanBridge (`豆桥`, Apache-2.0): macOS 14+ native Swift 5.10 + `whisper.cpp` voice input bridge & desktop workbench for soundcore Work / Anker AI voice pin (D3200), routing local real-time transcription directly into Codex, Doubao, or Paseo (49 Swift + 16 Python tests).
-- Agent Skills & UI Vault: 17+ progressive-disclosure production skills (`aesthetic-doctrine`, `still`, `swiss-paper-editorial`, `video-make`, `feishu-editorial-doc`, etc.), `ui-vault` catalog indexing 31 high-craft UI systems, and StillCast local multi-platform publishing hub.
-- Open Source & Playbooks: `salesup` (https://github.com/sup-lh/salesup — React + NestJS + PostgreSQL + MinIO sales onboarding management system), China Enterprise ICP + MPS Dual-Filing Playbook, and Miutenn Social Ad-Racing Playbook.
-- Multimodal Research (`goose-multimodal-activity`): 7x24h individual activity quantification framework fusing overhead video (YOLO + dual-color neck ring + ByteTrack tracklet voting) with under-wing 3-axis IMU accelerometer features (ODBA / VeDBA / entropy-weighted IAS).
+### 01. FDE Delivery Engine & Digital Coworker Mechanism (`/note/fde-engine`)
+- **Context**: Guangzhou-Shenzhen FDE Lead at a South China T0 Feishu partner (2026.02 – Present).
+- **Industrialized Delivery**: Shifted the team from ad-hoc 1-on-1 bespoke builds to "Architecture Mentoring + Bi-weekly Workshops + Standard Kit Replication". Built the FFCC case center (137 verified cases, 39 directly authored) and 58 reusable replication kits; 61 flagship client proposals produced via custom proposal skills.
+- **Pre-Sales Dispatch Agent**: Enforces a two-stage quality audit (one-shot bounce for missing inputs) -> full-library case reranking -> automatic group creation based on 3D contributor scoring (>=50 points), achieving 91.8% (168/183) official service traceability.
+- **Feishu Tag Digital Coworkers**: Authored a 12,000-word company-wide mandatory Tag practical manual; launched `Lowkii` (meeting-minutes scanning & workshop follow-ups) and `Lulon` (new-hire supervision) plus an Action Tag + local Codex/Claude dual-engine execution loop.
+- **Dual-Track Assessment SOP**: Quantified 6-month internship and probation rubric balancing frontline delivery metrics with reusable asset contributions.
 
-## Career Trajectory
+### 02. Enterprise Private AI & Business Workbenches (`/note/enterprise-private-ai`)
+- **Pengni Tech (P0 · AI MAU 146 / Peak 156 · 68.43% consumption)**: Refactored slow cloud-only workflows into intranet Docker Dify + OpenAPI connected to Doubao work partner + long-connection async PDF approval + customs pre-declaration bot, invoking LLMs strictly at high-value reasoning nodes.
+- **GL.iNet (P1 · 500+ staff · Suite MAU 616 · AI MAU 83)**: Replaced brittle iframe embedding with Feishu unified entry + dual-platform custom apps + Python sync relay for bidirectional DingTalk-Feishu approvals; shipped 4-step IT self-service ticket loop and a zero-hallucination E-commerce-SAP reconciliation assistant with a strict read-only no-writeback gateway redline.
+- **1-Hour Multimodal Finance Replication Kit & Shano / A888**: Replaced costly third-party OCR with native multimodal AI + invoice deduplication pool, replicated across 5+ enterprises in ~1 hour (Kedaer 99.50%, Shifang 97.97%, Xinyinli 92.27%, Liangsanshi 85.55%); completed Shano 199-table lossless WPS migration and A888 image-review Skill (2m49s end-to-end).
+- **Production Business Workbenches (Self-Built)**:
+  - **Reeyo (`tkpanel.exonflow.com`)**: Go 1.27 + React 19 + PostgreSQL + `big.Rat` deterministic financial accounting + row-level access control aligned with Lingxing & TikTok operations.
+  - **Miutenn (`miutenn.exonflow.com`)**: Node 22 + PostgreSQL 17 + Korea execution node (7 Cron jobs) + Meta Graph & Marketing API v25.0 (10/10 verified live endpoints); open-sourced playbook at `https://github.com/sup-lh/miutenn-social-playbook`.
+  - **Hanlin International**: Converged 94 fragmented requirements into 3 clean Tag loops (100% AI consumption).
 
-- **2026.02 – Present | Shenzhen Shuzhi Xuance Technology Co., Ltd.**
-  - AI Consulting Architect -> AI Solution Research Institute Core Owner -> Guangzhou-Shenzhen FDE Team Lead
-- **2025.01 – 2026.01 | Shenzhen Zhimo Juexing AI Technology Co., Ltd.**
-  - AI Application Engineer (Product & Full-Stack Lead)
-- **Education**: Guangzhou College of Commerce · B.Eng · 2025.06
+### 03. Smart Nib AI SaaS Matrix & Five Shared Mid-Platforms (`/note/smart-nib-matrix`)
+- **Context**: AI Application Engineer / Product & Full-Stack Lead at Shenzhen Zhimo Juexing AI (2025.01 – 2026.01, reporting directly to CTO in a 3-person core team).
+- **Five Live Independent-Domain SaaS Products**:
+  1. **Smart Nib (`aibijian.com`)**: End-to-end AI content production (<1 min per article from topic -> writing -> image -> formatting -> multi-platform publishing), membership, style store, coupons, and achievements (**15,000+ registered users**, **20W+/mo GMV**).
+  2. **SuperTutu (`tutu.aismrti.com`)**: AI image generation SaaS with prompt orchestration, RocketMQ async rendering queue, and copyright checks.
+  3. **Juexing Academy (`jxxy.aismrti.com`)**: Creator education and retention platform.
+  4. **Bijian Data (`bijiandata.com`)**: Cross-platform media article & viral topic analytics hub.
+  5. **App Mall & Platform Center (`aiawaken.com` / `platform.aismrti.com`)**: Multi-tenant store platform (`businessId` isolation) supporting multi-store accounts and 3-tier distribution settlement.
+- **Five Shared Mid-Platforms (100% Core SDK Reuse)**:
+  - `M1` User Center (`businessId` multi-tenant isolation)
+  - `M2` Payment Center (Platform Coin + Membership + Points 3-tier billing & strict payment state machine)
+  - `M3` Data Center (cross-site article & financial ledger pipeline)
+  - `M4` SSO (JWE unified token across all 5 domains)
+  - `M5` Creation Gateway (centralized multi-model routing, key/cost control, external B2B `apikey`)
+- **Distributed Infrastructure**: Java (SpringBoot), Nacos, RocketMQ, OpenResty, Docker, Vue3 + TypeScript.
+
+### 04. Three-Generation RAG Evolution & Multi-Agent Systems (`/note/rag-multi-agent`)
+- **Bailu Club RAG (`V1 -> V2 -> V3`)**:
+  - **V1**: Full-stack Go 1.25 (Gin) + PostgreSQL (`pgvector`) + Redis + Next.js (`ai.bailuclub.com`) featuring query rewriting, dual-goroutine vector + web retrieval, Rerank threshold gating, PDF semantic proposition chunking state machine, WeChat whitelist, and single-device session mutex.
+  - **V2**: Pragmatically retired self-hosted servers because the client lacked dedicated IT ops; migrated to zero-ops Feishu Knowledge Space + Aily ("Second Brain") with 3-track intent routing, metadata injection breaker, and E-commerce Academy gross-margin BI.
+  - **V3**: Diagnosed native platform boundaries (in-document image retrieval & Mini-Program auth) and architected single-KB reuse + MCP/OpenAPI hybrid bridge.
+- **Cross-Border Multi-Agent Decision Systems**:
+  - **Yifangwei (`v0 -> v4.2`)**: Narrowed 5 vague rules into strict certification/IP hard redlines + 10 blind evaluation suites + attribute placeholder matrix; doubled selection accuracy from **30% -> 60%** across 9 UK categories and handed over cleanly to the client's 6-10 person R&D team.
+  - **Haixing Tech**: Split a 40,000-char monolithic prompt into a 5-stage pipeline + 4-role AI roundtable blind review anchored on a Bitable state hub; reduced product selection from **2-3h -> 10-15m** and competitor analysis from **3-4h -> 38m**.
+  - **Yunze (Beelink)**: Introduced a white-background main-image stop-loss valve + physical attribute constraints, cutting prompt tuning from **2 weeks -> 2 days** (+50% cross-team alignment) alongside a Python browser RPA collecting 6 Amazon operational datasets at **95%+ accuracy**.
+- **AI Solution Research Institute**: Core owner of 12 published internal engineering topics (Browser Harness, Hook invocation tracing, Codex Multi-Agent).
+
+### 05. Independent Craft & Open-Source Tooling (`/note/independent-craft`)
+- **BeanBridge (`豆桥`, Apache-2.0)**: Native macOS 14+ Swift 5.10 + `whisper.cpp` Bluetooth voice bridge & desktop workbench connecting Anker / soundcore Work (D3200) voice pin directly to Codex, Doubao, or Paseo (49 Swift + 16 Python tests).
+- **Agent Skills & UI Vault**: Authored 17+ progressive-disclosure engineering & aesthetic skills (`aesthetic-doctrine`, `still`, `swiss-paper-editorial`, `video-make`, `feishu-editorial-doc`, `feishu-presales-proposal`, etc.), indexed 31 high-craft UI design systems in `ui-vault`, and built StillCast local multi-platform publishing studio.
+- **Open Source & Field Playbooks**: `salesup` (`https://github.com/sup-lh/salesup`, React + NestJS + PostgreSQL + MinIO sales onboarding platform), China Enterprise ICP + MPS Dual-Filing Playbook, and Miutenn Social Ad-Racing Playbook.
+- **Multimodal Research (`goose-multimodal-activity`)**: 7x24h individual behavioral activity quantification fusing overhead YOLO + dual-color neck-ring ByteTrack tracking with under-wing 8 Hz 3-axis IMU accelerometer features (ODBA / VeDBA / entropy-weighted IAS).
+
+### 06. Engineering Restraint & Decision Principles (`/note/builder-manifesto`)
+1. **Calculate ops cost before writing line one**: Match architecture to the customer's actual team capacity (retire self-hosted code if zero-ops wins; sink to intranet Docker when cloud latency or security demands it).
+2. **Guard probabilistic models with deterministic boundaries**: Lock money, ERPs, compliance redlines, and audit trails in deterministic code (`big.Rat`, read-only gateways, hard circuit breakers, Hook ledgers).
+3. **Turn every solved delivery into a reusable asset**: Never stop at putting out one fire — abstract kits, SDKs, agents, and Skills so each deployment starts faster and safer than the last.
+4. **Ship for humans and agents alike**: Keep code, interaction, verification baselines, and structured documentation tightly synchronized.
+
+## Technical Stack Matrix
+
+- **Backend & Distributed**: Go (Gin, `big.Rat`), Java (SpringBoot), Node.js (NestJS), Python, PostgreSQL (`pgvector`), Redis, Nacos, RocketMQ, OpenResty, Docker / Compose
+- **AI & Agent Engineering**: Multi-Agent Orchestration, Hybrid RAG & Rerank, Dify Private Deployment, Feishu Tag / Aily, Agent Skills & MCP, Hook Call Tracing, Offline Blind Evaluation, Browser RPA
+- **Frontend & Native**: TypeScript, React 19, Next.js, Vue 3, Motion, Tailwind CSS, Swift 5.10 (macOS native, CoreBluetooth, `whisper.cpp`)
+
+## Career & Education
+
+- **2026.02 – Present | Shenzhen Shuzhi Xuance Technology Co., Ltd.** — AI Consulting Architect -> AI Solution Research Institute Core Owner -> Guangzhou-Shenzhen FDE Team Lead
+- **2025.01 – 2026.01 | Shenzhen Zhimo Juexing AI Technology Co., Ltd.** — AI Application Engineer (Product & Full-Stack Lead, reporting to CTO)
+- **2025.06 | Guangzhou College of Commerce** — B.Eng (Full-time Undergraduate)
+
+## Target Roles & Collaboration Fit
+
+Open to conversations around:
+- **AI Application Architect / Staff Agent Engineer**
+- **FDE / Enterprise AI Delivery Lead**
+- **0->1 Founding Engineer / Technical Co-Founder**
+
+Direct Contact: `suplin00001@gmail.com` · GitHub: `https://github.com/sup-lh`

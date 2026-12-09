@@ -1030,7 +1030,7 @@ function CraftArchiveBand({ chapter, registerSectionRef }: ChapterBandProps) {
           </div>
           <div className="font-serif-cn text-[19px] font-semibold mb-1">广州商学院（黄埔）</div>
           <div className="text-[13px] leading-relaxed" style={{ color: theme.body }}>
-            全日制本科 · 完整时间线与项目实录见 resume.exonflow.com
+            全日制本科 · 工程与软件实践背景
           </div>
         </div>
       </div>
@@ -1144,7 +1144,7 @@ function ClassicDdbManifestoBand({ chapter, registerSectionRef }: ChapterBandPro
         </div>
 
         <div
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x"
+          className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x"
           style={{ borderColor: theme.rule }}
         >
           <div className="p-6 flex flex-col justify-between gap-3" style={{ borderColor: theme.rule }}>
@@ -1176,31 +1176,12 @@ function ClassicDdbManifestoBand({ chapter, registerSectionRef }: ChapterBandPro
             <div className="font-mono-tech text-[13.5px]">github.com/sup-lh</div>
           </a>
 
-          <a
-            href="https://resume.exonflow.com"
-            target="_blank"
-            rel="noreferrer"
-            className="block p-6 transition-opacity hover:opacity-80"
-            style={{ borderColor: theme.rule }}
-          >
+          <div className="p-6" style={{ borderColor: theme.rule }}>
             <div className="text-[11.5px] mb-2" style={{ color: theme.muted }}>
-              经典单栏简历 ↗
+              当前关注
             </div>
-            <div className="font-mono-tech text-[13.5px]">resume.exonflow.com</div>
-          </a>
-
-          <a
-            href="/llms.txt"
-            target="_blank"
-            rel="noreferrer"
-            className="block p-6 transition-opacity hover:opacity-80"
-            style={{ borderColor: theme.rule }}
-          >
-            <div className="text-[11.5px] mb-2" style={{ color: theme.muted }}>
-              纯文本档案 ↗
-            </div>
-            <div className="font-mono-tech text-[13.5px]">/llms.txt</div>
-          </a>
+            <div className="text-[13.5px] leading-relaxed">AI 架构 · Agent 工程 · 0→1 技术合伙</div>
+          </div>
         </div>
       </div>
     </section>

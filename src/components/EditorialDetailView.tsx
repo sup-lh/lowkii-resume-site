@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { motion } from 'motion/react'
-import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react'
+import { ArrowLeft, ArrowRight } from 'lucide-react'
 import {
   EDITORIAL_CHAPTERS,
   type EditorialChapter,
@@ -498,15 +498,6 @@ export function EditorialDetailView({
           >
             <div className="flex items-center gap-4">
               <LowkiiSignature className="w-[62px] h-[19px]" />
-              <a
-                href="/llms.txt"
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-1 font-mono-tech text-[11.5px] opacity-65 hover:opacity-100 transition-opacity"
-              >
-                <span>/llms.txt</span>
-                <ArrowUpRight className="w-3.5 h-3.5" />
-              </a>
             </div>
 
             <button

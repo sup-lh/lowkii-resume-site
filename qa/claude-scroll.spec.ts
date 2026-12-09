@@ -27,11 +27,18 @@ test.describe('Six Distinct Main-Stage Worlds + Six Transitions + Six Interactiv
       }
     })
 
-    // 1. Desktop 1440x900 — Walk through ALL 8 distinct beats!
+    // 1. Desktop 1440x900 — Walk through ALL 8 distinct beats + 3D spatial burst!
     await page.setViewportSize({ width: 1440, height: 900 })
     await page.goto('/', { waitUntil: 'networkidle' })
     await page.evaluate(() => document.fonts.ready)
     await page.waitForTimeout(1300)
+
+    // Verify removed strings are absent from main exhibition UI
+    const initialBodyText = await page.evaluate(() => document.body.innerText)
+    expect(initialBodyText).not.toContain('林辉 · Lowkii · 深圳')
+    expect(initialBodyText).not.toContain('经典单栏简历')
+    expect(initialBodyText).not.toContain('经典简历')
+    expect(initialBodyText).not.toContain('/llms.txt')
 
     expect(await page.evaluate(() => window.__EDITORIAL_DEBUG__?.getBeat())).toBe(0)
     await page.mouse.move(260, 740)
@@ -95,13 +102,26 @@ test.describe('Six Distinct Main-Stage Worlds + Six Transitions + Six Interactiv
     await page.waitForTimeout(380)
     await expect(page.getByRole('button', { name: '已复制邮箱 ✓' })).toBeVisible()
 
-    // Wheel -> Beat 7 (Spatial Pull-Back -> Baked 3D Perspective Wall + Radial Explode)
+    // Wheel -> Beat 7 (Spatial Pull-Back -> Baked 3D Perspective Wall + Prominent Center Dock)
     await page.mouse.wheel(0, 120)
     await page.waitForTimeout(900)
     expect(await page.evaluate(() => window.__EDITORIAL_DEBUG__?.getBeat())).toBe(7)
+    const launchDock = page.getByRole('button', { name: /炸开 3D 展墙/ })
+    await expect(launchDock).toBeVisible()
     await page.screenshot({ path: resolve(outDir, 'stage-07-3d-wall.png') })
 
-    // Backward wheel check (7 -> 6 cleanly reverses without getting stuck!)
+    // One more wheel-down on Beat 7 -> Explodes 3D wall into peripheral constellation + Obsidian-Brass direct card!
+    await page.mouse.wheel(0, 120)
+    await page.waitForTimeout(820)
+    await expect(page.getByText('期待与重视工程深度与商业结果的团队聊一聊')).toBeVisible()
+    await page.screenshot({ path: resolve(outDir, 'stage-07-exploded-card.png') })
+
+    // Backward wheel check (Exploded -> Assembled Beat 7 -> Beat 6 cleanly!)
+    await page.mouse.wheel(0, -120)
+    await page.waitForTimeout(760)
+    expect(await page.evaluate(() => window.__EDITORIAL_DEBUG__?.getBeat())).toBe(7)
+    await expect(launchDock).toBeVisible()
+
     await page.mouse.wheel(0, -120)
     await page.waitForTimeout(820)
     expect(await page.evaluate(() => window.__EDITORIAL_DEBUG__?.getBeat())).toBe(6)
@@ -158,10 +178,29 @@ test.describe('Six Distinct Main-Stage Worlds + Six Transitions + Six Interactiv
     await page.waitForTimeout(680)
     expect(new URL(page.url()).pathname).toBe('/')
 
-    // 3. Mobile 390x844 Zero Overflow
+    // 3. Dedicated upgraded /llms interactive route + raw /llms.txt endpoint check
+    const rawResp = await page.request.get('/llms.txt')
+    expect(rawResp.status()).toBe(200)
+    const rawBody = await rawResp.text()
+    expect(rawBody).toContain('Executive Summary')
+    expect(rawBody).toContain('142 clients')
+
+    await page.goto('/llms', { waitUntil: 'networkidle' })
+    await page.waitForTimeout(550)
+    await expect(page.getByText('面向 AI Agent 与决策者的结构化事实档案')).toBeVisible()
+    await page.screenshot({ path: resolve(outDir, 'route-llms-dossier.png') })
+    await page.getByRole('button', { name: '原始 Markdown' }).click()
+    await page.waitForTimeout(260)
+    await expect(page.locator('pre')).toContainText('142 clients')
+
+    // 4. Mobile 390x844 Zero Overflow
     await page.setViewportSize({ width: 390, height: 844 })
     await page.goto('/', { waitUntil: 'networkidle' })
     await page.waitForTimeout(600)
+    const mobBodyText = await page.evaluate(() => document.body.innerText)
+    expect(mobBodyText).not.toContain('林辉 · 深圳')
+    expect(mobBodyText).not.toContain('经典单栏简历')
+    expect(mobBodyText).not.toContain('/llms.txt')
     const mobOverflowHome = await page.evaluate(
       () => document.documentElement.scrollWidth - window.innerWidth,
     )

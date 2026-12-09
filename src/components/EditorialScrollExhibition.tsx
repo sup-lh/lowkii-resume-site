@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
-import { ArrowDown, ArrowRight, ArrowUpRight, Maximize2, Minimize2, Volume2, VolumeX } from 'lucide-react'
+import { ArrowDown, ArrowRight, ArrowUp, ArrowUpRight, Maximize2, Minimize2, Volume2, VolumeX } from 'lucide-react'
 import { EDITORIAL_CHAPTERS } from '../data/editorialChapters'
 import type { RevealOrigin } from '../App'
 import { ChapterStageDispatcher } from './ChapterStages'
@@ -96,10 +96,8 @@ function OpeningSlide({
         animate={{ opacity: 1 }}
         transition={{ duration: 0.55, delay: 0.3, ease: EASE_CURTAIN }}
         style={{ borderColor: 'rgba(20, 20, 19, 0.10)' }}
-        className="absolute bottom-8 inset-x-10 z-20 max-w-[1720px] mx-auto pt-4 border-t flex items-center justify-between gap-6 font-mono-tech text-[clamp(11.5px,0.84vw,13px)] text-[#484743]"
+        className="absolute bottom-8 inset-x-10 z-20 max-w-[1720px] mx-auto pt-4 border-t flex items-center justify-end gap-6 font-mono-tech text-[clamp(11.5px,0.84vw,13px)] text-[#484743]"
       >
-        <span className="bg-[#FAF9F5]/80 px-2 py-0.5">林辉 · Lowkii · 深圳</span>
-
         <button
           type="button"
           onClick={onGoNext}
@@ -114,84 +112,114 @@ function OpeningSlide({
 }
 
 /* ============================================================================
-   BEAT 7: Baked 3D Perspective Wall (`perspective(1250px)`) + Radial `+Z` Explode
-   Click "空间炸开" to send all 6 panels flying radially past the lens, revealing
-   the VIP Direct-Offer Executive Card underneath!
+   BEAT 7: Baked 3D Perspective Wall (`perspective(1250px)`) + Radial 3D Burst
+   Two effortless ways to burst open:
+   1. Keep scrolling down one more flick (or ↓ / Space) on Beat 7
+   2. Click the centered high-contrast Obsidian-Terracotta launch dock below the wall
+   Hovering the dock pre-tensions all 6 panels outward; exploding orbits them into
+   a live 3D peripheral constellation while elevating the Obsidian-Brass direct card.
    ============================================================================ */
 function GalleryWallSlide({
+  exploded,
+  onToggleExplode,
   onOpenChapter,
 }: {
+  exploded: boolean
+  onToggleExplode: (next?: boolean) => void
   onOpenChapter: (slug: string, origin?: RevealOrigin) => void
 }) {
   const [tilt, setTilt] = useState({ rx: 0, ry: 0 })
-  const [exploded, setExploded] = useState(false)
+  const [dockHover, setDockHover] = useState(false)
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
     const rect = e.currentTarget.getBoundingClientRect()
     const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2
     const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2
-    setTilt({ rx: -ny * 4.2, ry: nx * 5.2 })
-  }
-
-  const toggleExplode = () => {
-    hapticSound.snap()
-    setExploded((prev) => !prev)
+    setTilt({ rx: -ny * 4.6, ry: nx * 5.8 })
   }
 
   return (
     <div
       onPointerMove={handlePointerMove}
       onPointerLeave={() => setTilt({ rx: 0, ry: 0 })}
-      className="relative w-full h-full flex flex-col justify-between pl-10 pr-16 lg:pl-16 lg:pr-24 2xl:pl-20 2xl:pr-28 pt-20 pb-8 overflow-hidden"
-      style={{ backgroundColor: '#FAF9F5', color: '#141413', perspective: '1250px' }}
+      className="relative w-full h-full flex flex-col justify-between pl-10 pr-16 lg:pl-16 lg:pr-24 2xl:pl-20 2xl:pr-28 pt-18 pb-7 overflow-hidden"
+      style={{ backgroundColor: '#FAF9F5', color: '#141413', perspective: '1280px' }}
     >
-      {/* Revealed Executive Direct-Offer Layer underneath the 3D Exploding Wall */}
+      {/* Elevated Obsidian-Brass Direct-Offer Pedestal rising out of the exploded 3D constellation */}
       <motion.div
         animate={{
           opacity: exploded ? 1 : 0,
-          scale: exploded ? 1 : 0.92,
+          scale: exploded ? 1 : 0.88,
+          y: exploded ? 0 : 28,
         }}
-        transition={{ duration: 0.52, ease: EASE_CURTAIN }}
+        transition={{ duration: 0.56, ease: EASE_CURTAIN }}
         style={{ pointerEvents: exploded ? 'auto' : 'none' }}
-        className="absolute inset-0 z-20 flex flex-col items-center justify-center px-6 text-center"
+        className="absolute inset-0 z-20 flex items-center justify-center px-6"
       >
-        <div className="max-w-[680px] space-y-6">
-          <div className="inline-flex items-center gap-2 font-mono-tech text-[12px] tracking-[0.14em] text-[#C46444]">
-            <span>✳</span>
-            <span>林辉 · LOWKII · 深圳</span>
+        <div
+          className="relative w-full max-w-[740px] border bg-[#161618] text-[#F2EEE6] px-8 sm:px-12 py-9 sm:py-11 shadow-[0_34px_96px_-26px_rgba(20,20,19,0.56)]"
+          style={{
+            borderColor: 'rgba(223, 191, 128, 0.28)',
+            backgroundImage:
+              'radial-gradient(circle at 82% 16%, rgba(223, 191, 128, 0.14) 0%, transparent 54%), radial-gradient(circle at 14% 88%, rgba(196, 100, 68, 0.14) 0%, transparent 50%)',
+          }}
+        >
+          <span className="pointer-events-none select-none absolute -top-2.5 -left-1.5 font-mono-tech text-[12px] text-[#DFBF80]/55">+</span>
+          <span className="pointer-events-none select-none absolute -top-2.5 -right-1.5 font-mono-tech text-[12px] text-[#DFBF80]/55">+</span>
+          <span className="pointer-events-none select-none absolute -bottom-2.5 -left-1.5 font-mono-tech text-[12px] text-[#DFBF80]/55">+</span>
+          <span className="pointer-events-none select-none absolute -bottom-2.5 -right-1.5 font-mono-tech text-[12px] text-[#DFBF80]/55">+</span>
+
+          <div className="flex items-center justify-between gap-4 pb-6 border-b border-white/10">
+            <LowkiiSignature className="w-[82px] h-auto text-[#F2EEE6]" />
+            <button
+              type="button"
+              onClick={() => onToggleExplode(false)}
+              className="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[2px] border border-white/14 text-[12.5px] text-[#F2EEE6]/75 hover:text-[#F2EEE6] hover:border-white/38 transition-colors"
+            >
+              <Minimize2 className="w-3.5 h-3.5" />
+              <span>收拢回展墙</span>
+            </button>
           </div>
-          <h3 className="font-serif-cn text-[clamp(30px,3.2vw,52px)] font-semibold leading-[1.2] tracking-[-0.02em] [text-wrap:balance]">
-            期待与重视工程深度与商业结果的团队聊一聊
-          </h3>
-          <p className="text-[clamp(15px,1.1vw,18px)] leading-[1.85] text-[#55534E] max-w-[46ch] mx-auto">
-            关注 AI 应用架构师、Agent 工程负责人、企业级 AI 落地一号位及 0→1 技术合伙机会。
-          </p>
-          <div className="pt-2 flex flex-wrap items-center justify-center gap-4">
+
+          <div className="py-7 space-y-4">
+            <h3 className="font-serif-cn text-[clamp(26px,2.8vw,42px)] font-semibold leading-[1.24] tracking-[-0.02em] [text-wrap:balance]">
+              期待与重视工程深度与商业结果的团队聊一聊
+            </h3>
+            <p className="text-[clamp(15px,1.08vw,17.5px)] leading-[1.85] text-[#F2EEE6]/72 max-w-[46ch]">
+              关注 AI 应用架构师、Agent 工程负责人、企业级 AI 落地一号位及 0→1 技术合伙机会。
+            </p>
+          </div>
+
+          <div className="pt-2 flex flex-wrap items-center gap-3.5">
             <ParticleCopyButton
               textToCopy="suplin00001@gmail.com"
               idleLabel="一键复制邮箱 · suplin00001@gmail.com"
               copiedLabel="已复制邮箱 ✓"
-              accentColor="#C46444"
-              textColor="#FAF9F5"
-              borderColor="#141413"
-              bgColor="#141413"
+              accentColor="#DFBF80"
+              textColor="#161618"
+              borderColor="#DFBF80"
+              bgColor="#DFBF80"
             />
             <a
-              href="https://resume.exonflow.com"
+              href="https://github.com/sup-lh"
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-[4px] border border-[#141413]/20 text-[14px] hover:border-[#141413] transition-colors"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-[2px] border border-white/18 text-[14px] text-[#F2EEE6] hover:border-[#DFBF80] hover:text-[#DFBF80] transition-colors"
             >
-              <span>打开经典单栏简历</span>
+              <span>GitHub</span>
               <ArrowUpRight className="w-4 h-4" />
             </a>
+          </div>
+
+          <div className="mt-7 pt-4 border-t border-white/10 flex items-center justify-between text-[12px] text-[#F2EEE6]/45 font-mono-tech">
+            <span>AI ARCHITECT · FDE LEAD · BUILDER</span>
             <button
               type="button"
-              onClick={toggleExplode}
-              className="cursor-pointer inline-flex items-center gap-1.5 px-4 py-3 text-[13px] text-[#78756E] hover:text-[#141413] transition-colors"
+              onClick={() => onToggleExplode(false)}
+              className="cursor-pointer inline-flex items-center gap-1.5 hover:text-[#F2EEE6] transition-colors"
             >
-              <Minimize2 className="w-3.5 h-3.5" />
-              <span>收拢展墙</span>
+              <ArrowUp className="w-3.5 h-3.5" />
+              <span>上滚或 ESC 合拢</span>
             </button>
           </div>
         </div>
@@ -199,30 +227,21 @@ function GalleryWallSlide({
 
       <div className="max-w-[1740px] w-full mx-auto flex-1 flex flex-col justify-center">
         <motion.div
-          animate={{ opacity: exploded ? 0 : 1, y: exploded ? -12 : 0 }}
+          animate={{ opacity: exploded ? 0 : 1, y: exploded ? -14 : 0 }}
           transition={{ duration: 0.4, ease: EASE_CURTAIN }}
           style={{ pointerEvents: exploded ? 'none' : 'auto' }}
-          className="flex items-end justify-between gap-6 mb-8 relative z-30"
+          className="flex items-end justify-between gap-6 mb-6 relative z-30"
         >
           <h2 className="font-serif-cn text-[clamp(28px,2.5vw,44px)] font-semibold tracking-[-0.015em]">
             六章工程实录
           </h2>
-
-          <button
-            type="button"
-            onClick={toggleExplode}
-            className="cursor-pointer inline-flex items-center gap-2 px-4 py-2 rounded-[4px] border border-[#141413]/18 font-mono-tech text-[12px] text-[#141413] hover:bg-[#141413] hover:text-[#FAF9F5] transition-colors"
-          >
-            {exploded ? <Minimize2 className="w-3.5 h-3.5" /> : <Maximize2 className="w-3.5 h-3.5" />}
-            <span>{exploded ? '收拢 3D 展墙' : '3D 空间炸开 · 直约名片'}</span>
-          </button>
         </motion.div>
 
         {/* 3D Perspective 6-Column Spatial Wall (`baked-3d-perspective-wall`) */}
         <div
           style={{
             transformStyle: 'preserve-3d',
-            transform: `rotateX(${exploded ? 0 : tilt.rx}deg) rotateY(${exploded ? 0 : tilt.ry}deg)`,
+            transform: `rotateX(${exploded ? tilt.rx * 0.55 : tilt.rx}deg) rotateY(${exploded ? tilt.ry * 0.55 : tilt.ry}deg)`,
             transition: 'transform 180ms ease-out',
             pointerEvents: exploded ? 'none' : 'auto',
           }}
@@ -230,11 +249,18 @@ function GalleryWallSlide({
         >
           {EDITORIAL_CHAPTERS.map((chapter, idx) => {
             const dx = idx - 2.5
-            const colOffsetY = idx % 2 === 0 ? -10 : 12
-            const tx = exploded ? dx * 320 : 0
-            const ty = exploded ? (idx % 2 === 0 ? -180 : 180) : colOffsetY
-            const tz = exploded ? 540 + Math.abs(dx) * 140 : 0
-            const rotY = exploded ? dx * 18 : 0
+            const colOffsetY = idx % 2 === 0 ? -9 : 11
+            // Pre-tension spread when user hovers the center spatial burst button!
+            const preX = !exploded && dockHover ? dx * 12 : 0
+            const preY = !exploded && dockHover ? (idx % 2 === 0 ? -15 : 15) : colOffsetY
+            const preRotY = !exploded && dockHover ? dx * 3.8 : 0
+
+            // Sculptural 3D orbital constellation when exploded (stays visible in peripheral depth!)
+            const tx = exploded ? dx * 270 : preX
+            const ty = exploded ? (idx % 2 === 0 ? -215 : 225) : preY
+            const tz = exploded ? 190 + Math.abs(dx) * 85 : dockHover ? 26 : 0
+            const rotY = exploded ? dx * 26 : preRotY
+            const rotX = exploded ? (idx % 2 === 0 ? 12 : -12) : 0
 
             return (
               <motion.button
@@ -243,28 +269,31 @@ function GalleryWallSlide({
                 onClick={(e) => {
                   if (!exploded) onOpenChapter(chapter.id, { x: e.clientX, y: e.clientY })
                 }}
-                initial={{ opacity: 0, y: 40 }}
+                initial={{ opacity: 0, y: 36 }}
                 animate={{
-                  opacity: exploded ? 0 : 1,
+                  opacity: exploded ? 0.34 : 1,
+                  scale: exploded ? 0.85 : dockHover ? 1.015 : 1,
                   x: tx,
                   y: ty,
                   z: tz,
                   rotateY: rotY,
+                  rotateX: rotX,
                 }}
                 transition={{
-                  duration: exploded ? 0.65 : 0.56,
-                  delay: exploded ? Math.abs(dx) * 0.03 : 0.08 + idx * 0.045,
+                  duration: exploded ? 0.68 : dockHover ? 0.32 : 0.54,
+                  delay: exploded ? Math.abs(dx) * 0.028 : dockHover ? 0 : 0.06 + idx * 0.04,
                   ease: EASE_CURTAIN,
                 }}
                 style={{
                   backgroundColor: chapter.theme.bg,
                   color: chapter.theme.text,
                   borderColor: chapter.theme.isDark
-                    ? 'rgba(255, 255, 255, 0.10)'
-                    : 'rgba(20, 20, 19, 0.11)',
+                    ? 'rgba(255, 255, 255, 0.12)'
+                    : 'rgba(20, 20, 19, 0.12)',
                   transformStyle: 'preserve-3d',
+                  filter: exploded ? 'blur(1px)' : 'none',
                 }}
-                className="group cursor-pointer text-left border p-5 lg:p-6 2xl:p-7 flex flex-col justify-between h-[clamp(370px,51vh,580px)] shadow-[0_14px_34px_-16px_rgba(20,20,19,0.16)]"
+                className="group cursor-pointer text-left border p-5 lg:p-6 2xl:p-7 flex flex-col justify-between h-[clamp(330px,45vh,500px)] shadow-[0_16px_38px_-18px_rgba(20,20,19,0.18)]"
               >
                 <div className="flex items-center justify-between gap-2">
                   <span
@@ -276,12 +305,12 @@ function GalleryWallSlide({
                   <ArrowRight className="w-3.5 h-3.5 opacity-0 -translate-x-1 transition-all duration-300 group-hover:opacity-75 group-hover:translate-x-0" />
                 </div>
 
-                <div className="my-auto py-4 flex items-center justify-center">
+                <div className="my-auto py-3 flex items-center justify-center">
                   <img
                     src={chapter.heroPlate}
                     alt={chapter.heroPlateAlt}
                     draggable={false}
-                    className="w-[clamp(120px,10.8vw,206px)] aspect-square object-contain select-none pointer-events-none"
+                    className="w-[clamp(112px,10.2vw,190px)] aspect-square object-contain select-none pointer-events-none"
                   />
                 </div>
 
@@ -297,23 +326,48 @@ function GalleryWallSlide({
             )
           })}
         </div>
+
+        {/* Unmistakable Center-Focal Obsidian & Terracotta 3D Spatial Launch Dock */}
+        <motion.div
+          animate={{ opacity: exploded ? 0 : 1, y: exploded ? 16 : 0 }}
+          transition={{ duration: 0.36, ease: EASE_CURTAIN }}
+          style={{ pointerEvents: exploded ? 'none' : 'auto' }}
+          className="relative z-30 mt-8 flex justify-center"
+        >
+          <button
+            type="button"
+            onClick={() => onToggleExplode(true)}
+            onMouseEnter={() => {
+              setDockHover(true)
+              hapticSound.tick(520)
+            }}
+            onMouseLeave={() => setDockHover(false)}
+            className="group cursor-pointer inline-flex items-center gap-4 pl-5 pr-4 py-3.5 rounded-[3px] bg-[#141413] text-[#FAF9F5] shadow-[0_18px_40px_-14px_rgba(20,20,19,0.42)] hover:bg-[#1F1E1C] transition-all duration-300"
+          >
+            <span className="relative flex h-2.5 w-2.5 shrink-0">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#C46444] opacity-75" />
+              <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#C46444]" />
+            </span>
+
+            <span className="inline-flex items-center gap-2 text-[14.5px] font-medium tracking-[0.01em]">
+              <Maximize2 className="w-4 h-4 text-[#DFBF80] transition-transform duration-300 group-hover:scale-110" />
+              <span>炸开 3D 展墙 · 展开直约名片</span>
+            </span>
+
+            <span className="pl-3.5 border-l border-white/16 inline-flex items-center gap-1 font-mono-tech text-[12px] text-[#FAF9F5]/65 group-hover:text-[#DFBF80] transition-colors">
+              <span>继续下滚</span>
+              <ArrowDown className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-y-0.5" />
+            </span>
+          </button>
+        </motion.div>
       </div>
 
       <footer
-        className="relative z-30 max-w-[1740px] w-full mx-auto pt-5 border-t flex flex-wrap items-center justify-between gap-4 font-mono-tech text-[clamp(12px,0.85vw,13.5px)] text-[#78756E]"
+        className="relative z-30 max-w-[1740px] w-full mx-auto pt-4 border-t flex flex-wrap items-center justify-between gap-4 font-mono-tech text-[clamp(12px,0.85vw,13.5px)] text-[#78756E]"
         style={{ borderColor: 'rgba(20, 20, 19, 0.10)' }}
       >
-        <div>林辉 · Lowkii · 深圳</div>
+        <LowkiiSignature className="w-[62px] h-[19px] opacity-80" />
         <div className="flex flex-wrap items-center gap-6">
-          <a
-            href="https://resume.exonflow.com"
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-1 text-[#141413] hover:opacity-65 transition-opacity"
-          >
-            <span>经典单栏简历</span>
-            <ArrowUpRight className="w-3.5 h-3.5" />
-          </a>
           <a
             href="https://github.com/sup-lh"
             target="_blank"
@@ -321,15 +375,6 @@ function GalleryWallSlide({
             className="inline-flex items-center gap-1 text-[#141413] hover:opacity-65 transition-opacity"
           >
             <span>GitHub</span>
-            <ArrowUpRight className="w-3.5 h-3.5" />
-          </a>
-          <a
-            href="/llms.txt"
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-1 text-[#78756E] hover:text-[#141413] transition-colors"
-          >
-            <span>/llms.txt</span>
             <ArrowUpRight className="w-3.5 h-3.5" />
           </a>
           <ParticleCopyButton
@@ -487,8 +532,10 @@ export function EditorialScrollExhibition({
   const [[activeBeat, direction], setBeatState] = useState<[number, number]>([0, 1])
   const [hasLeftOpening, setHasLeftOpening] = useState(false)
   const [soundOn, setSoundOn] = useState(true)
+  const [wallExploded, setWallExploded] = useState(false)
 
   const beatRef = useRef(0)
+  const wallExplodedRef = useRef(false)
   const lockUntilRef = useRef(0)
   const wheelGuardRef = useRef({
     lastEventTime: 0,
@@ -508,9 +555,26 @@ export function EditorialScrollExhibition({
     })
   }
 
+  const toggleWallExplode = useCallback((next?: boolean) => {
+    const resolved = typeof next === 'boolean' ? next : !wallExplodedRef.current
+    if (resolved === wallExplodedRef.current) return
+    wallExplodedRef.current = resolved
+    setWallExploded(resolved)
+    if (resolved) {
+      hapticSound.snap()
+    } else {
+      hapticSound.tick(520)
+    }
+    lockUntilRef.current = performance.now() + 620
+  }, [])
+
   const goToBeat = useCallback((target: number) => {
     const clamped = Math.max(0, Math.min(TOTAL_BEATS, Math.round(target)))
     const prev = beatRef.current
+    if (clamped !== TOTAL_BEATS && wallExplodedRef.current) {
+      wallExplodedRef.current = false
+      setWallExploded(false)
+    }
     if (clamped === prev) return
     const dir = clamped > prev ? 1 : -1
     beatRef.current = clamped
@@ -522,9 +586,19 @@ export function EditorialScrollExhibition({
 
   const stepBeat = useCallback(
     (delta: number) => {
+      if (beatRef.current === TOTAL_BEATS) {
+        if (delta > 0 && !wallExplodedRef.current) {
+          toggleWallExplode(true)
+          return
+        }
+        if (delta < 0 && wallExplodedRef.current) {
+          toggleWallExplode(false)
+          return
+        }
+      }
       goToBeat(beatRef.current + delta)
     },
-    [goToBeat],
+    [goToBeat, toggleWallExplode],
   )
 
   useEffect(() => {
@@ -597,6 +671,9 @@ export function EditorialScrollExhibition({
       } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
         e.preventDefault()
         if (performance.now() >= lockUntilRef.current) stepBeat(-1)
+      } else if (e.key === 'Escape' && wallExplodedRef.current) {
+        e.preventDefault()
+        toggleWallExplode(false)
       } else if (e.key === 'Home') {
         e.preventDefault()
         goToBeat(0)
@@ -632,7 +709,7 @@ export function EditorialScrollExhibition({
       window.removeEventListener('touchstart', onTouchStart)
       window.removeEventListener('touchend', onTouchEnd)
     }
-  }, [detailOpen, stepBeat, goToBeat])
+  }, [detailOpen, stepBeat, goToBeat, toggleWallExplode])
 
   const activeChapter =
     activeBeat >= 1 && activeBeat <= 6 ? EDITORIAL_CHAPTERS[activeBeat - 1] : null
@@ -665,22 +742,20 @@ export function EditorialScrollExhibition({
           <nav className="flex items-center gap-7 lg:gap-8 text-[clamp(12.5px,0.85vw,13.5px)] tracking-[0.02em] bg-transparent">
             <button
               type="button"
-              onClick={() => goToBeat(TOTAL_BEATS)}
+              onClick={() => {
+                toggleWallExplode(false)
+                goToBeat(TOTAL_BEATS)
+              }}
               className="cursor-pointer opacity-70 hover:opacity-100 transition-opacity"
             >
               目录
             </button>
-            <a
-              href="https://resume.exonflow.com"
-              target="_blank"
-              rel="noreferrer"
-              className="opacity-70 hover:opacity-100 transition-opacity"
-            >
-              经典简历
-            </a>
             <button
               type="button"
-              onClick={() => goToBeat(6)}
+              onClick={() => {
+                goToBeat(TOTAL_BEATS)
+                toggleWallExplode(true)
+              }}
               className="cursor-pointer opacity-85 hover:opacity-100 transition-opacity font-medium"
             >
               联系我
@@ -705,20 +780,30 @@ export function EditorialScrollExhibition({
           style={{ color: navIsDark ? '#F2EFE6' : '#141413' }}
         >
           {[
-            { beat: 0, label: '00', tip: '开场扉页' },
+            { beat: 0, explodedTarget: false, label: '00', tip: '开场扉页' },
             ...EDITORIAL_CHAPTERS.map((c, idx) => ({
               beat: idx + 1,
+              explodedTarget: false,
               label: c.index,
               tip: c.title,
             })),
-            { beat: TOTAL_BEATS, label: 'ALL', tip: '3D 六联展墙' },
+            { beat: TOTAL_BEATS, explodedTarget: false, label: 'ALL', tip: '3D 六联展墙' },
+            { beat: TOTAL_BEATS, explodedTarget: true, label: 'VIP', tip: '3D 空间名片' },
           ].map((stop) => {
-            const isCurrent = activeBeat === stop.beat
+            const isCurrent =
+              stop.beat === TOTAL_BEATS
+                ? activeBeat === TOTAL_BEATS && wallExploded === stop.explodedTarget
+                : activeBeat === stop.beat
             return (
               <button
                 key={stop.label}
                 type="button"
-                onClick={() => goToBeat(stop.beat)}
+                onClick={() => {
+                  goToBeat(stop.beat)
+                  if (stop.beat === TOTAL_BEATS) {
+                    toggleWallExplode(stop.explodedTarget)
+                  }
+                }}
                 className="cursor-pointer group flex items-center gap-2.5 py-0.5"
                 aria-label={`跳至 ${stop.tip}`}
               >
@@ -767,7 +852,11 @@ export function EditorialScrollExhibition({
                 playSignature={!hasLeftOpening}
               />
             ) : activeBeat === TOTAL_BEATS ? (
-              <GalleryWallSlide onOpenChapter={onOpenChapter} />
+              <GalleryWallSlide
+                exploded={wallExploded}
+                onToggleExplode={toggleWallExplode}
+                onOpenChapter={onOpenChapter}
+              />
             ) : (
               <ChapterStageDispatcher
                 chapter={EDITORIAL_CHAPTERS[activeBeat - 1]}
@@ -782,16 +871,8 @@ export function EditorialScrollExhibition({
       <div className="md:hidden w-full">
         <section className="min-h-[88svh] bg-[#FAF9F5] text-[#141413] px-6 pt-6 pb-14 flex flex-col justify-between">
           <div className="flex items-center justify-between text-[12px] text-[#78756E]">
-            <span>林辉 · 深圳</span>
+            <LowkiiSignature className="w-[62px] h-auto text-[#141413]" />
             <div className="flex items-center gap-5">
-              <a
-                href="https://resume.exonflow.com"
-                target="_blank"
-                rel="noreferrer"
-                className="text-[#141413]"
-              >
-                经典简历
-              </a>
               <a href="#mob-contact" className="text-[#141413] font-medium">
                 联系我
               </a>
@@ -924,15 +1005,8 @@ export function EditorialScrollExhibition({
         >
           <div className="flex items-center justify-between">
             <LowkiiSignature className="w-[68px] h-[21px]" />
-            <span className="text-[#78756E]">林辉 · 深圳</span>
           </div>
           <div className="flex flex-wrap gap-x-5 gap-y-2 text-[#55534E]">
-            <a href="https://resume.exonflow.com" target="_blank" rel="noreferrer">
-              经典单栏简历
-            </a>
-            <a href="/llms.txt" target="_blank" rel="noreferrer">
-              /llms.txt
-            </a>
             <a href="https://github.com/sup-lh" target="_blank" rel="noreferrer">
               GitHub
             </a>

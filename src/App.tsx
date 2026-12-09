@@ -3,6 +3,7 @@ import { AnimatePresence, MotionConfig } from 'motion/react'
 import { EDITORIAL_CHAPTERS } from './data/editorialChapters'
 import { EditorialScrollExhibition } from './components/EditorialScrollExhibition'
 import { EditorialDetailView } from './components/EditorialDetailView'
+import { LlmsDossierView } from './components/LlmsDossierView'
 import { hapticSound } from './utils/hapticSound'
 
 export interface RevealOrigin {
@@ -30,8 +31,14 @@ function readSlugFromUrl(): string | null {
   return EDITORIAL_CHAPTERS.some((c) => c.id === slug) ? slug : null
 }
 
+function isLlmsRoute(): boolean {
+  if (typeof window === 'undefined') return false
+  return /^\/(llms(\.txt|\.md)?|agent|dossier)\/?$/i.test(window.location.pathname)
+}
+
 export function App() {
   const [activeSlug, setActiveSlug] = useState<string | null>(() => readSlugFromUrl())
+  const [llmsOpen, setLlmsOpen] = useState<boolean>(() => isLlmsRoute())
   const [revealOrigin, setRevealOrigin] = useState<RevealOrigin | null>(null)
   const ctrlRef = useRef<{ jumpToBeat: (beat: number) => void; getBeat: () => number } | null>(null)
 
@@ -44,6 +51,7 @@ export function App() {
     const onPopState = () => {
       setRevealOrigin(null)
       setActiveSlug(readSlugFromUrl())
+      setLlmsOpen(isLlmsRoute())
     }
     window.addEventListener('popstate', onPopState)
     return () => window.removeEventListener('popstate', onPopState)
@@ -52,6 +60,7 @@ export function App() {
   const openChapter = useCallback((slug: string, origin?: RevealOrigin) => {
     if (!EDITORIAL_CHAPTERS.some((c) => c.id === slug)) return
     hapticSound.pop(560)
+    setLlmsOpen(false)
     setRevealOrigin(
       origin ?? {
         x: Math.round(window.innerWidth * 0.5),
@@ -68,6 +77,7 @@ export function App() {
   const closeDetail = useCallback(() => {
     hapticSound.tick(460)
     setActiveSlug(null)
+    setLlmsOpen(false)
     if (window.location.pathname !== '/') {
       window.history.pushState({}, '', `/${window.location.search}`)
     }
@@ -90,7 +100,7 @@ export function App() {
     <MotionConfig reducedMotion="user">
       <div className="min-h-screen overflow-x-clip bg-[#FAF9F5] text-[#141413] selection:bg-[#E8D5C4] selection:text-[#141413]">
         <EditorialScrollExhibition
-          detailOpen={Boolean(activeChapter)}
+          detailOpen={Boolean(activeChapter) || llmsOpen}
           onOpenChapter={openChapter}
           onControllerRef={(ctrl) => {
             ctrlRef.current = ctrl
@@ -105,6 +115,12 @@ export function App() {
               revealOrigin={revealOrigin}
               onClose={closeDetail}
               onSelectChapter={openChapter}
+            />
+          ) : llmsOpen ? (
+            <LlmsDossierView
+              key="llms-dossier"
+              onClose={closeDetail}
+              onOpenChapter={(slug) => openChapter(slug)}
             />
           ) : null}
         </AnimatePresence>
