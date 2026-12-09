@@ -329,36 +329,21 @@ function StillPrecisionBand({ chapter, registerSectionRef }: ChapterBandProps) {
                 <h3 className="font-serif-cn text-[clamp(25px,2.2vw,38px)] font-semibold leading-[1.26] tracking-[-0.015em] mb-5 [text-wrap:balance]">
                   {item.heading}
                 </h3>
-                <p className="text-[clamp(15.5px,1.12vw,18.5px)] leading-[1.88] mb-8" style={{ color: theme.body }}>
+                <p className="text-[clamp(15.5px,1.12vw,18.5px)] leading-[1.88]" style={{ color: theme.body }}>
                   {item.body}
                 </p>
-                <RecordMetricsRow item={item} ruleColor={theme.rule} mutedColor={theme.muted} />
               </div>
 
               <div
                 className={`md:col-span-5 ${
-                  isReversed ? 'md:order-1' : 'md:order-2'
+                  isReversed ? 'md:order-1 md:border-r md:pr-10' : 'md:order-2 md:border-l md:pl-10'
                 }`}
+                style={{ borderColor: theme.rule }}
               >
-                <div
-                  className="border p-7 sm:p-8 flex flex-col justify-between gap-6"
-                  style={{
-                    borderColor: theme.ruleStrong,
-                    backgroundColor: theme.bgSubtle,
-                  }}
-                >
-                  <div className="flex items-baseline justify-between gap-4 border-b pb-4" style={{ borderColor: theme.rule }}>
-                    <span className="font-mono-tech text-[11.5px] tracking-[0.08em]" style={{ color: theme.accent }}>
-                      EVIDENCE 0{rIdx + 1}
-                    </span>
-                    <span className="font-mono-tech text-[11.5px]" style={{ color: theme.muted }}>
-                      {item.indexTag}
-                    </span>
-                  </div>
-
+                <div className="flex flex-col justify-between gap-7 py-2">
                   {item.metrics[0] ? (
                     <div>
-                      <div className="font-display-serif text-[clamp(48px,4.2vw,72px)] leading-none tracking-[-0.02em]">
+                      <div className="font-display-serif text-[clamp(52px,4.4vw,76px)] leading-none tracking-[-0.02em]">
                         {item.metrics[0].prefix ?? ''}
                         {item.metrics[0].value}
                         {item.metrics[0].unit ? (
@@ -373,15 +358,15 @@ function StillPrecisionBand({ chapter, registerSectionRef }: ChapterBandProps) {
                     </div>
                   ) : null}
 
-                  <div className="grid grid-cols-2 gap-4 pt-4 border-t" style={{ borderColor: theme.rule }}>
+                  <div className="grid grid-cols-2 gap-6 pt-5 border-t" style={{ borderColor: theme.rule }}>
                     {item.metrics.slice(1).map((m) => (
                       <div key={m.label}>
-                        <div className="font-display-serif text-[26px] leading-tight">
+                        <div className="font-display-serif text-[28px] leading-tight">
                           {m.prefix ?? ''}
                           {m.value}
                           {m.unit ? <span className="font-sans text-[12px] ml-0.5">{m.unit}</span> : null}
                         </div>
-                        <div className="text-[12px] mt-0.5 leading-snug" style={{ color: theme.muted }}>
+                        <div className="text-[12.5px] mt-1 leading-snug" style={{ color: theme.muted }}>
                           {m.label}
                         </div>
                       </div>
@@ -427,22 +412,16 @@ function IsoBlueprintBand({ chapter, registerSectionRef }: ChapterBandProps) {
         </h2>
       </div>
 
-      {/* Subtle 40px Orthogonal Drafting Sheet Container + ReactBits Cursor Spotlight Probe */}
+      {/* Open-Canvas 40px Orthogonal Drafting Sheet (Zero outer card shell or corner + crosshairs!) */}
       <div
-        className="relative border divide-y"
+        className="relative border-y divide-y"
         style={{
           borderColor: theme.ruleStrong,
           backgroundImage:
-            'linear-gradient(to right, rgba(242,239,230,0.032) 1px, transparent 1px), linear-gradient(to bottom, rgba(242,239,230,0.032) 1px, transparent 1px)',
+            'linear-gradient(to right, rgba(242,239,230,0.028) 1px, transparent 1px), linear-gradient(to bottom, rgba(242,239,230,0.028) 1px, transparent 1px)',
           backgroundSize: '40px 40px',
         }}
       >
-        {/* Corner Registration Crosshairs */}
-        <span aria-hidden="true" className="pointer-events-none select-none absolute -top-2.5 -left-1.5 font-mono-tech text-[13px] opacity-35">+</span>
-        <span aria-hidden="true" className="pointer-events-none select-none absolute -top-2.5 -right-1.5 font-mono-tech text-[13px] opacity-35">+</span>
-        <span aria-hidden="true" className="pointer-events-none select-none absolute -bottom-2.5 -left-1.5 font-mono-tech text-[13px] opacity-35">+</span>
-        <span aria-hidden="true" className="pointer-events-none select-none absolute -bottom-2.5 -right-1.5 font-mono-tech text-[13px] opacity-35">+</span>
-
         {chapter.records.map((item, rIdx) => {
           const tag = BLUEPRINT_TAGS[rIdx]
           const isReversed = rIdx % 2 === 1
@@ -465,39 +444,24 @@ function IsoBlueprintBand({ chapter, registerSectionRef }: ChapterBandProps) {
               viewport={{ once: true, amount: 0.15 }}
               transition={{ duration: 0.52, ease: EASE_EDITORIAL }}
               style={{
-                borderColor: theme.ruleStrong,
+                borderColor: theme.rule,
                 backgroundImage: activeSpot
-                  ? `radial-gradient(240px circle at ${activeSpot.x}px ${activeSpot.y}px, rgba(223, 148, 112, 0.12), transparent 72%)`
+                  ? `radial-gradient(240px circle at ${activeSpot.x}px ${activeSpot.y}px, rgba(223, 148, 112, 0.09), transparent 72%)`
                   : undefined,
               }}
             >
-              {/* Clean Two-Sided Engineering Sheet Header (Zero cramped 10px English strips!) */}
-              <div
-                className="flex items-center justify-between border-b px-6 sm:px-8 py-3 text-[13px]"
-                style={{
-                  borderColor: theme.rule,
-                  backgroundColor: theme.terminalBg,
-                }}
-              >
-                <span className="font-medium" style={{ color: theme.accent }}>
-                  {tag.dwg}
-                </span>
-                <span style={{ color: theme.muted }}>
-                  {tag.constraint}
-                </span>
-              </div>
-
               <div className="grid grid-cols-1 md:grid-cols-12 items-center">
                 <div
-                  className={`md:col-span-7 p-6 sm:p-10 lg:p-12 ${
-                    isReversed ? 'md:order-2 md:border-l' : 'md:order-1 md:border-r'
+                  className={`md:col-span-7 py-10 sm:py-12 ${
+                    isReversed ? 'md:order-2 md:border-l md:pl-10 lg:pl-12' : 'md:order-1 md:border-r md:pr-10 lg:pr-12'
                   }`}
                   style={{ borderColor: theme.rule }}
                 >
                   <div className="inline-flex items-center gap-2.5 text-[12.5px] mb-3.5">
-                    <span className="font-mono-tech tracking-[0.08em]" style={{ color: theme.accent }}>
-                      0{rIdx + 1}
+                    <span className="font-mono-tech font-medium" style={{ color: theme.accent }}>
+                      {tag.dwg}
                     </span>
+                    <span className="opacity-35">·</span>
                     <span style={{ color: theme.muted }}>{item.indexTag}</span>
                   </div>
 
@@ -513,8 +477,8 @@ function IsoBlueprintBand({ chapter, registerSectionRef }: ChapterBandProps) {
                 </div>
 
                 <div
-                  className={`md:col-span-5 relative p-6 sm:p-8 flex items-center justify-center ${
-                    isReversed ? 'md:order-1' : 'md:order-2'
+                  className={`md:col-span-5 relative py-8 sm:py-10 flex items-center justify-center ${
+                    isReversed ? 'md:order-1 md:pr-8 lg:pr-10' : 'md:order-2 md:pl-8 lg:pl-10'
                   }`}
                 >
                   <EnterpriseTopologyInstrument
@@ -545,8 +509,8 @@ function IsoBlueprintBand({ chapter, registerSectionRef }: ChapterBandProps) {
       </div>
 
       <div
-        className="mt-8 grid grid-cols-1 md:grid-cols-3 border divide-y md:divide-y-0 md:divide-x"
-        style={{ borderColor: theme.ruleStrong, backgroundColor: theme.bgSubtle }}
+        className="mt-8 grid grid-cols-1 md:grid-cols-3 border-y divide-y md:divide-y-0 md:divide-x"
+        style={{ borderColor: theme.ruleStrong }}
       >
         <div className="p-6" style={{ borderColor: theme.rule }}>
           <div className="font-mono-tech text-[11px] mb-1.5" style={{ color: theme.accent }}>
@@ -819,11 +783,11 @@ function SwissBentoBand({ chapter, registerSectionRef }: ChapterBandProps) {
                 </p>
               </div>
 
-              <div className="grid grid-cols-3 gap-3 pt-5 border-t" style={{ borderColor: theme.rule }}>
-                {item.metrics.map((m) => (
+              <div className="grid grid-cols-2 gap-4 pt-5 border-t" style={{ borderColor: theme.rule }}>
+                {item.metrics.slice(1).map((m) => (
                   <div key={`${item.heading}-${m.label}`}>
                     <AnimatedMetricValue metric={m} size="detail" />
-                    <div className="text-[11px] leading-snug" style={{ color: theme.muted }}>
+                    <div className="text-[11.5px] leading-snug" style={{ color: theme.muted }}>
                       {m.label}
                     </div>
                   </div>
@@ -913,23 +877,15 @@ function ClassicDdbManifestoBand({ chapter, registerSectionRef }: ChapterBandPro
             }}
           >
             <div>
-              <div className="flex items-start justify-between gap-4 mb-6 pb-5 border-b" style={{ borderColor: theme.rule }}>
-                <div className="space-y-1">
-                  <span
-                    className="font-display-serif italic text-[46px] leading-none block"
-                    style={{ color: theme.accent }}
-                  >
-                    0{rIdx + 1}
-                  </span>
-                  <span className="text-[12.5px] block" style={{ color: theme.muted }}>
-                    {item.indexTag}
-                  </span>
-                </div>
+              <div className="flex items-baseline gap-3.5 mb-6 pb-4 border-b" style={{ borderColor: theme.rule }}>
                 <span
-                  className="font-mono-tech text-[11px] px-2.5 py-1 border tracking-[0.06em]"
-                  style={{ borderColor: theme.ruleStrong, color: theme.accent }}
+                  className="font-display-serif italic text-[42px] leading-none"
+                  style={{ color: theme.accent }}
                 >
-                  {(['OPS == 0', 'BIG.RAT · READ-ONLY', 'SDK 100%', 'SWIFT · 17+ SKILLS'] as const)[rIdx]}
+                  0{rIdx + 1}
+                </span>
+                <span className="text-[13px]" style={{ color: theme.muted }}>
+                  {item.indexTag}
                 </span>
               </div>
 
@@ -1015,8 +971,8 @@ function ClassicDdbManifestoBand({ chapter, registerSectionRef }: ChapterBandPro
 
       {/* Compact Career & Education Timeline Anchor */}
       <div
-        className="mt-8 grid grid-cols-1 md:grid-cols-3 border divide-y md:divide-y-0 md:divide-x"
-        style={{ borderColor: theme.ruleStrong, backgroundColor: theme.bgSubtle }}
+        className="mt-10 grid grid-cols-1 md:grid-cols-3 border-y divide-y md:divide-y-0 md:divide-x"
+        style={{ borderColor: theme.ruleStrong }}
       >
         <div className="p-6" style={{ borderColor: theme.rule }}>
           <div className="font-mono-tech text-[11px] mb-1.5" style={{ color: theme.accent }}>
@@ -1047,23 +1003,15 @@ function ClassicDdbManifestoBand({ chapter, registerSectionRef }: ChapterBandPro
         </div>
       </div>
 
-      {/* Swiss 0px Contact & Public Verification Nameplate (Zero SVGs!) */}
-      <div className="mt-8 border" style={{ borderColor: theme.ruleStrong }}>
-        <div
-          className="px-6 py-3 border-b flex items-center justify-between text-[12px]"
-          style={{ borderColor: theme.rule, backgroundColor: theme.terminalBg }}
-        >
-          <span style={{ color: theme.accent }}>联络与公开入口</span>
-          <span style={{ color: theme.muted }}>深圳</span>
-        </div>
-
+      {/* Swiss Open-Canvas Contact & Public Verification Ledger */}
+      <div className="mt-8 border-b" style={{ borderColor: theme.ruleStrong }}>
         <div
           className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x"
           style={{ borderColor: theme.rule }}
         >
-          <div className="p-6 flex flex-col justify-between gap-3" style={{ borderColor: theme.rule }}>
-            <div className="text-[11.5px]" style={{ color: theme.muted }}>
-              邮箱 · 点击触发粒子复制
+          <div className="py-6 sm:pr-6 flex flex-col justify-between gap-3" style={{ borderColor: theme.rule }}>
+            <div className="text-[12px]" style={{ color: theme.muted }}>
+              邮箱
             </div>
             <ParticleCopyButton
               compact

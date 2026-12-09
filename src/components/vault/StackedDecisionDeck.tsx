@@ -110,7 +110,7 @@ export function StackedDecisionDeck({
             color: expanded ? bgSurface : textColor,
           }}
         >
-          {expanded ? '逆序收叠 ▲' : '展开全部决策 (4) ▼'}
+          {expanded ? '收起' : '展开 4 条决策'}
         </button>
       </div>
 

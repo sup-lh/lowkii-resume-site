@@ -1,3 +1,4 @@
+import { useId } from 'react'
 import { motion } from 'motion/react'
 
 const EASE_EDITORIAL: [number, number, number, number] = [0.22, 1, 0.36, 1]
@@ -25,6 +26,7 @@ export function FdeEngineInstrument({
   ruleStrong: string
 }) {
   const isGrowth = mode === 'growth'
+  const areaGradId = `fde-area-grad-${useId().replace(/:/g, '')}`
 
   const nodes = [
     { id: 'frontline', code: '01', label: '一线深耕打样 · 主笔案例', stat: '39 项', active: !isGrowth },
@@ -41,27 +43,15 @@ export function FdeEngineInstrument({
 
   return (
     <div
-      className="w-full border bg-[#FCFBF8]/92 backdrop-blur-xs flex flex-col justify-between"
+      className="w-full border-y bg-[#FCFBF8]/80 backdrop-blur-xs flex flex-col justify-between"
       style={{ borderColor: ruleStrong }}
     >
-      {/* Top Instrument Header */}
-      <div
-        className="px-6 py-3.5 border-b flex items-center justify-between font-mono-tech text-[11.5px]"
-        style={{ borderColor: rule }}
-      >
-        <div className="flex items-center gap-2">
-          <span className="inline-block w-2 h-2 rounded-full" style={{ backgroundColor: accent }} />
-          <span style={{ color: text }}>FRONTLINE EXECUTION → TEAM SCALE</span>
-        </div>
-        <span style={{ color: accent }}>{isGrowth ? 'AMPLIFIED OUTCOMES' : 'EXECUTION & TEAM'}</span>
-      </div>
-
       {/* Middle: Consumption Trajectory Chart */}
-      <div className="px-6 pt-5 pb-4 border-b" style={{ borderColor: rule }}>
+      <div className="px-2 sm:px-4 pt-5 pb-4 border-b" style={{ borderColor: rule }}>
         <div className="flex items-baseline justify-between gap-4 mb-3">
           <div>
-            <div className="text-[12px]" style={{ color: muted }}>
-              {isGrowth ? '华南区域 AI 日消耗跃升曲线' : '广深老客盘 142 家 · 866 万 ARR 服务覆盖'}
+            <div className="text-[12.5px]" style={{ color: muted }}>
+              {isGrowth ? '华南区域 AI 日消耗跃升' : '广深老客盘 142 家 · 866 万 ARR'}
             </div>
             <div className="font-display-serif text-[32px] leading-tight mt-0.5" style={{ color: text }}>
               {isGrowth ? '8.8万 → 30万' : '142 家 · 866万'}
@@ -70,17 +60,17 @@ export function FdeEngineInstrument({
               </span>
             </div>
           </div>
-          <div className="text-right font-mono-tech text-[11px]" style={{ color: muted }}>
-            <div>CUMULATIVE</div>
-            <div className="text-[13px] font-medium" style={{ color: text }}>
-              1,448万+ pts
-            </div>
+          <div className="text-right font-mono-tech text-[12px]" style={{ color: muted }}>
+            <span>累计 </span>
+            <span className="font-medium" style={{ color: text }}>
+              1,448万+
+            </span>
           </div>
         </div>
 
         <svg viewBox="0 0 350 132" className="w-full h-[126px] overflow-visible" aria-hidden="true">
           <defs>
-            <linearGradient id="fde-area-grad" x1="0" y1="0" x2="0" y2="1">
+            <linearGradient id={areaGradId} x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stopColor={accent} stopOpacity="0.22" />
               <stop offset="100%" stopColor={accent} stopOpacity="0.01" />
             </linearGradient>
@@ -99,7 +89,7 @@ export function FdeEngineInstrument({
           <motion.path
             key={`area-${mode}`}
             d={areaPath}
-            fill="url(#fde-area-grad)"
+            fill={`url(#${areaGradId})`}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.45 }}
@@ -166,7 +156,7 @@ export function FdeEngineInstrument({
       </div>
 
       {/* Bottom 11/11 Official Certification Matrix */}
-      <div className="px-6 py-3.5 flex items-center justify-between gap-4">
+      <div className="px-2 sm:px-4 py-3.5 flex items-center justify-between gap-4">
         <div className="text-[12.5px]" style={{ color: muted }}>
           广深 FDE 认证梯队 <strong className="font-mono-tech font-medium" style={{ color: text }}>11/11 · 100%</strong>
         </div>
@@ -206,10 +196,10 @@ export function EnterpriseTopologyInstrument({
 }) {
   if (caseId === 'pengni') {
     return (
-      <div className="w-full h-full flex flex-col justify-between gap-5">
-        <div className="flex items-center justify-between gap-3 font-mono-tech text-[11px] whitespace-nowrap" style={{ color: muted }}>
-          <span>TOPOLOGY 01 · AIR-GAPPED</span>
-          <span style={{ color: accent }}>ZERO CLOUD LEAK</span>
+      <div className="w-full h-full flex flex-col justify-center gap-5">
+        <div className="flex items-center justify-between gap-3 text-[12px]" style={{ color: muted }}>
+          <span>内网容器隔离 · 仅关键节点调 AI</span>
+          <span className="font-mono-tech" style={{ color: accent }}>消耗率 68.43%</span>
         </div>
 
         <svg viewBox="0 0 460 250" className="w-full h-auto" aria-hidden="true">
@@ -224,8 +214,8 @@ export function EnterpriseTopologyInstrument({
             strokeOpacity="0.48"
             strokeDasharray="5 5"
           />
-          <text x="190" y="38" fill={accent} fontSize="10.5" fontFamily="monospace" letterSpacing="1.2">
-            INTRANET DOCKER ZONE
+          <text x="190" y="38" fill={accent} fontSize="10.5" fontFamily="monospace">
+            内网 Docker 隔离区
           </text>
 
           {/* External Doubao Node */}
@@ -280,21 +270,16 @@ export function EnterpriseTopologyInstrument({
             单机器人
           </text>
         </svg>
-
-        <div className="pt-3 border-t flex items-center justify-between font-mono-tech text-[11.5px]" style={{ borderColor: rule, color: muted }}>
-          <span>CLOUD WORKFLOW → LOCAL DOCKER</span>
-          <span style={{ color: text }}>CONSUMPTION 68.43%</span>
-        </div>
       </div>
     )
   }
 
   if (caseId === 'glinet') {
     return (
-      <div className="w-full h-full flex flex-col justify-between gap-5">
-        <div className="flex items-center justify-between font-mono-tech text-[11.5px]" style={{ color: muted }}>
-          <span>TOPOLOGY 02 · CROSS-ECOSYSTEM SYNC</span>
-          <span style={{ color: accent }}>SAP WRITEBACK LOCKED</span>
+      <div className="w-full h-full flex flex-col justify-center gap-5">
+        <div className="flex items-center justify-between gap-3 text-[12px]" style={{ color: muted }}>
+          <span>双端 API 中转 · 替代脆弱 iframe</span>
+          <span style={{ color: accent }}>SAP 严禁写回</span>
         </div>
 
         <svg viewBox="0 0 460 250" className="w-full h-auto" aria-hidden="true">
@@ -343,18 +328,13 @@ export function EnterpriseTopologyInstrument({
           {/* Read-Only SAP Reconciliation Branch */}
           <line x1="230" y1="122" x2="230" y2="160" stroke="rgba(242,239,230,0.32)" strokeDasharray="4 4" />
           <rect x="94" y="160" width="272" height="68" fill="#1D1B24" stroke={accent} strokeOpacity="0.55" />
-          <text x="230" y="186" textAnchor="middle" fill={accent} fontSize="11" fontFamily="monospace" fontWeight="700">
-            READ-ONLY GATEWAY · 严禁写回
+          <text x="230" y="186" textAnchor="middle" fill={accent} fontSize="11" fontWeight="600">
+            只读网关 · 严禁写回 ERP
           </text>
           <text x="230" y="210" textAnchor="middle" fill={text} fontSize="12.5">
             电商 — SAP 零幻觉自动对账 & IT 工单
           </text>
         </svg>
-
-        <div className="pt-3 border-t flex items-center justify-between font-mono-tech text-[11.5px]" style={{ borderColor: rule, color: muted }}>
-          <span>NO IFRAME EMBEDDING · PURE API RELAY</span>
-          <span style={{ color: text }}>ZERO ERP RISK</span>
-        </div>
       </div>
     )
   }
@@ -362,24 +342,24 @@ export function EnterpriseTopologyInstrument({
   if (caseId === 'bailu') {
     const gens = [
       { code: 'V1', title: 'Go + pgvector 自研独立站', detail: '双协程向量/联网检索 + Rerank 门控 + PDF 语义切片', tag: 'ai.bailuclub.com', highlight: false },
-      { code: 'V2', title: '主动弃自研 → 零运维飞书空间', detail: '客户无专职 IT，果断止损服务器维护；三轨意图路由 + 毛利 BI', tag: 'OPS ↓ 100%', highlight: true },
-      { code: 'V3', title: '单库复用 + MCP / OpenAPI 轻桥接', detail: '诊断原图检索与小程序鉴权边界，零双库维护平滑补齐多端', tag: 'HYBRID BRIDGE', highlight: false },
+      { code: 'V2', title: '主动弃自研 → 零运维飞书空间', detail: '客户无专职 IT，果断止损服务器维护；三轨意图路由 + 毛利 BI', tag: '零服务器运维', highlight: true },
+      { code: 'V3', title: '单库复用 + MCP / OpenAPI 轻桥接', detail: '诊断原图检索与小程序鉴权边界，零双库维护平滑补齐多端', tag: '单库多端桥接', highlight: false },
     ]
     return (
-      <div className="w-full h-full flex flex-col justify-between gap-5">
-        <div className="flex items-center justify-between font-mono-tech text-[11.5px]" style={{ color: muted }}>
-          <span>TOPOLOGY 03 · RAG V1 → V2 → V3 EVOLUTION</span>
-          <span style={{ color: accent }}>PRAGMATIC TRADE-OFF</span>
+      <div className="w-full h-full flex flex-col justify-center gap-5">
+        <div className="flex items-center justify-between gap-3 text-[12px]" style={{ color: muted }}>
+          <span>三代架构演进 · 对齐客户承载力</span>
+          <span className="font-mono-tech" style={{ color: accent }}>V1 → V2 → V3</span>
         </div>
 
-        <div className="space-y-3 my-auto">
+        <div className="divide-y border-y" style={{ borderColor: rule }}>
           {gens.map((g) => (
             <div
               key={g.code}
-              className="p-4 border flex items-start justify-between gap-4"
+              className="py-4 px-3 flex items-start justify-between gap-4"
               style={{
-                borderColor: g.highlight ? accent : 'rgba(242,239,230,0.16)',
-                backgroundColor: g.highlight ? 'rgba(223, 148, 112, 0.09)' : 'rgba(255,255,255,0.025)',
+                borderColor: rule,
+                backgroundColor: g.highlight ? 'rgba(223, 148, 112, 0.07)' : 'transparent',
               }}
             >
               <div className="space-y-1 min-w-0">
@@ -396,32 +376,27 @@ export function EnterpriseTopologyInstrument({
                 </div>
               </div>
               <span
-                className="font-mono-tech text-[10.5px] shrink-0 px-2 py-0.5 border"
-                style={{ borderColor: g.highlight ? accent : rule, color: g.highlight ? accent : muted }}
+                className="font-mono-tech text-[11px] shrink-0 pt-1"
+                style={{ color: g.highlight ? accent : muted }}
               >
                 {g.tag}
               </span>
             </div>
           ))}
         </div>
-
-        <div className="pt-3 border-t flex items-center justify-between font-mono-tech text-[11.5px]" style={{ borderColor: rule, color: muted }}>
-          <span>ARCHITECTURE FOLLOWS TEAM CAPACITY</span>
-          <span style={{ color: text }}>ZERO DEDICATED IT NEEDED</span>
-        </div>
       </div>
     )
   }
 
   return (
-    <div className="w-full h-full flex flex-col justify-between gap-5">
-      <div className="flex items-center justify-between font-mono-tech text-[11.5px]" style={{ color: muted }}>
-        <span>TOPOLOGY 04 · MULTI-AGENT BLIND REVIEW</span>
-        <span style={{ color: accent }}>HARD REDLINE GUARD</span>
+    <div className="w-full h-full flex flex-col justify-center gap-5">
+      <div className="flex items-center justify-between gap-3 text-[12px]" style={{ color: muted }}>
+        <span>硬红线熔断 · 多角色盲审闭环</span>
+        <span style={{ color: accent }}>12 项研究院双审课题</span>
       </div>
 
-      <div className="grid grid-cols-12 gap-4 items-center my-auto">
-        <div className="col-span-6 p-3 border border-white/12 bg-white/[0.02]">
+      <div className="grid grid-cols-12 gap-5 items-center">
+        <div className="col-span-6 py-2">
           <svg viewBox="0 0 240 168" className="w-full h-[156px]" aria-hidden="true">
             <circle cx="120" cy="84" r="56" fill="none" stroke={accent} strokeOpacity="0.4" strokeDasharray="4 4" />
             <circle cx="120" cy="84" r="24" fill="#252330" stroke={accent} strokeWidth="1.4" />
@@ -447,26 +422,21 @@ export function EnterpriseTopologyInstrument({
           </svg>
         </div>
 
-        <div className="col-span-6 space-y-2.5">
+        <div className="col-span-6 divide-y border-y" style={{ borderColor: rule }}>
           {[
             { name: '一方蔚 · 英国 9 品类', delta: '30% → 60%', sub: '10 组离线盲测 · 移交研发' },
             { name: '氦星 · 四角色圆桌选品', delta: '2–3h → 10–15m', sub: '4 万字 Prompt 拆五段流水' },
             { name: '云泽 · 白盒主图 & RPA', delta: '2 周 → 2 天', sub: '物理硬约束 · 采数 95%+' },
           ].map((row) => (
-            <div key={row.name} className="p-3 border border-white/12 bg-white/[0.025]">
+            <div key={row.name} className="py-3" style={{ borderColor: rule }}>
               <div className="flex items-baseline justify-between gap-2">
                 <span className="text-[12.5px] font-medium" style={{ color: text }}>{row.name}</span>
                 <span className="font-mono-tech text-[11.5px] font-semibold" style={{ color: accent }}>{row.delta}</span>
               </div>
-              <div className="text-[11px] mt-0.5" style={{ color: muted }}>{row.sub}</div>
+              <div className="text-[11.5px] mt-0.5" style={{ color: muted }}>{row.sub}</div>
             </div>
           ))}
         </div>
-      </div>
-
-      <div className="pt-3 border-t flex items-center justify-between font-mono-tech text-[11.5px]" style={{ borderColor: rule, color: muted }}>
-        <span>AI SOLUTION RESEARCH INSTITUTE</span>
-        <span style={{ color: text }}>12 TOPICS PUBLISHED</span>
       </div>
     </div>
   )
@@ -491,32 +461,35 @@ export function SaasBusInstrument({
   muted: string
   rule: string
 }) {
-  const slots = ['M1', 'M2', 'M3', 'M4', 'M5'] as const
+  const slots = [
+    { code: 'M1', name: '用户中心' },
+    { code: 'M2', name: '支付中心' },
+    { code: 'M3', name: '数据中心' },
+    { code: 'M4', name: 'SSO 单点' },
+    { code: 'M5', name: '创作网关' },
+  ] as const
 
   return (
     <div className="w-full space-y-4">
-      <div className="flex items-center justify-between font-mono-tech text-[11px]" style={{ color: muted }}>
-        <span>LIVE SDK BUS · {activeDeps.length}/5 ACTIVE</span>
-        <span style={{ color: accent }}>100% SDK REUSE</span>
+      <div className="flex items-center justify-between text-[12px]" style={{ color: muted }}>
+        <span>中台总线 · 已复用 {activeDeps.length}/5</span>
+        <span className="font-mono-tech" style={{ color: accent }}>SDK 100% 复用</span>
       </div>
 
       <svg viewBox="0 0 380 156" className="w-full h-[154px]" aria-hidden="true">
         {/* Source Product Chip */}
-        <rect x="6" y="46" width="118" height="64" fill="#FFFFFF" stroke={accent} strokeWidth="1.6" />
-        <text x="65" y="74" textAnchor="middle" fill={text} fontSize="14.5" fontWeight="600">
+        <rect x="6" y="48" width="118" height="60" fill="#FFFFFF" stroke={accent} strokeWidth="1.5" />
+        <text x="65" y="83" textAnchor="middle" fill={text} fontSize="14.5" fontWeight="600">
           {activeProductName}
-        </text>
-        <text x="65" y="94" textAnchor="middle" fill={accent} fontSize="10" fontFamily="monospace">
-          ACTIVE NODE
         </text>
 
         {/* Bus Rails to M1..M5 */}
-        {slots.map((code, idx) => {
-          const linked = activeDeps.includes(code)
+        {slots.map((slot, idx) => {
+          const linked = activeDeps.includes(slot.code)
           const targetY = 18 + idx * 30
           const path = `M 124 78 C 190 78, 200 ${targetY}, 272 ${targetY}`
           return (
-            <g key={code}>
+            <g key={slot.code}>
               <path
                 d={path}
                 fill="none"
@@ -526,12 +499,12 @@ export function SaasBusInstrument({
               />
               {linked ? (
                 <motion.circle
-                  key={`${activeProductName}-${code}`}
-                  r="3.2"
+                  key={`${activeProductName}-${slot.code}`}
+                  r="3"
                   fill={accent}
                   initial={{ opacity: 0 }}
-                  animate={{ opacity: [0.3, 1, 0.3] }}
-                  transition={{ duration: 1.6, repeat: Infinity, delay: idx * 0.12 }}
+                  animate={{ opacity: [0.35, 1, 0.35] }}
+                  transition={{ duration: 1.8, repeat: Infinity, delay: idx * 0.12 }}
                   cx="272"
                   cy={targetY}
                 />
@@ -541,8 +514,8 @@ export function SaasBusInstrument({
                 y={targetY - 10}
                 width="96"
                 height="20"
-                fill={linked ? accent : 'rgba(255,255,255,0.72)'}
-                stroke={linked ? accent : 'rgba(24,35,52,0.16)'}
+                fill={linked ? accent : 'rgba(255,255,255,0.65)'}
+                stroke={linked ? accent : 'rgba(24,35,52,0.14)'}
               />
               <text
                 x="326"
@@ -550,10 +523,9 @@ export function SaasBusInstrument({
                 textAnchor="middle"
                 fill={linked ? '#FFFFFF' : muted}
                 fontSize="10.5"
-                fontFamily="monospace"
                 fontWeight={linked ? '600' : '400'}
               >
-                {code} · {linked ? 'LINKED' : 'IDLE'}
+                {slot.code} · {slot.name}
               </text>
             </g>
           )

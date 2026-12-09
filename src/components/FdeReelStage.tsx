@@ -165,8 +165,8 @@ export function FdeReelStage({
         style={{ backgroundColor: obsidianBg, color: inkText }}
       >
         <div className="space-y-1.5">
-          <div className="font-mono-tech text-[11px] tracking-[0.14em]" style={{ color: terracotta }}>
-            REEL · FDE 产物映像库（{FDE_REEL_FILMS.length} 支短片）
+          <div className="font-mono-tech text-[11px] tracking-[0.10em]" style={{ color: terracotta }}>
+            02 / 05 · 实拍作品（{FDE_REEL_FILMS.length} 支短片）
           </div>
           <h2 className="font-serif-cn text-[26px] font-semibold leading-[1.28]">
             FDE 产物放映厅
@@ -261,11 +261,11 @@ export function FdeReelStage({
         {/* Top Row: Eyebrow + Title + Live Archive Count + Category Filter */}
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div className="space-y-1.5">
-            <div className="flex items-center gap-3 font-mono-tech text-[12.5px] tracking-[0.14em]" style={{ color: terracotta }}>
-              <span>02 · FDE ARTIFACTS SCREENING ROOM</span>
-              <span className="opacity-40">/</span>
+            <div className="flex items-center gap-2.5 font-mono-tech text-[12.5px] tracking-[0.10em]" style={{ color: terracotta }}>
+              <span>02 · 实拍作品</span>
+              <span className="opacity-35">/</span>
               <span style={{ color: inkMuted }}>
-                {activeFilm.index} / {String(filteredFilms.length).padStart(2, '0')} · CDN LIVE
+                {activeFilm.index} / {String(filteredFilms.length).padStart(2, '0')}
               </span>
             </div>
             <h2 className="font-serif-cn text-[clamp(32px,3.1vw,52px)] font-semibold leading-none tracking-[-0.02em]">
@@ -312,46 +312,20 @@ export function FdeReelStage({
         </div>
 
         {/* Main 12-Col Full-Height Cinema Stage */}
-        <div className="flex-1 min-h-0 grid grid-cols-12 gap-8 lg:gap-10 items-stretch">
-          {/* LEFT 5 COLS: Framer Gallery Perspective Stage + Crisp 9:16 Matte Cinema Bezel */}
+        <div className="flex-1 min-h-0 grid grid-cols-12 gap-10 lg:gap-12 items-stretch">
+          {/* LEFT 5 COLS: Clean Unframed 9:16 Matte Cinema Bezel (Zero nested boxes or stamped badges!) */}
           <div
-            className="col-span-5 relative border flex items-center justify-center overflow-hidden p-5"
-            style={{
-              borderColor: ruleStrong,
-              backgroundColor: 'rgba(18, 18, 22, 0.72)',
-              perspective: '900px',
-            }}
+            className="col-span-5 relative flex items-center justify-center py-2"
+            style={{ perspective: '900px' }}
           >
-            {/* Subtle Framer Perspective Framing Rectangles (0.5x parallax depth!) */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 flex items-center justify-center"
-              style={{
-                transform: `rotateX(${tilt.rx * 0.45}deg) rotateY(${tilt.ry * 0.45}deg)`,
-                transition: 'transform 200ms ease-out',
-              }}
-            >
-              {[1, 2, 3].map((ring) => (
-                <div
-                  key={ring}
-                  className="absolute border rounded-[4px]"
-                  style={{
-                    width: `${52 + ring * 13}%`,
-                    height: `${66 + ring * 9}%`,
-                    borderColor: `rgba(216, 114, 78, ${0.14 - ring * 0.032})`,
-                  }}
-                />
-              ))}
-            </div>
-
             {/* Crisp 9:16 Vertical Screening Frame */}
             <div
               style={{
-                transform: `rotateX(${tilt.rx * 0.6}deg) rotateY(${tilt.ry * 0.6}deg)`,
-                transition: 'transform 200ms ease-out',
-                borderColor: 'rgba(244, 241, 234, 0.22)',
+                transform: `rotateX(${tilt.rx * 0.45}deg) rotateY(${tilt.ry * 0.45}deg)`,
+                transition: 'transform 220ms ease-out',
+                borderColor: 'rgba(244, 241, 234, 0.18)',
               }}
-              className="relative z-10 h-full max-h-[600px] aspect-[9/16] border bg-black shadow-[0_28px_72px_-20px_rgba(0,0,0,0.85)] overflow-hidden group"
+              className="relative z-10 h-full max-h-[640px] aspect-[9/16] border bg-black shadow-[0_28px_72px_-20px_rgba(0,0,0,0.85)] overflow-hidden group"
             >
               <video
                 ref={videoRef}
@@ -371,16 +345,6 @@ export function FdeReelStage({
                 className="w-full h-full object-cover cursor-pointer"
               />
 
-              {/* Subtle Top Screening Badge */}
-              <div className="pointer-events-none absolute top-3 inset-x-3 flex items-center justify-between font-mono-tech text-[10.5px]">
-                <span className="px-2 py-0.5 bg-black/68 backdrop-blur-xs text-[#F4F1EA] border border-white/15">
-                  {activeFilm.index} · {activeFilm.aspectLabel}
-                </span>
-                <span className="px-2 py-0.5 bg-black/68 backdrop-blur-xs text-[#D8724E] border border-white/15">
-                  {isPlaying ? '● PLAYING' : formatTime(activeFilm.durationSec)}
-                </span>
-              </div>
-
               {/* Clean Play Overlay when Paused */}
               <AnimatePresence>
                 {!isPlaying ? (
@@ -392,22 +356,22 @@ export function FdeReelStage({
                     exit={{ opacity: 0, scale: 0.92 }}
                     transition={{ duration: 0.22 }}
                     onClick={togglePlay}
-                    className="cursor-pointer absolute inset-0 flex items-center justify-center bg-black/26 hover:bg-black/18 transition-colors"
+                    className="cursor-pointer absolute inset-0 flex items-center justify-center bg-black/22 hover:bg-black/14 transition-colors"
                   >
-                    <span className="flex items-center justify-center w-16 h-16 rounded-full bg-[#111113]/88 border border-[#D8724E]/75 text-[#F4F1EA] shadow-[0_12px_32px_rgba(0,0,0,0.5)] transition-transform duration-200 hover:scale-108">
+                    <span className="flex items-center justify-center w-16 h-16 rounded-full bg-[#111113]/88 border border-[#D8724E]/75 text-[#F4F1EA] shadow-[0_12px_32px_rgba(0,0,0,0.5)]">
                       <Play className="w-6 h-6 ml-0.5 fill-current" />
                     </span>
                   </motion.button>
                 ) : null}
               </AnimatePresence>
 
-              {/* Floating Bottom Controls inside Viewport */}
-              <div className="absolute bottom-3 right-3 z-20 flex items-center gap-1.5 opacity-90 group-hover:opacity-100 transition-opacity">
+              {/* Quiet Bottom-Right Viewport Controls */}
+              <div className="absolute bottom-3 right-3 z-20 flex items-center gap-1.5 opacity-65 group-hover:opacity-100 transition-opacity">
                 <button
                   type="button"
                   onClick={toggleMute}
                   aria-label={isMuted ? '开启声音' : '静音'}
-                  className="cursor-pointer w-8 h-8 flex items-center justify-center bg-black/72 border border-white/18 text-[#F4F1EA] hover:border-[#D8724E] transition-colors"
+                  className="cursor-pointer w-8 h-8 flex items-center justify-center bg-black/72 border border-white/15 text-[#F4F1EA] hover:border-[#D8724E] transition-colors"
                 >
                   {isMuted ? <VolumeX className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5" />}
                 </button>
@@ -415,7 +379,7 @@ export function FdeReelStage({
                   type="button"
                   onClick={() => seekTo(0, true)}
                   aria-label="重播"
-                  className="cursor-pointer w-8 h-8 flex items-center justify-center bg-black/72 border border-white/18 text-[#F4F1EA] hover:border-[#D8724E] transition-colors"
+                  className="cursor-pointer w-8 h-8 flex items-center justify-center bg-black/72 border border-white/15 text-[#F4F1EA] hover:border-[#D8724E] transition-colors"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
                 </button>
@@ -423,7 +387,7 @@ export function FdeReelStage({
                   type="button"
                   onClick={openFullscreen}
                   aria-label="全屏观看"
-                  className="cursor-pointer w-8 h-8 flex items-center justify-center bg-black/72 border border-white/18 text-[#F4F1EA] hover:border-[#D8724E] transition-colors"
+                  className="cursor-pointer w-8 h-8 flex items-center justify-center bg-black/72 border border-white/15 text-[#F4F1EA] hover:border-[#D8724E] transition-colors"
                 >
                   <Maximize2 className="w-3.5 h-3.5" />
                 </button>
@@ -431,13 +395,10 @@ export function FdeReelStage({
             </div>
           </div>
 
-          {/* RIGHT 7 COLS: Butter Dark Editorial Timeline Console + Scalable Filmstrip Dock */}
-          <div className="col-span-7 flex flex-col justify-between gap-5 min-h-0">
-            {/* Upper: Active Film Narrative & Butter Timeline Console */}
-            <div
-              className="border p-6 lg:p-7 flex flex-col justify-between gap-5 flex-1"
-              style={{ borderColor: ruleStrong, backgroundColor: 'rgba(20, 20, 24, 0.82)' }}
-            >
+          {/* RIGHT 7 COLS: Borderless Open-Canvas Editorial Console + Quiet Filmstrip Rail */}
+          <div className="col-span-7 flex flex-col justify-between gap-6 min-h-0 border-t pt-6" style={{ borderColor: ruleStrong }}>
+            {/* Upper: Active Film Narrative & Open Hairline Timeline */}
+            <div className="flex flex-col justify-between gap-6 flex-1">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={activeFilm.id}
@@ -445,48 +406,42 @@ export function FdeReelStage({
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -6 }}
                   transition={{ duration: 0.25, ease: EASE_EDITORIAL }}
-                  className="space-y-3.5"
+                  className="space-y-4"
                 >
-                  <div className="flex flex-wrap items-center justify-between gap-3 font-mono-tech text-[11.5px]">
-                    <span style={{ color: terracotta }}>
-                      {activeFilm.category} · {activeFilm.date}
-                    </span>
-                    <span style={{ color: inkMuted }}>{activeFilm.subtitle}</span>
+                  <div className="font-mono-tech text-[12px]" style={{ color: terracotta }}>
+                    {activeFilm.category} · {activeFilm.date}
                   </div>
 
-                  <h3 className="font-serif-cn text-[clamp(22px,2vw,32px)] font-semibold leading-[1.24]">
+                  <h3 className="font-serif-cn text-[clamp(24px,2.2vw,36px)] font-semibold leading-[1.24]">
                     {activeFilm.title}
                   </h3>
 
-                  <p className="text-[14.5px] leading-[1.82]" style={{ color: inkBody }}>
+                  <p className="text-[15px] leading-[1.85] max-w-[54ch]" style={{ color: inkBody }}>
                     {activeFilm.summary}
                   </p>
 
-                  <div className="flex flex-wrap items-center gap-2 pt-0.5">
-                    {activeFilm.highlights.map((h) => (
-                      <span
-                        key={h}
-                        className="px-2.5 py-1 border text-[12px]"
-                        style={{ borderColor: rule, color: inkText, backgroundColor: 'rgba(255,255,255,0.03)' }}
-                      >
-                        {h}
+                  <div
+                    className="flex flex-wrap items-center gap-x-4 gap-y-1.5 pt-3 border-t text-[12.5px]"
+                    style={{ borderColor: rule, color: inkMuted }}
+                  >
+                    {activeFilm.highlights.map((h, i) => (
+                      <span key={h} className="inline-flex items-center gap-4">
+                        {i > 0 ? <span className="opacity-35">·</span> : null}
+                        <span style={{ color: inkText }}>{h}</span>
                       </span>
                     ))}
                   </div>
                 </motion.div>
               </AnimatePresence>
 
-              {/* Interactive Butter Timeline Scrubber & Clickable Chapter Rail */}
-              <div
-                className="border p-4 space-y-3.5"
-                style={{ borderColor: rule, backgroundColor: '#121216' }}
-              >
-                <div className="flex items-center justify-between gap-4 font-mono-tech text-[11.5px]">
+              {/* Open Hairline Timeline Scrubber & Borderless Chapter Index */}
+              <div className="border-t pt-5 space-y-4" style={{ borderColor: rule }}>
+                <div className="flex items-center justify-between gap-4 font-mono-tech text-[12px]">
                   <div className="flex items-center gap-3">
                     <button
                       type="button"
                       onClick={togglePlay}
-                      className="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1 bg-[#F4F1EA] text-[#0E0E11] font-medium hover:opacity-85 transition-opacity"
+                      className="cursor-pointer inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-[#F4F1EA] text-[#0E0E11] font-medium hover:opacity-85 transition-opacity"
                     >
                       {isPlaying ? <Pause className="w-3 h-3" /> : <Play className="w-3 h-3 fill-current" />}
                       <span>{isPlaying ? '暂停' : '播放'}</span>
@@ -495,7 +450,7 @@ export function FdeReelStage({
                     <span style={{ color: inkMuted }}>/ {formatTime(duration)}</span>
                   </div>
                   <span style={{ color: terracotta }}>
-                    CH {String(activeChapterIdx + 1).padStart(2, '0')} · {activeFilm.chapters[activeChapterIdx]?.label}
+                    0{activeChapterIdx + 1} · {activeFilm.chapters[activeChapterIdx]?.label}
                   </span>
                 </div>
 
@@ -512,7 +467,7 @@ export function FdeReelStage({
                     const pct = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width))
                     seekTo(pct * duration, false)
                   }}
-                  className="relative h-2.5 w-full cursor-pointer bg-white/10"
+                  className="relative h-1.5 w-full cursor-pointer bg-white/12"
                 >
                   <div
                     className="h-full transition-[width] duration-100"
@@ -527,13 +482,13 @@ export function FdeReelStage({
                     />
                   ))}
                   <span
-                    className="pointer-events-none absolute top-1/2 -translate-x-1/2 -translate-y-1/2 w-1.5 h-4 bg-[#F4F1EA]"
+                    className="pointer-events-none absolute top-1/2 -translate-x-1/2 -translate-y-1/2 w-1.5 h-3.5 bg-[#F4F1EA]"
                     style={{ left: `${progressPct}%` }}
                   />
                 </div>
 
-                {/* Clickable Chapter Jump Grid (Uniform Dieter Rams / Butter Console Alignment) */}
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                {/* Borderless Hairline Chapter Jump Index (Zero Box Grid!) */}
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-x-5 gap-y-1">
                   {activeFilm.chapters.map((ch, idx) => {
                     const active = idx === activeChapterIdx
                     return (
@@ -541,14 +496,13 @@ export function FdeReelStage({
                         key={ch.label}
                         type="button"
                         onClick={() => seekTo(ch.timeSec, true)}
-                        className="cursor-pointer px-2.5 py-2 text-left text-[11.5px] font-mono-tech border transition-colors flex items-center justify-between gap-1.5"
+                        className="cursor-pointer py-2 text-left text-[12px] font-mono-tech border-b transition-colors flex items-center justify-between gap-1.5"
                         style={{
                           borderColor: active ? terracotta : rule,
-                          backgroundColor: active ? 'rgba(216, 114, 78, 0.16)' : 'rgba(255,255,255,0.015)',
                           color: active ? inkText : inkMuted,
                         }}
                       >
-                        <span className="font-sans truncate">{ch.label}</span>
+                        <span className={`font-sans truncate ${active ? 'font-medium' : ''}`}>{ch.label}</span>
                         <span style={{ color: active ? terracotta : inkMuted }} className="shrink-0 text-[10.5px]">
                           {formatTime(ch.timeSec)}
                         </span>
@@ -559,17 +513,16 @@ export function FdeReelStage({
               </div>
             </div>
 
-            {/* Lower: Scalable Horizontal Filmstrip Reel Dock (Ready for 2 -> 30+ Videos!) */}
-            <div className="space-y-2.5">
-              <div className="flex items-center justify-between font-mono-tech text-[11.5px]" style={{ color: inkMuted }}>
+            {/* Lower: Quiet Horizontal Filmstrip Rail (Zero internal plumbing jargon!) */}
+            <div className="border-t pt-4 space-y-3" style={{ borderColor: rule }}>
+              <div className="flex items-center justify-between text-[12px]" style={{ color: inkMuted }}>
                 <span className="inline-flex items-center gap-2">
                   <Film className="w-3.5 h-3.5" style={{ color: terracotta }} />
-                  <span>播放列表 · FILMSTRIP ARCHIVE ({filteredFilms.length})</span>
+                  <span>实拍片单（{filteredFilms.length} 支 · 持续更新）</span>
                 </span>
-                <span>STILLCAST → DOGECLOUD CDN 持续扩展</span>
               </div>
 
-              <div className="flex gap-3.5 overflow-x-auto pb-1 snap-x">
+              <div className="flex gap-4 overflow-x-auto pb-1 snap-x">
                 {filteredFilms.map((film) => {
                   const active = film.id === activeFilm.id
                   return (
@@ -580,26 +533,20 @@ export function FdeReelStage({
                         hapticSound.tick(620)
                         setSelectedId(film.id)
                       }}
-                      className="group relative cursor-pointer text-left border p-2.5 flex items-center gap-3.5 transition-colors min-w-[260px] flex-1 max-w-[360px] snap-start shrink-0"
+                      className="group relative cursor-pointer text-left border-t pt-3 pb-1 pr-3 flex items-center gap-3.5 transition-opacity min-w-[260px] flex-1 max-w-[360px] snap-start shrink-0"
                       style={{
-                        borderColor: active ? terracotta : ruleStrong,
-                        backgroundColor: active ? 'rgba(216, 114, 78, 0.11)' : 'rgba(255,255,255,0.02)',
+                        borderColor: active ? terracotta : rule,
+                        opacity: active ? 1 : 0.62,
                       }}
                     >
-                      {active ? (
-                        <span
-                          className="absolute inset-x-0 top-0 h-[2px]"
-                          style={{ backgroundColor: terracotta }}
-                        />
-                      ) : null}
-                      <div className="relative w-[84px] aspect-[4/3] shrink-0 overflow-hidden bg-black/50 border border-white/10">
+                      <div className="relative w-[84px] aspect-[4/3] shrink-0 overflow-hidden bg-black/50 border border-white/12">
                         <img
                           src={film.landscapeCoverUrl}
                           alt={film.title}
                           loading="eager"
-                          className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                          className="w-full h-full object-cover"
                         />
-                        <span className="absolute bottom-1 right-1 px-1 py-0.2 bg-black/80 font-mono-tech text-[9.5px] text-white">
+                        <span className="absolute bottom-1 right-1 px-1 bg-black/80 font-mono-tech text-[9.5px] text-white">
                           {formatTime(film.durationSec)}
                         </span>
                       </div>
@@ -614,22 +561,6 @@ export function FdeReelStage({
                     </button>
                   )
                 })}
-
-                {/* Quiet Living-Archive Slot hinting continuous FDE reel growth */}
-                <div
-                  className="border border-dashed p-3.5 flex flex-col justify-center gap-1 min-w-[200px] shrink-0 snap-start"
-                  style={{ borderColor: rule, color: inkMuted }}
-                >
-                  <div className="font-mono-tech text-[10.5px]" style={{ color: terracotta }}>
-                    NEXT REEL · +
-                  </div>
-                  <div className="text-[13px] font-medium" style={{ color: inkBody }}>
-                    更多 FDE 产物持续入库
-                  </div>
-                  <div className="font-mono-tech text-[10.5px]">
-                    StillCast → OSS 自动同步
-                  </div>
-                </div>
               </div>
             </div>
           </div>

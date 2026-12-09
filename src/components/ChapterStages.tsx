@@ -4,7 +4,6 @@ import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import type { EditorialChapter } from '../data/editorialChapters'
 import type { RevealOrigin } from '../App'
 import { AnimatedMetricValue } from './AnimatedMetricValue'
-import { MagneticDotCanvas } from './vault/MagneticDotCanvas'
 import { ParticleCopyButton } from './vault/ParticleCopyButton'
 import {
   EnterpriseTopologyInstrument,
@@ -77,8 +76,8 @@ function DeliveryBroadsheetStage({ chapter, onOpenChapter }: StageProps) {
             transition={{ duration: 0.52, delay: 0.08, ease: EASE_EDITORIAL }}
             className="col-span-6 space-y-6"
           >
-            <div className="font-mono-tech text-[13px] tracking-[0.14em]" style={{ color: theme.accent }}>
-              01 · FROM FRONTLINE TO SCALE
+            <div className="font-mono-tech text-[13px] tracking-[0.10em]" style={{ color: theme.accent }}>
+              01 · 团队管理
             </div>
 
             <h2 className="font-serif-cn text-[clamp(38px,3.7vw,66px)] font-semibold leading-[1.14] tracking-[-0.025em]">
@@ -245,13 +244,20 @@ function FlagshipClientsStage({ chapter, onOpenChapter }: StageProps) {
         color: theme.text,
       }}
     >
-      <MagneticDotCanvas accentRgb="223, 148, 112" baseRgb="242, 239, 230" />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-28 right-[-8%] w-[46vw] h-[46vw] rounded-full"
+        style={{
+          background:
+            'radial-gradient(circle, rgba(223, 148, 112, 0.10) 0%, rgba(223, 148, 112, 0.02) 44%, transparent 72%)',
+        }}
+      />
 
       <div className="relative z-10 w-full max-w-[1680px] mx-auto pl-10 pr-16 lg:pl-16 lg:pr-24 pt-20 pb-8 flex-1 flex flex-col justify-between gap-6">
         <div className="flex items-end justify-between gap-6">
           <div className="space-y-1.5">
-            <div className="font-mono-tech text-[12.5px] tracking-[0.14em]" style={{ color: theme.accent }}>
-              03 · FLAGSHIP CLIENT ARCHITECTURES
+            <div className="font-mono-tech text-[12.5px] tracking-[0.10em]" style={{ color: theme.accent }}>
+              03 · 标杆客户
             </div>
             <h2 className="font-serif-cn text-[clamp(34px,3.3vw,56px)] font-semibold leading-none tracking-[-0.02em]">
               {chapter.title}
@@ -350,7 +356,7 @@ function FlagshipClientsStage({ chapter, onOpenChapter }: StageProps) {
             <div className="p-7 lg:p-9 space-y-6 flex-1 flex flex-col justify-between">
               <div className="space-y-4">
                 <div className="font-mono-tech text-[12px]" style={{ color: theme.accent }}>
-                  CASE 0{caseIdx + 1} · {activeCase.name}
+                  0{caseIdx + 1} · {activeCase.name}
                 </div>
                 <AnimatePresence mode="wait">
                   <motion.p
@@ -481,8 +487,8 @@ function SwissBentoPanoramaStage({ chapter, onOpenChapter }: StageProps) {
       <div className="relative z-10 w-full max-w-[1680px] mx-auto pl-10 pr-16 lg:pl-16 lg:pr-24 pt-20 pb-8 flex-1 flex flex-col justify-between gap-6">
         <div className="flex items-end justify-between gap-6">
           <div className="space-y-1.5">
-            <div className="font-mono-tech text-[12.5px] tracking-[0.14em]" style={{ color: theme.accent }}>
-              04 · 2025 COMMERCIAL SAAS · 知墨觉醒 AI
+            <div className="font-mono-tech text-[12.5px] tracking-[0.10em]" style={{ color: theme.accent }}>
+              04 · 知墨觉醒 AI（2025）
             </div>
             <h2 className="font-serif-cn text-[clamp(34px,3.3vw,56px)] font-semibold leading-none tracking-[-0.02em]">
               {chapter.title}
@@ -623,13 +629,6 @@ function SwissBentoPanoramaStage({ chapter, onOpenChapter }: StageProps) {
    STAGE 05 · 做事风格与构建底色 (Pure Matte Obsidian #111113 + Surgical Terracotta)
    Unifies Engineering Restraint + Independent Craft Proof (BeanBridge / 17+ Skills / 31 UI)
    ============================================================================ */
-const PRINCIPLE_CODES = [
-  'OPS == 0',
-  'BIG.RAT · READ-ONLY',
-  'SDK 100% · 58 KITS',
-  'SWIFT · 17+ SKILLS',
-] as const
-
 function CraftPrinciplesStage({ chapter, onOpenChapter }: StageProps) {
   const [pIdx, setPIdx] = useState(0)
   const activePrinciple = chapter.records[pIdx]
@@ -672,9 +671,6 @@ function CraftPrinciplesStage({ chapter, onOpenChapter }: StageProps) {
           <h2 className="font-display-serif text-[clamp(36px,4.2vw,72px)] leading-[0.98] tracking-[-0.02em]">
             Less Hype. <span className="italic" style={{ color: terracotta }}>More Systems That Ship.</span>
           </h2>
-          <div className="hidden xl:block font-mono-tech text-[12.5px] tracking-[0.14em]" style={{ color: terracotta }}>
-            05 · CRAFT & PRINCIPLES
-          </div>
         </motion.div>
 
         <div className="flex-1 grid grid-cols-12 gap-8 lg:gap-10 items-stretch">
@@ -713,18 +709,12 @@ function CraftPrinciplesStage({ chapter, onOpenChapter }: StageProps) {
                     />
                   ) : null}
 
-                  <div className="flex items-center justify-between gap-2">
+                  <div>
                     <span
                       className="font-display-serif italic text-[36px] leading-none"
                       style={{ color: active ? terracotta : 'rgba(244,241,234,0.28)' }}
                     >
                       0{idx + 1}
-                    </span>
-                    <span
-                      className="font-mono-tech text-[10.5px] tracking-[0.06em]"
-                      style={{ color: active ? terracotta : inkMuted }}
-                    >
-                      {PRINCIPLE_CODES[idx]}
                     </span>
                   </div>
 
@@ -742,8 +732,8 @@ function CraftPrinciplesStage({ chapter, onOpenChapter }: StageProps) {
           </div>
 
           <div
-            className="col-span-6 border p-8 lg:p-10 flex flex-col justify-between"
-            style={{ borderColor: ruleStrong, backgroundColor: 'rgba(255, 255, 255, 0.02)' }}
+            className="col-span-6 border-y py-8 lg:py-10 px-2 lg:px-4 flex flex-col justify-between"
+            style={{ borderColor: ruleStrong }}
           >
             <AnimatePresence mode="wait">
               <motion.div
@@ -754,8 +744,8 @@ function CraftPrinciplesStage({ chapter, onOpenChapter }: StageProps) {
                 transition={{ duration: 0.28, ease: EASE_EDITORIAL }}
                 className="space-y-5"
               >
-                <div className="font-mono-tech text-[12px] tracking-[0.12em]" style={{ color: terracotta }}>
-                  PRINCIPLE 0{pIdx + 1} · {activePrinciple.indexTag}
+                <div className="font-mono-tech text-[12px] tracking-[0.10em]" style={{ color: terracotta }}>
+                  0{pIdx + 1} · {activePrinciple.indexTag}
                 </div>
                 <div className="font-serif-cn text-[clamp(26px,2.5vw,40px)] font-semibold leading-[1.24] [text-wrap:balance]">
                   {activePrinciple.heading}

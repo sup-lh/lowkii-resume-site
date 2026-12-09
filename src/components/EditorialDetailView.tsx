@@ -321,100 +321,56 @@ export function EditorialDetailView({
             className="pt-12 sm:pt-16 pb-14 sm:pb-18 border-b"
             style={{ borderColor: theme.rule }}
           >
-            {/* Full-Measure Editorial Title Header */}
-            <div className="pb-9 sm:pb-11 border-b space-y-3" style={{ borderColor: theme.rule }}>
-              <div
-                className="inline-flex items-center gap-2 font-mono-tech text-[clamp(11.5px,0.85vw,13px)] tracking-[0.12em] uppercase"
-                style={{ color: theme.accent }}
-              >
-                <span>✳</span>
-                <span>{chapter.code}</span>
-              </div>
-
-              <div className="flex flex-col md:flex-row md:items-baseline md:justify-between gap-2 md:gap-8">
-                <h1 className="font-serif-cn text-[clamp(34px,3.2vw,54px)] font-semibold leading-[1.16] tracking-[-0.02em] [text-wrap:balance]">
-                  {chapter.title}
-                </h1>
-                <div
-                  className="font-display-serif italic text-[clamp(22px,1.8vw,30px)] shrink-0"
-                  style={{ color: theme.muted }}
-                >
-                  {chapter.englishTitle}
-                </div>
-              </div>
+            {/* Full-Measure Editorial Title Header (Zero duplicate eyebrow!) */}
+            <div className="pb-8 sm:pb-10 border-b" style={{ borderColor: theme.rule }}>
+              <h1 className="font-serif-cn text-[clamp(34px,3.2vw,54px)] font-semibold leading-[1.16] tracking-[-0.02em] [text-wrap:balance]">
+                {chapter.title}
+              </h1>
             </div>
 
-            {/* Asymmetric 7/5 Dossier: Left Prose + KPIs | Right Claude Code Trace + Quick-Jump Index */}
-            <div className="pt-9 sm:pt-11 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-              <div className="lg:col-span-7 space-y-8">
+            {/* Swiss Serene 7/5 Masthead: Left Editorial Prose | Right Hairline Proof Ledger (Zero fake CLI terminal!) */}
+            <div className="pt-8 sm:pt-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+              <div className="lg:col-span-7">
                 <p
-                  className="text-[clamp(16px,1.15vw,19px)] leading-[1.9]"
+                  className="text-[clamp(16px,1.15vw,19px)] leading-[1.92]"
                   style={{ color: theme.body }}
                 >
                   {chapter.longDescription}
                 </p>
+              </div>
 
+              <div className="lg:col-span-5 lg:border-l lg:pl-10" style={{ borderColor: theme.rule }}>
                 {chapter.id === 'fde-engine' ? (
-                  <div
-                    className="grid grid-cols-1 sm:grid-cols-3 gap-5 pt-6 border-t"
-                    style={{ borderColor: theme.rule }}
-                  >
+                  <div className="divide-y" style={{ borderColor: theme.rule }}>
                     {[
                       { k: '职责定位', v: '广深 FDE 团队负责人' },
                       { k: '所在坐标', v: '华南 T0 飞书生态伙伴' },
                       { k: '履职区间', v: '2026.08 — 至今' },
                     ].map((meta) => (
-                      <div key={meta.k}>
-                        <div
-                          className="text-[11.5px] mb-1.5"
-                          style={{ color: theme.muted }}
-                        >
+                      <div key={meta.k} className="py-3.5 first:pt-0 last:pb-0 flex items-baseline justify-between gap-4" style={{ borderColor: theme.rule }}>
+                        <span className="text-[12.5px]" style={{ color: theme.muted }}>
                           {meta.k}
-                        </div>
-                        <div className="font-serif-cn text-[16px] font-medium leading-snug">
+                        </span>
+                        <span className="font-serif-cn text-[16px] font-medium">
                           {meta.v}
-                        </div>
+                        </span>
                       </div>
                     ))}
                   </div>
                 ) : (
-                  <div
-                    className="grid grid-cols-3 gap-6 pt-6 border-t"
-                    style={{ borderColor: theme.rule }}
-                  >
+                  <div className="divide-y" style={{ borderColor: theme.rule }}>
                     {chapter.heroFigures.map((fig) => (
-                      <div key={fig.label}>
-                        <AnimatedMetricValue metric={fig} roll size="detail" />
-                        <div
-                          className="text-[clamp(12px,0.85vw,13.5px)] leading-[1.45]"
-                          style={{ color: theme.muted }}
-                        >
+                      <div key={fig.label} className="py-3.5 first:pt-0 last:pb-0 flex items-baseline justify-between gap-4" style={{ borderColor: theme.rule }}>
+                        <span className="text-[13px]" style={{ color: theme.muted }}>
                           {fig.label}
+                        </span>
+                        <div className="shrink-0">
+                          <AnimatedMetricValue metric={fig} roll size="detail" />
                         </div>
                       </div>
                     ))}
                   </div>
                 )}
-              </div>
-
-              {/* Right 5 Cols: Clean Engineering Trace Card (Eliminated duplicate 4-row TOC that echoed Left Sticky Rail!) */}
-              <div className="lg:col-span-5">
-                <div
-                  className="rounded-[2px] border px-5 py-5 font-mono-tech text-[13px] leading-[1.85] space-y-1.5"
-                  style={{
-                    backgroundColor: theme.terminalBg,
-                    borderColor: theme.terminalBorder,
-                  }}
-                >
-                  <div style={{ color: theme.muted }}>
-                    <span style={{ color: theme.accent }}>$</span> {chapter.traceCmd}
-                  </div>
-                  {chapter.traceLines.map((line) => (
-                    <div key={line} style={{ color: theme.body }}>
-                      {line}
-                    </div>
-                  ))}
-                </div>
               </div>
             </div>
           </section>

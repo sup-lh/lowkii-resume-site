@@ -177,11 +177,6 @@ function GalleryWallSlide({
               'radial-gradient(circle at 82% 16%, rgba(223, 191, 128, 0.14) 0%, transparent 54%), radial-gradient(circle at 14% 88%, rgba(196, 100, 68, 0.14) 0%, transparent 50%)',
           }}
         >
-          <span className="pointer-events-none select-none absolute -top-2.5 -left-1.5 font-mono-tech text-[12px] text-[#DFBF80]/55">+</span>
-          <span className="pointer-events-none select-none absolute -top-2.5 -right-1.5 font-mono-tech text-[12px] text-[#DFBF80]/55">+</span>
-          <span className="pointer-events-none select-none absolute -bottom-2.5 -left-1.5 font-mono-tech text-[12px] text-[#DFBF80]/55">+</span>
-          <span className="pointer-events-none select-none absolute -bottom-2.5 -right-1.5 font-mono-tech text-[12px] text-[#DFBF80]/55">+</span>
-
           <div className="flex items-center justify-between gap-4 pb-6 border-b border-white/10">
             <LowkiiSignature className="w-[82px] h-auto text-[#F2EEE6]" />
             <button
@@ -224,8 +219,7 @@ function GalleryWallSlide({
             </a>
           </div>
 
-          <div className="mt-7 pt-4 border-t border-white/10 flex items-center justify-between text-[12px] text-[#F2EEE6]/45 font-mono-tech">
-            <span>AI ARCHITECT · FDE LEAD · BUILDER</span>
+          <div className="mt-7 pt-4 border-t border-white/10 flex items-center justify-end text-[12px] text-[#F2EEE6]/52 font-mono-tech">
             <button
               type="button"
               onClick={() => onToggleExplode(false)}
@@ -393,19 +387,16 @@ function GalleryWallSlide({
               hapticSound.tick(520)
             }}
             onMouseLeave={() => setDockHover(false)}
-            className="group cursor-pointer inline-flex items-center gap-4 pl-5 pr-4 py-3.5 rounded-[3px] bg-[#141413] text-[#FAF9F5] shadow-[0_18px_40px_-14px_rgba(20,20,19,0.42)] hover:bg-[#1F1E1C] transition-all duration-300"
+            className="group cursor-pointer inline-flex items-center gap-4 pl-5 pr-4 py-3.5 rounded-[2px] bg-[#141413] text-[#FAF9F5] shadow-[0_14px_34px_-16px_rgba(20,20,19,0.36)] hover:bg-[#1F1E1C] transition-colors duration-200"
           >
-            <span className="relative flex h-2.5 w-2.5 shrink-0">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#C46444] opacity-75" />
-              <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#C46444]" />
-            </span>
+            <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#D8724E] shrink-0" />
 
-            <span className="inline-flex items-center gap-2 text-[14.5px] font-medium tracking-[0.01em]">
-              <Maximize2 className="w-4 h-4 text-[#DFBF80] transition-transform duration-300 group-hover:scale-110" />
+            <span className="inline-flex items-center gap-2 text-[14px] font-medium tracking-[0.01em]">
+              <Maximize2 className="w-3.5 h-3.5 text-[#DFBF80]" />
               <span>炸开 3D 展墙 · 展开直约名片</span>
             </span>
 
-            <span className="pl-3.5 border-l border-white/16 inline-flex items-center gap-1 font-mono-tech text-[12px] text-[#FAF9F5]/65 group-hover:text-[#DFBF80] transition-colors">
+            <span className="pl-3.5 border-l border-white/16 inline-flex items-center gap-1 font-mono-tech text-[12px] text-[#FAF9F5]/62 group-hover:text-[#DFBF80] transition-colors">
               <span>继续下滚</span>
               <ArrowDown className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-y-0.5" />
             </span>
@@ -413,9 +404,14 @@ function GalleryWallSlide({
         </motion.div>
       </div>
 
-      <footer
+      <motion.footer
+        animate={{ opacity: exploded ? 0 : 1, y: exploded ? 8 : 0 }}
+        transition={{ duration: 0.28, ease: EASE_CURTAIN }}
         className="relative z-30 max-w-[1740px] w-full mx-auto pt-4 border-t flex flex-wrap items-center justify-between gap-4 font-mono-tech text-[clamp(12px,0.85vw,13.5px)] text-[#78756E]"
-        style={{ borderColor: 'rgba(20, 20, 19, 0.10)' }}
+        style={{
+          borderColor: 'rgba(20, 20, 19, 0.10)',
+          pointerEvents: exploded ? 'none' : 'auto',
+        }}
       >
         <LowkiiSignature className="w-[62px] h-[19px] opacity-80" />
         <div className="flex flex-wrap items-center gap-6">
@@ -438,7 +434,7 @@ function GalleryWallSlide({
             borderColor="rgba(20, 20, 19, 0.16)"
           />
         </div>
-      </footer>
+      </motion.footer>
     </div>
   )
 }
@@ -947,7 +943,7 @@ export function EditorialScrollExhibition({
               AI 应用架构师 · 独立构建者
             </h1>
             <p className="text-[14.5px] leading-[1.82] text-[#55534E] max-w-[32ch] [text-wrap:balance]">
-              兼顾 0→1 商业化 AI 产品与 142 家企业生产交付，用六篇实录记下这两年的架构与取舍。
+              兼顾 0→1 商业化 AI 产品与 142 家企业交付，用五维实录与短片记下这两年的架构与取舍。
             </p>
             <div className="mt-7 pt-5 border-t border-black/10 w-full grid grid-cols-3 gap-2 text-center">
               <div className="flex flex-col items-center">
@@ -985,13 +981,10 @@ export function EditorialScrollExhibition({
             className="px-6 py-16 space-y-6"
           >
             <div
-              className="inline-flex items-center gap-2 font-mono-tech text-[11px] tracking-[0.10em] uppercase"
+              className="font-mono-tech text-[11px] tracking-[0.10em]"
               style={{ color: chapter.theme.accent }}
             >
-              <span>✳</span>
-              <span>
-                {chapter.index} / 05 · {chapter.code}
-              </span>
+              {chapter.index} / 05
             </div>
 
             <div className="py-1">
@@ -1043,13 +1036,10 @@ export function EditorialScrollExhibition({
             className="px-6 py-16 space-y-6"
           >
             <div
-              className="inline-flex items-center gap-2 font-mono-tech text-[11px] tracking-[0.10em] uppercase"
+              className="font-mono-tech text-[11px] tracking-[0.10em]"
               style={{ color: chapter.theme.accent }}
             >
-              <span>✳</span>
-              <span>
-                {chapter.index} / 05 · {chapter.code}
-              </span>
+              {chapter.index} / 05
             </div>
 
             <div className="py-1">
