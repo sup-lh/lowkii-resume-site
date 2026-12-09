@@ -1,13 +1,15 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { motion } from 'motion/react'
 import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react'
 import {
   EDITORIAL_CHAPTERS,
   type EditorialChapter,
 } from '../data/editorialChapters'
+import type { RevealOrigin } from '../App'
 import { AnimatedMetricValue } from './AnimatedMetricValue'
 import { ChapterEditorialBand } from './ChapterEditorialBands'
 import { LowkiiSignature } from './LowkiiSignature'
+import { hapticSound } from '../utils/hapticSound'
 
 const EASE_EDITORIAL: [number, number, number, number] = [0.22, 1, 0.36, 1]
 
@@ -17,12 +19,14 @@ function getRelativeTop(scroller: HTMLElement, target: HTMLElement): number {
 
 interface EditorialDetailViewProps {
   chapter: EditorialChapter
+  revealOrigin?: RevealOrigin | null
   onClose: () => void
-  onSelectChapter: (slug: string) => void
+  onSelectChapter: (slug: string, origin?: RevealOrigin) => void
 }
 
 export function EditorialDetailView({
   chapter,
+  revealOrigin,
   onClose,
   onSelectChapter,
 }: EditorialDetailViewProps) {
@@ -30,6 +34,16 @@ export function EditorialDetailView({
   const sectionRefs = useRef<Record<string, HTMLElement | null>>({})
   const [activeAnchor, setActiveAnchor] = useState<string>('overview')
   const [readProgress, setReadProgress] = useState(0)
+
+  // MicroCraft Origin-Aware Circular Wavefront Radius (`clip-path: circle()`)
+  const wavefront = useMemo(() => {
+    const w = typeof window !== 'undefined' ? window.innerWidth : 1440
+    const h = typeof window !== 'undefined' ? window.innerHeight : 900
+    const x = revealOrigin?.x ?? Math.round(w * 0.5)
+    const y = revealOrigin?.y ?? Math.round(h * 0.5)
+    const maxRadius = Math.ceil(Math.hypot(Math.max(x, w - x), Math.max(y, h - y)) + 24)
+    return { x, y, maxRadius }
+  }, [revealOrigin])
 
   const { theme } = chapter
   const currentIdx = EDITORIAL_CHAPTERS.findIndex((c) => c.id === chapter.id)
@@ -89,6 +103,7 @@ export function EditorialDetailView({
     const scroller = scrollerRef.current
     const target = sectionRefs.current[id]
     if (!scroller || !target) return
+    hapticSound.tick(640)
     scroller.scrollTo({
       top: Math.max(0, getRelativeTop(scroller, target) - 84),
       behavior: 'smooth',
@@ -101,17 +116,36 @@ export function EditorialDetailView({
       ref={scrollerRef}
       onScroll={handleScroll}
       data-detail-scroller="true"
-      initial={{ opacity: 0, y: 32 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: 24 }}
-      transition={{ duration: 0.4, ease: EASE_EDITORIAL }}
-      className="fixed inset-0 z-40 overflow-y-auto overscroll-y-contain"
+      initial={{ clipPath: `circle(0px at ${wavefront.x}px ${wavefront.y}px)` }}
+      animate={{ clipPath: `circle(${wavefront.maxRadius}px at ${wavefront.x}px ${wavefront.y}px)` }}
+      exit={{ clipPath: `circle(0px at ${wavefront.x}px ${wavefront.y}px)` }}
+      transition={{ duration: 0.62, ease: EASE_EDITORIAL }}
+      className="fixed inset-0 z-40 overflow-y-auto overscroll-y-contain will-change-[clip-path]"
       style={{
         backgroundColor: theme.bg,
         backgroundImage: theme.paperWash,
         color: theme.text,
       }}
     >
+      {/* Expanding Origin Wavefront Halo Ring (`microcraft-six-interactions`) */}
+      <motion.div
+        aria-hidden="true"
+        initial={{
+          width: 18,
+          height: 18,
+          x: wavefront.x - 9,
+          y: wavefront.y - 9,
+          opacity: 0.85,
+          scale: 1,
+        }}
+        animate={{
+          scale: (wavefront.maxRadius * 2) / 18,
+          opacity: 0,
+        }}
+        transition={{ duration: 0.62, ease: EASE_EDITORIAL }}
+        style={{ borderColor: theme.accent }}
+        className="pointer-events-none fixed top-0 left-0 z-50 rounded-full border-2"
+      />
       {/* Top chapter pigment hairline + reading progress bar */}
       <div className="fixed top-0 inset-x-0 z-50 h-[2px] pointer-events-none">
         <div
@@ -159,7 +193,7 @@ export function EditorialDetailView({
                 <button
                   key={c.id}
                   type="button"
-                  onClick={() => onSelectChapter(c.id)}
+                  onClick={(e) => onSelectChapter(c.id, { x: e.clientX, y: e.clientY })}
                   aria-label={`切换到 ${c.code} ${c.title}`}
                   className="cursor-pointer font-mono-tech text-[12px] px-2.5 py-1 rounded transition-opacity hover:opacity-100"
                   style={{
@@ -243,7 +277,7 @@ export function EditorialDetailView({
             {prevChapter ? (
               <button
                 type="button"
-                onClick={() => onSelectChapter(prevChapter.id)}
+                onClick={(e) => onSelectChapter(prevChapter.id, { x: e.clientX, y: e.clientY })}
                 className="cursor-pointer block text-left opacity-60 hover:opacity-100 transition-opacity"
               >
                 ← {prevChapter.code}
@@ -252,7 +286,7 @@ export function EditorialDetailView({
             {nextChapter ? (
               <button
                 type="button"
-                onClick={() => onSelectChapter(nextChapter.id)}
+                onClick={(e) => onSelectChapter(nextChapter.id, { x: e.clientX, y: e.clientY })}
                 className="cursor-pointer block text-left opacity-80 hover:opacity-100 transition-opacity"
                 style={{ color: theme.accent }}
               >
@@ -443,7 +477,7 @@ export function EditorialDetailView({
           {nextChapter ? (
             <button
               type="button"
-              onClick={() => onSelectChapter(nextChapter.id)}
+              onClick={(e) => onSelectChapter(nextChapter.id, { x: e.clientX, y: e.clientY })}
               style={{
                 backgroundColor: nextChapter.theme.bg,
                 color: nextChapter.theme.text,

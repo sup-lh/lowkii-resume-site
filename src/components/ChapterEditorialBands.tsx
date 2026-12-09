@@ -2,6 +2,12 @@ import { useState } from 'react'
 import { motion } from 'motion/react'
 import type { EditorialChapter, EditorialRecord } from '../data/editorialChapters'
 import { AnimatedMetricValue } from './AnimatedMetricValue'
+import { DotMatrixNumber } from './vault/DotMatrixNumber'
+import { StackedDecisionDeck } from './vault/StackedDecisionDeck'
+import { PixelCraftBanner } from './vault/PixelCraftBanner'
+import { SwissRedactionBoard } from './vault/SwissRedactionBoard'
+import { ParticleCopyButton } from './vault/ParticleCopyButton'
+import { hapticSound } from '../utils/hapticSound'
 
 const EASE_EDITORIAL: [number, number, number, number] = [0.22, 1, 0.36, 1]
 
@@ -51,6 +57,10 @@ const STILL_LOOP_STEPS = [
     id: 'kits',
     code: '01',
     label: '案例与弹药沉淀',
+    matrix: '137',
+    unit: '项',
+    metricTitle: 'FFCC 案例沉淀与标准复刻弹药',
+    metricSub: '个人署名 39 项 · 58 套标准套件 · 61 份 Skill 生成方案',
     input: '高频一线客户定制交付与实战项目',
     mechanism: '统一 FFCC 框架归档 137 项案例，抽离 58 套 10 分钟演示 / 1–2 天部署标准套件',
     output: '61 份对客方案由自研 Skill 输出，新人复用起手速度成倍提升',
@@ -59,6 +69,10 @@ const STILL_LOOP_STEPS = [
     id: 'dispatch',
     code: '02',
     label: '质量门禁与派单',
+    matrix: '91.8%',
+    unit: '',
+    metricTitle: '售前智能派单官方有效留痕',
+    metricSub: '168 / 183 线上闭环 · 两阶段审核 · 三维画像 ≥50 分自动拉群',
     input: '销售建单发起的售前与交付支持请求',
     mechanism: '两阶段质量审核（缺项一次退回）→ 全量案例精排 → 贡献者三维画像 ≥50 分自动拉群',
     output: '替代跨群口头喊人，官方有效服务留痕达 168/183（91.8%）',
@@ -67,6 +81,10 @@ const STILL_LOOP_STEPS = [
     id: 'coworker',
     code: '03',
     label: '数字同事与双引擎',
+    matrix: '1→9',
+    unit: '人',
+    metricTitle: '广深在岗 FDE 梯队（11/11 官方认证）',
+    metricSub: 'Lowkii 督办 + Lulon 新人带教 · 1.2 万字《Tag 实战手册》全员必修',
     input: '1.2 万字《Tag 能力全景与实战》必修体系 + 日常会议纪要',
     mechanism: 'Lowkii 督办 + Lulon 新人带教自动扫纪要催办，Action Tag 联动本地 Codex/Claude',
     output: '把重复性进度追踪与新人巡检交由数字同事闭环运转',
@@ -75,6 +93,10 @@ const STILL_LOOP_STEPS = [
     id: 'growth',
     code: '04',
     label: '双轨考核与复利',
+    matrix: '142',
+    unit: '家',
+    metricTitle: '统筹老客服务盘 · 866 万 ARR',
+    metricSub: 'Q4 实际 NDR 106.65% · 45 家 AI 达标 · 日消耗 8.8 万 → 30 万（+240%）',
     input: '广深 1→9 人在岗梯队（11/11 飞书官方认证）与 142 家老客服务盘',
     mechanism: '6 个月实习与试用期双轨量化考核 SOP：一线交付指标与案例反哺并重',
     output: '866 万 ARR · Q4 NDR 106.65% · 区域 AI 日消耗 8.8 万 → 30 万（+240%）',
@@ -82,17 +104,17 @@ const STILL_LOOP_STEPS = [
 ] as const
 
 function StillPrecisionBand({ chapter, registerSectionRef }: ChapterBandProps) {
-  const [activeVesselIdx, setActiveVesselIdx] = useState(0)
+  const [activeVesselIdx, setActiveVesselIdx] = useState(3)
   const { theme } = chapter
   const activeStep = STILL_LOOP_STEPS[activeVesselIdx]
 
   return (
     <section data-band="editorial-records" className="pt-14 sm:pt-18" aria-label="关键交付记录">
-      {/* Still Tier 1: 1+4 Asymmetric Hairline Ledger (Zero card walls, 1px crosshairs only) */}
+      {/* Still Tier 1 + Diffused-Dot 5×7 Interactive Diagonal Ripple North-Star Ledger */}
       <div className="mb-12">
         <div className="flex items-baseline justify-between gap-4 mb-5">
           <div className="text-[12.5px] font-medium tracking-[0.04em]" style={{ color: theme.accent }}>
-            交付体征
+            交付体征 · 点选下方四步闭环实时切换点阵指标
           </div>
           <span className="text-[12px]" style={{ color: theme.muted }}>
             华南 T0 飞书伙伴 · 广深交付盘
@@ -103,22 +125,30 @@ function StillPrecisionBand({ chapter, registerSectionRef }: ChapterBandProps) {
           className="grid grid-cols-1 lg:grid-cols-12 border-y"
           style={{ borderColor: theme.ruleStrong }}
         >
-          {/* Left North-Star Metric (0.95fr -> 5 cols) */}
+          {/* Left North-Star Interactive 5×7 DotMatrix Metric */}
           <div
             className="lg:col-span-5 py-7 lg:pr-8 lg:border-r flex flex-col justify-between gap-5"
             style={{ borderColor: theme.rule }}
           >
             <div>
-              <div className="text-[12px] mb-2" style={{ color: theme.muted }}>
-                统筹老客服务盘
+              <div className="text-[12px] mb-3" style={{ color: theme.muted }}>
+                {activeStep.metricTitle}
               </div>
-              <AnimatedMetricValue
-                metric={{ value: '142', unit: '家', label: '统筹老客服务盘' }}
-                roll
-                size="hero"
-              />
-              <div className="text-[14px] mt-1" style={{ color: theme.body }}>
-                866 万 ARR · 45 家 AI 达标 · 48 家豆包付费
+              <div className="inline-flex items-end gap-2 my-1">
+                <DotMatrixNumber
+                  value={activeStep.matrix}
+                  size="xl"
+                  activeColor={activeVesselIdx === 1 ? theme.accent : theme.text}
+                  inactiveColor="rgba(20, 20, 19, 0.075)"
+                />
+                {activeStep.unit ? (
+                  <span className="font-sans text-[15px] font-medium opacity-75 mb-0.5">
+                    {activeStep.unit}
+                  </span>
+                ) : null}
+              </div>
+              <div className="text-[13.5px] mt-3 leading-relaxed" style={{ color: theme.body }}>
+                {activeStep.metricSub}
               </div>
             </div>
 
@@ -196,7 +226,10 @@ function StillPrecisionBand({ chapter, registerSectionRef }: ChapterBandProps) {
               <button
                 key={st.id}
                 type="button"
-                onClick={() => setActiveVesselIdx(idx)}
+                onClick={() => {
+                  hapticSound.tick(560 + idx * 65)
+                  setActiveVesselIdx(idx)
+                }}
                 className="relative cursor-pointer py-3 text-[13.5px] transition-opacity hover:opacity-100"
                 style={{
                   color: isSel ? theme.text : theme.muted,
@@ -342,6 +375,7 @@ const BLUEPRINT_TAGS = [
 
 function IsoBlueprintBand({ chapter, registerSectionRef }: ChapterBandProps) {
   const { theme } = chapter
+  const [spot, setSpot] = useState<{ idx: number; x: number; y: number } | null>(null)
 
   return (
     <section
@@ -355,7 +389,7 @@ function IsoBlueprintBand({ chapter, registerSectionRef }: ChapterBandProps) {
         </h2>
       </div>
 
-      {/* Subtle 40px Orthogonal Drafting Sheet Container */}
+      {/* Subtle 40px Orthogonal Drafting Sheet Container + ReactBits Cursor Spotlight Probe */}
       <div
         className="relative border divide-y"
         style={{
@@ -374,15 +408,30 @@ function IsoBlueprintBand({ chapter, registerSectionRef }: ChapterBandProps) {
         {chapter.records.map((item, rIdx) => {
           const tag = BLUEPRINT_TAGS[rIdx]
           const isReversed = rIdx % 2 === 1
+          const activeSpot = spot && spot.idx === rIdx ? spot : null
           return (
             <motion.article
               key={item.heading}
               ref={(el) => registerSectionRef(`rec-${rIdx}`, el)}
+              onMouseMove={(e) => {
+                const rect = e.currentTarget.getBoundingClientRect()
+                setSpot({
+                  idx: rIdx,
+                  x: Math.round(e.clientX - rect.left),
+                  y: Math.round(e.clientY - rect.top),
+                })
+              }}
+              onMouseLeave={() => setSpot((prev) => (prev?.idx === rIdx ? null : prev))}
               initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.15 }}
               transition={{ duration: 0.52, ease: EASE_EDITORIAL }}
-              style={{ borderColor: theme.ruleStrong }}
+              style={{
+                borderColor: theme.ruleStrong,
+                backgroundImage: activeSpot
+                  ? `radial-gradient(240px circle at ${activeSpot.x}px ${activeSpot.y}px, rgba(223, 148, 112, 0.12), transparent 72%)`
+                  : undefined,
+              }}
             >
               {/* 0px Sharp ISO Engineering Title Strip */}
               <div
@@ -529,6 +578,17 @@ function TwoInkSpineBand({ chapter, registerSectionRef }: ChapterBandProps) {
         </div>
       </div>
 
+      {/* MicroCraft Spring Staggered Architecture Decision Card Stack */}
+      <StackedDecisionDeck
+        bgSurface={theme.bg}
+        accentColor={theme.accent}
+        textColor={theme.text}
+        bodyColor={theme.body}
+        mutedColor={theme.muted}
+        ruleColor={theme.rule}
+        ruleStrong={theme.ruleStrong}
+      />
+
       {/* Continuous Vertical Narrative Spine connecting all 4 records with 90° L-connectors */}
       <div className="mb-6">
         <h2 className="font-serif-cn text-[clamp(21px,1.5vw,26px)] font-semibold tracking-[-0.01em]">
@@ -621,10 +681,10 @@ function TwoInkSpineBand({ chapter, registerSectionRef }: ChapterBandProps) {
    - Remaining 3 fresh illustrated records cleanly below (zero duplicate saas-01!)
    ============================================================================ */
 const SISTER_PRODUCTS = [
-  { name: '超级图图', domain: 'tutu.aismrti.com', role: 'AI 图像异步排程 · 版权校验' },
-  { name: '觉醒学院', domain: 'jxxy.aismrti.com', role: '创作者体系化课程与留存' },
-  { name: '笔尖数据', domain: 'bijiandata.com', role: '跨平台媒体文章数据中心' },
-  { name: '应用商城', domain: 'aiawaken.com', role: 'businessId 多租户多店铺平台' },
+  { id: 'tutu', name: '超级图图', domain: 'tutu.aismrti.com', role: 'AI 图像异步排程 · 版权校验', deps: ['M1', 'M2', 'M4', 'M5'] },
+  { id: 'jxxy', name: '觉醒学院', domain: 'jxxy.aismrti.com', role: '创作者体系化课程与留存', deps: ['M1', 'M2', 'M3', 'M4'] },
+  { id: 'bijian-data', name: '笔尖数据', domain: 'bijiandata.com', role: '跨平台媒体文章数据中心', deps: ['M1', 'M3', 'M4'] },
+  { id: 'mall', name: '应用商城', domain: 'aiawaken.com', role: 'businessId 多租户多店铺平台', deps: ['M1', 'M2', 'M3', 'M4', 'M5'] },
 ] as const
 
 const FIVE_MIDPLATFORMS = [
@@ -639,34 +699,60 @@ function SwissBentoBand({ chapter, registerSectionRef }: ChapterBandProps) {
   const { theme } = chapter
   const flagship = chapter.records[0]
   const restRecords = chapter.records.slice(1)
+  const [selectedProdId, setSelectedProdId] = useState<string>('aibijian')
+
+  const activeDeps: readonly string[] =
+    selectedProdId === 'aibijian'
+      ? ['M1', 'M2', 'M3', 'M4', 'M5']
+      : SISTER_PRODUCTS.find((p) => p.id === selectedProdId)?.deps ?? ['M1', 'M2', 'M3', 'M4', 'M5']
+  const activeProdName =
+    selectedProdId === 'aibijian'
+      ? '智能笔尖'
+      : SISTER_PRODUCTS.find((p) => p.id === selectedProdId)?.name ?? '智能笔尖'
 
   return (
     <section data-band="editorial-records" className="pt-14 sm:pt-18" aria-label="关键交付记录">
-      <div className="flex items-baseline justify-between gap-4 mb-6">
+      <div className="flex flex-wrap items-baseline justify-between gap-4 mb-6">
         <h2 className="font-serif-cn text-[clamp(21px,1.5vw,26px)] font-semibold tracking-[-0.01em]">
           产品矩阵与五大共享中台
         </h2>
-        <span className="hidden sm:inline text-[12.5px]" style={{ color: theme.muted }}>
-          5 款线上产品 · 核心 SDK 100% 复用
+        <span className="font-mono-tech text-[11.5px]" style={{ color: theme.accent }}>
+          点击任意产品透视中台依赖 · 当前：{activeProdName} ({activeDeps.length}/5)
         </span>
       </div>
 
-      {/* 0px Hairline Matrix (Area = Hierarchy, zero drop shadow) */}
+      {/* Interactive 0px Hairline Swiss Bento Matrix */}
       <div
         ref={(el) => registerSectionRef('rec-0', el)}
         className="border mb-16"
         style={{ borderColor: theme.ruleStrong }}
       >
         <div className="grid grid-cols-1 lg:grid-cols-12">
-          {/* Left 7 Cols: Flagship Product Compartment (智能笔尖 + saas-01.webp) */}
+          {/* Left 7 Cols: Flagship Product Compartment (Interactive Click!) */}
           <div
-            className="lg:col-span-7 p-6 sm:p-9 lg:p-10 lg:border-r flex flex-col justify-between gap-8"
-            style={{ borderColor: theme.ruleStrong }}
+            role="button"
+            tabIndex={0}
+            onClick={() => {
+              hapticSound.tick(580)
+              setSelectedProdId('aibijian')
+            }}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault()
+                setSelectedProdId('aibijian')
+              }
+            }}
+            className="lg:col-span-7 p-6 sm:p-9 lg:p-10 lg:border-r flex flex-col justify-between gap-8 cursor-pointer transition-colors duration-200"
+            style={{
+              borderColor: theme.ruleStrong,
+              backgroundColor:
+                selectedProdId === 'aibijian' ? 'rgba(66, 107, 158, 0.055)' : 'transparent',
+            }}
           >
             <div className="grid grid-cols-1 sm:grid-cols-12 gap-6 items-center">
               <div className="sm:col-span-7 space-y-3">
                 <div className="font-mono-tech text-[11.5px] tracking-[0.06em]" style={{ color: theme.accent }}>
-                  01 · aibijian.com
+                  01 · aibijian.com {selectedProdId === 'aibijian' ? '●' : ''}
                 </div>
                 <h3 className="font-serif-cn text-[clamp(22px,1.8vw,31px)] font-semibold leading-[1.28] [text-wrap:balance]">
                   {flagship.heading}
@@ -688,37 +774,50 @@ function SwissBentoBand({ chapter, registerSectionRef }: ChapterBandProps) {
             <RecordMetricsRow item={flagship} ruleColor={theme.rule} mutedColor={theme.muted} />
           </div>
 
-          {/* Right 5 Cols: 2×2 Sister Products Compartments (One fact per compartment) */}
+          {/* Right 5 Cols: 2×2 Interactive Sister Products Compartments */}
           <div className="lg:col-span-5 grid grid-cols-2 border-t lg:border-t-0" style={{ borderColor: theme.ruleStrong }}>
-            {SISTER_PRODUCTS.map((prod, idx) => (
-              <div
-                key={prod.name}
-                className={`p-5 sm:p-6 flex flex-col justify-between gap-4 ${
-                  idx % 2 === 1 ? 'border-l' : ''
-                } ${idx >= 2 ? 'border-t' : ''}`}
-                style={{
-                  borderColor: theme.ruleStrong,
-                  backgroundColor: idx === 0 || idx === 3 ? theme.bgSubtle : 'transparent',
-                }}
-              >
-                <div className="font-mono-tech text-[11px] tracking-[0.08em]" style={{ color: theme.accent }}>
-                  0{idx + 2}
-                </div>
-                <div>
-                  <div className="font-serif-cn text-[19px] font-semibold mb-1">{prod.name}</div>
-                  <div className="font-mono-tech text-[11px] mb-2" style={{ color: theme.muted }}>
-                    {prod.domain}
+            {SISTER_PRODUCTS.map((prod, idx) => {
+              const isSel = selectedProdId === prod.id
+              return (
+                <button
+                  key={prod.name}
+                  type="button"
+                  onClick={() => {
+                    hapticSound.tick(620 + idx * 50)
+                    setSelectedProdId(prod.id)
+                  }}
+                  className={`cursor-pointer text-left p-5 sm:p-6 flex flex-col justify-between gap-4 transition-colors duration-200 ${
+                    idx % 2 === 1 ? 'border-l' : ''
+                  } ${idx >= 2 ? 'border-t' : ''}`}
+                  style={{
+                    borderColor: theme.ruleStrong,
+                    backgroundColor: isSel
+                      ? 'rgba(66, 107, 158, 0.12)'
+                      : idx === 0 || idx === 3
+                        ? theme.bgSubtle
+                        : 'transparent',
+                  }}
+                >
+                  <div className="flex items-center justify-between font-mono-tech text-[11px] tracking-[0.08em]" style={{ color: theme.accent }}>
+                    <span>0{idx + 2}</span>
+                    {isSel ? <span>●</span> : null}
                   </div>
-                  <div className="text-[12.5px] leading-snug" style={{ color: theme.body }}>
-                    {prod.role}
+                  <div>
+                    <div className="font-serif-cn text-[19px] font-semibold mb-1">{prod.name}</div>
+                    <div className="font-mono-tech text-[11px] mb-2" style={{ color: theme.muted }}>
+                      {prod.domain}
+                    </div>
+                    <div className="text-[12.5px] leading-snug" style={{ color: theme.body }}>
+                      {prod.role}
+                    </div>
                   </div>
-                </div>
-              </div>
-            ))}
+                </button>
+              )
+            })}
           </div>
         </div>
 
-        {/* Full-Width Shared Mid-Platforms Foundation Slab (5 Equal Architectural Columns) */}
+        {/* Full-Width Shared Mid-Platforms Foundation Slab (Live Dependency Highlighting!) */}
         <div
           className="border-t grid grid-cols-2 sm:grid-cols-5 divide-y sm:divide-y-0 sm:divide-x"
           style={{
@@ -726,17 +825,35 @@ function SwissBentoBand({ chapter, registerSectionRef }: ChapterBandProps) {
             backgroundColor: theme.terminalBg,
           }}
         >
-          {FIVE_MIDPLATFORMS.map((mp) => (
-            <div key={mp.code} className="p-4 sm:p-5" style={{ borderColor: theme.rule }}>
-              <div className="font-mono-tech text-[10.5px] mb-1.5" style={{ color: theme.accent }}>
-                {mp.code}
+          {FIVE_MIDPLATFORMS.map((mp) => {
+            const linked = activeDeps.includes(mp.code)
+            return (
+              <div
+                key={mp.code}
+                className="relative p-4 sm:p-5 transition-all duration-300"
+                style={{
+                  borderColor: theme.rule,
+                  opacity: linked ? 1 : 0.36,
+                  backgroundColor: linked ? 'rgba(66, 107, 158, 0.08)' : 'transparent',
+                }}
+              >
+                {linked ? (
+                  <span
+                    className="absolute inset-x-0 top-0 h-[2px]"
+                    style={{ backgroundColor: theme.accent }}
+                  />
+                ) : null}
+                <div className="flex items-center justify-between font-mono-tech text-[10.5px] mb-1.5" style={{ color: theme.accent }}>
+                  <span>{mp.code}</span>
+                  <span>{linked ? 'LINKED' : '—'}</span>
+                </div>
+                <div className="font-serif-cn text-[15.5px] font-semibold mb-0.5">{mp.name}</div>
+                <div className="text-[12px] leading-snug" style={{ color: theme.muted }}>
+                  {mp.spec}
+                </div>
               </div>
-              <div className="font-serif-cn text-[15.5px] font-semibold mb-0.5">{mp.name}</div>
-              <div className="text-[12px] leading-snug" style={{ color: theme.muted }}>
-                {mp.spec}
-              </div>
-            </div>
-          ))}
+            )
+          })}
         </div>
       </div>
 
@@ -832,6 +949,16 @@ function CraftArchiveBand({ chapter, registerSectionRef }: ChapterBandProps) {
           Swift · Skills · OSS · Multimodal
         </span>
       </div>
+
+      {/* Andreas-Style Interactive Botanical Pixel-Cloud Craft Morph Header */}
+      <PixelCraftBanner
+        accentColor={theme.accent}
+        ruleStrong={theme.ruleStrong}
+        bgSubtle={theme.bgSubtle}
+        textColor={theme.text}
+        bodyColor={theme.body}
+        mutedColor={theme.muted}
+      />
 
       {/* Calibrated Editorial Craft Rows */}
       <div className="border-t" style={{ borderColor: theme.ruleStrong }}>
@@ -935,20 +1062,17 @@ function CraftArchiveBand({ chapter, registerSectionRef }: ChapterBandProps) {
    ============================================================================ */
 function ClassicDdbManifestoBand({ chapter, registerSectionRef }: ChapterBandProps) {
   const { theme } = chapter
-  const [copied, setCopied] = useState(false)
-
-  const handleCopyEmail = async () => {
-    try {
-      await navigator.clipboard.writeText('suplin00001@gmail.com')
-      setCopied(true)
-      window.setTimeout(() => setCopied(false), 2000)
-    } catch {
-      window.location.href = 'mailto:suplin00001@gmail.com'
-    }
-  }
 
   return (
     <section data-band="editorial-records" className="pt-14 sm:pt-18" aria-label="关键交付记录">
+      {/* Interactive Swiss 12-Column Rhythm Redaction Board (`swiss-grid-redaction`) */}
+      <SwissRedactionBoard
+        accentColor={theme.accent}
+        ruleColor={theme.ruleStrong}
+        textColor={theme.text}
+        mutedColor={theme.muted}
+      />
+
       <div className="mb-6">
         <h2 className="font-serif-cn text-[clamp(21px,1.5vw,26px)] font-semibold tracking-[-0.01em]">
           四条工程判断
@@ -1040,19 +1164,21 @@ function ClassicDdbManifestoBand({ chapter, registerSectionRef }: ChapterBandPro
           className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x"
           style={{ borderColor: theme.rule }}
         >
-          <button
-            type="button"
-            onClick={handleCopyEmail}
-            className="cursor-pointer p-6 text-left transition-opacity hover:opacity-80"
-            style={{ borderColor: theme.rule }}
-          >
-            <div className="text-[11.5px] mb-2" style={{ color: theme.muted }}>
-              {copied ? '已复制 ✓' : '邮箱 · 点击复制'}
+          <div className="p-6 flex flex-col justify-between gap-3" style={{ borderColor: theme.rule }}>
+            <div className="text-[11.5px]" style={{ color: theme.muted }}>
+              邮箱 · 点击触发粒子复制
             </div>
-            <div className="font-mono-tech text-[13.5px] break-all" style={{ color: theme.accent }}>
-              suplin00001@gmail.com
-            </div>
-          </button>
+            <ParticleCopyButton
+              compact
+              textToCopy="suplin00001@gmail.com"
+              idleLabel="suplin00001@gmail.com"
+              copiedLabel="已复制邮箱 ✓"
+              accentColor={theme.accent}
+              textColor={theme.accent}
+              borderColor={theme.ruleStrong}
+              className="self-start"
+            />
+          </div>
 
           <a
             href="https://github.com/sup-lh"

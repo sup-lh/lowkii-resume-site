@@ -1,16 +1,23 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion, useMotionValue, useSpring, useTransform } from 'motion/react'
-import { ArrowDown, ArrowRight, ArrowUpRight } from 'lucide-react'
+import { ArrowDown, ArrowRight, ArrowUpRight, Maximize2, Minimize2, Volume2, VolumeX } from 'lucide-react'
 import { EDITORIAL_CHAPTERS, type EditorialChapter } from '../data/editorialChapters'
+import type { RevealOrigin } from '../App'
 import { AnimatedMetricValue } from './AnimatedMetricValue'
 import { LowkiiSignature } from './LowkiiSignature'
+import { DotMatrixNumber } from './vault/DotMatrixNumber'
+import { JedMetaballCanvas } from './vault/JedMetaballCanvas'
+import { MagneticDotCanvas } from './vault/MagneticDotCanvas'
+import { TopologyWaveCanvas } from './vault/TopologyWaveCanvas'
+import { ParticleCopyButton } from './vault/ParticleCopyButton'
+import { hapticSound } from '../utils/hapticSound'
 
-const TOTAL_BEATS = 7 // 0 = Opening, 1..6 = 6 Chapters, 7 = 6-Col Gallery Wall
+const TOTAL_BEATS = 7 // 0 = Opening (Metaball + DotMatrix), 1..6 = 6 Chapters, 7 = Baked 3D Perspective Wall
 const EASE_CURTAIN: [number, number, number, number] = [0.22, 1, 0.36, 1]
 const CURTAIN_DURATION = 0.68
 
 /* ============================================================================
-   BEAT 0: Opening Archival Curtain + Handwritten Fountain-Pen Signature
+   BEAT 0: Jed Bridges WebGL1 Liquid Inverse Field + Lowkii Signature + 5x7 DotMatrix Proof
    ============================================================================ */
 function OpeningSlide({
   onGoNext,
@@ -21,70 +28,84 @@ function OpeningSlide({
 }) {
   return (
     <div
-      className="relative w-full h-full flex flex-col items-center justify-center px-8 lg:px-14"
+      className="relative w-full h-full flex flex-col items-center justify-center px-8 lg:px-14 overflow-hidden"
       style={{ backgroundColor: '#FAF9F5', color: '#141413' }}
     >
+      {/* Real WebGL1 14-Orb Terracotta Metaball Fluid Inverse Field (`jed-bridges-metaball`) */}
+      <JedMetaballCanvas />
+
       <div
-        className="pointer-events-none absolute inset-x-10 top-14 h-[1px]"
-        style={{ backgroundColor: 'rgba(20, 20, 19, 0.06)' }}
+        className="pointer-events-none absolute inset-x-10 top-14 h-[1px] z-10"
+        style={{ backgroundColor: 'rgba(20, 20, 19, 0.08)' }}
       />
 
-      <LowkiiSignature
-        animated={playSignature}
-        className="w-[clamp(260px,26vw,480px)] h-auto"
-      />
+      {/* Crisp Central Editorial Island (Pointer-transparent outer shell so fluid reacts everywhere!) */}
+      <div className="relative z-10 -mt-10 flex flex-col items-center text-center px-8 sm:px-12 py-8 rounded-[2px] bg-[#FAF9F5]/86 backdrop-blur-[6px] border border-[#141413]/[0.07]">
+        <LowkiiSignature
+          animated={playSignature}
+          className="w-[clamp(230px,24vw,430px)] h-auto"
+        />
 
-      <motion.div
-        initial={{ opacity: 0, y: 14 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.55, delay: 0.16, ease: EASE_CURTAIN }}
-        className="mt-10 text-center max-w-[1040px] space-y-5"
-      >
-        <h1 className="font-serif-cn text-[clamp(26px,2.5vw,48px)] font-semibold tracking-[-0.015em] leading-[1.3] [text-wrap:balance]">
-          AI 应用架构师 · FDE 负责人 · 独立构建者
-        </h1>
-        <p className="text-[clamp(16px,1.18vw,20px)] leading-[1.85] text-[#55534E] max-w-[44ch] mx-auto [text-wrap:balance]">
-          兼顾 0→1 商业化 AI 产品与 142 家企业生产交付，用六篇实录记下这两年的架构与取舍。
-        </p>
-      </motion.div>
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.55, delay: 0.16, ease: EASE_CURTAIN }}
+          className="mt-8 text-center max-w-[920px] space-y-4"
+        >
+          <h1 className="font-serif-cn text-[clamp(25px,2.35vw,44px)] font-semibold tracking-[-0.015em] leading-[1.3] [text-wrap:balance]">
+            AI 应用架构师 · FDE 负责人 · 独立构建者
+          </h1>
+          <p className="text-[clamp(15px,1.12vw,18.5px)] leading-[1.82] text-[#55534E] max-w-[44ch] mx-auto [text-wrap:balance]">
+            兼顾 0→1 商业化 AI 产品与 142 家企业生产交付，用六篇实录记下这两年的架构与取舍。
+          </p>
+        </motion.div>
 
-      {/* Quiet 3-Second Executive Proof Strip (Zero cards, 1px hairline anchor) */}
-      <motion.div
-        initial={{ opacity: 0, y: 12 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.55, delay: 0.24, ease: EASE_CURTAIN }}
-        style={{ borderColor: 'rgba(20, 20, 19, 0.10)' }}
-        className="mt-11 pt-7 border-t w-full max-w-[780px] grid grid-cols-3 gap-6 text-center"
-      >
-        {[
-          { value: '142 家', label: '866 万 ARR 老客服务盘' },
-          { value: '20W+/月', label: '3 人 0→1 五款 AI SaaS' },
-          { value: '1→9 人', label: '广深 FDE 认证梯队' },
-        ].map((item) => (
-          <div key={item.label}>
-            <div className="font-display-serif text-[clamp(24px,2vw,34px)] leading-tight text-[#141413] tabular-nums">
-              {item.value}
+        {/* Diffused-Dot 5×7 Diagonal-Ripple Architectural Metric Proof Strip */}
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.55, delay: 0.24, ease: EASE_CURTAIN }}
+          style={{ borderColor: 'rgba(20, 20, 19, 0.10)' }}
+          className="mt-8 pt-6 border-t w-full max-w-[760px] grid grid-cols-3 gap-6 text-center"
+        >
+          {[
+            { matrix: '142', unit: '家', label: '866 万 ARR 老客盘', accent: '#141413' },
+            { matrix: '20W+', unit: '/月', label: '3 人 0→1 五款 SaaS', accent: '#C46444' },
+            { matrix: '1→9', unit: '人', label: '广深 FDE 认证梯队', accent: '#141413' },
+          ].map((item) => (
+            <div key={item.label} className="flex flex-col items-center">
+              <div className="inline-flex items-end gap-1.5">
+                <DotMatrixNumber
+                  value={item.matrix}
+                  size="md"
+                  activeColor={item.accent}
+                  inactiveColor="rgba(20, 20, 19, 0.08)"
+                />
+                <span className="font-sans text-[12px] font-medium text-[#78756E] mb-0.5">
+                  {item.unit}
+                </span>
+              </div>
+              <div className="mt-2.5 text-[clamp(11.5px,0.82vw,13px)] text-[#78756E]">
+                {item.label}
+              </div>
             </div>
-            <div className="mt-1 text-[clamp(12px,0.84vw,13.5px)] text-[#78756E]">
-              {item.label}
-            </div>
-          </div>
-        ))}
-      </motion.div>
+          ))}
+        </motion.div>
+      </div>
 
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.55, delay: 0.3, ease: EASE_CURTAIN }}
-        style={{ borderColor: 'rgba(20, 20, 19, 0.08)' }}
-        className="absolute bottom-9 inset-x-10 max-w-[1720px] mx-auto pt-4 border-t flex items-center justify-between gap-6 font-mono-tech text-[clamp(12px,0.85vw,13.5px)] text-[#78756E]"
+        style={{ borderColor: 'rgba(20, 20, 19, 0.10)' }}
+        className="absolute bottom-8 inset-x-10 z-20 max-w-[1720px] mx-auto pt-4 border-t flex items-center justify-between gap-6 font-mono-tech text-[clamp(11.5px,0.84vw,13px)] text-[#484743]"
       >
-        <span>林辉 · Lowkii · 深圳</span>
+        <span className="bg-[#FAF9F5]/80 px-2 py-0.5">林辉 · Lowkii · 深圳</span>
 
         <button
           type="button"
           onClick={onGoNext}
-          className="cursor-pointer inline-flex items-center gap-2 text-[#141413] hover:opacity-65 transition-opacity"
+          className="cursor-pointer inline-flex items-center gap-2 bg-[#FAF9F5]/85 px-2.5 py-0.5 text-[#141413] hover:opacity-65 transition-opacity"
         >
           <span>轻滚启幕</span>
           <ArrowDown className="w-3.5 h-3.5" />
@@ -95,41 +116,30 @@ function OpeningSlide({
 }
 
 /* ============================================================================
-   BEATS 1..6: Full-Commitment Chapter Paper Stage (Zero Half-States)
+   BEATS 1..6: Full-Commitment Chapter Paper Stage + Native Living Canvas Layers
    ============================================================================ */
 function ChapterSlide({
   chapter,
   onOpenChapter,
 }: {
   chapter: EditorialChapter
-  onOpenChapter: (slug: string) => void
+  onOpenChapter: (slug: string, origin?: RevealOrigin) => void
 }) {
   const { theme } = chapter
   const stageRef = useRef<HTMLDivElement>(null)
-  const [copiedEmail, setCopiedEmail] = useState(false)
 
-  const handleCopyStageEmail = async () => {
-    try {
-      await navigator.clipboard.writeText('suplin00001@gmail.com')
-      setCopiedEmail(true)
-      window.setTimeout(() => setCopiedEmail(false), 2000)
-    } catch {
-      window.location.href = 'mailto:suplin00001@gmail.com'
-    }
-  }
-
-  // Subtle 3-Plane Counter-Parallax inspired by Awwwards SOTM (-0.65x / +0.2x / +0.6x)
+  // Awwwards SOTM 3-Plane Counter-Parallax (-0.65x / +0.2x / +0.6x)
   const rawX = useMotionValue(0)
   const rawY = useMotionValue(0)
   const px = useSpring(rawX, { stiffness: 120, damping: 24, mass: 0.6 })
   const py = useSpring(rawY, { stiffness: 120, damping: 24, mass: 0.6 })
 
-  const ghostX = useTransform(px, (v) => v * -14)
-  const ghostY = useTransform(py, (v) => v * -10)
-  const copyX = useTransform(px, (v) => v * 3)
+  const ghostX = useTransform(px, (v) => v * -16)
+  const ghostY = useTransform(py, (v) => v * -12)
+  const copyX = useTransform(px, (v) => v * 3.5)
   const copyY = useTransform(py, (v) => v * 2.5)
-  const artX = useTransform(px, (v) => v * 11)
-  const artY = useTransform(py, (v) => v * 8)
+  const artX = useTransform(px, (v) => v * 13)
+  const artY = useTransform(py, (v) => v * 9)
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     const rect = stageRef.current?.getBoundingClientRect()
@@ -155,21 +165,27 @@ function ChapterSlide({
         color: theme.text,
       }}
     >
-      {/* Subtle curated chapter pigment spine strip on far left edge */}
+      {/* Living UI-Vault Generative Backdrops tailored to Dark Technical Chapters */}
+      {chapter.id === 'enterprise-private-ai' ? (
+        <MagneticDotCanvas accentRgb="223, 148, 112" baseRgb="242, 239, 230" />
+      ) : null}
+      {chapter.id === 'builder-manifesto' ? <TopologyWaveCanvas /> : null}
+
+      {/* Curated chapter pigment spine strip on far left edge */}
       <div
-        className="pointer-events-none absolute left-0 inset-y-0 w-[3px]"
-        style={{ backgroundColor: theme.accent, opacity: 0.55 }}
+        className="pointer-events-none absolute left-0 inset-y-0 w-[3px] z-10"
+        style={{ backgroundColor: theme.accent, opacity: 0.65 }}
       />
       <div
-        className="pointer-events-none absolute top-0 inset-x-0 h-[1px]"
+        className="pointer-events-none absolute top-0 inset-x-0 h-[1px] z-10"
         style={{ backgroundColor: theme.ruleStrong }}
       />
 
-      <div className="relative w-full max-w-[1720px] mx-auto pl-10 pr-16 lg:pl-16 lg:pr-24 2xl:pl-20 2xl:pr-28 pt-12 pb-6">
-        {/* Plane 1: Background Giant Ghost Numeral (Counter-drifts opposite foreground) */}
+      <div className="relative z-10 w-full max-w-[1720px] mx-auto pl-10 pr-16 lg:pl-16 lg:pr-24 2xl:pl-20 2xl:pr-28 pt-12 pb-6">
+        {/* Plane 1: Background Giant Ghost Numeral */}
         <motion.div
           initial={{ opacity: 0, y: 28 }}
-          animate={{ opacity: 0.045, y: 0 }}
+          animate={{ opacity: 0.05, y: 0 }}
           transition={{ duration: 0.65, delay: 0.06, ease: EASE_CURTAIN }}
           style={{ x: ghostX, y: ghostY, color: theme.text }}
           aria-hidden="true"
@@ -232,11 +248,11 @@ function ChapterSlide({
               ))}
             </div>
 
-            {/* Single Quiet Editorial CTA (+ Direct 1-Click Copy Email on Contact Finale Beat 6) */}
+            {/* Single Quiet Editorial CTA (+ MicroCraft 18-Particle Copy Email Button on Beat 6!) */}
             <div className="pt-2 flex flex-wrap items-center gap-4">
               <button
                 type="button"
-                onClick={() => onOpenChapter(chapter.id)}
+                onClick={(e) => onOpenChapter(chapter.id, { x: e.clientX, y: e.clientY })}
                 className="group cursor-pointer inline-flex items-center gap-2.5 px-6 py-3 2xl:px-7 2xl:py-3.5 rounded-[4px] text-[clamp(14px,1vw,16.5px)] font-medium transition-opacity hover:opacity-85"
                 style={{
                   backgroundColor: theme.text,
@@ -248,22 +264,19 @@ function ChapterSlide({
               </button>
 
               {chapter.id === 'builder-manifesto' ? (
-                <button
-                  type="button"
-                  onClick={handleCopyStageEmail}
-                  className="cursor-pointer inline-flex items-center gap-2 px-5 py-3 2xl:px-6 2xl:py-3.5 rounded-[4px] border font-mono-tech text-[clamp(12.5px,0.9vw,14.5px)] transition-opacity hover:opacity-80"
-                  style={{
-                    borderColor: theme.ruleStrong,
-                    color: copiedEmail ? theme.accent : theme.text,
-                  }}
-                >
-                  <span>{copiedEmail ? '已复制邮箱 ✓' : 'suplin00001@gmail.com'}</span>
-                </button>
+                <ParticleCopyButton
+                  textToCopy="suplin00001@gmail.com"
+                  idleLabel="suplin00001@gmail.com"
+                  copiedLabel="已复制邮箱 ✓"
+                  accentColor={theme.accent}
+                  textColor={theme.text}
+                  borderColor={theme.ruleStrong}
+                />
               ) : null}
             </div>
           </motion.div>
 
-          {/* Plane 3: Right Bespoke Editorial Art Plate (Soft forward parallax, zero caption clutter) */}
+          {/* Plane 3: Right Bespoke Editorial Art Plate */}
           <motion.div
             initial={{ opacity: 0, y: 24, scale: 1.04 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -285,104 +298,199 @@ function ChapterSlide({
 }
 
 /* ============================================================================
-   BEAT 7: Staggered Wave-Rise 6-Column Claude Gallery Wall
+   BEAT 7: Baked 3D Perspective Wall (`perspective(1250px)`) + Radial `+Z` Explode
+   Click "空间炸开" to send all 6 panels flying radially past the lens, revealing
+   the VIP Direct-Offer Executive Card underneath!
    ============================================================================ */
-function GalleryWallSlide({ onOpenChapter }: { onOpenChapter: (slug: string) => void }) {
-  const [copiedFooterEmail, setCopiedFooterEmail] = useState(false)
+function GalleryWallSlide({
+  onOpenChapter,
+}: {
+  onOpenChapter: (slug: string, origin?: RevealOrigin) => void
+}) {
+  const [tilt, setTilt] = useState({ rx: 0, ry: 0 })
+  const [exploded, setExploded] = useState(false)
 
-  const handleCopyFooterEmail = async () => {
-    try {
-      await navigator.clipboard.writeText('suplin00001@gmail.com')
-      setCopiedFooterEmail(true)
-      window.setTimeout(() => setCopiedFooterEmail(false), 2000)
-    } catch {
-      window.location.href = 'mailto:suplin00001@gmail.com'
-    }
+  const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect()
+    const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2
+    const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2
+    setTilt({ rx: -ny * 4.2, ry: nx * 5.2 })
+  }
+
+  const toggleExplode = () => {
+    hapticSound.snap()
+    setExploded((prev) => !prev)
   }
 
   return (
     <div
+      onPointerMove={handlePointerMove}
+      onPointerLeave={() => setTilt({ rx: 0, ry: 0 })}
       className="relative w-full h-full flex flex-col justify-between pl-10 pr-16 lg:pl-16 lg:pr-24 2xl:pl-20 2xl:pr-28 pt-20 pb-8 overflow-hidden"
-      style={{ backgroundColor: '#FAF9F5', color: '#141413' }}
+      style={{ backgroundColor: '#FAF9F5', color: '#141413', perspective: '1250px' }}
     >
+      {/* Revealed Executive Direct-Offer Layer underneath the 3D Exploding Wall */}
+      <motion.div
+        animate={{
+          opacity: exploded ? 1 : 0,
+          scale: exploded ? 1 : 0.92,
+        }}
+        transition={{ duration: 0.52, ease: EASE_CURTAIN }}
+        style={{ pointerEvents: exploded ? 'auto' : 'none' }}
+        className="absolute inset-0 z-20 flex flex-col items-center justify-center px-6 text-center"
+      >
+        <div className="max-w-[680px] space-y-6">
+          <div className="inline-flex items-center gap-2 font-mono-tech text-[12px] tracking-[0.14em] text-[#C46444]">
+            <span>✳</span>
+            <span>林辉 · LOWKII · 深圳</span>
+          </div>
+          <h3 className="font-serif-cn text-[clamp(30px,3.2vw,52px)] font-semibold leading-[1.2] tracking-[-0.02em] [text-wrap:balance]">
+            期待与重视工程深度与商业结果的团队聊一聊
+          </h3>
+          <p className="text-[clamp(15px,1.1vw,18px)] leading-[1.85] text-[#55534E] max-w-[46ch] mx-auto">
+            关注 AI 应用架构师、Agent 工程负责人、企业级 AI 落地一号位及 0→1 技术合伙机会。
+          </p>
+          <div className="pt-2 flex flex-wrap items-center justify-center gap-4">
+            <ParticleCopyButton
+              textToCopy="suplin00001@gmail.com"
+              idleLabel="一键复制邮箱 · suplin00001@gmail.com"
+              copiedLabel="已复制邮箱 ✓"
+              accentColor="#C46444"
+              textColor="#FAF9F5"
+              borderColor="#141413"
+              bgColor="#141413"
+            />
+            <a
+              href="https://resume.exonflow.com"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-[4px] border border-[#141413]/20 text-[14px] hover:border-[#141413] transition-colors"
+            >
+              <span>打开经典单栏简历</span>
+              <ArrowUpRight className="w-4 h-4" />
+            </a>
+            <button
+              type="button"
+              onClick={toggleExplode}
+              className="cursor-pointer inline-flex items-center gap-1.5 px-4 py-3 text-[13px] text-[#78756E] hover:text-[#141413] transition-colors"
+            >
+              <Minimize2 className="w-3.5 h-3.5" />
+              <span>收拢展墙</span>
+            </button>
+          </div>
+        </div>
+      </motion.div>
+
       <div className="max-w-[1740px] w-full mx-auto flex-1 flex flex-col justify-center">
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.48, delay: 0.1, ease: EASE_CURTAIN }}
-          className="mb-8"
+          animate={{ opacity: exploded ? 0 : 1, y: exploded ? -12 : 0 }}
+          transition={{ duration: 0.4, ease: EASE_CURTAIN }}
+          style={{ pointerEvents: exploded ? 'none' : 'auto' }}
+          className="flex items-end justify-between gap-6 mb-8 relative z-30"
         >
-          <div className="inline-flex items-center gap-2 font-mono-tech text-[clamp(11.5px,0.85vw,13.5px)] tracking-[0.14em] text-[#C46444] mb-2">
-            <span>✳</span>
-            <span>01 — 06</span>
+          <div>
+            <div className="inline-flex items-center gap-2 font-mono-tech text-[clamp(11.5px,0.85vw,13.5px)] tracking-[0.14em] text-[#C46444] mb-2">
+              <span>✳</span>
+              <span>01 — 06</span>
+            </div>
+            <h2 className="font-serif-cn text-[clamp(28px,2.5vw,44px)] font-semibold tracking-[-0.015em]">
+              六章工程实录
+            </h2>
           </div>
-          <h2 className="font-serif-cn text-[clamp(28px,2.5vw,44px)] font-semibold tracking-[-0.015em]">
-            六章工程实录
-          </h2>
+
+          <button
+            type="button"
+            onClick={toggleExplode}
+            className="cursor-pointer inline-flex items-center gap-2 px-4 py-2 rounded-[4px] border border-[#141413]/18 font-mono-tech text-[12px] text-[#141413] hover:bg-[#141413] hover:text-[#FAF9F5] transition-colors"
+          >
+            {exploded ? <Minimize2 className="w-3.5 h-3.5" /> : <Maximize2 className="w-3.5 h-3.5" />}
+            <span>{exploded ? '收拢 3D 展墙' : '3D 空间炸开 · 直约名片'}</span>
+          </button>
         </motion.div>
 
-        {/* Seamless 0px Hairline 6-Column Exhibition Wall (Zero hover float/lift, in-place quiet feedback) */}
+        {/* 3D Perspective 6-Column Spatial Wall (`baked-3d-perspective-wall`) */}
         <div
-          className="grid grid-cols-3 xl:grid-cols-6 border"
-          style={{ borderColor: 'rgba(20, 20, 19, 0.12)' }}
+          style={{
+            transformStyle: 'preserve-3d',
+            transform: `rotateX(${exploded ? 0 : tilt.rx}deg) rotateY(${exploded ? 0 : tilt.ry}deg)`,
+            transition: 'transform 180ms ease-out',
+            pointerEvents: exploded ? 'none' : 'auto',
+          }}
+          className="relative z-10 grid grid-cols-3 xl:grid-cols-6 gap-3 lg:gap-4"
         >
-          {EDITORIAL_CHAPTERS.map((chapter, idx) => (
-            <motion.button
-              key={chapter.id}
-              type="button"
-              onClick={() => onOpenChapter(chapter.id)}
-              initial={{ opacity: 0, y: 36 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{
-                duration: 0.52,
-                delay: 0.12 + idx * 0.05,
-                ease: EASE_CURTAIN,
-              }}
-              style={{
-                backgroundColor: chapter.theme.bg,
-                color: chapter.theme.text,
-                borderColor: 'rgba(20, 20, 19, 0.10)',
-              }}
-              className={`group cursor-pointer text-left p-5 lg:p-6 2xl:p-7 flex flex-col justify-between h-[clamp(390px,54vh,620px)] ${
-                idx > 0 ? 'xl:border-l' : ''
-              } ${idx % 3 !== 0 ? 'border-l xl:border-l' : ''} ${
-                idx >= 3 ? 'border-t xl:border-t-0' : ''
-              }`}
-            >
-              <div className="flex items-center justify-between gap-2">
-                <span
-                  className="font-mono-tech text-[12px] tracking-[0.10em]"
-                  style={{ color: chapter.theme.accent }}
-                >
-                  {chapter.index}
-                </span>
-                <ArrowRight className="w-3.5 h-3.5 opacity-0 -translate-x-1 transition-all duration-300 group-hover:opacity-70 group-hover:translate-x-0" />
-              </div>
+          {EDITORIAL_CHAPTERS.map((chapter, idx) => {
+            const dx = idx - 2.5
+            const colOffsetY = idx % 2 === 0 ? -10 : 12
+            const tx = exploded ? dx * 320 : 0
+            const ty = exploded ? (idx % 2 === 0 ? -180 : 180) : colOffsetY
+            const tz = exploded ? 540 + Math.abs(dx) * 140 : 0
+            const rotY = exploded ? dx * 18 : 0
 
-              <div className="my-auto py-4 flex items-center justify-center">
-                <img
-                  src={chapter.heroPlate}
-                  alt={chapter.heroPlateAlt}
-                  draggable={false}
-                  className="w-[clamp(124px,11.2vw,216px)] aspect-square object-contain select-none pointer-events-none"
-                />
-              </div>
-
-              <div
-                className="pt-4 border-t"
-                style={{ borderColor: chapter.theme.rule }}
+            return (
+              <motion.button
+                key={chapter.id}
+                type="button"
+                onClick={(e) => {
+                  if (!exploded) onOpenChapter(chapter.id, { x: e.clientX, y: e.clientY })
+                }}
+                initial={{ opacity: 0, y: 40 }}
+                animate={{
+                  opacity: exploded ? 0 : 1,
+                  x: tx,
+                  y: ty,
+                  z: tz,
+                  rotateY: rotY,
+                }}
+                transition={{
+                  duration: exploded ? 0.65 : 0.56,
+                  delay: exploded ? Math.abs(dx) * 0.03 : 0.08 + idx * 0.045,
+                  ease: EASE_CURTAIN,
+                }}
+                style={{
+                  backgroundColor: chapter.theme.bg,
+                  color: chapter.theme.text,
+                  borderColor: chapter.theme.isDark
+                    ? 'rgba(255, 255, 255, 0.10)'
+                    : 'rgba(20, 20, 19, 0.11)',
+                  transformStyle: 'preserve-3d',
+                }}
+                className="group cursor-pointer text-left border p-5 lg:p-6 2xl:p-7 flex flex-col justify-between h-[clamp(370px,51vh,580px)] shadow-[0_14px_34px_-16px_rgba(20,20,19,0.16)]"
               >
-                <div className="font-serif-cn text-[clamp(14.5px,1vw,18px)] font-semibold leading-[1.42] transition-opacity duration-200 group-hover:opacity-75">
-                  {chapter.title}
+                <div className="flex items-center justify-between gap-2">
+                  <span
+                    className="font-mono-tech text-[12px] tracking-[0.10em]"
+                    style={{ color: chapter.theme.accent }}
+                  >
+                    {chapter.index}
+                  </span>
+                  <ArrowRight className="w-3.5 h-3.5 opacity-0 -translate-x-1 transition-all duration-300 group-hover:opacity-75 group-hover:translate-x-0" />
                 </div>
-              </div>
-            </motion.button>
-          ))}
+
+                <div className="my-auto py-4 flex items-center justify-center">
+                  <img
+                    src={chapter.heroPlate}
+                    alt={chapter.heroPlateAlt}
+                    draggable={false}
+                    className="w-[clamp(120px,10.8vw,206px)] aspect-square object-contain select-none pointer-events-none"
+                  />
+                </div>
+
+                <div
+                  className="pt-4 border-t"
+                  style={{ borderColor: chapter.theme.rule }}
+                >
+                  <div className="font-serif-cn text-[clamp(14.5px,1vw,18px)] font-semibold leading-[1.42] transition-opacity duration-200 group-hover:opacity-75">
+                    {chapter.title}
+                  </div>
+                </div>
+              </motion.button>
+            )
+          })}
         </div>
       </div>
 
       <footer
-        className="max-w-[1740px] w-full mx-auto pt-5 border-t flex flex-wrap items-center justify-between gap-4 font-mono-tech text-[clamp(12px,0.85vw,13.5px)] text-[#78756E]"
+        className="relative z-30 max-w-[1740px] w-full mx-auto pt-5 border-t flex flex-wrap items-center justify-between gap-4 font-mono-tech text-[clamp(12px,0.85vw,13.5px)] text-[#78756E]"
         style={{ borderColor: 'rgba(20, 20, 19, 0.10)' }}
       >
         <div>林辉 · Lowkii · 深圳</div>
@@ -414,13 +522,15 @@ function GalleryWallSlide({ onOpenChapter }: { onOpenChapter: (slug: string) => 
             <span>/llms.txt</span>
             <ArrowUpRight className="w-3.5 h-3.5" />
           </a>
-          <button
-            type="button"
-            onClick={handleCopyFooterEmail}
-            className="cursor-pointer text-[#141413] hover:opacity-65 transition-opacity"
-          >
-            {copiedFooterEmail ? '已复制邮箱 ✓' : 'suplin00001@gmail.com'}
-          </button>
+          <ParticleCopyButton
+            compact
+            textToCopy="suplin00001@gmail.com"
+            idleLabel="suplin00001@gmail.com"
+            copiedLabel="已复制 ✓"
+            accentColor="#C46444"
+            textColor="#141413"
+            borderColor="rgba(20, 20, 19, 0.16)"
+          />
         </div>
       </footer>
     </div>
@@ -428,7 +538,7 @@ function GalleryWallSlide({ onOpenChapter }: { onOpenChapter: (slug: string) => 
 }
 
 /* ============================================================================
-   DISCRETE CURTAIN TRANSITION VARIANTS (Forward: Sweep Up / Backward: Peel Down)
+   DISCRETE CURTAIN TRANSITION VARIANTS
    ============================================================================ */
 const curtainVariants = {
   enter: (dir: number) =>
@@ -485,11 +595,11 @@ const curtainVariants = {
 }
 
 /* ============================================================================
-   MAIN COMPONENT: Discrete Full-Beat Desktop Deck + Clean Mobile Flow
+   MAIN COMPONENT
    ============================================================================ */
 interface EditorialScrollExhibitionProps {
   detailOpen: boolean
-  onOpenChapter: (slug: string) => void
+  onOpenChapter: (slug: string, origin?: RevealOrigin) => void
   onControllerRef?: (ctrl: {
     jumpToBeat: (beat: number) => void
     getBeat: () => number
@@ -503,8 +613,8 @@ export function EditorialScrollExhibition({
 }: EditorialScrollExhibitionProps) {
   const [[activeBeat, direction], setBeatState] = useState<[number, number]>([0, 1])
   const [hasLeftOpening, setHasLeftOpening] = useState(false)
+  const [soundOn, setSoundOn] = useState(true)
 
-  // Trackpad momentum-tail & transition guard refs (zero accidental double-jumps!)
   const beatRef = useRef(0)
   const lockUntilRef = useRef(0)
   const wheelGuardRef = useRef({
@@ -516,6 +626,15 @@ export function EditorialScrollExhibition({
   })
   const touchStartYRef = useRef<number | null>(null)
 
+  const toggleSound = () => {
+    setSoundOn((prev) => {
+      const next = !prev
+      hapticSound.enabled = next
+      if (next) hapticSound.tick(720)
+      return next
+    })
+  }
+
   const goToBeat = useCallback((target: number) => {
     const clamped = Math.max(0, Math.min(TOTAL_BEATS, Math.round(target)))
     const prev = beatRef.current
@@ -523,6 +642,7 @@ export function EditorialScrollExhibition({
     const dir = clamped > prev ? 1 : -1
     beatRef.current = clamped
     if (prev === 0 && clamped > 0) setHasLeftOpening(true)
+    hapticSound.tick(dir > 0 ? 660 : 500)
     setBeatState([clamped, dir])
     lockUntilRef.current = performance.now() + 660
   }, [])
@@ -541,7 +661,6 @@ export function EditorialScrollExhibition({
     })
   }, [goToBeat, onControllerRef])
 
-  // Desktop (>= 768px) discrete wheel + keyboard + swipe navigation (ZERO mid-state limbo!)
   useEffect(() => {
     if (detailOpen) return
     const mq = window.matchMedia('(min-width: 768px)')
@@ -560,26 +679,22 @@ export function EditorialScrollExhibition({
       const gap = now - g.lastEventTime
       g.lastEventTime = now
 
-      // Silence gap > 130ms guarantees user lifted fingers -> clean fresh gesture!
       if (gap > 130) {
         g.inInertiaTail = false
         g.accumDelta = 0
       }
 
-      // Direction reversal is always an intentional new gesture
       if (dir !== g.lastDir) {
         g.inInertiaTail = false
         g.accumDelta = 0
       }
 
-      // While locked during curtain transition, absorb decaying trackpad momentum
       if (now < lockUntilRef.current) {
         g.prevAbsDelta = absDy
         g.lastDir = dir
         return
       }
 
-      // After lock expires, absorb remaining MacBook inertia tail until user makes a new flick
       if (g.inInertiaTail) {
         const isFreshPush = absDy > g.prevAbsDelta * 1.45 && absDy >= 16
         g.prevAbsDelta = absDy
@@ -652,15 +767,11 @@ export function EditorialScrollExhibition({
 
   return (
     <>
-      {/* ====================================================================
-          DESKTOP PERSISTENT MINIMAL TOP BAR (Auto-adapts Light <-> Dark)
-         ==================================================================== */}
+      {/* DESKTOP PERSISTENT MINIMAL TOP BAR */}
       {!detailOpen ? (
         <header
           className="hidden md:flex fixed top-0 inset-x-0 z-30 h-16 px-10 lg:px-14 2xl:px-16 items-center justify-between transition-colors duration-400"
-          style={{
-            color: navIsDark ? '#F2EFE6' : '#141413',
-          }}
+          style={{ color: navIsDark ? '#F2EFE6' : '#141413' }}
         >
           <motion.button
             type="button"
@@ -678,11 +789,11 @@ export function EditorialScrollExhibition({
             <LowkiiSignature className="w-[76px] 2xl:w-[86px] h-auto" />
           </motion.button>
 
-          <nav className="flex items-center gap-7 lg:gap-8 text-[clamp(12.5px,0.85vw,13.5px)] tracking-[0.02em]">
+          <nav className="flex items-center gap-7 lg:gap-8 text-[clamp(12.5px,0.85vw,13.5px)] tracking-[0.02em] bg-transparent">
             <button
               type="button"
               onClick={() => goToBeat(TOTAL_BEATS)}
-              className="cursor-pointer opacity-65 hover:opacity-100 transition-opacity"
+              className="cursor-pointer opacity-70 hover:opacity-100 transition-opacity"
             >
               目录
             </button>
@@ -690,24 +801,30 @@ export function EditorialScrollExhibition({
               href="https://resume.exonflow.com"
               target="_blank"
               rel="noreferrer"
-              className="opacity-65 hover:opacity-100 transition-opacity"
+              className="opacity-70 hover:opacity-100 transition-opacity"
             >
               经典简历
             </a>
             <button
               type="button"
               onClick={() => goToBeat(6)}
-              className="cursor-pointer opacity-80 hover:opacity-100 transition-opacity font-medium"
+              className="cursor-pointer opacity-85 hover:opacity-100 transition-opacity font-medium"
             >
               联系我
+            </button>
+            <button
+              type="button"
+              onClick={toggleSound}
+              aria-label={soundOn ? '关闭交互微音效' : '开启交互微音效'}
+              className="cursor-pointer opacity-55 hover:opacity-100 transition-opacity p-1"
+            >
+              {soundOn ? <Volume2 className="w-3.5 h-3.5" /> : <VolumeX className="w-3.5 h-3.5" />}
             </button>
           </nav>
         </header>
       ) : null}
 
-      {/* ====================================================================
-          DESKTOP RIGHT-EDGE PROGRESS RULER (Click to jump cleanly to any beat)
-         ==================================================================== */}
+      {/* DESKTOP RIGHT-EDGE PROGRESS RULER */}
       {!detailOpen ? (
         <aside
           aria-label="章节滚动刻度"
@@ -750,10 +867,7 @@ export function EditorialScrollExhibition({
         </aside>
       ) : null}
 
-      {/* ====================================================================
-          DESKTOP & TABLET (>= 768px): LOCKED 100svh FULL-BEAT PAPER CURTAIN STAGE
-          One flick = one complete paper curtain transition. Zero stuck half-states!
-         ==================================================================== */}
+      {/* DESKTOP & TABLET (>= 768px): LOCKED 100svh FULL-BEAT PAPER CURTAIN STAGE */}
       <div className="hidden md:block fixed inset-0 w-full h-[100svh] overflow-hidden bg-[#FAF9F5]">
         <AnimatePresence initial={false} custom={direction} mode="sync">
           <motion.div
@@ -782,9 +896,7 @@ export function EditorialScrollExhibition({
         </AnimatePresence>
       </div>
 
-      {/* ====================================================================
-          MOBILE (< 768px): Clean Natural Vertical Editorial Flow
-         ==================================================================== */}
+      {/* MOBILE (< 768px): Clean Natural Vertical Flow + DotMatrix Proof */}
       <div className="md:hidden w-full">
         <section className="min-h-[88svh] bg-[#FAF9F5] text-[#141413] px-6 pt-6 pb-14 flex flex-col justify-between">
           <div className="flex items-center justify-between text-[12px] text-[#78756E]">
@@ -813,17 +925,17 @@ export function EditorialScrollExhibition({
               兼顾 0→1 商业化 AI 产品与 142 家企业生产交付，用六篇实录记下这两年的架构与取舍。
             </p>
             <div className="mt-7 pt-5 border-t border-black/10 w-full grid grid-cols-3 gap-2 text-center">
-              <div>
-                <div className="font-display-serif text-[20px]">142 家</div>
-                <div className="text-[11px] text-[#78756E]">866 万 ARR</div>
+              <div className="flex flex-col items-center">
+                <DotMatrixNumber value="142" size="sm" activeColor="#141413" />
+                <div className="mt-2 text-[11px] text-[#78756E]">866 万 ARR</div>
               </div>
-              <div>
-                <div className="font-display-serif text-[20px]">20W+/月</div>
-                <div className="text-[11px] text-[#78756E]">5 款 SaaS</div>
+              <div className="flex flex-col items-center">
+                <DotMatrixNumber value="20W+" size="sm" activeColor="#C46444" />
+                <div className="mt-2 text-[11px] text-[#78756E]">5 款 SaaS</div>
               </div>
-              <div>
-                <div className="font-display-serif text-[20px]">1→9 人</div>
-                <div className="text-[11px] text-[#78756E]">FDE 梯队</div>
+              <div className="flex flex-col items-center">
+                <DotMatrixNumber value="1→9" size="sm" activeColor="#141413" />
+                <div className="mt-2 text-[11px] text-[#78756E]">FDE 梯队</div>
               </div>
             </div>
           </div>
@@ -911,14 +1023,14 @@ export function EditorialScrollExhibition({
 
             <button
               type="button"
-              onClick={() => onOpenChapter(chapter.id)}
-              className="cursor-pointer inline-flex items-center gap-2 px-4 py-2.5 rounded-[7px] text-[13.5px] font-medium"
+              onClick={(e) => onOpenChapter(chapter.id, { x: e.clientX, y: e.clientY })}
+              className="cursor-pointer inline-flex items-center gap-2 px-4 py-2.5 rounded-[4px] text-[13.5px] font-medium"
               style={{
                 backgroundColor: chapter.theme.text,
                 color: chapter.theme.bg,
               }}
             >
-              <span>阅读本章完整实录</span>
+              <span>阅读完整实录</span>
               <ArrowRight className="w-4 h-4" />
             </button>
           </motion.section>

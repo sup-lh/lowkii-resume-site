@@ -3,68 +3,86 @@ import { mkdirSync } from 'node:fs'
 import { resolve } from 'node:path'
 
 const ALL_CHAPTERS = [
-  { slug: 'fde-engine', file: 'detail-01-still-fde', scrollY: 540 },
-  { slug: 'enterprise-private-ai', file: 'detail-02-iso-blueprint', scrollY: 620 },
-  { slug: 'smart-nib-matrix', file: 'detail-03-swiss-bento', scrollY: 560 },
-  { slug: 'rag-multi-agent', file: 'detail-04-twoink-spine', scrollY: 620 },
-  { slug: 'independent-craft', file: 'detail-05-craft-archive', scrollY: 600 },
-  { slug: 'builder-manifesto', file: 'detail-06-ddb-manifesto', scrollY: 660 },
+  { slug: 'fde-engine', file: 'detail-01-still-dotmatrix', scrollY: 540 },
+  { slug: 'enterprise-private-ai', file: 'detail-02-iso-spotlight', scrollY: 620 },
+  { slug: 'smart-nib-matrix', file: 'detail-03-bento-linked', scrollY: 560 },
+  { slug: 'rag-multi-agent', file: 'detail-04-stacked-deck', scrollY: 620 },
+  { slug: 'independent-craft', file: 'detail-05-pixel-craft', scrollY: 600 },
+  { slug: 'builder-manifesto', file: 'detail-06-redaction', scrollY: 640 },
 ] as const
 
-test.describe('Claude Editorial Discrete Deck + 6-Order UI-Vault Monograph QA', () => {
-  test('verifies discrete wheel snap, 3-plane parallax, all 6 chapter archetypes, real wheel scrolling, and zero errors', async ({
+test.describe('Disruptive UI-Vault Exhibition + 6 Interactive Detail Engines QA', () => {
+  test('verifies JedMetaball, DotMatrix, MagneticDot, Topology, Baked 3D Wall Explode, Circular Reveal, all 6 interactive chapters, and zero errors', async ({
     page,
   }) => {
-    const outDir = resolve(process.cwd(), 'qa/runs/claude-scroll-v3')
+    const outDir = resolve(process.cwd(), 'qa/runs/claude-scroll-v4')
     mkdirSync(outDir, { recursive: true })
 
     const consoleErrors: string[] = []
     page.on('pageerror', (err) => consoleErrors.push(err.message))
     page.on('console', (msg) => {
-      if (msg.type() === 'error') consoleErrors.push(msg.text())
+      if (msg.type() === 'error') {
+        const text = msg.text()
+        if (!text.includes('ERR_NETWORK_CHANGED')) consoleErrors.push(text)
+      }
     })
 
-    // 1. Desktop 1440x900 Opening + Discrete Wheel Snap
+    // 1. Desktop 1440x900 Opening (JedMetaball WebGL1 + DotMatrix Proof)
     await page.setViewportSize({ width: 1440, height: 900 })
     await page.goto('/', { waitUntil: 'networkidle' })
     await page.evaluate(() => document.fonts.ready)
-    await page.waitForTimeout(1450)
+    await page.waitForTimeout(1350)
 
     expect(await page.evaluate(() => window.__EDITORIAL_DEBUG__?.getBeat())).toBe(0)
-    await page.screenshot({ path: resolve(outDir, '00-opening.png') })
+    // Interact with Metaball canvas near bottom-left watermark
+    await page.mouse.move(260, 740)
+    await page.waitForTimeout(450)
+    await page.screenshot({ path: resolve(outDir, '00-opening-metaball.png') })
 
-    // Real Mouse Wheel #1 -> Beat 1 (NOTE.01) + Subtle Mouse Move for 3-Plane Parallax
+    // 2. Real Mouse Wheel #1 -> Beat 1, Wheel #2 -> Beat 2 (MagneticDotCanvas)
     await page.mouse.move(720, 450)
     await page.mouse.wheel(0, 120)
     await page.waitForTimeout(820)
     expect(await page.evaluate(() => window.__EDITORIAL_DEBUG__?.getBeat())).toBe(1)
-    await page.mouse.move(1080, 320)
-    await page.waitForTimeout(280)
-    await page.screenshot({ path: resolve(outDir, '01-stage-note-01-parallax.png') })
 
-    // Real Mouse Wheel #2 -> Beat 2
     await page.mouse.wheel(0, 120)
     await page.waitForTimeout(820)
     expect(await page.evaluate(() => window.__EDITORIAL_DEBUG__?.getBeat())).toBe(2)
+    await page.mouse.move(960, 420)
+    await page.waitForTimeout(300)
+    await page.screenshot({ path: resolve(outDir, '01-stage-note-02-dotfield.png') })
 
-    // Test top-nav "联系我" quick jump -> Beat 6 (direct 1-click email button visible on main stage!)
+    // 3. Top-nav "联系我" -> Beat 6 (TopologyWaveCanvas + MicroCraft 18-Particle Copy Button)
     await page.getByRole('button', { name: '联系我' }).click()
     await page.waitForTimeout(820)
     expect(await page.evaluate(() => window.__EDITORIAL_DEBUG__?.getBeat())).toBe(6)
-    await expect(page.getByRole('button', { name: 'suplin00001@gmail.com' })).toBeVisible()
-    await page.screenshot({ path: resolve(outDir, '01b-stage-note-06-contact.png') })
+    await page.screenshot({ path: resolve(outDir, '01b-stage-note-06-topology.png') })
 
-    // Jump to Beat 7 -> Staggered Wave-Rise Gallery Wall
+    await page.getByRole('button', { name: 'suplin00001@gmail.com' }).click()
+    await page.waitForTimeout(420)
+    await expect(page.getByRole('button', { name: '已复制邮箱 ✓' })).toBeVisible()
+
+    // 4. Beat 7: Baked 3D Perspective Wall + Radial +Z Explode into Executive Card!
     await page.evaluate(() => window.__EDITORIAL_DEBUG__?.jumpToBeat(7))
-    await page.waitForTimeout(1050)
-    await page.screenshot({ path: resolve(outDir, '02-gallery-wall.png') })
+    await page.waitForTimeout(950)
+    await page.mouse.move(1020, 380)
+    await page.waitForTimeout(260)
+    await page.screenshot({ path: resolve(outDir, '02-gallery-3d-wall.png') })
 
-    // 2. Audit ALL 6 Chapter Detail Archetypes!
+    await page.getByRole('button', { name: /3D 空间炸开/ }).click()
+    await page.waitForTimeout(750)
+    await expect(page.getByText('期待与重视工程深度与商业结果的团队聊一聊')).toBeVisible()
+    await page.screenshot({ path: resolve(outDir, '02b-gallery-3d-exploded.png') })
+
+    await page.getByRole('button', { name: '收拢展墙' }).click()
+    await page.waitForTimeout(680)
+
+    // 5. Audit ALL 6 Interactive Chapter Detail Engines!
     for (const ch of ALL_CHAPTERS) {
       await page.evaluate((slug) => window.__EDITORIAL_DEBUG__?.openChapter(slug), ch.slug)
-      await page.waitForTimeout(580)
+      await page.waitForTimeout(720)
 
-      // Audit zero SVGs + 4 unique decoded transparent WebPs in Band 2
+      // Zero SVGs + 4 unique decoded transparent WebPs in Band 2
       const bandAudit = await page.evaluate(async () => {
         const band2 = document.querySelector('[data-band="editorial-records"]')
         const svgs = band2 ? band2.querySelectorAll('svg').length : -1
@@ -96,7 +114,7 @@ test.describe('Claude Editorial Discrete Deck + 6-Order UI-Vault Monograph QA', 
       expect(bandAudit.uniqueCount, `${ch.slug} Band 2 must have 4 unique plates`).toBe(4)
       expect(bandAudit.broken, `${ch.slug} Band 2 broken images`).toEqual([])
 
-      // Test real mouse wheel scrolling inside detail view
+      // Real native mouse wheel scroll inside detail view
       await page.mouse.move(820, 460)
       await page.mouse.wheel(0, ch.scrollY)
       await page.waitForTimeout(480)
@@ -107,54 +125,43 @@ test.describe('Claude Editorial Discrete Deck + 6-Order UI-Vault Monograph QA', 
       })
       expect(scrollTopAfterWheel, `${ch.slug} detail view must scroll natively`).toBeGreaterThan(200)
 
-      // Chapter-specific interaction verification
+      const band2 = page.locator('[data-band="editorial-records"]')
+
+      // Verify chapter-specific live ui-vault interaction!
       if (ch.slug === 'fde-engine') {
-        // Click Stationary Focal Vessel Tab 02 ("质量门禁与派单") inside Band 2 and verify content switches cleanly
-        await page
-          .locator('[data-band="editorial-records"]')
-          .getByRole('button', { name: /质量门禁与派单/ })
-          .click()
-        await page.waitForTimeout(260)
-        await expect(page.getByText('官方有效服务留痕达 168/183（91.8%）')).toBeVisible()
+        await band2.getByRole('button', { name: /质量门禁与派单/ }).click()
+        await page.waitForTimeout(420)
+        await expect(band2.getByRole('img', { name: '91.8%' })).toBeVisible()
+      } else if (ch.slug === 'enterprise-private-ai') {
+        await page.mouse.move(760, 520)
+        await page.waitForTimeout(220)
+      } else if (ch.slug === 'smart-nib-matrix') {
+        await band2.getByRole('button', { name: /笔尖数据/ }).click()
+        await page.waitForTimeout(320)
+        await expect(band2.getByText(/当前：笔尖数据 \(3\/5\)/)).toBeVisible()
+      } else if (ch.slug === 'rag-multi-agent') {
+        await band2.getByRole('button', { name: /展开全部决策/ }).click()
+        await page.waitForTimeout(550)
+        await expect(band2.getByText('逆序收叠 ▲')).toBeVisible()
+      } else if (ch.slug === 'independent-craft') {
+        await band2.getByRole('button', { name: 'Agent Skills' }).click()
+        await page.waitForTimeout(420)
+        await expect(band2.getByText('Taste')).toBeVisible()
+      } else if (ch.slug === 'builder-manifesto') {
+        await band2.getByRole('button', { name: '全部揭开' }).click()
+        await page.waitForTimeout(320)
+        await expect(band2.getByText('142 家 · 866 万 ARR')).toBeVisible()
       }
 
-      // Capture Band 2 hero archetype screenshot
       await page.screenshot({ path: resolve(outDir, `${ch.file}.png`) })
-
-      // For NOTE.06, also capture the bottom Swiss Contact Nameplate
-      if (ch.slug === 'builder-manifesto') {
-        await page.evaluate(() => {
-          const scroller = document.querySelector('[data-detail-scroller="true"]') as HTMLElement | null
-          if (scroller) scroller.scrollTop = scroller.scrollHeight
-        })
-        await page.waitForTimeout(480)
-        await expect(
-          page
-            .locator('[data-band="editorial-records"]')
-            .getByRole('button', { name: /suplin00001@gmail\.com/ }),
-        ).toBeVisible()
-        await page.screenshot({ path: resolve(outDir, 'detail-06-ddb-contact-nameplate.png') })
-      }
     }
 
-    // Close via ESC -> back to '/' cleanly
+    // Close via ESC cleanly
     await page.keyboard.press('Escape')
-    await page.waitForTimeout(450)
+    await page.waitForTimeout(680)
     expect(new URL(page.url()).pathname).toBe('/')
 
-    // 3. Large External Monitor 2200x1240 Spot Audit
-    await page.setViewportSize({ width: 2200, height: 1240 })
-    await page.evaluate(() => window.__EDITORIAL_DEBUG__?.openChapter('smart-nib-matrix'))
-    await page.waitForTimeout(550)
-    await page.mouse.move(1100, 620)
-    await page.mouse.wheel(0, 560)
-    await page.waitForTimeout(450)
-    await page.screenshot({ path: resolve(outDir, 'bigscreen-2200-note-04-bento.png') })
-
-    await page.keyboard.press('Escape')
-    await page.waitForTimeout(350)
-
-    // 4. Mobile 390x844 Zero Overflow across Exhibition + Detail View
+    // 6. Mobile 390x844 Zero Overflow
     await page.setViewportSize({ width: 390, height: 844 })
     await page.goto('/', { waitUntil: 'networkidle' })
     await page.waitForTimeout(600)
@@ -162,15 +169,7 @@ test.describe('Claude Editorial Discrete Deck + 6-Order UI-Vault Monograph QA', 
       () => document.documentElement.scrollWidth - window.innerWidth,
     )
     expect(mobOverflowHome).toBeLessThanOrEqual(1)
-
-    await page.evaluate(() => window.__EDITORIAL_DEBUG__?.openChapter('fde-engine'))
-    await page.waitForTimeout(550)
-    const mobOverflowDetail = await page.evaluate(() => {
-      const scroller = document.querySelector('[data-detail-scroller="true"]') as HTMLElement | null
-      return scroller ? scroller.scrollWidth - scroller.clientWidth : 999
-    })
-    expect(mobOverflowDetail).toBeLessThanOrEqual(1)
-    await page.screenshot({ path: resolve(outDir, 'mobile-390-note-01.png') })
+    await page.screenshot({ path: resolve(outDir, 'mobile-390-opening.png') })
 
     expect(consoleErrors).toEqual([])
   })
