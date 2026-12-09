@@ -552,7 +552,7 @@ function TwoInkStrataBand({ chapter, registerSectionRef }: ChapterBandProps) {
     <section data-band="editorial-records" className="pt-14 sm:pt-18" aria-label="关键交付记录">
       <div className="mb-8">
         <h2 className="font-serif-cn text-[clamp(21px,1.5vw,26px)] font-semibold tracking-[-0.01em]">
-          三层架构剖面：前台三端 × 双枢纽 × 五大基建
+          三层架构叠层：前台三端 · 租户平台 · 五大共享底座
         </h2>
       </div>
 

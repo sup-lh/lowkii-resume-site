@@ -9,16 +9,15 @@ export type StrataNodeId =
   | 'tutu'
   | 'jxxy'
   | 'mall'
-  | 'data'
   | 'm1'
   | 'm2'
-  | 'm3'
+  | 'data'
   | 'm4'
   | 'm5'
 
 interface StrataNode {
   id: StrataNodeId
-  tier: 'app' | 'hub' | 'infra'
+  tier: 'app' | 'tenant' | 'infra'
   tierLabel: string
   role: string
   name: string
@@ -26,11 +25,10 @@ interface StrataNode {
   shortSpec: string
   story: string
   relationLabel: string
-  connected: StrataNodeId[]
 }
 
 const STRATA_NODES: Record<StrataNodeId, StrataNode> = {
-  // L3 · 前台应用层（作文 / 作图 / 学习中心）
+  // L3 · 三大前台应用（直接输入网址或从应用商城进入皆可）
   aibijian: {
     id: 'aibijian',
     tier: 'app',
@@ -39,9 +37,8 @@ const STRATA_NODES: Record<StrataNodeId, StrataNode> = {
     name: '智能笔尖',
     domain: 'aibijian.com',
     shortSpec: 'AI 爆款图文主站 · 20W+/月',
-    story: '打通选题、写作、配图、排版到多平台分发，单篇图文压进 1 分钟；依托租户与数据枢纽反哺选题，跑出 1.5 万+ 注册与 20W+/月主营收。',
-    relationLabel: '接入双枢纽 · 复用 5/5 基建',
-    connected: ['aibijian', 'mall', 'data', 'm1', 'm2', 'm3', 'm4', 'm5'],
+    story: '打通选题、写作、配图、排版到多平台分发，单篇图文压进 1 分钟；既可直达域名使用，也可从应用商城一键进入，沉淀 1.5 万+ 注册与 20W+/月主营收。',
+    relationLabel: '直达网址或由应用商城进入 · 共用五大基建底座',
   },
   tutu: {
     id: 'tutu',
@@ -52,8 +49,7 @@ const STRATA_NODES: Record<StrataNodeId, StrataNode> = {
     domain: 'tutu.aismrti.com',
     shortSpec: 'AI 视觉作图 · 异步排程',
     story: '面向创作者的 AI 图像生成端，由创作网关统一调度绘图模型，结合 RocketMQ 异步排程与版权校验形成稳定出图闭环。',
-    relationLabel: '接入租户中心 · 复用 4/5 基建',
-    connected: ['tutu', 'mall', 'm1', 'm2', 'm4', 'm5'],
+    relationLabel: '直达网址或由应用商城进入 · 共用五大基建底座',
   },
   jxxy: {
     id: 'jxxy',
@@ -63,125 +59,79 @@ const STRATA_NODES: Record<StrataNodeId, StrataNode> = {
     name: '觉醒学院',
     domain: 'jxxy.aismrti.com',
     shortSpec: '体系化课程 · 学员留存',
-    story: '承接自媒体创作者的课程交付与社群成长，直接复用账号、支付与数据中台追踪学员完课与复购留存。',
-    relationLabel: '接入双枢纽 · 复用 4/5 基建',
-    connected: ['jxxy', 'mall', 'data', 'm1', 'm2', 'm3', 'm4'],
+    story: '承接自媒体创作者的课程交付与社群成长，直接复用账号、支付与笔尖数据追踪学员完课与长期留存。',
+    relationLabel: '直达网址或由应用商城进入 · 共用五大基建底座',
   },
 
-  // L2 · 平台枢纽层（多租户中心 × 数据中台）
+  // L2 · 统一租户与管理平台（通栏控制面）
   mall: {
     id: 'mall',
-    tier: 'hub',
-    tierLabel: '平台枢纽 · 多租户中心',
+    tier: 'tenant',
+    tierLabel: '租户与管理平台',
     role: '多租户中心',
     name: '应用商城',
     domain: 'aiawaken.com',
-    shortSpec: 'businessId 租户隔离 · 多店铺分发与三级分销',
-    story: '整个矩阵的多租户治理中枢：以 businessId 实现单账号多店铺隔离，统筹作文、作图与学习中心的应用编排、会员权益与三级分销结算。',
-    relationLabel: '向上统筹 3 大前台 · 向下挂载 4 项基建',
-    connected: ['mall', 'aibijian', 'tutu', 'jxxy', 'm1', 'm2', 'm4', 'm5'],
-  },
-  data: {
-    id: 'data',
-    tier: 'hub',
-    tierLabel: '平台枢纽 · 数据中台',
-    role: '数据中台',
-    name: '笔尖数据',
-    domain: 'bijiandata.com',
-    shortSpec: '跨平台爆款文章与财务流水沉淀 · 双向反哺业务',
-    story: '既是独立运行的跨平台媒体数据站，也是驱动矩阵增长的数据中台：向下汇总五站文章与账务流水，向上实时反哺智能笔尖爆款选题与觉醒学院课程迭代。',
-    relationLabel: '向上反哺作文与学习 · 向下贯通数据底座',
-    connected: ['data', 'aibijian', 'jxxy', 'm1', 'm3', 'm4'],
+    shortSpec: '所有用户的租户中心 · 统一入口、多店铺隔离与分销管理',
+    story: '面向所有用户的多租户应用平台：以 businessId 实现单账号多店铺隔离，承担三大前台应用的统一入口、租户开通、权限配置与三级分销管理。',
+    relationLabel: '统筹作文 · 作图 · 学习中心的租户与后台管理',
   },
 
-  // L1 · 共享基建中台（5 大通用中台 · 100% SDK 复用）
+  // L1 · 五大共享基建底座（全站共用 · 100% SDK 复用）
   m1: {
     id: 'm1',
     tier: 'infra',
-    tierLabel: '基建中台 · 01',
+    tierLabel: '共享底座 · 01',
     role: '用户中心',
     name: '用户中心',
     shortSpec: '多租户账号隔离',
-    story: '沉淀跨站统一账号体系与 businessId 租户隔离模型，支持单用户无缝切换多店铺与多应用，无需重复建设用户表。',
-    relationLabel: '支撑全站 3 应用 × 2 枢纽',
-    connected: ['m1', 'mall', 'data', 'aibijian', 'tutu', 'jxxy'],
+    story: '沉淀跨站统一账号体系与 businessId 租户隔离模型，支持单用户无缝切换多店铺与多应用，无需重复建设用户体系。',
+    relationLabel: '全站共享基建 · 核心 SDK 100% 复用',
   },
   m2: {
     id: 'm2',
     tier: 'infra',
-    tierLabel: '基建中台 · 02',
+    tierLabel: '共享底座 · 02',
     role: '支付中心',
     name: '支付中心',
     shortSpec: '三级计费状态机',
-    story: '设计「平台币 + 会员 + 应用积分」三级计费体系与严格支付状态机，统一处理订单回调、退款与租户分销对账，保障账务零误差。',
-    relationLabel: '支撑租户中心与 3 大变现应用',
-    connected: ['m2', 'mall', 'aibijian', 'tutu', 'jxxy'],
+    story: '设计「平台币 + 会员 + 应用积分」三级计费体系与严格支付状态机，统一处理订单回调、退款与租户分销对账，保障账务一致。',
+    relationLabel: '全站共享基建 · 核心 SDK 100% 复用',
   },
-  m3: {
-    id: 'm3',
+  data: {
+    id: 'data',
     tier: 'infra',
-    tierLabel: '基建中台 · 03',
-    role: '数据底座',
-    name: '数据底座',
-    shortSpec: '跨站内容与流水',
-    story: '提供统一的跨站文章采集、行为事件与财务流水沉淀管道，直接支撑笔尖数据中台与主站经营复盘。',
-    relationLabel: '直连笔尖数据中台 · 反哺作文与学习',
-    connected: ['m3', 'data', 'aibijian', 'jxxy'],
+    tierLabel: '共享底座 · 03 · 数据中台',
+    role: '笔尖数据',
+    name: '笔尖数据',
+    domain: 'bijiandata.com',
+    shortSpec: '爆款与财务流水',
+    story: '既是独立运行的跨平台媒体数据站，也是全矩阵的数据底座：统一沉淀跨站文章、爆款选题与财务流水，反哺智能笔尖创作与觉醒学院运营。',
+    relationLabel: '全站共享数据中台 · 反哺前台业务决策',
   },
   m4: {
     id: 'm4',
     tier: 'infra',
-    tierLabel: '基建中台 · 04',
+    tierLabel: '共享底座 · 04',
     role: 'SSO 单点',
     name: 'SSO 单点登录',
     shortSpec: 'JWE 跨站令牌',
-    story: '基于 JWE 签发跨五站统一身份令牌，用户在作文、作图、学习、数据与租户商城之间一键免密跳转，打通全域转化漏斗。',
-    relationLabel: '贯通全站 5 个独立域名',
-    connected: ['m4', 'mall', 'data', 'aibijian', 'tutu', 'jxxy'],
+    story: '基于 JWE 签发跨五站统一身份令牌，用户在应用商城、三大创作端与笔尖数据之间一键免密跳转，无感打通全域转化链路。',
+    relationLabel: '全站共享基建 · 贯通 5 个独立域名',
   },
   m5: {
     id: 'm5',
     tier: 'infra',
-    tierLabel: '基建中台 · 05',
+    tierLabel: '共享底座 · 05',
     role: '创作网关',
     name: 'AI 创作网关',
-    shortSpec: '多模型与 B 端 API',
-    story: '中心化管控多模型密钥、路由降级与单次调用成本监控，既支撑作文/作图高频并发，又通过租户中心对外开放 B 端 APIKey 接入。',
-    relationLabel: '驱动作文 · 作图 · B 端开放 API',
-    connected: ['m5', 'mall', 'aibijian', 'tutu'],
+    shortSpec: '多模型与 API',
+    story: '中心化管控多模型密钥、路由降级与调用成本监控，既支撑作文/作图高频并发，又通过租户体系对外开放 B 端 APIKey 接入。',
+    relationLabel: '全站共享基建 · 支撑创作与 B 端开放 API',
   },
 }
 
 const APP_IDS: StrataNodeId[] = ['aibijian', 'tutu', 'jxxy']
-const HUB_IDS: StrataNodeId[] = ['mall', 'data']
-const INFRA_IDS: StrataNodeId[] = ['m1', 'm2', 'm3', 'm4', 'm5']
-
-// X coordinates (out of 600) aligning cleanly to grid centers:
-// 3 apps -> 100, 300, 500
-// 2 hubs -> 150, 450
-// 5 infra -> 60, 180, 300, 420, 540
-const APP_X: Record<string, number> = { aibijian: 100, tutu: 300, jxxy: 500 }
-const HUB_X: Record<string, number> = { mall: 150, data: 450 }
-const INFRA_X: Record<string, number> = { m1: 60, m2: 180, m3: 300, m4: 420, m5: 540 }
-
-// True topology edges (purely 90-degree orthogonal conduits — zero diagonal spaghetti!)
-const UPPER_EDGES: Array<{ app: StrataNodeId; hub: StrataNodeId; busY: number }> = [
-  { app: 'aibijian', hub: 'mall', busY: 14 },
-  { app: 'tutu', hub: 'mall', busY: 22 },
-  { app: 'jxxy', hub: 'mall', busY: 30 },
-  { app: 'aibijian', hub: 'data', busY: 22 },
-  { app: 'jxxy', hub: 'data', busY: 14 },
-]
-
-const LOWER_EDGES: Array<{ hub: StrataNodeId; infra: StrataNodeId; busY: number }> = [
-  { hub: 'mall', infra: 'm1', busY: 14 },
-  { hub: 'mall', infra: 'm2', busY: 20 },
-  { hub: 'mall', infra: 'm4', busY: 28 },
-  { hub: 'mall', infra: 'm5', busY: 34 },
-  { hub: 'data', infra: 'm1', busY: 28 },
-  { hub: 'data', infra: 'm3', busY: 16 },
-  { hub: 'data', infra: 'm4', busY: 22 },
-]
+const INFRA_IDS: StrataNodeId[] = ['m1', 'm2', 'data', 'm4', 'm5']
 
 interface SaasStrataArchitectureProps {
   variant?: 'stage' | 'detail'
@@ -194,9 +144,8 @@ export function SaasStrataArchitecture({
 }: SaasStrataArchitectureProps) {
   const [selectedId, setSelectedId] = useState<StrataNodeId>(initialSelected)
   const activeNode = STRATA_NODES[selectedId]
-  const activeSet = new Set<StrataNodeId>(activeNode.connected)
 
-  // Two-Ink Blueprint Palette (Porcelain Paper #F3F6FA × Cobalt #1E4D8C × Vermilion #C45537)
+  // Two-Ink Porcelain Blueprint Palette
   const ink = '#142238'
   const body = '#3E506B'
   const muted = '#6E8099'
@@ -215,12 +164,14 @@ export function SaasStrataArchitecture({
   return (
     <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
       {/* ====================================================================
-          LEFT 8 COLS: Two-Ink 3-Tier Architectural Cross-Section
-          Left Elevation Axis (前台应用 / 平台枢纽 / 共享基建) + Edge-to-Edge 90° Orthogonal Buses!
+          LEFT 8 COLS: Pure Wire-Free 3-Layer Architectural Slab Section
+          L3 前台应用（作文 · 作图 · 学习中心 — 直达域名或由商城进入）
+          L2 租户平台（应用商城 — 统一租户中心与后台管理，通栏承载）
+          L1 共享底座（用户 · 支付 · 笔尖数据 · SSO · 创作网关 — 全站共用）
          ==================================================================== */}
-      <div className="lg:col-span-8 flex flex-col justify-center">
-        {/* TIER 03 · 前台应用层 */}
-        <div className="grid grid-cols-1 md:grid-cols-[88px_1fr] items-stretch gap-3 md:gap-4">
+      <div className="lg:col-span-8 flex flex-col justify-center gap-3.5">
+        {/* TIER 03 · 三大前台应用 */}
+        <div className="grid grid-cols-1 md:grid-cols-[84px_1fr] items-stretch gap-2.5 md:gap-4">
           <div className="flex md:flex-col justify-between md:justify-center md:text-right md:pr-2 py-1">
             <span className="font-mono-tech text-[11px]" style={{ color: vermilion }}>
               L3
@@ -229,18 +180,17 @@ export function SaasStrataArchitecture({
               前台应用
             </span>
             <span className="hidden md:block text-[11.5px]" style={{ color: muted }}>
-              三端业务
+              三端直达
             </span>
           </div>
 
           <div
-            className="grid grid-cols-1 sm:grid-cols-3 border divide-y sm:divide-y-0 sm:divide-x bg-white/88"
+            className="grid grid-cols-1 sm:grid-cols-3 border divide-y sm:divide-y-0 sm:divide-x bg-white/90"
             style={{ borderColor: ruleStrong }}
           >
             {APP_IDS.map((id) => {
               const node = STRATA_NODES[id]
               const isSelected = selectedId === id
-              const isLinked = activeSet.has(id)
               return (
                 <button
                   key={id}
@@ -248,15 +198,10 @@ export function SaasStrataArchitecture({
                   onMouseEnter={() => selectNode(id)}
                   onFocus={() => selectNode(id)}
                   onClick={() => selectNode(id)}
-                  className="relative cursor-pointer px-4 sm:px-5 py-5 sm:py-6 text-left transition-all duration-200 flex flex-col justify-between gap-3"
+                  className="relative cursor-pointer px-5 py-6 text-left transition-colors duration-200 flex flex-col justify-between gap-4"
                   style={{
                     borderColor: rule,
-                    backgroundColor: isSelected
-                      ? 'rgba(196, 85, 55, 0.065)'
-                      : isLinked
-                        ? 'rgba(30, 77, 140, 0.045)'
-                        : 'transparent',
-                    opacity: isLinked ? 1 : 0.42,
+                    backgroundColor: isSelected ? 'rgba(196, 85, 55, 0.065)' : 'transparent',
                   }}
                 >
                   {isSelected ? (
@@ -278,17 +223,17 @@ export function SaasStrataArchitecture({
                     <span
                       className="w-1.5 h-1.5 rounded-full transition-opacity"
                       style={{
-                        backgroundColor: isSelected ? vermilion : cobalt,
-                        opacity: isLinked ? 1 : 0.25,
+                        backgroundColor: vermilion,
+                        opacity: isSelected ? 1 : 0,
                       }}
                     />
                   </div>
 
                   <div>
-                    <div className="font-serif-cn text-[19px] sm:text-[22px] font-semibold leading-snug" style={{ color: ink }}>
+                    <div className="font-serif-cn text-[20px] sm:text-[22px] font-semibold leading-snug" style={{ color: ink }}>
                       {node.name}
                     </div>
-                    <div className="text-[12px] mt-1.5 leading-snug" style={{ color: muted }}>
+                    <div className="text-[12.5px] mt-1.5 leading-snug" style={{ color: muted }}>
                       {node.shortSpec}
                     </div>
                   </div>
@@ -298,177 +243,77 @@ export function SaasStrataArchitecture({
           </div>
         </div>
 
-        {/* ORTHOGONAL BUS A: Edge-to-Edge L3 Apps ↔ L2 Hubs (Zero broken wires!) */}
-        <div className="grid grid-cols-1 md:grid-cols-[88px_1fr] gap-3 md:gap-4">
-          <div className="hidden md:block" />
-          <svg
-            viewBox="0 0 600 44"
-            preserveAspectRatio="none"
-            className="w-full h-[38px] sm:h-[44px] shrink-0 overflow-visible block"
-            aria-hidden="true"
-          >
-            {UPPER_EDGES.map((edge, idx) => {
-              const x1 = APP_X[edge.app]
-              const x2 = HUB_X[edge.hub]
-              const active = activeSet.has(edge.app) && activeSet.has(edge.hub)
-              const direct = selectedId === edge.app || selectedId === edge.hub
-              const d = `M ${x1} 0 L ${x1} ${edge.busY} L ${x2} ${edge.busY} L ${x2} 44`
-              return (
-                <path
-                  key={`u-${idx}`}
-                  d={d}
-                  fill="none"
-                  stroke={direct && active ? vermilion : active ? cobalt : 'rgba(20, 34, 56, 0.12)'}
-                  strokeWidth={direct && active ? 1.8 : active ? 1.3 : 1}
-                  strokeDasharray={active ? undefined : '3 3'}
-                  style={{ transition: 'stroke 220ms ease, stroke-width 220ms ease' }}
-                />
-              )
-            })}
-            {HUB_IDS.map((hubId) => {
-              const linked = activeSet.has(hubId)
-              return (
-                <circle
-                  key={`u-dot-${hubId}`}
-                  cx={HUB_X[hubId]}
-                  cy="42"
-                  r="2.8"
-                  fill={selectedId === hubId ? vermilion : linked ? cobalt : 'rgba(20, 34, 56, 0.22)'}
-                />
-              )
-            })}
-          </svg>
-        </div>
-
-        {/* TIER 02 · 平台枢纽层（应用商城·多租户中心 × 笔尖数据·数据中台） */}
-        <div className="grid grid-cols-1 md:grid-cols-[88px_1fr] items-stretch gap-3 md:gap-4">
+        {/* TIER 02 · 应用商城（通栏租户与管理平台） */}
+        <div className="grid grid-cols-1 md:grid-cols-[84px_1fr] items-stretch gap-2.5 md:gap-4">
           <div className="flex md:flex-col justify-between md:justify-center md:text-right md:pr-2 py-1">
             <span className="font-mono-tech text-[11px]" style={{ color: cobalt }}>
               L2
             </span>
             <span className="text-[12.5px] font-medium leading-snug" style={{ color: ink }}>
-              平台枢纽
+              租户平台
             </span>
             <span className="hidden md:block text-[11.5px]" style={{ color: muted }}>
-              租户 × 数据
+              统一管理
             </span>
           </div>
 
-          <div
-            className="grid grid-cols-1 sm:grid-cols-2 border divide-y sm:divide-y-0 sm:divide-x"
-            style={{
-              borderColor: ruleStrong,
-              backgroundColor: 'rgba(30, 77, 140, 0.045)',
-            }}
-          >
-            {HUB_IDS.map((id) => {
-              const node = STRATA_NODES[id]
-              const isSelected = selectedId === id
-              const isLinked = activeSet.has(id)
-              return (
-                <button
-                  key={id}
-                  type="button"
-                  onMouseEnter={() => selectNode(id)}
-                  onFocus={() => selectNode(id)}
-                  onClick={() => selectNode(id)}
-                  className="relative cursor-pointer px-5 py-5 text-left transition-all duration-200 flex items-center justify-between gap-4"
-                  style={{
-                    borderColor: ruleStrong,
-                    backgroundColor: isSelected
-                      ? 'rgba(196, 85, 55, 0.08)'
-                      : isLinked
-                        ? 'rgba(255, 255, 255, 0.72)'
-                        : 'transparent',
-                    opacity: isLinked ? 1 : 0.44,
-                  }}
-                >
-                  {isSelected ? (
-                    <span
-                      className="absolute inset-y-0 left-0 w-[3px]"
-                      style={{ backgroundColor: vermilion }}
-                    />
-                  ) : null}
-
-                  <div className="min-w-0">
-                    <div className="flex items-baseline gap-2.5">
-                      <span className="font-serif-cn text-[19px] sm:text-[20px] font-semibold" style={{ color: ink }}>
-                        {node.name}
-                      </span>
-                      <span
-                        className="text-[12px] font-medium"
-                        style={{ color: isSelected ? vermilion : cobalt }}
-                      >
-                        {node.role}
-                      </span>
-                    </div>
-                    <div className="text-[12.5px] mt-1.5 leading-snug" style={{ color: body }}>
-                      {node.shortSpec}
-                    </div>
-                  </div>
-
+          {(() => {
+            const node = STRATA_NODES.mall
+            const isSelected = selectedId === 'mall'
+            return (
+              <button
+                type="button"
+                onMouseEnter={() => selectNode('mall')}
+                onFocus={() => selectNode('mall')}
+                onClick={() => selectNode('mall')}
+                className="relative cursor-pointer w-full border px-5 sm:px-6 py-5 text-left transition-colors duration-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3"
+                style={{
+                  borderColor: isSelected ? vermilion : ruleStrong,
+                  backgroundColor: isSelected
+                    ? 'rgba(196, 85, 55, 0.08)'
+                    : 'rgba(30, 77, 140, 0.06)',
+                }}
+              >
+                {isSelected ? (
                   <span
-                    className="w-2 h-2 rounded-full shrink-0"
-                    style={{
-                      backgroundColor: isSelected ? vermilion : isLinked ? cobalt : 'rgba(20, 34, 56, 0.18)',
-                    }}
+                    className="absolute inset-y-0 left-0 w-[3px]"
+                    style={{ backgroundColor: vermilion }}
                   />
-                </button>
-              )
-            })}
-          </div>
+                ) : null}
+
+                <div className="space-y-1">
+                  <div className="flex flex-wrap items-baseline gap-2.5">
+                    <span className="font-serif-cn text-[20px] sm:text-[22px] font-semibold" style={{ color: ink }}>
+                      {node.name}
+                    </span>
+                    <span
+                      className="text-[12.5px] font-medium"
+                      style={{ color: isSelected ? vermilion : cobalt }}
+                    >
+                      {node.role}
+                    </span>
+                  </div>
+                  <div className="text-[13px] leading-snug" style={{ color: body }}>
+                    {node.shortSpec}
+                  </div>
+                </div>
+
+                <div className="font-mono-tech text-[12px] shrink-0" style={{ color: isSelected ? vermilion : cobalt }}>
+                  {node.domain}
+                </div>
+              </button>
+            )
+          })()}
         </div>
 
-        {/* ORTHOGONAL BUS B: Edge-to-Edge L2 Hubs ↔ L1 Infrastructure Bedrock */}
-        <div className="grid grid-cols-1 md:grid-cols-[88px_1fr] gap-3 md:gap-4">
-          <div className="hidden md:block" />
-          <svg
-            viewBox="0 0 600 44"
-            preserveAspectRatio="none"
-            className="w-full h-[38px] sm:h-[44px] shrink-0 overflow-visible block"
-            aria-hidden="true"
-          >
-            {LOWER_EDGES.map((edge, idx) => {
-              const x1 = HUB_X[edge.hub]
-              const x2 = INFRA_X[edge.infra]
-              const active = activeSet.has(edge.hub) && activeSet.has(edge.infra)
-              const direct = selectedId === edge.hub || selectedId === edge.infra
-              const d = `M ${x1} 0 L ${x1} ${edge.busY} L ${x2} ${edge.busY} L ${x2} 44`
-              return (
-                <path
-                  key={`l-${idx}`}
-                  d={d}
-                  fill="none"
-                  stroke={direct && active ? vermilion : active ? cobalt : 'rgba(20, 34, 56, 0.12)'}
-                  strokeWidth={direct && active ? 1.8 : active ? 1.3 : 1}
-                  strokeDasharray={active ? undefined : '3 3'}
-                  style={{ transition: 'stroke 220ms ease, stroke-width 220ms ease' }}
-                />
-              )
-            })}
-            {INFRA_IDS.map((infraId) => {
-              const linked = activeSet.has(infraId)
-              return (
-                <circle
-                  key={`l-dot-${infraId}`}
-                  cx={INFRA_X[infraId]}
-                  cy="42"
-                  r="2.6"
-                  fill={selectedId === infraId ? vermilion : linked ? cobalt : 'rgba(20, 34, 56, 0.22)'}
-                />
-              )
-            })}
-          </svg>
-        </div>
-
-        {/* TIER 01 · 共享基建中台（Load-Bearing Bedrock Slab — Deep Prussian Ink） */}
-        <div className="grid grid-cols-1 md:grid-cols-[88px_1fr] items-stretch gap-3 md:gap-4">
+        {/* TIER 01 · 五大共享基建底座（全站共用 · 含 03 笔尖数据） */}
+        <div className="grid grid-cols-1 md:grid-cols-[84px_1fr] items-stretch gap-2.5 md:gap-4">
           <div className="flex md:flex-col justify-between md:justify-center md:text-right md:pr-2 py-1">
             <span className="font-mono-tech text-[11px]" style={{ color: ink }}>
               L1
             </span>
             <span className="text-[12.5px] font-medium leading-snug" style={{ color: ink }}>
-              共享基建
+              共享底座
             </span>
             <span className="hidden md:block text-[11.5px]" style={{ color: muted }}>
               100% SDK
@@ -482,7 +327,7 @@ export function SaasStrataArchitecture({
             {INFRA_IDS.map((id, idx) => {
               const node = STRATA_NODES[id]
               const isSelected = selectedId === id
-              const isLinked = activeSet.has(id)
+              const isDataHub = id === 'data'
               return (
                 <button
                   key={id}
@@ -490,34 +335,38 @@ export function SaasStrataArchitecture({
                   onMouseEnter={() => selectNode(id)}
                   onFocus={() => selectNode(id)}
                   onClick={() => selectNode(id)}
-                  className="relative cursor-pointer px-3.5 py-5 text-left transition-all duration-200 flex flex-col justify-between gap-2.5"
+                  className="relative cursor-pointer px-4 py-5 text-left transition-colors duration-200 flex flex-col justify-between gap-3"
                   style={{
                     borderColor: 'rgba(243, 246, 250, 0.14)',
                     backgroundColor: isSelected
-                      ? 'rgba(196, 85, 55, 0.22)'
-                      : isLinked
-                        ? 'rgba(255, 255, 255, 0.05)'
+                      ? 'rgba(196, 85, 55, 0.24)'
+                      : isDataHub
+                        ? 'rgba(122, 168, 230, 0.08)'
                         : 'transparent',
-                    opacity: isLinked ? 1 : 0.42,
                   }}
                 >
-                  {isSelected || isLinked ? (
+                  {isSelected ? (
                     <span
-                      className="absolute inset-x-0 top-0 h-[2px]"
-                      style={{
-                        backgroundColor: isSelected ? vermilion : '#7AA8E6',
-                      }}
+                      className="absolute inset-x-0 top-0 h-[2.5px]"
+                      style={{ backgroundColor: vermilion }}
                     />
                   ) : null}
 
-                  <div className="font-mono-tech text-[11px]" style={{ color: isSelected ? '#F29A7D' : '#8DB4E8' }}>
-                    0{idx + 1}
+                  <div className="flex items-center justify-between">
+                    <span className="font-mono-tech text-[11px]" style={{ color: isSelected ? '#F29A7D' : '#8DB4E8' }}>
+                      0{idx + 1}
+                    </span>
+                    {isDataHub ? (
+                      <span className="text-[10.5px]" style={{ color: isSelected ? '#F29A7D' : '#8DB4E8' }}>
+                        数据中台
+                      </span>
+                    ) : null}
                   </div>
                   <div>
-                    <div className="font-serif-cn text-[15.5px] font-semibold leading-snug text-[#F3F6FA]">
+                    <div className="font-serif-cn text-[16px] font-semibold leading-snug text-[#F3F6FA]">
                       {node.role}
                     </div>
-                    <div className="text-[11.5px] mt-1 leading-snug text-[#F3F6FA]/68">
+                    <div className="text-[12px] mt-1 leading-snug text-[#F3F6FA]/68">
                       {node.shortSpec}
                     </div>
                   </div>
@@ -569,7 +418,7 @@ export function SaasStrataArchitecture({
           </motion.div>
         </AnimatePresence>
 
-        {/* Stationary Global Proof Footer (Never jumps while inspecting nodes!) */}
+        {/* Stationary Global Proof Footer */}
         <div
           className="pt-5 border-t grid grid-cols-2 gap-x-5 gap-y-4"
           style={{ borderColor: ruleStrong }}

@@ -903,7 +903,7 @@ export function ChapterPosterSpecimen({
     'fde-engine': { big: '142', unit: '家', sub: '866万 ARR · +240%', motif: 'bars' },
     'fde-reel': { big: '9:16', unit: '实拍', sub: 'FDE 工作台短片放映厅', motif: 'wave' },
     'flagship-clients': { big: '4', unit: '大标杆', sub: '内网 · RAG · Multi-Agent', motif: 'grid' },
-    'smart-nib-matrix': { big: '20W+', unit: '/月', sub: '3 前台 · 2 枢纽 · 5 基建', motif: 'bus' },
+    'smart-nib-matrix': { big: '20W+', unit: '/月', sub: '3 应用 · 租户平台 · 5 底座', motif: 'bus' },
     'builder-craft': { big: '04', unit: '条', sub: '克制判断 × Swift / Skills', motif: 'quad' },
   }
 
@@ -943,11 +943,7 @@ export function ChapterPosterSpecimen({
                 <span key={i} className="h-2.5 border" style={{ borderColor: i === 0 ? accent : rule, backgroundColor: i === 0 ? accent : 'transparent' }} />
               ))}
             </div>
-            <div className="w-full grid grid-cols-2 gap-1.5">
-              {[0, 1].map((i) => (
-                <span key={i} className="h-2.5 border" style={{ borderColor: accent, opacity: 0.65 }} />
-              ))}
-            </div>
+            <div className="w-full h-2.5 border" style={{ borderColor: accent, opacity: 0.7 }} />
             <div className="w-full h-3" style={{ backgroundColor: text, opacity: 0.85 }} />
           </div>
         ) : s.motif === 'strata' ? (

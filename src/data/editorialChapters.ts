@@ -290,15 +290,15 @@ export const EDITORIAL_CHAPTERS: readonly EditorialChapter[] = [
     title: '智能笔尖与五大中台',
     subtitle: '2025 Previous Role · 5 Live SaaS × 5 Mid-Platforms',
     oneLiner:
-      '上一份工作（知墨觉醒 AI，2025.01–2026.01）：3 人核心团队以五大基建中台托底、应用商城（多租户中心）与笔尖数据（数据中台）承上启下，一年落地作文、作图与学习中心，沉淀 1.5 万+ 注册与 20W+/月 GMV。',
+      '上一份工作（知墨觉醒 AI，2025.01–2026.01）：3 人核心团队以五大基建底座托底（含笔尖数据中台），中层由应用商城统一承接多租户与管理，上层落地作文、作图与学习中心，沉淀 1.5 万+ 注册与 20W+/月 GMV。',
     longDescription:
-      '2025 年在知墨觉醒 AI 的 3 人核心团队向 CTO 汇报，独立负责产品规划、分布式全栈与商业化闭环。整体按三层架构沉淀：底层以用户、支付、数据、SSO 与创作网关五大中台作为 100% 复用基建；中层由应用商城（多租户治理中心）与笔尖数据（数据中台）承接多店铺分发与内容反哺；上层支撑智能笔尖（作文）、超级图图（作图）与觉醒学院（学习中心）三大前台应用，将新站点研发周期从 3–4 个月压至 1 个月。',
+      '2025 年在知墨觉醒 AI 的 3 人核心团队向 CTO 汇报，独立负责产品规划、分布式全栈与商业化闭环。架构按三层承重沉淀：底层由用户、支付、笔尖数据（数据中台）、SSO 与创作网关五大共享底座统一托底；中层由应用商城作为所有用户的多租户中心承担入口分发与后台管理；上层支撑智能笔尖（作文）、超级图图（作图）与觉醒学院（学习中心）三大应用，直达域名或由商城进入皆可，将新站研发周期从 3–4 个月压至 1 个月。',
     heroPlate: '/illustrations/saas-01.webp',
     heroPlateAlt: '智能笔尖与五大中台',
     heroPlateCaption: 'PLATE 04',
     traceCmd: 'midplatform status --sdk-reuse --sites 5',
     traceLines: [
-      '✓ 3 apps (write/draw/learn) × 2 hubs (tenant/data) × 5 infra',
+      '✓ 3 apps (write/draw/learn) -> tenant mall -> 5 shared infra (incl. bijian data)',
       '● 1.5w+ users · 20w+/mo gmv · launch cycle 3–4 mo → 1 mo',
     ],
     heroFigures: [
@@ -325,7 +325,7 @@ export const EDITORIAL_CHAPTERS: readonly EditorialChapter[] = [
       {
         indexTag: '前台三端',
         heading: '作文、作图与学习中心三大创作应用',
-        body: '上层围绕创作者核心场景交付三大独立应用：智能笔尖（作文主站）打通「选题 → 写作 → 配图 → 排版 → 多端分发」，单篇压进 1 分钟并贡献 20W+/月主营收；超级图图（作图）基于 RocketMQ 异步绘图排程与版权校验稳定出图；觉醒学院（学习中心）承接创作者课程交付与长期留存。',
+        body: '上层围绕创作者核心场景交付三大独立应用，既可直接输入域名访问，也可从应用商城统一进入：智能笔尖（作文主站）打通选题、写作、配图、排版与分发，单篇压进 1 分钟并贡献 20W+/月主营收；超级图图（作图）基于 RocketMQ 异步排程与版权校验稳定出图；觉醒学院（学习中心）承接课程交付与留存。',
         metrics: [
           { value: '20W+', unit: '/月', label: '智能笔尖主营收 GMV' },
           { value: '1.5', unit: '万+', label: '矩阵累计注册用户' },
@@ -335,28 +335,28 @@ export const EDITORIAL_CHAPTERS: readonly EditorialChapter[] = [
         illustrationAlt: '前台三端应用',
       },
       {
-        indexTag: '租户与数据',
-        heading: '应用商城（租户中心）× 笔尖数据（数据中台）',
-        body: '中层沉淀两大平台枢纽承上启下：应用商城作为多租户中心，以 businessId 实现单账号多店铺隔离、多应用权益编排与三级分销结算；笔尖数据作为数据中台，向下汇聚跨站内容与财务流水，向上实时反哺智能笔尖爆款选题与觉醒学院课程运营。',
+        indexTag: '租户平台',
+        heading: '应用商城：所有用户的多租户与管理中心',
+        body: '中层由应用商城（aiawaken.com）统一承接全矩阵的租户治理与运营管理：以 businessId 实现单账号多店铺隔离，集中处理三大前台应用的统一入口、租户开通、会员权益编排与三级分销结算，前台业务无需各自重复造管理后台。',
         metrics: [
-          { value: '2', unit: '枢纽', label: '多租户治理 × 数据反哺' },
           { value: 'Multi', label: 'businessId 多店铺隔离' },
-          { value: '5', unit: '站', label: '跨站点统一账务与数据' },
+          { value: '3', unit: '端', label: '作文 / 作图 / 学习统一治理' },
+          { value: '3', unit: '级', label: '多租户权益与分销体系' },
         ],
         illustration: '/illustrations/saas-02.webp',
-        illustrationAlt: '双核心枢纽',
+        illustrationAlt: '租户与管理平台',
       },
       {
-        indexTag: '五大基建',
-        heading: '五大通用基建中台与 100% SDK 复用',
-        body: '底层将所有公共轮子抽离为用户中心、支付中心、数据底座、SSO 单点登录（JWE 跨 5 站统一令牌）与 AI 创作网关五大基建中台，配合统一 SDK 实现核心模块跨站 100% 复用，3 人团队撑起 5 站运维并将新平台上新周期从 3–4 个月压缩至 1 个月。',
+        indexTag: '五大底座',
+        heading: '五大共享基建中台（含笔尖数据）与 100% SDK 复用',
+        body: '底层将公共能力抽离为用户中心、支付中心、笔尖数据（跨平台爆款文章与财务流水数据中台）、SSO 单点登录（JWE 跨五站令牌）与 AI 创作网关五大共享底座；全站共用同一套核心 SDK（复用率 100%），3 人撑起 5 站运维并将新站研发周期从 3–4 个月压缩至 1 个月。',
         metrics: [
-          { value: '100', unit: '%', label: '五大基建 SDK 跨站复用' },
+          { value: '100', unit: '%', label: '五大底座 SDK 跨站复用' },
           { value: '1', unit: '个月', label: '新业务上新周期压缩' },
           { value: '3', unit: '人', label: '全栈团队支撑 5 站运维' },
         ],
         illustration: '/illustrations/saas-03.webp',
-        illustrationAlt: '五大基建中台',
+        illustrationAlt: '五大基建底座',
       },
       {
         indexTag: '计费与网关',

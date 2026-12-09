@@ -75,14 +75,14 @@ test.describe('Five-Pillar Golden 7-Beat Exhibition QA', () => {
     await page.waitForTimeout(320)
     await page.screenshot({ path: resolve(outDir, 'stage-03-clients-agent.png') })
 
-    // Beat 4: 04 Previous Role 2025 Commercial SaaS (3-Tier Two-Ink Strata: Apps × Hubs × Infra)
+    // Beat 4: 04 Previous Role 2025 Commercial SaaS (Wire-Free 3-Layer Slab: 3 Apps -> Tenant Mall -> 5 Shared Bedrock)
     await page.mouse.wheel(0, 120)
     await page.waitForTimeout(820)
     expect(await page.evaluate(() => window.__EDITORIAL_DEBUG__?.getBeat())).toBe(4)
     await page.screenshot({ path: resolve(outDir, 'stage-04-saas.png') })
     await page.getByRole('button', { name: /应用商城/ }).first().click()
     await page.waitForTimeout(300)
-    await expect(page.getByText('向上统筹 3 大前台 · 向下挂载 4 项基建')).toBeVisible()
+    await expect(page.getByText('统筹作文 · 作图 · 学习中心的租户与后台管理')).toBeVisible()
     await page.screenshot({ path: resolve(outDir, 'stage-04-saas-hub.png') })
 
     // Beat 5: 05 Engineering Restraint & Independent Craft (Obsidian 2x2 Matrix + Particle Copy)
