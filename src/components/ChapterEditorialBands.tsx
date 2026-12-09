@@ -857,11 +857,13 @@ function SwissBentoBand({ chapter, registerSectionRef }: ChapterBandProps) {
         </div>
       </div>
 
-      {/* Remaining 3 Fresh Alternating Illustrated Records (saas-02, saas-03, saas-04) */}
-      <div className="flex flex-col">
+      {/* Remaining 3 Records in 3-Column 0px Swiss Architectural Exhibition Grid (Zero copy-paste alternating list!) */}
+      <div
+        className="grid grid-cols-1 lg:grid-cols-3 border divide-y lg:divide-y-0 lg:divide-x"
+        style={{ borderColor: theme.ruleStrong }}
+      >
         {restRecords.map((item, offsetIdx) => {
           const rIdx = offsetIdx + 1
-          const isReversed = rIdx % 2 === 1
           return (
             <motion.article
               key={item.heading}
@@ -869,51 +871,47 @@ function SwissBentoBand({ chapter, registerSectionRef }: ChapterBandProps) {
               initial={{ opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.15 }}
-              transition={{ duration: 0.52, ease: EASE_EDITORIAL }}
-              className={`grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-16 items-center py-14 sm:py-18 ${
-                offsetIdx < restRecords.length - 1 ? 'border-b' : ''
-              }`}
-              style={{ borderColor: theme.rule }}
+              transition={{ duration: 0.52, delay: offsetIdx * 0.08, ease: EASE_EDITORIAL }}
+              className="p-6 sm:p-8 flex flex-col justify-between gap-7"
+              style={{
+                borderColor: theme.ruleStrong,
+                backgroundColor: offsetIdx === 1 ? theme.bgSubtle : 'transparent',
+              }}
             >
-              <div
-                className={`md:col-span-7 max-w-[660px] ${
-                  isReversed ? 'md:order-2 md:pl-4' : 'md:order-1'
-                }`}
-              >
-                <div className="inline-flex items-center gap-2.5 text-[13px] mb-4">
+              <div>
+                <div className="flex items-center justify-between text-[12.5px] mb-5">
                   <span className="font-mono-tech tracking-[0.08em] font-medium" style={{ color: theme.accent }}>
-                    0{rIdx + 1}
+                    0{rIdx + 1} · {item.indexTag}
                   </span>
-                  <span style={{ color: theme.muted }}>{item.indexTag}</span>
                 </div>
-                <h3 className="font-serif-cn text-[clamp(25px,2.2vw,37px)] font-semibold leading-[1.28] tracking-[-0.015em] mb-4 [text-wrap:balance]">
+
+                <div className="flex items-center justify-center py-4 mb-5 border-y" style={{ borderColor: theme.rule }}>
+                  <img
+                    src={item.illustration}
+                    alt={item.illustrationAlt}
+                    loading="eager"
+                    draggable={false}
+                    className="block w-full max-w-[210px] aspect-square object-contain select-none pointer-events-none"
+                  />
+                </div>
+
+                <h3 className="font-serif-cn text-[22px] sm:text-[24px] font-semibold leading-[1.32] mb-3.5 [text-wrap:balance]">
                   {item.heading}
                 </h3>
-                <p className="text-[clamp(15.5px,1.1vw,18.5px)] leading-[1.88] mb-8" style={{ color: theme.body }}>
+                <p className="text-[14.5px] leading-[1.82]" style={{ color: theme.body }}>
                   {item.body}
                 </p>
-                <RecordMetricsRow item={item} ruleColor={theme.rule} mutedColor={theme.muted} />
               </div>
 
-              <div
-                className={`md:col-span-5 relative flex items-center justify-center py-4 ${
-                  isReversed ? 'md:order-1' : 'md:order-2'
-                }`}
-              >
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none select-none absolute -top-3 right-2 font-display-serif italic text-[clamp(84px,6.5vw,120px)] leading-none opacity-[0.06]"
-                  style={{ color: theme.text }}
-                >
-                  0{rIdx + 1}
-                </span>
-                <img
-                  src={item.illustration}
-                  alt={item.illustrationAlt}
-                  loading="eager"
-                  draggable={false}
-                  className="relative z-10 block w-full max-w-[clamp(250px,25vw,420px)] aspect-square object-contain select-none pointer-events-none"
-                />
+              <div className="grid grid-cols-3 gap-3 pt-5 border-t" style={{ borderColor: theme.rule }}>
+                {item.metrics.map((m) => (
+                  <div key={`${item.heading}-${m.label}`}>
+                    <AnimatedMetricValue metric={m} size="detail" />
+                    <div className="text-[11px] leading-snug" style={{ color: theme.muted }}>
+                      {m.label}
+                    </div>
+                  </div>
+                ))}
               </div>
             </motion.article>
           )
@@ -1079,75 +1077,73 @@ function ClassicDdbManifestoBand({ chapter, registerSectionRef }: ChapterBandPro
         </h2>
       </div>
 
-      {/* 4 High-Contrast Negative-Space Principle Spreads */}
-      <div className="flex flex-col">
-        {chapter.records.map((item, rIdx) => {
-          const isReversed = rIdx % 2 === 1
-          return (
-            <motion.article
-              key={item.heading}
-              ref={(el) => registerSectionRef(`rec-${rIdx}`, el)}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.15 }}
-              transition={{ duration: 0.56, ease: EASE_EDITORIAL }}
-              className="py-20 sm:py-24 lg:py-28 border-t grid grid-cols-1 md:grid-cols-12 gap-12 lg:gap-16 items-center"
-              style={{ borderColor: theme.rule }}
-            >
-              <div
-                className={`md:col-span-7 space-y-6 ${
-                  isReversed ? 'md:order-2 md:pl-6' : 'md:order-1'
-                }`}
-              >
-                <div className="flex items-center gap-2.5 text-[13px]">
-                  <span className="font-mono-tech tracking-[0.08em]" style={{ color: theme.accent }}>
+      {/* 2×2 Monumental Obsidian-Gold Cinema Poster Grid (Distinct from all 5 preceding chapters!) */}
+      <div
+        className="grid grid-cols-1 lg:grid-cols-2 border"
+        style={{ borderColor: theme.ruleStrong }}
+      >
+        {chapter.records.map((item, rIdx) => (
+          <motion.article
+            key={item.heading}
+            ref={(el) => registerSectionRef(`rec-${rIdx}`, el)}
+            initial={{ opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.54, delay: (rIdx % 2) * 0.08, ease: EASE_EDITORIAL }}
+            className={`p-7 sm:p-10 flex flex-col justify-between gap-8 ${
+              rIdx % 2 === 1 ? 'lg:border-l' : ''
+            } ${rIdx >= 2 ? 'border-t' : ''} ${rIdx === 1 ? 'border-t lg:border-t-0' : ''}`}
+            style={{
+              borderColor: theme.ruleStrong,
+              backgroundColor: rIdx === 0 || rIdx === 3 ? 'rgba(242, 238, 230, 0.025)' : 'transparent',
+            }}
+          >
+            <div>
+              <div className="flex items-start justify-between gap-4 mb-6">
+                <div className="space-y-1">
+                  <span
+                    className="font-display-serif italic text-[46px] leading-none block"
+                    style={{ color: theme.accent }}
+                  >
                     0{rIdx + 1}
                   </span>
-                  <span style={{ color: theme.muted }}>{item.indexTag}</span>
+                  <span className="text-[12.5px] block" style={{ color: theme.muted }}>
+                    {item.indexTag}
+                  </span>
                 </div>
-
-                <h3 className="font-serif-cn text-[clamp(30px,3vw,48px)] font-semibold leading-[1.2] tracking-[-0.02em] [text-wrap:balance]">
-                  {item.heading}
-                </h3>
-
-                <p
-                  className="text-[clamp(16px,1.15vw,19.5px)] leading-[1.92] max-w-[48ch]"
-                  style={{ color: theme.body }}
-                >
-                  {item.body}
-                </p>
-
-                <div
-                  className="flex flex-wrap gap-x-8 gap-y-4 pt-6 border-t"
-                  style={{ borderColor: theme.rule }}
-                >
-                  {item.metrics.map((m) => (
-                    <div key={`${item.heading}-${m.label}`}>
-                      <AnimatedMetricValue metric={m} size="detail" />
-                      <div className="text-[12px]" style={{ color: theme.muted }}>
-                        {m.label}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              <div
-                className={`md:col-span-5 flex items-center justify-center py-6 ${
-                  isReversed ? 'md:order-1' : 'md:order-2'
-                }`}
-              >
                 <img
                   src={item.illustration}
                   alt={item.illustrationAlt}
                   loading="eager"
                   draggable={false}
-                  className="block w-full max-w-[clamp(240px,25vw,420px)] aspect-square object-contain select-none pointer-events-none"
+                  className="block w-[138px] sm:w-[164px] aspect-square object-contain select-none pointer-events-none"
                 />
               </div>
-            </motion.article>
-          )
-        })}
+
+              <h3 className="font-serif-cn text-[clamp(24px,2.1vw,32px)] font-semibold leading-[1.28] tracking-[-0.015em] mb-4 [text-wrap:balance]">
+                {item.heading}
+              </h3>
+
+              <p className="text-[15px] leading-[1.88]" style={{ color: theme.body }}>
+                {item.body}
+              </p>
+            </div>
+
+            <div
+              className="grid grid-cols-3 gap-4 pt-5 border-t"
+              style={{ borderColor: theme.rule }}
+            >
+              {item.metrics.map((m) => (
+                <div key={`${item.heading}-${m.label}`}>
+                  <AnimatedMetricValue metric={m} size="detail" />
+                  <div className="text-[11.5px] leading-snug" style={{ color: theme.muted }}>
+                    {m.label}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </motion.article>
+        ))}
       </div>
 
       {/* Swiss 0px Contact & Public Verification Nameplate (Zero SVGs!) */}

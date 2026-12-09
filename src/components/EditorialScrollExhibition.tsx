@@ -1,14 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { AnimatePresence, motion, useMotionValue, useSpring, useTransform } from 'motion/react'
+import { AnimatePresence, motion } from 'motion/react'
 import { ArrowDown, ArrowRight, ArrowUpRight, Maximize2, Minimize2, Volume2, VolumeX } from 'lucide-react'
-import { EDITORIAL_CHAPTERS, type EditorialChapter } from '../data/editorialChapters'
+import { EDITORIAL_CHAPTERS } from '../data/editorialChapters'
 import type { RevealOrigin } from '../App'
-import { AnimatedMetricValue } from './AnimatedMetricValue'
+import { ChapterStageDispatcher } from './ChapterStages'
 import { LowkiiSignature } from './LowkiiSignature'
 import { DotMatrixNumber } from './vault/DotMatrixNumber'
 import { JedMetaballCanvas } from './vault/JedMetaballCanvas'
-import { MagneticDotCanvas } from './vault/MagneticDotCanvas'
-import { TopologyWaveCanvas } from './vault/TopologyWaveCanvas'
 import { ParticleCopyButton } from './vault/ParticleCopyButton'
 import { hapticSound } from '../utils/hapticSound'
 
@@ -111,188 +109,6 @@ function OpeningSlide({
           <ArrowDown className="w-3.5 h-3.5" />
         </button>
       </motion.div>
-    </div>
-  )
-}
-
-/* ============================================================================
-   BEATS 1..6: Full-Commitment Chapter Paper Stage + Native Living Canvas Layers
-   ============================================================================ */
-function ChapterSlide({
-  chapter,
-  onOpenChapter,
-}: {
-  chapter: EditorialChapter
-  onOpenChapter: (slug: string, origin?: RevealOrigin) => void
-}) {
-  const { theme } = chapter
-  const stageRef = useRef<HTMLDivElement>(null)
-
-  // Awwwards SOTM 3-Plane Counter-Parallax (-0.65x / +0.2x / +0.6x)
-  const rawX = useMotionValue(0)
-  const rawY = useMotionValue(0)
-  const px = useSpring(rawX, { stiffness: 120, damping: 24, mass: 0.6 })
-  const py = useSpring(rawY, { stiffness: 120, damping: 24, mass: 0.6 })
-
-  const ghostX = useTransform(px, (v) => v * -16)
-  const ghostY = useTransform(py, (v) => v * -12)
-  const copyX = useTransform(px, (v) => v * 3.5)
-  const copyY = useTransform(py, (v) => v * 2.5)
-  const artX = useTransform(px, (v) => v * 13)
-  const artY = useTransform(py, (v) => v * 9)
-
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    const rect = stageRef.current?.getBoundingClientRect()
-    if (!rect) return
-    rawX.set(((e.clientX - rect.left) / rect.width - 0.5) * 2)
-    rawY.set(((e.clientY - rect.top) / rect.height - 0.5) * 2)
-  }
-
-  const handleMouseLeave = () => {
-    rawX.set(0)
-    rawY.set(0)
-  }
-
-  return (
-    <div
-      ref={stageRef}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-      className="relative w-full h-full flex items-center justify-center overflow-hidden"
-      style={{
-        backgroundColor: theme.bg,
-        backgroundImage: theme.paperWash,
-        color: theme.text,
-      }}
-    >
-      {/* Living UI-Vault Generative Backdrops tailored to Dark Technical Chapters */}
-      {chapter.id === 'enterprise-private-ai' ? (
-        <MagneticDotCanvas accentRgb="223, 148, 112" baseRgb="242, 239, 230" />
-      ) : null}
-      {chapter.id === 'builder-manifesto' ? <TopologyWaveCanvas /> : null}
-
-      {/* Curated chapter pigment spine strip on far left edge */}
-      <div
-        className="pointer-events-none absolute left-0 inset-y-0 w-[3px] z-10"
-        style={{ backgroundColor: theme.accent, opacity: 0.65 }}
-      />
-      <div
-        className="pointer-events-none absolute top-0 inset-x-0 h-[1px] z-10"
-        style={{ backgroundColor: theme.ruleStrong }}
-      />
-
-      <div className="relative z-10 w-full max-w-[1720px] mx-auto pl-10 pr-16 lg:pl-16 lg:pr-24 2xl:pl-20 2xl:pr-28 pt-12 pb-6">
-        {/* Plane 1: Background Giant Ghost Numeral */}
-        <motion.div
-          initial={{ opacity: 0, y: 28 }}
-          animate={{ opacity: 0.05, y: 0 }}
-          transition={{ duration: 0.65, delay: 0.06, ease: EASE_CURTAIN }}
-          style={{ x: ghostX, y: ghostY, color: theme.text }}
-          aria-hidden="true"
-          className="pointer-events-none select-none absolute -top-20 right-14 lg:right-24 font-display-serif italic text-[clamp(240px,22vw,420px)] leading-none will-change-transform"
-        >
-          {chapter.index}
-        </motion.div>
-
-        <div className="relative z-10 grid grid-cols-12 gap-10 lg:gap-14 2xl:gap-20 items-center">
-          {/* Plane 2: Left Editorial Column */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.52, delay: 0.14, ease: EASE_CURTAIN }}
-            style={{ x: copyX, y: copyY }}
-            className="col-span-7 space-y-6 2xl:space-y-8 will-change-transform"
-          >
-            <div
-              className="inline-flex items-center gap-2 font-mono-tech text-[clamp(12px,0.88vw,14px)] tracking-[0.14em]"
-              style={{ color: theme.accent }}
-            >
-              <span>✳</span>
-              <span>{chapter.index} / 06</span>
-            </div>
-
-            <div className="space-y-2.5">
-              <h2 className="font-serif-cn text-[clamp(36px,3.5vw,68px)] font-semibold leading-[1.16] tracking-[-0.02em] [text-wrap:balance]">
-                {chapter.title}
-              </h2>
-              <div
-                className="font-display-serif italic text-[clamp(22px,1.9vw,34px)] leading-snug"
-                style={{ color: theme.muted }}
-              >
-                {chapter.englishTitle}
-              </div>
-            </div>
-
-            <p
-              className="text-[clamp(16px,1.2vw,21px)] leading-[1.88] max-w-[42ch]"
-              style={{ color: theme.body }}
-            >
-              {chapter.oneLiner}
-            </p>
-
-            {/* 3-Column Serif Figures with quiet roll-in */}
-            <div
-              className="grid grid-cols-3 gap-6 2xl:gap-10 pt-6 border-t max-w-[740px]"
-              style={{ borderColor: theme.rule }}
-            >
-              {chapter.heroFigures.map((fig) => (
-                <div key={fig.label}>
-                  <AnimatedMetricValue metric={fig} roll size="stage" />
-                  <div
-                    className="text-[clamp(12px,0.88vw,14.5px)] leading-[1.45]"
-                    style={{ color: theme.muted }}
-                  >
-                    {fig.label}
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            {/* Single Quiet Editorial CTA (+ MicroCraft 18-Particle Copy Email Button on Beat 6!) */}
-            <div className="pt-2 flex flex-wrap items-center gap-4">
-              <button
-                type="button"
-                onClick={(e) => onOpenChapter(chapter.id, { x: e.clientX, y: e.clientY })}
-                className="group cursor-pointer inline-flex items-center gap-2.5 px-6 py-3 2xl:px-7 2xl:py-3.5 rounded-[4px] text-[clamp(14px,1vw,16.5px)] font-medium transition-opacity hover:opacity-85"
-                style={{
-                  backgroundColor: theme.text,
-                  color: theme.bg,
-                }}
-              >
-                <span>{chapter.id === 'builder-manifesto' ? '阅读四条工程判断' : '阅读完整实录'}</span>
-                <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5" />
-              </button>
-
-              {chapter.id === 'builder-manifesto' ? (
-                <ParticleCopyButton
-                  textToCopy="suplin00001@gmail.com"
-                  idleLabel="suplin00001@gmail.com"
-                  copiedLabel="已复制邮箱 ✓"
-                  accentColor={theme.accent}
-                  textColor={theme.text}
-                  borderColor={theme.ruleStrong}
-                />
-              ) : null}
-            </div>
-          </motion.div>
-
-          {/* Plane 3: Right Bespoke Editorial Art Plate */}
-          <motion.div
-            initial={{ opacity: 0, y: 24, scale: 1.04 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            transition={{ duration: 0.62, delay: 0.16, ease: EASE_CURTAIN }}
-            style={{ x: artX, y: artY }}
-            className="col-span-5 flex items-center justify-center will-change-transform"
-          >
-            <img
-              src={chapter.heroPlate}
-              alt={chapter.heroPlateAlt}
-              draggable={false}
-              className="block w-full max-w-[clamp(340px,32vw,620px)] aspect-square object-contain select-none pointer-events-none"
-            />
-          </motion.div>
-        </div>
-      </div>
     </div>
   )
 }
@@ -538,60 +354,123 @@ function GalleryWallSlide({
 }
 
 /* ============================================================================
-   DISCRETE CURTAIN TRANSITION VARIANTS
+   SIX SIGNATURE GEOMETRIC BEAT TRANSITIONS (Zero Monotone Upward Curtain!)
+   Each transition matches its destination chapter's material & spatial grammar:
+     Beat 1 (Broadsheet)   : Split-Gate Book Opening   inset(0 50% 0 50%) -> 0
+     Beat 2 (Dark Intranet): Center Iris Circle Dive   circle(0% at 50% 50%) -> circle(110%)
+     Beat 3 (Swiss Bento)  : Horizontal Blueprint Wipe inset(0 0 0 100%) -> 0
+     Beat 4 (RAG Strata)   : Cinematic Depth Zoom      scale(1.12) opacity 0 -> 1
+     Beat 5 (Craft Index)  : 45° Diagonal Sheet Turn   polygon(100% 0..100% 0) -> full
+     Beat 6 (Obsidian DDB) : Top-Down Velvet Curtain   inset(0 0 100% 0) -> 0
+     Beat 7 (3D Wall)      : Spatial Pull-Back Reveal  scale(0.88) opacity 0 -> 1
    ============================================================================ */
+interface BeatCustom {
+  dir: number
+  beat: number
+}
+
+function getSignatureClip(beat: number): { hidden: string; open: string } | null {
+  switch (beat) {
+    case 1:
+      return { hidden: 'inset(0% 50% 0% 50%)', open: 'inset(0% 0% 0% 0%)' }
+    case 2:
+      return { hidden: 'circle(0% at 50% 50%)', open: 'circle(110% at 50% 50%)' }
+    case 3:
+      return { hidden: 'inset(0% 0% 0% 100%)', open: 'inset(0% 0% 0% 0%)' }
+    case 5:
+      return {
+        hidden: 'polygon(100% 0%, 100% 0%, 100% 0%, 100% 0%)',
+        open: 'polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)',
+      }
+    case 6:
+      return { hidden: 'inset(0% 0% 100% 0%)', open: 'inset(0% 0% 0% 0%)' }
+    default:
+      return null
+  }
+}
+
 const curtainVariants = {
-  enter: (dir: number) =>
-    dir >= 0
-      ? {
-          clipPath: 'inset(100% 0% 0% 0% round 28px 28px 0px 0px)',
-          scale: 1,
-          y: 0,
-          opacity: 1,
-          zIndex: 20,
-        }
-      : {
-          clipPath: 'inset(0% 0% 0% 0% round 0px 0px 0px 0px)',
-          scale: 0.96,
-          y: -26,
-          opacity: 0.6,
-          zIndex: 10,
-        },
-  center: {
-    clipPath: 'inset(0% 0% 0% 0% round 0px 0px 0px 0px)',
-    scale: 1,
-    y: 0,
-    opacity: 1,
-    zIndex: 15,
-    transition: {
-      duration: CURTAIN_DURATION,
-      ease: EASE_CURTAIN,
-    },
+  enter: ({ dir, beat }: BeatCustom) => {
+    if (dir < 0) {
+      return {
+        scale: 0.96,
+        y: -18,
+        opacity: 0.55,
+        zIndex: 10,
+      }
+    }
+    const clip = getSignatureClip(beat)
+    if (clip) {
+      return {
+        clipPath: clip.hidden,
+        scale: beat === 2 ? 1.04 : 1,
+        y: 0,
+        opacity: 1,
+        zIndex: 20,
+      }
+    }
+    if (beat === 4) {
+      return {
+        scale: 1.1,
+        y: 0,
+        opacity: 0,
+        zIndex: 20,
+      }
+    }
+    if (beat === 7) {
+      return {
+        scale: 0.9,
+        y: 16,
+        opacity: 0,
+        zIndex: 20,
+      }
+    }
+    return {
+      clipPath: 'inset(100% 0% 0% 0%)',
+      scale: 1,
+      y: 0,
+      opacity: 1,
+      zIndex: 20,
+    }
   },
-  exit: (dir: number) =>
-    dir >= 0
-      ? {
-          clipPath: 'inset(0% 0% 0% 0% round 0px 0px 0px 0px)',
-          scale: 0.96,
-          y: -26,
-          opacity: 0.55,
-          zIndex: 10,
-          transition: {
-            duration: CURTAIN_DURATION,
-            ease: EASE_CURTAIN,
-          },
-        }
-      : {
-          clipPath: 'inset(100% 0% 0% 0% round 28px 28px 0px 0px)',
-          scale: 1,
-          y: 0,
-          opacity: 1,
-          zIndex: 20,
-          transition: {
-            duration: CURTAIN_DURATION,
-            ease: EASE_CURTAIN,
-          },
+  center: ({ beat }: BeatCustom) => {
+    const clip = getSignatureClip(beat)
+    return {
+      ...(clip ? { clipPath: clip.open } : { clipPath: 'inset(0% 0% 0% 0%)' }),
+      scale: 1,
+      y: 0,
+      opacity: 1,
+      zIndex: 15,
+      transition: {
+        duration: CURTAIN_DURATION,
+        ease: EASE_CURTAIN,
+      },
+    }
+  },
+  exit: ({ dir, beat }: BeatCustom) => {
+    if (dir >= 0) {
+      return {
+        scale: 0.95,
+        y: -20,
+        opacity: 0.45,
+        zIndex: 10,
+        transition: {
+          duration: CURTAIN_DURATION,
+          ease: EASE_CURTAIN,
         },
+      }
+    }
+    // Scrolling backward: smoothly peel outgoing beat along a clean geometric fold
+    const prevClip = getSignatureClip(beat + 1)
+    return {
+      ...(prevClip ? { clipPath: prevClip.hidden } : { opacity: 0, scale: 1.04 }),
+      zIndex: 20,
+      transition: {
+        duration: CURTAIN_DURATION,
+        ease: EASE_CURTAIN,
+      },
+    }
+  },
 }
 
 /* ============================================================================
@@ -867,12 +746,12 @@ export function EditorialScrollExhibition({
         </aside>
       ) : null}
 
-      {/* DESKTOP & TABLET (>= 768px): LOCKED 100svh FULL-BEAT PAPER CURTAIN STAGE */}
+      {/* DESKTOP & TABLET (>= 768px): LOCKED 100svh FULL-BEAT STAGE WITH 6 SIGNATURE TRANSITIONS */}
       <div className="hidden md:block fixed inset-0 w-full h-[100svh] overflow-hidden bg-[#FAF9F5]">
-        <AnimatePresence initial={false} custom={direction} mode="sync">
+        <AnimatePresence initial={false} custom={{ dir: direction, beat: activeBeat }} mode="sync">
           <motion.div
             key={`beat-${activeBeat}`}
-            custom={direction}
+            custom={{ dir: direction, beat: activeBeat }}
             variants={curtainVariants}
             initial="enter"
             animate="center"
@@ -887,7 +766,7 @@ export function EditorialScrollExhibition({
             ) : activeBeat === TOTAL_BEATS ? (
               <GalleryWallSlide onOpenChapter={onOpenChapter} />
             ) : (
-              <ChapterSlide
+              <ChapterStageDispatcher
                 chapter={EDITORIAL_CHAPTERS[activeBeat - 1]}
                 onOpenChapter={onOpenChapter}
               />
