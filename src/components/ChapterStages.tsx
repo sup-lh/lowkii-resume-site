@@ -31,20 +31,20 @@ interface StageProps {
 const STAGE01_LEDGER_MODES = [
   {
     id: 'core' as const,
-    label: '核心大盘',
+    label: '一线与梯队',
     figures: [
-      { value: '1→9', unit: '人', label: '广深 FDE 认证梯队' },
-      { value: '142', unit: '家', label: '866 万 ARR 老客盘' },
-      { value: '91.8', unit: '%', label: '售前派单有效留痕' },
+      { value: '39', unit: '项', label: '一线亲自主笔实战案例' },
+      { value: '1→9', unit: '人', label: '亲手带教梯队（11/11 持证）' },
+      { value: '91.8', unit: '%', label: '跨角色派单官方有效留痕' },
     ],
   },
   {
     id: 'growth' as const,
-    label: '增长与复用',
+    label: '放大与结果',
     figures: [
-      { value: '106.65', unit: '%', label: 'Q4 实际净留存 NDR' },
-      { value: '+240', unit: '%', label: '区域 AI 日消耗跃升' },
-      { value: '58', unit: '套', label: '标准复刻演示弹药' },
+      { value: '106.65', unit: '%', label: '142 家老客盘实际 NDR' },
+      { value: '+240', unit: '%', label: '区域 AI 日消耗 8.8万→30万' },
+      { value: '58', unit: '套', label: '单客复盘抽离的标准套件' },
     ],
   },
 ] as const
@@ -83,14 +83,14 @@ function DeliveryBroadsheetStage({ chapter, onOpenChapter }: StageProps) {
             className="col-span-6 space-y-6"
           >
             <div className="font-mono-tech text-[13px] tracking-[0.14em]" style={{ color: theme.accent }}>
-              01 · DELIVERY ENGINE
+              01 · FROM FRONTLINE TO SCALE
             </div>
 
-            <h2 className="font-serif-cn text-[clamp(40px,4vw,72px)] font-semibold leading-[1.12] tracking-[-0.025em]">
+            <h2 className="font-serif-cn text-[clamp(38px,3.7vw,66px)] font-semibold leading-[1.14] tracking-[-0.025em]">
               {chapter.title}
             </h2>
 
-            <p className="text-[clamp(16.5px,1.2vw,20px)] leading-[1.82] max-w-[42ch] [text-wrap:balance]" style={{ color: theme.body }}>
+            <p className="text-[clamp(16px,1.16vw,19.5px)] leading-[1.85] max-w-[44ch] [text-wrap:balance]" style={{ color: theme.body }}>
               {chapter.oneLiner}
             </p>
 

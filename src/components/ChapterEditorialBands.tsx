@@ -59,52 +59,52 @@ function RecordMetricsRow({
    ============================================================================ */
 const STILL_LOOP_STEPS = [
   {
-    id: 'kits',
+    id: 'frontline',
     code: '01',
-    label: '案例与弹药沉淀',
-    matrix: '137',
+    label: '一线深耕打样',
+    matrix: '39',
     unit: '项',
-    metricTitle: 'FFCC 案例沉淀与标准复刻弹药',
-    metricSub: '个人署名 39 项 · 58 套标准套件 · 61 份 Skill 生成方案',
-    input: '高频一线客户定制交付与实战项目',
-    mechanism: '统一 FFCC 框架归档 137 项案例，抽离 58 套 10 分钟演示 / 1–2 天部署标准套件',
-    output: '61 份对客方案由自研 Skill 输出，新人复用起手速度成倍提升',
+    metricTitle: '亲手啃下 P0 标杆 · 署名实战案例',
+    metricSub: '澎尼内网 Dify · 广联智通跨端审批 · 什方/柯达尔财税 · 1 小时复刻套件源头',
+    input: '不回避一线执行：先亲手解决内网隔离、跨生态审批与多模态财税硬骨头，摸清真实边界',
+    mechanism: '把单客踩坑复盘抽离成「1 小时财税套件」（落地 5+ 企业），牵头沉淀 137 项 FFCC 案例与 58 套弹药',
+    output: '因为自己打透过一线，定下的架构红线与交付标准才能让团队真正信服并直接复用',
   },
   {
     id: 'dispatch',
     code: '02',
-    label: '质量门禁与派单',
+    label: '跨角色统筹协调',
     matrix: '91.8%',
     unit: '',
-    metricTitle: '售前智能派单官方有效留痕',
-    metricSub: '168 / 183 线上闭环 · 两阶段审核 · 三维画像 ≥50 分自动拉群',
-    input: '销售建单发起的售前与交付支持请求',
-    mechanism: '两阶段质量审核（缺项一次退回）→ 全量案例精排 → 贡献者三维画像 ≥50 分自动拉群',
-    output: '替代跨群口头喊人，官方有效服务留痕达 168/183（91.8%）',
+    metricTitle: '跨部门协同与智能派单官方留痕',
+    metricSub: '168 / 183 线上闭环 · 覆盖广联智通 / 莎诺 199 表 / 目心智能等复杂项目',
+    input: '142 家老客盘下销售、售前与 FDE 跨群口头喊人，需求缺项、责任不清、难追进度',
+    mechanism: '建立两阶段质量审核 + 案例精排 + 三维画像 ≥50 分自动拉群 + 四级技术升级兜底机制',
+    output: '把跨角色协同收敛到可追踪闭环，官方有效服务留痕达 91.8%（168/183）',
   },
   {
-    id: 'coworker',
+    id: 'mentoring',
     code: '03',
-    label: '数字同事与双引擎',
+    label: '一线带教成长',
     matrix: '1→9',
     unit: '人',
-    metricTitle: '广深在岗 FDE 梯队（11/11 官方认证）',
-    metricSub: 'Lowkii 督办 + Lulon 新人带教 · 1.2 万字《Tag 实战手册》全员必修',
-    input: '1.2 万字《Tag 能力全景与实战》必修体系 + 日常会议纪要',
-    mechanism: 'Lowkii 督办 + Lulon 新人带教自动扫纪要催办，Action Tag 联动本地 Codex/Claude',
-    output: '把重复性进度追踪与新人巡检交由数字同事闭环运转',
+    metricTitle: '广深在岗 FDE 梯队（11/11 持证）',
+    metricSub: '1.2 万字《Tag 实战手册》+ 主副带教 + 双周工作坊 + Lowkii / Lulon 数字同事',
+    input: '新人上手慢、依赖老兵救火；管理层若被日常催办吞没，反而挤占架构评审时间',
+    mechanism: '亲写 1.2 万字必修手册，用主副带教与双周工作坊带进项目实战，重复巡检交给数字同事',
+    output: '团队从 1 人成长至 9 人在岗，累计带教 11 人 100% 通过飞书官方 FDE 认证',
   },
   {
-    id: 'growth',
+    id: 'scale',
     code: '04',
-    label: '双轨考核与复利',
+    label: '放大价值拿结果',
     matrix: '142',
     unit: '家',
-    metricTitle: '统筹老客服务盘 · 866 万 ARR',
-    metricSub: 'Q4 NDR 106.65% · 45 家 AI 达标 · 日耗 8.8 万 → 30 万',
-    input: '广深 1→9 人在岗梯队（11/11 飞书官方认证）与 142 家老客服务盘',
-    mechanism: '6 个月实习与试用期双轨量化考核 SOP：一线交付指标与案例反哺并重',
-    output: '866 万 ARR · Q4 NDR 106.65% · 区域 AI 日消耗 8.8 万 → 30 万（+240%）',
+    metricTitle: '带队放大交付价值 · 866 万 ARR 老客盘',
+    metricSub: 'Q4 NDR 106.65% · 45 家 AI 达标 · 日耗 8.8 万 → 30 万（+240%）',
+    input: '职业动机明确：带团队不是为了逃避执行，而是把个人打透的解法复制成组织产能',
+    mechanism: '落地「一线交付实绩 + 案例反哺沉淀」双轨量化考核 SOP，引导全队从救火转向复刻',
+    output: '带团队共同拿下 866 万 ARR、106.65% 实际 NDR 与区域 AI 日消耗 +240% 业务结果',
   },
 ] as const
 
@@ -268,7 +268,7 @@ function StillPrecisionBand({ chapter, registerSectionRef }: ChapterBandProps) {
         >
           <div className="p-5 sm:p-6 min-h-[118px]" style={{ borderColor: theme.rule }}>
             <div className="text-[11.5px] mb-2" style={{ color: theme.muted }}>
-              面对瓶颈
+              一线起点与动机
             </div>
             <p className="text-[14px] leading-[1.72]" style={{ color: theme.body }}>
               {activeStep.input}
@@ -276,7 +276,7 @@ function StillPrecisionBand({ chapter, registerSectionRef }: ChapterBandProps) {
           </div>
           <div className="p-5 sm:p-6 min-h-[118px]" style={{ borderColor: theme.rule }}>
             <div className="text-[11.5px] font-medium mb-2" style={{ color: theme.accent }}>
-              运转机制
+              统筹带教与复盘
             </div>
             <p className="text-[14px] leading-[1.72]" style={{ color: theme.text }}>
               {activeStep.mechanism}
@@ -284,7 +284,7 @@ function StillPrecisionBand({ chapter, registerSectionRef }: ChapterBandProps) {
           </div>
           <div className="p-5 sm:p-6 min-h-[118px]" style={{ borderColor: theme.rule }}>
             <div className="text-[11.5px] mb-2" style={{ color: theme.muted }}>
-              实测闭环
+              团队放大结果
             </div>
             <p className="text-[14px] leading-[1.72]" style={{ color: theme.body }}>
               {activeStep.output}

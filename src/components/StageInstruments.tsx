@@ -27,10 +27,10 @@ export function FdeEngineInstrument({
   const isGrowth = mode === 'growth'
 
   const nodes = [
-    { id: 'cases', code: '01', label: 'FFCC 案例沉淀', stat: '137 项', active: !isGrowth },
-    { id: 'kits', code: '02', label: '标准复刻弹药', stat: '58 套', active: isGrowth },
-    { id: 'dispatch', code: '03', label: '智能派单留痕', stat: '91.8%', active: !isGrowth },
-    { id: 'ndrs', code: '04', label: '老客续费净留存', stat: '106.65%', active: isGrowth },
+    { id: 'frontline', code: '01', label: '一线深耕打样 · 主笔案例', stat: '39 项', active: !isGrowth },
+    { id: 'kits', code: '02', label: '实战复盘沉淀 · 标准套件', stat: '58 套', active: isGrowth },
+    { id: 'dispatch', code: '03', label: '跨角色统筹 · 有效留痕', stat: '91.8%', active: !isGrowth },
+    { id: 'ndrs', code: '04', label: '带队拿结果 · 老客 NDR', stat: '106.65%', active: isGrowth },
   ]
 
   const curvePath = isGrowth
@@ -51,9 +51,9 @@ export function FdeEngineInstrument({
       >
         <div className="flex items-center gap-2">
           <span className="inline-block w-2 h-2 rounded-full" style={{ backgroundColor: accent }} />
-          <span style={{ color: text }}>FDE DELIVERY ENGINE · LIVE TELEMETRY</span>
+          <span style={{ color: text }}>FRONTLINE EXECUTION → TEAM SCALE</span>
         </div>
-        <span style={{ color: accent }}>{isGrowth ? 'GROWTH & REUSE' : 'CORE PORTFOLIO'}</span>
+        <span style={{ color: accent }}>{isGrowth ? 'AMPLIFIED OUTCOMES' : 'EXECUTION & TEAM'}</span>
       </div>
 
       {/* Middle: Consumption Trajectory Chart */}

@@ -50,7 +50,7 @@ test.describe('Six Distinct Main-Stage Worlds + Six Transitions + Six Interactiv
     await page.mouse.wheel(0, 120)
     await page.waitForTimeout(820)
     expect(await page.evaluate(() => window.__EDITORIAL_DEBUG__?.getBeat())).toBe(1)
-    await page.getByRole('button', { name: '增长与复用' }).click()
+    await page.getByRole('button', { name: '放大与结果' }).click()
     await page.waitForTimeout(340)
     await expect(page.getByText('106.65').first()).toBeVisible()
     await page.screenshot({ path: resolve(outDir, 'stage-01-broadsheet.png') })
