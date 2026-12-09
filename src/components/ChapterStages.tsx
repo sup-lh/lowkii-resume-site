@@ -8,8 +8,8 @@ import { ParticleCopyButton } from './vault/ParticleCopyButton'
 import {
   EnterpriseTopologyInstrument,
   FdeEngineInstrument,
-  SaasBusInstrument,
 } from './StageInstruments'
+import { SaasStrataArchitecture } from './SaasStrataArchitecture'
 import { hapticSound } from '../utils/hapticSound'
 
 const EASE_EDITORIAL: [number, number, number, number] = [0.22, 1, 0.36, 1]
@@ -407,58 +407,16 @@ function FlagshipClientsStage({ chapter, onOpenChapter }: StageProps) {
 }
 
 /* ============================================================================
-   STAGE 04 · 上一份工作 · 智能笔尖与五大中台 (French Porcelain Blue-Mist #E6ECF2)
+   STAGE 04 · 上一份工作 · 知墨觉醒 AI（2025）
+   UI Vault Fusion: `two-ink-infographic` (Porcelain Blueprint + 90° Orthogonal Strata)
+                  × `still-quiet-precision` (Borderless Stationary Focal Inspector)
+   True 3-Tier Topology:
+     L3 前台应用（作文 · 作图 · 学习中心）
+     L2 平台枢纽（应用商城·多租户中心 × 笔尖数据·数据中台）
+     L1 共享基建（用户 · 支付 · 数据 · SSO · 创作网关）
    ============================================================================ */
-const STAGE_SAAS_PRODUCTS = [
-  {
-    id: 'aibijian',
-    name: '智能笔尖',
-    domain: 'aibijian.com',
-    story: '打通选题、写作、配图、排版到多平台分发，单篇成稿压进 1 分钟，沉淀 1.5 万+ 注册与 20W+/月主营收。',
-    deps: ['M1', 'M2', 'M3', 'M4', 'M5'],
-  },
-  {
-    id: 'tutu',
-    name: '超级图图',
-    domain: 'tutu.aismrti.com',
-    story: 'AI 图像创作平台，负责提示工程编排、RocketMQ 异步绘图排程与版权校验闭环。',
-    deps: ['M1', 'M2', 'M4', 'M5'],
-  },
-  {
-    id: 'jxxy',
-    name: '觉醒学院',
-    domain: 'jxxy.aismrti.com',
-    story: '面向自媒体创作者的体系化内容课程平台，复用中台账号、支付与留存数据。',
-    deps: ['M1', 'M2', 'M3', 'M4'],
-  },
-  {
-    id: 'data',
-    name: '笔尖数据',
-    domain: 'bijiandata.com',
-    story: '跨平台媒体文章与爆款数据中心，反哺主站选题与创作者决策。',
-    deps: ['M1', 'M3', 'M4'],
-  },
-  {
-    id: 'mall',
-    name: '应用商城',
-    domain: 'aiawaken.com',
-    story: '依托 businessId 多租户隔离模型，支持单账号多店铺、多应用与三级分销结算。',
-    deps: ['M1', 'M2', 'M3', 'M4', 'M5'],
-  },
-] as const
-
-const STAGE_MIDPLATFORMS = [
-  { code: 'M1', name: '用户中心', spec: 'businessId 多租户隔离' },
-  { code: 'M2', name: '支付中心', spec: '三级计费严格状态机' },
-  { code: 'M3', name: '数据中心', spec: '跨站文章与财务流水' },
-  { code: 'M4', name: 'SSO 单点', spec: 'JWE 跨五站统一令牌' },
-  { code: 'M5', name: '创作网关', spec: '多模型管控 · B 端 APIKey' },
-] as const
-
-function SwissBentoPanoramaStage({ chapter, onOpenChapter }: StageProps) {
+function TwoInkStrataStage({ chapter, onOpenChapter }: StageProps) {
   const { theme } = chapter
-  const [hoveredProd, setHoveredProd] = useState<string>('aibijian')
-  const activeProd = STAGE_SAAS_PRODUCTS.find((p) => p.id === hoveredProd) ?? STAGE_SAAS_PRODUCTS[0]
 
   return (
     <div
@@ -466,17 +424,27 @@ function SwissBentoPanoramaStage({ chapter, onOpenChapter }: StageProps) {
       style={{
         backgroundColor: theme.bg,
         backgroundImage:
-          'radial-gradient(circle at 18% 22%, rgba(255, 255, 255, 0.72) 0%, transparent 45%), radial-gradient(circle at 82% 78%, rgba(66, 107, 158, 0.14) 0%, transparent 52%)',
+          'linear-gradient(to right, rgba(30, 77, 140, 0.04) 1px, transparent 1px), linear-gradient(to bottom, rgba(30, 77, 140, 0.04) 1px, transparent 1px)',
+        backgroundSize: '28px 28px',
         color: theme.text,
       }}
     >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-28 left-[14%] w-[48vw] h-[48vw] rounded-full"
+        style={{
+          background:
+            'radial-gradient(circle, rgba(255, 255, 255, 0.78) 0%, rgba(30, 77, 140, 0.05) 48%, transparent 72%)',
+        }}
+      />
+
       <div className="relative z-10 w-full max-w-[1680px] mx-auto pl-10 pr-16 lg:pl-16 lg:pr-24 pt-20 pb-8 flex-1 flex flex-col justify-between gap-6">
         <div className="flex items-end justify-between gap-6">
           <div className="space-y-1.5">
             <div className="font-mono-tech text-[12.5px] tracking-[0.10em]" style={{ color: theme.accent }}>
               04 · 知墨觉醒 AI（2025）
             </div>
-            <h2 className="font-serif-cn text-[clamp(34px,3.3vw,56px)] font-semibold leading-none tracking-[-0.02em]">
+            <h2 className="font-serif-cn text-[clamp(34px,3.3vw,54px)] font-semibold leading-none tracking-[-0.02em]">
               {chapter.title}
             </h2>
           </div>
@@ -492,119 +460,8 @@ function SwissBentoPanoramaStage({ chapter, onOpenChapter }: StageProps) {
           </button>
         </div>
 
-        <div className="flex-1 grid grid-cols-12 border bg-white/46 backdrop-blur-xs" style={{ borderColor: theme.ruleStrong }}>
-          <div className="col-span-5 border-r p-7 lg:p-9 flex flex-col justify-between gap-6" style={{ borderColor: theme.ruleStrong }}>
-            <SaasBusInstrument
-              activeProductName={activeProd.name}
-              activeDeps={activeProd.deps}
-              accent={theme.accent}
-              text={theme.text}
-              muted={theme.muted}
-              rule={theme.rule}
-            />
-
-            <div className="space-y-4 border-t pt-5" style={{ borderColor: theme.rule }}>
-              <div className="flex items-baseline justify-between gap-3">
-                <span className="font-serif-cn text-[24px] font-semibold">{activeProd.name}</span>
-                <span className="font-mono-tech text-[12.5px]" style={{ color: theme.accent }}>
-                  {activeProd.domain}
-                </span>
-              </div>
-              <p className="text-[15.5px] leading-[1.8] min-h-[76px]" style={{ color: theme.body }}>
-                {activeProd.story}
-              </p>
-              <div className="grid grid-cols-2 gap-4 pt-4 border-t" style={{ borderColor: theme.rule }}>
-                {chapter.heroFigures.slice(0, 2).map((fig) => (
-                  <div key={fig.label}>
-                    <AnimatedMetricValue metric={fig} roll size="detail" />
-                    <div className="text-[12.5px]" style={{ color: theme.muted }}>
-                      {fig.label}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          <div className="col-span-3 border-r flex flex-col" style={{ borderColor: theme.ruleStrong }}>
-            <div
-              className="px-6 py-3.5 border-b text-[12.5px]"
-              style={{ borderColor: theme.rule, color: theme.muted, backgroundColor: theme.terminalBg }}
-            >
-              五款线上产品
-            </div>
-            <div className="flex-1 grid grid-rows-5 divide-y" style={{ borderColor: theme.rule }}>
-              {STAGE_SAAS_PRODUCTS.map((p) => {
-                const isSelected = activeProd.id === p.id
-                return (
-                  <button
-                    key={p.id}
-                    type="button"
-                    onMouseEnter={() => {
-                      hapticSound.tick(560)
-                      setHoveredProd(p.id)
-                    }}
-                    onFocus={() => setHoveredProd(p.id)}
-                    onClick={() => setHoveredProd(p.id)}
-                    className="cursor-pointer px-6 text-left flex items-center justify-between transition-colors"
-                    style={{
-                      borderColor: theme.rule,
-                      backgroundColor: isSelected ? 'rgba(66, 107, 158, 0.14)' : 'transparent',
-                    }}
-                  >
-                    <span className={`font-serif-cn text-[19px] ${isSelected ? 'font-semibold' : 'font-medium'}`}>
-                      {p.name}
-                    </span>
-                    <span
-                      className="w-2 h-2 rounded-full transition-opacity"
-                      style={{ backgroundColor: theme.accent, opacity: isSelected ? 1 : 0 }}
-                    />
-                  </button>
-                )
-              })}
-            </div>
-          </div>
-
-          <div className="col-span-4 flex flex-col">
-            <div
-              className="px-6 py-3.5 border-b flex items-center justify-between text-[12.5px]"
-              style={{ borderColor: theme.rule, color: theme.muted, backgroundColor: theme.terminalBg }}
-            >
-              <span>五大共享中台</span>
-              <span className="font-mono-tech" style={{ color: theme.accent }}>
-                {activeProd.name} · {activeProd.deps.length}/5
-              </span>
-            </div>
-            <div className="flex-1 grid grid-rows-5 divide-y" style={{ borderColor: theme.rule }}>
-              {STAGE_MIDPLATFORMS.map((m) => {
-                const linked = (activeProd.deps as readonly string[]).includes(m.code)
-                return (
-                  <div
-                    key={m.code}
-                    className="px-6 flex items-center gap-4 transition-all duration-200 border-l-[3px]"
-                    style={{
-                      borderBottomColor: theme.rule,
-                      borderLeftColor: linked ? theme.accent : 'transparent',
-                      backgroundColor: linked ? 'rgba(66, 107, 158, 0.08)' : 'transparent',
-                      opacity: linked ? 1 : 0.36,
-                    }}
-                  >
-                    <span className="font-mono-tech text-[12px] shrink-0" style={{ color: linked ? theme.accent : theme.muted }}>
-                      {m.code}
-                    </span>
-                    <div className="min-w-0">
-                      <div className="font-serif-cn text-[18px] font-semibold leading-snug">{m.name}</div>
-                      {linked ? (
-                        <div className="text-[12.5px] mt-0.5 truncate" style={{ color: theme.body }}>
-                          {m.spec}
-                        </div>
-                      ) : null}
-                    </div>
-                  </div>
-                )
-              })}
-            </div>
-          </div>
+        <div className="flex-1 flex items-center">
+          <SaasStrataArchitecture variant="stage" />
         </div>
       </div>
     </div>
@@ -798,7 +655,7 @@ export function ChapterStageDispatcher(props: StageProps) {
     case 'flagship-clients':
       return <FlagshipClientsStage {...props} />
     case 'smart-nib-matrix':
-      return <SwissBentoPanoramaStage {...props} />
+      return <TwoInkStrataStage {...props} />
     case 'builder-craft':
       return <CraftPrinciplesStage {...props} />
     default:

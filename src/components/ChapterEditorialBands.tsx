@@ -9,8 +9,8 @@ import { ParticleCopyButton } from './vault/ParticleCopyButton'
 import {
   CraftSpecimenInstrument,
   EnterpriseTopologyInstrument,
-  SaasBusInstrument,
 } from './StageInstruments'
+import { SaasStrataArchitecture } from './SaasStrataArchitecture'
 import { hapticSound } from '../utils/hapticSound'
 
 const EASE_EDITORIAL: [number, number, number, number] = [0.22, 1, 0.36, 1]
@@ -542,254 +542,81 @@ function IsoBlueprintBand({ chapter, registerSectionRef }: ChapterBandProps) {
 }
 
 /* ============================================================================
-   NOTE.04 · 智能笔尖 SaaS 矩阵与五大中台
-   UI Vault Inspiration: `swiss-bento-compartment` (Tier 2)
-   - Zero-radius (0px), zero-shadow, 1px hairline Swiss Railway Bento Matrix
-   - Area = Hierarchy: Hero Compartment (rec-0 智能笔尖 + Nib Plate)
-     + 2×2 Sister Products Compartments + 5-Column Shared Mid-Platforms Base
-   - Remaining 3 fresh illustrated records cleanly below (zero duplicate saas-01!)
+   NOTE.04 · 知墨觉醒 AI 三层架构（前台三端 × 双枢纽 × 五大基建中台）
+   UI Vault Inspiration: `two-ink-infographic` × `still-quiet-precision`
    ============================================================================ */
-const SISTER_PRODUCTS = [
-  { id: 'tutu', name: '超级图图', domain: 'tutu.aismrti.com', role: 'AI 图像异步排程 · 版权校验', deps: ['M1', 'M2', 'M4', 'M5'] },
-  { id: 'jxxy', name: '觉醒学院', domain: 'jxxy.aismrti.com', role: '创作者体系化课程与留存', deps: ['M1', 'M2', 'M3', 'M4'] },
-  { id: 'bijian-data', name: '笔尖数据', domain: 'bijiandata.com', role: '跨平台媒体文章数据中心', deps: ['M1', 'M3', 'M4'] },
-  { id: 'mall', name: '应用商城', domain: 'aiawaken.com', role: 'businessId 多租户多店铺平台', deps: ['M1', 'M2', 'M3', 'M4', 'M5'] },
-] as const
-
-const FIVE_MIDPLATFORMS = [
-  { code: 'M1', name: '用户中心', spec: 'businessId 多租户隔离' },
-  { code: 'M2', name: '支付中心', spec: '三级计费严格状态机' },
-  { code: 'M3', name: '数据中心', spec: '跨站文章与财务流水' },
-  { code: 'M4', name: 'SSO 单点', spec: 'JWE 跨 5 站统一令牌' },
-  { code: 'M5', name: '创作网关', spec: '多模型管控 · B 端 APIKey' },
-] as const
-
-function SwissBentoBand({ chapter, registerSectionRef }: ChapterBandProps) {
+function TwoInkStrataBand({ chapter, registerSectionRef }: ChapterBandProps) {
   const { theme } = chapter
-  const flagship = chapter.records[0]
-  const restRecords = chapter.records.slice(1)
-  const [selectedProdId, setSelectedProdId] = useState<string>('aibijian')
-
-  const activeDeps: readonly string[] =
-    selectedProdId === 'aibijian'
-      ? ['M1', 'M2', 'M3', 'M4', 'M5']
-      : SISTER_PRODUCTS.find((p) => p.id === selectedProdId)?.deps ?? ['M1', 'M2', 'M3', 'M4', 'M5']
-  const activeProdName =
-    selectedProdId === 'aibijian'
-      ? '智能笔尖'
-      : SISTER_PRODUCTS.find((p) => p.id === selectedProdId)?.name ?? '智能笔尖'
 
   return (
     <section data-band="editorial-records" className="pt-14 sm:pt-18" aria-label="关键交付记录">
-      <div className="flex flex-wrap items-baseline justify-between gap-4 mb-6">
+      <div className="mb-8">
         <h2 className="font-serif-cn text-[clamp(21px,1.5vw,26px)] font-semibold tracking-[-0.01em]">
-          产品矩阵与五大共享中台
+          三层架构剖面：前台三端 × 双枢纽 × 五大基建
         </h2>
-        <span className="text-[13px] font-medium" style={{ color: theme.accent }}>
-          当前透视：{activeProdName} · 复用 {activeDeps.length}/5 中台
-        </span>
       </div>
 
-      {/* Interactive 0px Hairline Swiss Bento Matrix */}
+      {/* Full-Width Interactive 3-Tier Architectural Cross-Section */}
+      <div className="mb-16 py-6 border-y" style={{ borderColor: theme.ruleStrong }}>
+        <SaasStrataArchitecture variant="detail" />
+      </div>
+
+      {/* 4 Architectural Records in Clean 2×2 Borderless Hairline Grid */}
       <div
-        ref={(el) => registerSectionRef('rec-0', el)}
-        className="border mb-16"
+        className="grid grid-cols-1 lg:grid-cols-2 border-y"
         style={{ borderColor: theme.ruleStrong }}
       >
-        <div className="grid grid-cols-1 lg:grid-cols-12">
-          {/* Left 7 Cols: Flagship Product Compartment (Interactive Click!) */}
-          <div
-            role="button"
-            tabIndex={0}
-            onClick={() => {
-              hapticSound.tick(580)
-              setSelectedProdId('aibijian')
-            }}
-            onKeyDown={(e) => {
-              if (e.key === 'Enter' || e.key === ' ') {
-                e.preventDefault()
-                setSelectedProdId('aibijian')
-              }
-            }}
-            className="lg:col-span-7 p-6 sm:p-9 lg:p-10 lg:border-r flex flex-col justify-between gap-8 cursor-pointer transition-colors duration-200"
-            style={{
-              borderColor: theme.ruleStrong,
-              backgroundColor:
-                selectedProdId === 'aibijian' ? 'rgba(66, 107, 158, 0.055)' : 'transparent',
-            }}
+        {chapter.records.map((item, rIdx) => (
+          <motion.article
+            key={item.heading}
+            ref={(el) => registerSectionRef(`rec-${rIdx}`, el)}
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 0.5, delay: (rIdx % 2) * 0.06, ease: EASE_EDITORIAL }}
+            className={`py-9 sm:py-11 flex flex-col justify-between gap-7 ${
+              rIdx % 2 === 1 ? 'lg:border-l lg:pl-10' : 'lg:pr-10'
+            } ${rIdx >= 2 ? 'border-t' : ''} ${rIdx === 1 ? 'border-t lg:border-t-0' : ''}`}
+            style={{ borderColor: theme.rule }}
           >
-            <div className="space-y-6">
-              <div className="space-y-3">
-                <div className="font-mono-tech text-[11.5px] tracking-[0.06em]" style={{ color: theme.accent }}>
-                  01 · aibijian.com {selectedProdId === 'aibijian' ? '●' : ''}
-                </div>
-                <h3 className="font-serif-cn text-[clamp(22px,1.8vw,31px)] font-semibold leading-[1.28] [text-wrap:balance]">
-                  {flagship.heading}
-                </h3>
-                <p className="text-[14.5px] leading-[1.82]" style={{ color: theme.body }}>
-                  {flagship.body}
-                </p>
+            <div>
+              <div className="flex items-baseline justify-between gap-4 mb-5">
+                <span className="font-mono-tech text-[12.5px] font-medium" style={{ color: theme.accent }}>
+                  0{rIdx + 1} · {item.indexTag}
+                </span>
+                {item.metrics[0] ? (
+                  <span className="font-display-serif text-[32px] leading-none" style={{ color: theme.text }}>
+                    {item.metrics[0].prefix ?? ''}
+                    {item.metrics[0].value}
+                    {item.metrics[0].unit ? (
+                      <span className="font-sans text-[13px] font-medium ml-0.5" style={{ color: '#C45537' }}>
+                        {item.metrics[0].unit}
+                      </span>
+                    ) : null}
+                  </span>
+                ) : null}
               </div>
-              <div className="pt-4 border-t" style={{ borderColor: theme.rule }}>
-                <SaasBusInstrument
-                  activeProductName={activeProdName}
-                  activeDeps={activeDeps}
-                  accent={theme.accent}
-                  text={theme.text}
-                  muted={theme.muted}
-                  rule={theme.rule}
-                />
-              </div>
+
+              <h3 className="font-serif-cn text-[23px] sm:text-[26px] font-semibold leading-[1.3] mb-3.5 [text-wrap:balance]">
+                {item.heading}
+              </h3>
+              <p className="text-[15px] leading-[1.84]" style={{ color: theme.body }}>
+                {item.body}
+              </p>
             </div>
 
-            <RecordMetricsRow item={flagship} ruleColor={theme.rule} mutedColor={theme.muted} />
-          </div>
-
-          {/* Right 5 Cols: 2×2 Interactive Sister Products Compartments */}
-          <div className="lg:col-span-5 grid grid-cols-2 border-t lg:border-t-0" style={{ borderColor: theme.ruleStrong }}>
-            {SISTER_PRODUCTS.map((prod, idx) => {
-              const isSel = selectedProdId === prod.id
-              return (
-                <button
-                  key={prod.name}
-                  type="button"
-                  onClick={() => {
-                    hapticSound.tick(620 + idx * 50)
-                    setSelectedProdId(prod.id)
-                  }}
-                  className={`cursor-pointer text-left p-5 sm:p-6 flex flex-col justify-between gap-4 transition-colors duration-200 ${
-                    idx % 2 === 1 ? 'border-l' : ''
-                  } ${idx >= 2 ? 'border-t' : ''}`}
-                  style={{
-                    borderColor: theme.ruleStrong,
-                    backgroundColor: isSel
-                      ? 'rgba(66, 107, 158, 0.12)'
-                      : idx === 0 || idx === 3
-                        ? theme.bgSubtle
-                        : 'transparent',
-                  }}
-                >
-                  <div className="flex items-center justify-between font-mono-tech text-[11px] tracking-[0.08em]" style={{ color: theme.accent }}>
-                    <span>0{idx + 2}</span>
-                    {isSel ? <span>●</span> : null}
+            <div className="grid grid-cols-2 gap-5 pt-5 border-t" style={{ borderColor: theme.rule }}>
+              {item.metrics.slice(1).map((m) => (
+                <div key={`${item.heading}-${m.label}`}>
+                  <AnimatedMetricValue metric={m} size="detail" />
+                  <div className="text-[12px] leading-snug" style={{ color: theme.muted }}>
+                    {m.label}
                   </div>
-                  <div>
-                    <div className="font-serif-cn text-[19px] font-semibold mb-1.5">{prod.name}</div>
-                    <div className="text-[13px] leading-snug" style={{ color: theme.body }}>
-                      {prod.role}
-                    </div>
-                  </div>
-                </button>
-              )
-            })}
-          </div>
-        </div>
-
-        {/* Full-Width Shared Mid-Platforms Foundation Slab (Live Dependency Highlighting!) */}
-        <div
-          className="border-t grid grid-cols-2 sm:grid-cols-5 divide-y sm:divide-y-0 sm:divide-x"
-          style={{
-            borderColor: theme.ruleStrong,
-            backgroundColor: theme.terminalBg,
-          }}
-        >
-          {FIVE_MIDPLATFORMS.map((mp) => {
-            const linked = activeDeps.includes(mp.code)
-            return (
-              <div
-                key={mp.code}
-                className="relative p-4 sm:p-5 transition-all duration-300"
-                style={{
-                  borderColor: theme.rule,
-                  opacity: linked ? 1 : 0.36,
-                  backgroundColor: linked ? 'rgba(66, 107, 158, 0.08)' : 'transparent',
-                }}
-              >
-                {linked ? (
-                  <span
-                    className="absolute inset-x-0 top-0 h-[2px]"
-                    style={{ backgroundColor: theme.accent }}
-                  />
-                ) : null}
-                <div className="font-mono-tech text-[12px] mb-1.5" style={{ color: theme.accent }}>
-                  {mp.code}
                 </div>
-                <div className="font-serif-cn text-[16px] font-semibold mb-0.5">{mp.name}</div>
-                <div className="text-[12.5px] leading-snug" style={{ color: theme.muted }}>
-                  {mp.spec}
-                </div>
-              </div>
-            )
-          })}
-        </div>
-      </div>
-
-      {/* Remaining 3 Records in 3-Column 0px Swiss Architectural Exhibition Grid (Zero copy-paste alternating list!) */}
-      <div
-        className="grid grid-cols-1 lg:grid-cols-3 border divide-y lg:divide-y-0 lg:divide-x"
-        style={{ borderColor: theme.ruleStrong }}
-      >
-        {restRecords.map((item, offsetIdx) => {
-          const rIdx = offsetIdx + 1
-          return (
-            <motion.article
-              key={item.heading}
-              ref={(el) => registerSectionRef(`rec-${rIdx}`, el)}
-              initial={{ opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.15 }}
-              transition={{ duration: 0.52, delay: offsetIdx * 0.08, ease: EASE_EDITORIAL }}
-              className="p-6 sm:p-8 flex flex-col justify-between gap-7"
-              style={{
-                borderColor: theme.ruleStrong,
-                backgroundColor: offsetIdx === 1 ? theme.bgSubtle : 'transparent',
-              }}
-            >
-              <div>
-                <div className="flex items-center justify-between text-[12.5px] mb-5">
-                  <span className="font-mono-tech tracking-[0.08em] font-medium" style={{ color: theme.accent }}>
-                    0{rIdx + 1} · {item.indexTag}
-                  </span>
-                </div>
-
-                {item.metrics[0] ? (
-                  <div className="py-5 mb-5 border-y" style={{ borderColor: theme.rule }}>
-                    <div className="font-display-serif text-[46px] leading-none tracking-[-0.02em]">
-                      {item.metrics[0].prefix ?? ''}
-                      {item.metrics[0].value}
-                      {item.metrics[0].unit ? (
-                        <span className="font-sans text-[16px] font-medium ml-1" style={{ color: theme.accent }}>
-                          {item.metrics[0].unit}
-                        </span>
-                      ) : null}
-                    </div>
-                    <div className="mt-1.5 text-[12.5px]" style={{ color: theme.muted }}>
-                      {item.metrics[0].label}
-                    </div>
-                  </div>
-                ) : null}
-
-                <h3 className="font-serif-cn text-[22px] sm:text-[24px] font-semibold leading-[1.32] mb-3.5 [text-wrap:balance]">
-                  {item.heading}
-                </h3>
-                <p className="text-[14.5px] leading-[1.82]" style={{ color: theme.body }}>
-                  {item.body}
-                </p>
-              </div>
-
-              <div className="grid grid-cols-2 gap-4 pt-5 border-t" style={{ borderColor: theme.rule }}>
-                {item.metrics.slice(1).map((m) => (
-                  <div key={`${item.heading}-${m.label}`}>
-                    <AnimatedMetricValue metric={m} size="detail" />
-                    <div className="text-[11.5px] leading-snug" style={{ color: theme.muted }}>
-                      {m.label}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </motion.article>
-          )
-        })}
+              ))}
+            </div>
+          </motion.article>
+        ))}
       </div>
     </section>
   )
@@ -1054,7 +881,7 @@ export function ChapterEditorialBand(props: ChapterBandProps) {
     case 'flagship-clients':
       return <IsoBlueprintBand {...props} />
     case 'smart-nib-matrix':
-      return <SwissBentoBand {...props} />
+      return <TwoInkStrataBand {...props} />
     case 'builder-craft':
       return <ClassicDdbManifestoBand {...props} />
     default:

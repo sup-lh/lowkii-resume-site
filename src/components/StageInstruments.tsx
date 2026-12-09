@@ -903,7 +903,7 @@ export function ChapterPosterSpecimen({
     'fde-engine': { big: '142', unit: '家', sub: '866万 ARR · +240%', motif: 'bars' },
     'fde-reel': { big: '9:16', unit: '实拍', sub: 'FDE 工作台短片放映厅', motif: 'wave' },
     'flagship-clients': { big: '4', unit: '大标杆', sub: '内网 · RAG · Multi-Agent', motif: 'grid' },
-    'smart-nib-matrix': { big: '20W+', unit: '/月', sub: '5 产品 × 5 共享中台', motif: 'bus' },
+    'smart-nib-matrix': { big: '20W+', unit: '/月', sub: '3 前台 · 2 枢纽 · 5 基建', motif: 'bus' },
     'builder-craft': { big: '04', unit: '条', sub: '克制判断 × Swift / Skills', motif: 'quad' },
   }
 
@@ -937,12 +937,18 @@ export function ChapterPosterSpecimen({
             ))}
           </div>
         ) : s.motif === 'bus' ? (
-          <div className="w-full max-w-[120px] space-y-2">
-            {[1, 0.72, 1, 0.56, 1].map((w, i) => (
-              <div key={i} className="h-[2px] w-full bg-current/12">
-                <div className="h-full" style={{ width: `${w * 100}%`, backgroundColor: i % 2 === 0 ? accent : text, opacity: i % 2 === 0 ? 1 : 0.35 }} />
-              </div>
-            ))}
+          <div className="w-full max-w-[116px] flex flex-col items-center gap-2">
+            <div className="w-full grid grid-cols-3 gap-1.5">
+              {[0, 1, 2].map((i) => (
+                <span key={i} className="h-2.5 border" style={{ borderColor: i === 0 ? accent : rule, backgroundColor: i === 0 ? accent : 'transparent' }} />
+              ))}
+            </div>
+            <div className="w-full grid grid-cols-2 gap-1.5">
+              {[0, 1].map((i) => (
+                <span key={i} className="h-2.5 border" style={{ borderColor: accent, opacity: 0.65 }} />
+              ))}
+            </div>
+            <div className="w-full h-3" style={{ backgroundColor: text, opacity: 0.85 }} />
           </div>
         ) : s.motif === 'strata' ? (
           <svg viewBox="0 0 120 48" className="w-[116px] h-[46px]" aria-hidden="true">

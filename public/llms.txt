@@ -56,20 +56,21 @@ Lowkii is a hands-on AI Application Architect, Forward-Deployed Engineering (FDE
   - **Miutenn (`miutenn.exonflow.com`)**: Node 22 + PostgreSQL 17 + Korea execution node (7 Cron jobs) + Meta Graph & Marketing API v25.0 (10/10 verified live endpoints); open-sourced playbook at `https://github.com/sup-lh/miutenn-social-playbook`.
   - **Hanlin International**: Converged 94 fragmented requirements into 3 clean Tag loops (100% AI consumption).
 
-### 03. Smart Nib AI SaaS Matrix & Five Shared Mid-Platforms (`/note/smart-nib-matrix`)
+### 04. Smart Nib AI SaaS 3-Tier Architecture & Five Shared Mid-Platforms (`/note/smart-nib-matrix`)
 - **Context**: AI Application Engineer / Product & Full-Stack Lead at Shenzhen Zhimo Juexing AI (2025.01 – 2026.01, reporting directly to CTO in a 3-person core team).
-- **Five Live Independent-Domain SaaS Products**:
-  1. **Smart Nib (`aibijian.com`)**: End-to-end AI content production (<1 min per article from topic -> writing -> image -> formatting -> multi-platform publishing), membership, style store, coupons, and achievements (**15,000+ registered users**, **20W+/mo GMV**).
-  2. **SuperTutu (`tutu.aismrti.com`)**: AI image generation SaaS with prompt orchestration, RocketMQ async rendering queue, and copyright checks.
-  3. **Juexing Academy (`jxxy.aismrti.com`)**: Creator education and retention platform.
-  4. **Bijian Data (`bijiandata.com`)**: Cross-platform media article & viral topic analytics hub.
-  5. **App Mall & Platform Center (`aiawaken.com` / `platform.aismrti.com`)**: Multi-tenant store platform (`businessId` isolation) supporting multi-store accounts and 3-tier distribution settlement.
-- **Five Shared Mid-Platforms (100% Core SDK Reuse)**:
-  - `M1` User Center (`businessId` multi-tenant isolation)
-  - `M2` Payment Center (Platform Coin + Membership + Points 3-tier billing & strict payment state machine)
-  - `M3` Data Center (cross-site article & financial ledger pipeline)
-  - `M4` SSO (JWE unified token across all 5 domains)
-  - `M5` Creation Gateway (centralized multi-model routing, key/cost control, external B2B `apikey`)
+- **L3 · Three Creator Frontend Applications**:
+  1. **Smart Nib — Writing (`aibijian.com`)**: End-to-end AI article production (<1 min per article from topic -> writing -> image -> formatting -> multi-platform publishing), membership, style store, coupons, and achievements (**15,000+ registered users**, **20W+/mo GMV**).
+  2. **SuperTutu — Drawing (`tutu.aismrti.com`)**: AI image generation SaaS with prompt orchestration, RocketMQ async rendering queue, and copyright checks.
+  3. **Juexing Academy — Learning Center (`jxxy.aismrti.com`)**: Creator education and long-term retention platform.
+- **L2 · Two Platform Hubs (Governance × Data Feedback)**:
+  - **App Mall — Multi-Tenant Center (`aiawaken.com`)**: Multi-tenant control plane (`businessId` isolation) governing multi-store accounts, app distribution, and 3-tier distribution settlement.
+  - **Bijian Data — Data Hub (`bijiandata.com`)**: Cross-platform viral article & financial ledger data hub feeding topic insights back into Writing & Learning Center.
+- **L1 · Five Shared Infrastructure Mid-Platforms (100% Core SDK Reuse, Launch Cycle 3-4mo -> 1mo)**:
+  - `01` User Center (`businessId` multi-tenant isolation)
+  - `02` Payment Center (Platform Coin + Membership + Points 3-tier billing & strict payment state machine)
+  - `03` Data Foundation (cross-site article & financial ledger pipeline)
+  - `04` SSO (JWE unified token across all 5 domains)
+  - `05` AI Creation Gateway (centralized multi-model routing, key/cost control, external B2B `apikey`)
 - **Distributed Infrastructure**: Java (SpringBoot), Nacos, RocketMQ, OpenResty, Docker, Vue3 + TypeScript.
 
 ### 04. Three-Generation RAG Evolution & Multi-Agent Systems (`/note/rag-multi-agent`)
