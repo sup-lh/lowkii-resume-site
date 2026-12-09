@@ -85,10 +85,11 @@ test.describe('Five-Pillar Golden 7-Beat Exhibition QA', () => {
     await expect(page.getByText('统筹作文 · 作图 · 学习中心的租户与后台管理')).toBeVisible()
     await page.screenshot({ path: resolve(outDir, 'stage-04-saas-hub.png') })
 
-    // Beat 5: 05 Engineering Restraint & Independent Craft (Obsidian 2x2 Matrix + Particle Copy)
+    // Beat 5: 05 Engineering Restraint & Independent Craft (Obsidian 2x2 Matrix + Swiss Contrast Proof Sheet)
     await page.mouse.wheel(0, 120)
     await page.waitForTimeout(820)
     expect(await page.evaluate(() => window.__EDITORIAL_DEBUG__?.getBeat())).toBe(5)
+    await page.screenshot({ path: resolve(outDir, 'stage-05-craft-01.png') })
     await page.getByRole('button', { name: /持续造物/ }).click()
     await page.waitForTimeout(320)
     await expect(page.getByText('业余造工具，保持一线手感').first()).toBeVisible()

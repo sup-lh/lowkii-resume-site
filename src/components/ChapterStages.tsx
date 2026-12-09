@@ -470,15 +470,62 @@ function TwoInkStrataStage({ chapter, onOpenChapter }: StageProps) {
 
 /* ============================================================================
    STAGE 05 · 做事风格与构建底色 (Pure Matte Obsidian #111113 + Surgical Terracotta)
-   Unifies Engineering Restraint + Independent Craft Proof (BeanBridge / 17+ Skills / 31 UI)
+   UI Vault Fusion: `swiss-grid-redaction` (Strikethrough Contrast Rhythm)
+                  × `still-quiet-precision` (Asymmetric 5/7 Editorial Proof Ledger)
    ============================================================================ */
+interface CraftProofSheet {
+  reject: string
+  practice: string
+  proofs: ReadonlyArray<{ stat: string; project: string; note: string }>
+}
+
+const STAGE05_PROOF_SHEETS: readonly CraftProofSheet[] = [
+  {
+    reject: '为了炫技硬上自研重运维，把服务器包袱留给客户',
+    practice: '先算清客户 IT 承载力与运维账，再决定自研、下沉或退回生态。',
+    proofs: [
+      { stat: '零运维', project: '白鹿会 RAG', note: '停掉自研 Go+pgvector，迁回零运维飞书知识空间' },
+      { stat: '内网容器', project: '澎尼科技', note: '放弃云端排队流，下沉内网 Docker Dify（峰值月活 156）' },
+      { stat: 'MCP 桥接', project: '多端边界', note: '单库复用不维护双库，轻协议补齐原图与小程序' },
+    ],
+  },
+  {
+    reject: '把资金核算、ERP 写回与合规红线交给模型自由发挥',
+    practice: '确定性代码锁死底线，把大模型留在推理与理解最擅长的一步。',
+    proofs: [
+      { stat: '只读锁死', project: '广联智通 SAP', note: '网关代码层严禁写回 ERP，500+ 人对账零风险' },
+      { stat: 'big.Rat', project: 'Reeyo 经营账', note: 'Go 精确分数核算 + 数据三态隔离，杜绝 AI 编数' },
+      { stat: '30→60%', project: '一方蔚 / 氦星', note: '认证侵权前置熔断 + 四角色盲审，选品压至 10–15m' },
+    ],
+  },
+  {
+    reject: '每次进场都 1v1 救火重搭，交付结束只剩聊天记录',
+    practice: '单客打通后顺手抽成标准套件、SDK 与数字同事，复利放大团队产能。',
+    proofs: [
+      { stat: '58 套', project: 'FFCC 弹药库', note: '从 137 项案例抽离 13 演示套件 + 37 快速复刻套件' },
+      { stat: '100% SDK', project: '知墨五大底座', note: '核心模块全站复用，新站周期 3–4 个月压至 1 个月' },
+      { stat: '91.8%', project: '协同自动化', note: '售前智能派单留痕 168/183，配套 Lowkii/Lulon 数字同事' },
+    ],
+  },
+  {
+    reject: '脱离一线只画概念图，靠二手资讯维持技术体感',
+    practice: '业余持续手写原生工具与开源项目，保持从硬件到 AI 的一线手感。',
+    proofs: [
+      { stat: 'Swift 5.10', project: '豆桥 BeanBridge', note: 'macOS 原生蓝牙语音键，本地 whisper.cpp（65 测试）' },
+      { stat: '31 套', project: 'Skills & UI Vault', note: '17+ 渐进披露 Skills、31 套界面总库与本地发布中枢' },
+      { stat: '开源 / 科研', project: 'SalesUp & 科研', note: '全栈开源项目、企业双备案手册与 YOLO×8Hz IMU 研究' },
+    ],
+  },
+] as const
+
 function CraftPrinciplesStage({ chapter, onOpenChapter }: StageProps) {
   const [pIdx, setPIdx] = useState(0)
   const activePrinciple = chapter.records[pIdx]
+  const activeSheet = STAGE05_PROOF_SHEETS[pIdx] ?? STAGE05_PROOF_SHEETS[0]
   const obsidianBg = '#111113'
   const inkText = '#F4F1EA'
-  const inkBody = 'rgba(244, 241, 234, 0.78)'
-  const inkMuted = 'rgba(244, 241, 234, 0.48)'
+  const inkBody = 'rgba(244, 241, 234, 0.80)'
+  const inkMuted = 'rgba(244, 241, 234, 0.46)'
   const terracotta = '#D8724E'
   const rule = 'rgba(244, 241, 234, 0.11)'
   const ruleStrong = 'rgba(244, 241, 234, 0.22)'
@@ -516,9 +563,10 @@ function CraftPrinciplesStage({ chapter, onOpenChapter }: StageProps) {
           </h2>
         </motion.div>
 
-        <div className="flex-1 grid grid-cols-12 gap-8 lg:gap-10 items-stretch">
+        <div className="flex-1 grid grid-cols-12 gap-8 lg:gap-12 items-stretch">
+          {/* LEFT 5 COLS: Quiet Obsidian 2×2 Principle Matrix */}
           <div
-            className="col-span-6 grid grid-cols-2 grid-rows-2 border"
+            className="col-span-5 grid grid-cols-2 grid-rows-2 border"
             style={{ borderColor: ruleStrong, backgroundColor: 'rgba(255, 255, 255, 0.015)' }}
           >
             {chapter.records.map((rec, idx) => {
@@ -555,17 +603,17 @@ function CraftPrinciplesStage({ chapter, onOpenChapter }: StageProps) {
                   <div>
                     <span
                       className="font-display-serif italic text-[36px] leading-none"
-                      style={{ color: active ? terracotta : 'rgba(244,241,234,0.28)' }}
+                      style={{ color: active ? terracotta : 'rgba(244,241,234,0.26)' }}
                     >
                       0{idx + 1}
                     </span>
                   </div>
 
                   <div className="space-y-1.5">
-                    <div className="font-serif-cn text-[clamp(18px,1.4vw,22px)] font-semibold leading-snug">
+                    <div className="font-serif-cn text-[clamp(18px,1.35vw,22px)] font-semibold leading-snug">
                       {rec.indexTag}
                     </div>
-                    <div className="text-[13px] line-clamp-2 leading-relaxed" style={{ color: active ? inkBody : inkMuted }}>
+                    <div className="text-[12.5px] line-clamp-2 leading-relaxed" style={{ color: active ? inkBody : inkMuted }}>
                       {rec.heading}
                     </div>
                   </div>
@@ -574,8 +622,9 @@ function CraftPrinciplesStage({ chapter, onOpenChapter }: StageProps) {
             })}
           </div>
 
+          {/* RIGHT 7 COLS: Swiss Contrast Proof Sheet (2-Col Split Contrast + Full-Height 3-Row Proof Ledger) */}
           <div
-            className="col-span-6 border-y py-8 lg:py-10 px-2 lg:px-4 flex flex-col justify-between"
+            className="col-span-7 border-y py-6 lg:py-7 flex flex-col justify-between gap-5"
             style={{ borderColor: ruleStrong }}
           >
             <AnimatePresence mode="wait">
@@ -584,22 +633,79 @@ function CraftPrinciplesStage({ chapter, onOpenChapter }: StageProps) {
                 initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -8 }}
-                transition={{ duration: 0.28, ease: EASE_EDITORIAL }}
-                className="space-y-5"
+                transition={{ duration: 0.26, ease: EASE_EDITORIAL }}
+                className="flex-1 flex flex-col gap-5"
               >
-                <div className="font-serif-cn text-[clamp(26px,2.5vw,40px)] font-semibold leading-[1.24] [text-wrap:balance]">
-                  {activePrinciple.heading}
+                {/* Zone 1: Aphorism + Giant Quiet Index */}
+                <div className="flex items-start justify-between gap-6">
+                  <h3 className="font-serif-cn text-[clamp(26px,2.3vw,36px)] font-semibold leading-[1.2] tracking-[-0.015em]">
+                    {activePrinciple.heading}
+                  </h3>
+                  <span
+                    aria-hidden="true"
+                    className="font-display-serif italic text-[48px] leading-none select-none shrink-0"
+                    style={{
+                      color: 'transparent',
+                      WebkitTextStroke: '1px rgba(244, 241, 234, 0.22)',
+                    }}
+                  >
+                    0{pIdx + 1}
+                  </span>
                 </div>
-                <p className="text-[clamp(15.5px,1.12vw,18px)] leading-[1.86]" style={{ color: inkBody }}>
-                  {activePrinciple.body}
-                </p>
 
-                <div className="grid grid-cols-3 gap-4 pt-5 border-t" style={{ borderColor: rule }}>
-                  {activePrinciple.metrics.map((m) => (
-                    <div key={`${activePrinciple.heading}-${m.label}`}>
-                      <AnimatedMetricValue metric={m} size="detail" />
-                      <div className="text-[12px] leading-snug" style={{ color: inkMuted }}>
-                        {m.label}
+                {/* Zone 2: 2-Column Swiss Contrast Split (`拒绝` vs `落地` — Zero dead middle void!) */}
+                <div
+                  className="grid grid-cols-2 border-y divide-x"
+                  style={{ borderColor: ruleStrong }}
+                >
+                  <div className="py-4 pr-6 space-y-1.5" style={{ borderColor: rule }}>
+                    <div className="text-[12px]" style={{ color: inkMuted }}>
+                      拒绝
+                    </div>
+                    <p
+                      className="text-[14px] leading-[1.7] line-through decoration-[#D8724E]/65 decoration-[1.5px]"
+                      style={{ color: inkMuted }}
+                    >
+                      {activeSheet.reject}
+                    </p>
+                  </div>
+
+                  <div
+                    className="relative py-4 pl-6 space-y-1.5"
+                    style={{ borderColor: rule, backgroundColor: 'rgba(216, 114, 78, 0.055)' }}
+                  >
+                    <span
+                      className="absolute inset-x-0 top-0 h-[2px]"
+                      style={{ backgroundColor: terracotta }}
+                    />
+                    <div className="text-[12px] font-medium" style={{ color: terracotta }}>
+                      落地
+                    </div>
+                    <p className="text-[14.5px] leading-[1.7]" style={{ color: inkText }}>
+                      {activeSheet.practice}
+                    </p>
+                  </div>
+                </div>
+
+                {/* Zone 3: Full-Height 3-Row Architectural Proof Specimen Ledger */}
+                <div className="flex-1 grid grid-rows-3 border-b divide-y" style={{ borderColor: rule }}>
+                  {activeSheet.proofs.map((row) => (
+                    <div
+                      key={row.project}
+                      className="py-3 grid grid-cols-12 gap-4 items-center"
+                      style={{ borderColor: rule }}
+                    >
+                      <div
+                        className="col-span-3 font-display-serif text-[23px] lg:text-[26px] leading-none tracking-[-0.01em] whitespace-nowrap"
+                        style={{ color: terracotta }}
+                      >
+                        {row.stat}
+                      </div>
+                      <div className="col-span-3 font-serif-cn text-[14.5px] font-semibold truncate" style={{ color: inkText }}>
+                        {row.project}
+                      </div>
+                      <div className="col-span-6 text-[13.5px] leading-snug" style={{ color: inkBody }}>
+                        {row.note}
                       </div>
                     </div>
                   ))}
@@ -607,7 +713,8 @@ function CraftPrinciplesStage({ chapter, onOpenChapter }: StageProps) {
               </motion.div>
             </AnimatePresence>
 
-            <div className="pt-6 border-t flex flex-wrap items-center gap-3.5" style={{ borderColor: rule }}>
+            {/* Zone 4: Quiet Anchored Action Bar */}
+            <div className="flex flex-wrap items-center gap-3.5 pt-1">
               <button
                 type="button"
                 onClick={(e) => onOpenChapter(chapter.id, { x: e.clientX, y: e.clientY })}
