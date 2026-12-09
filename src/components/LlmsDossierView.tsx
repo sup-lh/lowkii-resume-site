@@ -145,18 +145,17 @@ export function LlmsDossierView({ onClose, onOpenChapter }: LlmsDossierViewProps
           <span>返回五维展厅</span>
         </button>
 
-        <div className="hidden sm:flex items-center gap-2 font-mono-tech text-[12px] text-[#78756E]">
-          <span className="text-[#C46444]">✳</span>
-          <span>LLM CONTEXT DOSSIER · SPEC v2</span>
+        <div className="hidden sm:block text-[12.5px] text-[#78756E]">
+          结构化事实档案
         </div>
 
         <a
           href="/llms.txt"
           target="_blank"
           rel="noreferrer"
-          className="inline-flex items-center gap-1.5 font-mono-tech text-[12px] text-[#141413] hover:text-[#C46444] transition-colors"
+          className="inline-flex items-center gap-1.5 text-[12.5px] text-[#141413] hover:text-[#C46444] transition-colors"
         >
-          <span>RAW TEXT</span>
+          <span>原始文本</span>
           <ArrowUpRight className="w-3.5 h-3.5" />
         </a>
       </header>
@@ -166,16 +165,8 @@ export function LlmsDossierView({ onClose, onOpenChapter }: LlmsDossierViewProps
         <section className="space-y-6 border-b border-[#141413]/14 pb-10">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <LowkiiSignature className="w-[104px] h-auto" />
-            <div className="flex flex-wrap items-center gap-3 font-mono-tech text-[12px] text-[#55534E]">
-              <span className="px-2.5 py-1 border border-[#141413]/12 bg-white/70">
-                ~{stats.estTokens.toLocaleString()} TOKENS
-              </span>
-              <span className="px-2.5 py-1 border border-[#141413]/12 bg-white/70">
-                {stats.lines} LINES
-              </span>
-              <span className="px-2.5 py-1 border border-[#C46444]/30 text-[#C46444] bg-[#C46444]/6">
-                SINGLE SOURCE · VERIFIED
-              </span>
+            <div className="font-mono-tech text-[12px] text-[#78756E]">
+              约 {stats.estTokens.toLocaleString()} tokens · {stats.lines} 行 · 单源核验
             </div>
           </div>
 
@@ -282,7 +273,6 @@ export function LlmsDossierView({ onClose, onOpenChapter }: LlmsDossierViewProps
             <section className="space-y-4">
               <div className="flex items-baseline justify-between gap-4">
                 <h2 className="font-serif-cn text-[22px] font-semibold">核心工程实录直达</h2>
-                <span className="font-mono-tech text-[12px] text-[#78756E]">CANONICAL CHAPTER ROUTES</span>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 border border-[#141413]/14 bg-white/72">
                 {EDITORIAL_CHAPTERS.map((chapter, idx) => (
@@ -325,7 +315,7 @@ export function LlmsDossierView({ onClose, onOpenChapter }: LlmsDossierViewProps
             {/* Direct Contact Strip */}
             <section className="border border-[#141413]/16 bg-[#18181A] text-[#F2EEE6] p-7 sm:p-8 flex flex-wrap items-center justify-between gap-6">
               <div className="space-y-1.5">
-                <div className="font-mono-tech text-[12px] text-[#DFBF80]">DIRECT CONTACT · COLLABORATION</div>
+                <div className="text-[12.5px] text-[#DFBF80]">直接联络</div>
                 <div className="font-serif-cn text-[22px] font-semibold">
                   AI 应用架构师 · FDE 负责人 · 0→1 技术合伙
                 </div>

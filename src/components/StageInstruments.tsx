@@ -134,7 +134,7 @@ export function FdeEngineInstrument({
         {nodes.map((n, idx) => (
           <div
             key={n.id}
-            className={`px-5 py-3.5 transition-colors duration-300 ${idx % 2 === 1 ? 'border-l' : ''} ${
+            className={`px-4 py-3.5 transition-colors duration-300 ${idx % 2 === 1 ? 'border-l' : ''} ${
               idx >= 2 ? 'border-t' : ''
             }`}
             style={{
@@ -142,13 +142,10 @@ export function FdeEngineInstrument({
               backgroundColor: n.active ? 'rgba(196, 100, 68, 0.06)' : 'transparent',
             }}
           >
-            <div className="flex items-center justify-between font-mono-tech text-[11px] mb-1">
-              <span style={{ color: n.active ? accent : muted }}>{n.code}</span>
-              <span className="font-semibold text-[13px]" style={{ color: n.active ? accent : text }}>
-                {n.stat}
-              </span>
+            <div className="font-mono-tech font-semibold text-[15px] mb-1" style={{ color: n.active ? accent : text }}>
+              {n.stat}
             </div>
-            <div className="text-[13px] font-medium" style={{ color: text }}>
+            <div className="text-[13px]" style={{ color: n.active ? text : muted }}>
               {n.label}
             </div>
           </div>
@@ -158,7 +155,7 @@ export function FdeEngineInstrument({
       {/* Bottom 11/11 Official Certification Matrix */}
       <div className="px-2 sm:px-4 py-3.5 flex items-center justify-between gap-4">
         <div className="text-[12.5px]" style={{ color: muted }}>
-          广深 FDE 认证梯队 <strong className="font-mono-tech font-medium" style={{ color: text }}>11/11 · 100%</strong>
+          广深梯队认证 <strong className="font-mono-tech font-medium" style={{ color: text }}>11/11</strong>
         </div>
         <div className="flex items-center gap-1.5" aria-hidden="true">
           {Array.from({ length: 11 }).map((_, idx) => (
@@ -346,12 +343,7 @@ export function EnterpriseTopologyInstrument({
       { code: 'V3', title: '单库复用 + MCP / OpenAPI 轻桥接', detail: '诊断原图检索与小程序鉴权边界，零双库维护平滑补齐多端', tag: '单库多端桥接', highlight: false },
     ]
     return (
-      <div className="w-full h-full flex flex-col justify-center gap-5">
-        <div className="flex items-center justify-between gap-3 text-[12px]" style={{ color: muted }}>
-          <span>三代架构演进 · 对齐客户承载力</span>
-          <span className="font-mono-tech" style={{ color: accent }}>V1 → V2 → V3</span>
-        </div>
-
+      <div className="w-full h-full flex flex-col justify-center">
         <div className="divide-y border-y" style={{ borderColor: rule }}>
           {gens.map((g) => (
             <div
@@ -471,11 +463,6 @@ export function SaasBusInstrument({
 
   return (
     <div className="w-full space-y-4">
-      <div className="flex items-center justify-between text-[12px]" style={{ color: muted }}>
-        <span>中台总线 · 已复用 {activeDeps.length}/5</span>
-        <span className="font-mono-tech" style={{ color: accent }}>SDK 100% 复用</span>
-      </div>
-
       <svg viewBox="0 0 380 156" className="w-full h-[154px]" aria-hidden="true">
         {/* Source Product Chip */}
         <rect x="6" y="48" width="118" height="60" fill="#FFFFFF" stroke={accent} strokeWidth="1.5" />
@@ -532,18 +519,12 @@ export function SaasBusInstrument({
         })}
       </svg>
 
-      {/* Launch Compression + Distributed Stack Strip */}
-      <div className="pt-3.5 border-t space-y-2 text-[12px]" style={{ borderColor: rule }}>
-        <div className="flex items-center justify-between gap-4">
-          <span style={{ color: muted }}>新站点上新周期压缩</span>
-          <span className="font-mono-tech font-medium" style={{ color: text }}>
-            3–4 个月 <span style={{ color: accent }}>→ 1 个月</span>
-          </span>
-        </div>
-        <div className="font-mono-tech text-[11px] flex items-center justify-between gap-2" style={{ color: muted }}>
-          <span>SpringBoot · Nacos · RocketMQ · OpenResty</span>
-          <span style={{ color: accent }}>3 人全栈运维</span>
-        </div>
+      {/* Launch Compression Strip */}
+      <div className="pt-3.5 border-t flex items-center justify-between gap-4 text-[12.5px]" style={{ borderColor: rule }}>
+        <span style={{ color: muted }}>新站上新周期</span>
+        <span className="font-mono-tech font-medium" style={{ color: text }}>
+          3–4 个月 <span style={{ color: accent }}>→ 1 个月</span> · 3 人运维
+        </span>
       </div>
     </div>
   )
@@ -789,38 +770,31 @@ export function CraftSpecimenInstrument({
   if (activeId === 'beanbridge') {
     const bars = [22, 46, 78, 54, 92, 64, 38, 84, 96, 60, 44, 74, 88, 52, 34, 68, 48, 28]
     return (
-      <div className="w-full border bg-[#161916] text-[#EEF2EC] p-6 space-y-5" style={{ borderColor: 'rgba(25,35,28,0.22)' }}>
-        <div className="flex items-center justify-between font-mono-tech text-[11px] text-[#9FB3A2]">
-          <div className="flex items-center gap-2">
-            <span className="inline-block w-2 h-2 rounded-full bg-[#6BB57A]" />
-            <span>BEANBRIDGE · MACOS 14+ NATIVE</span>
-          </div>
-          <span>D3200 BLE · WHISPER.CPP</span>
-        </div>
-
-        <div className="h-[92px] flex items-center justify-center gap-1.5 px-4 border border-white/10 bg-black/25">
+      <div className="w-full border-y py-5 space-y-5" style={{ borderColor: rule }}>
+        <div className="h-[88px] flex items-center justify-center gap-1.5 px-4 bg-white/[0.025]">
           {bars.map((h, i) => (
             <motion.span
               key={i}
               animate={{ height: [`${Math.max(16, h * 0.45)}%`, `${h}%`, `${Math.max(18, h * 0.52)}%`] }}
               transition={{ duration: 1.1 + (i % 5) * 0.18, repeat: Infinity, ease: 'easeInOut' }}
-              className="w-1.5 rounded-full bg-[#7EC48B]"
+              className="w-1.5 rounded-full"
+              style={{ backgroundColor: i % 4 === 0 ? accent : text, opacity: i % 4 === 0 ? 0.95 : 0.4 }}
             />
           ))}
         </div>
 
-        <div className="grid grid-cols-3 gap-2 font-mono-tech text-[11px]">
-          <div className="p-2.5 border border-white/10 bg-white/[0.03]">
-            <div className="text-[#8CA391] text-[9.5px]">ENGINE</div>
-            <div className="whitespace-nowrap">Swift 5.10</div>
+        <div className="grid grid-cols-3 divide-x text-[13px]" style={{ borderColor: rule }}>
+          <div className="pr-4" style={{ borderColor: rule }}>
+            <div className="font-mono-tech font-medium" style={{ color: text }}>Swift 5.10</div>
+            <div className="text-[12px] mt-0.5" style={{ color: muted }}>macOS 原生引擎</div>
           </div>
-          <div className="p-2.5 border border-white/10 bg-white/[0.03]">
-            <div className="text-[#8CA391] text-[9.5px]">ROUTING</div>
-            <div className="whitespace-nowrap">Codex · 豆包</div>
+          <div className="px-4" style={{ borderColor: rule }}>
+            <div className="font-mono-tech font-medium" style={{ color: text }}>Codex · 豆包</div>
+            <div className="text-[12px] mt-0.5" style={{ color: muted }}>本地实时转写投递</div>
           </div>
-          <div className="p-2.5 border border-white/10 bg-white/[0.03]">
-            <div className="text-[#8CA391] text-[9.5px]">TESTS</div>
-            <div className="whitespace-nowrap">65 Automated</div>
+          <div className="pl-4" style={{ borderColor: rule }}>
+            <div className="font-mono-tech font-medium" style={{ color: accent }}>65 项测试</div>
+            <div className="text-[12px] mt-0.5" style={{ color: muted }}>49 Swift + 16 Py</div>
           </div>
         </div>
       </div>
@@ -832,24 +806,20 @@ export function CraftSpecimenInstrument({
       { name: 'Still V4', bg: '#FFFFFF', ink: '#0F172A', dot: '#2563EB' },
       { name: 'Swiss Paper', bg: '#FDFDFB', ink: '#141413', dot: '#FF6B1A' },
       { name: 'Aether Pulse', bg: '#F7F8FA', ink: '#18181B', dot: '#10B981' },
-      { name: 'Anatomy ISO', bg: '#161618', ink: '#F2EFE6', dot: '#DF9470' },
-      { name: 'Video Make', bg: '#1B1918', ink: '#FAF6F0', dot: '#C46444' },
+      { name: 'Anatomy ISO', bg: '#1B1A22', ink: '#F2EFE6', dot: '#DF9470' },
+      { name: 'Video Make', bg: '#1D1B1A', ink: '#FAF6F0', dot: '#C46444' },
       { name: 'StillCast', bg: '#E6ECF2', ink: '#182334', dot: '#426B9E' },
     ]
     return (
-      <div className="w-full border bg-white/75 p-5 space-y-4" style={{ borderColor: rule }}>
-        <div className="flex items-center justify-between font-mono-tech text-[11px]" style={{ color: muted }}>
-          <span>UI VAULT × 17+ AGENT SKILLS</span>
-          <span style={{ color: accent }}>31 SYSTEMS INDEXED</span>
-        </div>
+      <div className="w-full py-2">
         <div className="grid grid-cols-3 gap-3">
           {swatches.map((s) => (
             <div
               key={s.name}
-              className="p-4 border flex flex-col justify-between h-[94px]"
-              style={{ backgroundColor: s.bg, color: s.ink, borderColor: 'rgba(20,20,19,0.12)' }}
+              className="p-4 border flex flex-col justify-between h-[88px]"
+              style={{ backgroundColor: s.bg, color: s.ink, borderColor: rule }}
             >
-              <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: s.dot }} />
+              <span className="w-2 h-2 rounded-full" style={{ backgroundColor: s.dot }} />
               <span className="font-mono-tech text-[12px] font-medium">{s.name}</span>
             </div>
           ))}
@@ -860,44 +830,34 @@ export function CraftSpecimenInstrument({
 
   if (activeId === 'oss') {
     return (
-      <div className="w-full border bg-[#19201B] text-[#EAF0E8] p-6 space-y-4" style={{ borderColor: 'rgba(25,35,28,0.22)' }}>
-        <div className="flex items-center justify-between font-mono-tech text-[11px] text-[#9EB2A1]">
-          <span>GITHUB.COM/SUP-LH</span>
-          <span>PUBLIC REPOS & FIELD PLAYBOOKS</span>
-        </div>
-        <div className="space-y-2.5 font-mono-tech text-[12.5px]">
-          {[
-            { repo: 'sup-lh/salesup', stack: 'React + NestJS + PG + MinIO' },
-            { repo: 'sup-lh/miutenn-social-playbook', stack: 'Meta API v25.0 赛马手册' },
-            { repo: 'ICP + 公安双备案实操手册', stack: '企业合规生产级指南' },
-          ].map((item) => (
-            <div key={item.repo} className="px-3.5 py-2.5 border border-white/10 bg-white/[0.03] flex items-center justify-between gap-3">
-              <span className="text-[#E6EFE4] truncate">{item.repo}</span>
-              <span className="text-[11px] text-[#8DA590] shrink-0">{item.stack}</span>
-            </div>
-          ))}
-        </div>
+      <div className="w-full border-y divide-y text-[13px]" style={{ borderColor: rule }}>
+        {[
+          { repo: 'sup-lh/salesup', stack: 'React · NestJS · PG · MinIO' },
+          { repo: 'sup-lh/miutenn-social-playbook', stack: 'Meta API v25.0 赛马手册' },
+          { repo: 'ICP + 公安双备案实操手册', stack: '企业合规生产指南' },
+        ].map((item) => (
+          <div key={item.repo} className="py-3.5 flex items-center justify-between gap-3" style={{ borderColor: rule }}>
+            <span className="font-mono-tech truncate" style={{ color: text }}>{item.repo}</span>
+            <span className="text-[12px] shrink-0" style={{ color: muted }}>{item.stack}</span>
+          </div>
+        ))}
       </div>
     )
   }
 
   return (
-    <div className="w-full border bg-white/75 p-5 space-y-4" style={{ borderColor: rule }}>
-      <div className="flex items-center justify-between font-mono-tech text-[11px]" style={{ color: muted }}>
-        <span>MULTIMODAL FUSION · YOLO × 8HZ IMU</span>
-        <span style={{ color: accent }}>ODBA / VEDBA / IAS</span>
-      </div>
+    <div className="w-full border-y py-4" style={{ borderColor: rule }}>
       <svg viewBox="0 0 380 112" className="w-full h-[106px]" aria-hidden="true">
         {/* YOLO Tracking Box Left */}
-        <rect x="8" y="10" width="112" height="92" fill="rgba(79,109,75,0.06)" stroke={accent} strokeWidth="1.2" />
+        <rect x="8" y="10" width="112" height="92" fill="rgba(216,114,78,0.06)" stroke={accent} strokeWidth="1.2" />
         <rect x="26" y="26" width="54" height="58" fill="none" stroke={accent} strokeDasharray="3 3" />
         <circle cx="53" cy="52" r="10" fill="none" stroke={text} strokeWidth="1.4" />
-        <text x="16" y="94" fill={accent} fontSize="9.5" fontFamily="monospace">
-          ID#07 · BYTETRACK
+        <text x="16" y="94" fill={accent} fontSize="10" fontFamily="monospace">
+          YOLO · ByteTrack
         </text>
 
         {/* IMU Tri-Axial Waveform Right */}
-        <rect x="132" y="10" width="240" height="92" fill="#F8FAF6" stroke={rule} />
+        <rect x="132" y="10" width="240" height="92" fill="rgba(255,255,255,0.025)" stroke={rule} />
         <motion.path
           d="M 142 56 L 160 44 L 176 68 L 192 32 L 210 74 L 228 48 L 246 62 L 264 26 L 284 78 L 302 42 L 320 66 L 340 50 L 360 56"
           fill="none"
@@ -914,8 +874,8 @@ export function CraftSpecimenInstrument({
           strokeOpacity="0.32"
           strokeWidth="1.2"
         />
-        <text x="142" y="94" fill={muted} fontSize="9.5" fontFamily="monospace">
-          8Hz 3-AXIS ACCEL · 7×24H CONTINUOUS
+        <text x="142" y="94" fill={muted} fontSize="10" fontFamily="monospace">
+          8Hz 三轴加速度计 · 7×24h 活跃度
         </text>
       </svg>
     </div>
@@ -1019,7 +979,7 @@ export function ChapterPosterSpecimen({
             </span>
           ) : null}
         </div>
-        <div className="mt-2 font-mono-tech text-[11px] leading-snug" style={{ color: muted }}>
+        <div className="mt-2 text-[12px] leading-snug" style={{ color: muted }}>
           {s.sub}
         </div>
       </div>

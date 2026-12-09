@@ -2,7 +2,6 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import {
   ArrowRight,
-  Film,
   Maximize2,
   Pause,
   Play,
@@ -261,12 +260,8 @@ export function FdeReelStage({
         {/* Top Row: Eyebrow + Title + Live Archive Count + Category Filter */}
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div className="space-y-1.5">
-            <div className="flex items-center gap-2.5 font-mono-tech text-[12.5px] tracking-[0.10em]" style={{ color: terracotta }}>
-              <span>02 · 实拍作品</span>
-              <span className="opacity-35">/</span>
-              <span style={{ color: inkMuted }}>
-                {activeFilm.index} / {String(filteredFilms.length).padStart(2, '0')}
-              </span>
+            <div className="font-mono-tech text-[12.5px] tracking-[0.10em]" style={{ color: terracotta }}>
+              02 · 实拍作品
             </div>
             <h2 className="font-serif-cn text-[clamp(32px,3.1vw,52px)] font-semibold leading-none tracking-[-0.02em]">
               FDE 产物放映厅
@@ -408,8 +403,8 @@ export function FdeReelStage({
                   transition={{ duration: 0.25, ease: EASE_EDITORIAL }}
                   className="space-y-4"
                 >
-                  <div className="font-mono-tech text-[12px]" style={{ color: terracotta }}>
-                    {activeFilm.category} · {activeFilm.date}
+                  <div className="text-[12.5px]" style={{ color: terracotta }}>
+                    {activeFilm.category}
                   </div>
 
                   <h3 className="font-serif-cn text-[clamp(24px,2.2vw,36px)] font-semibold leading-[1.24]">
@@ -513,16 +508,9 @@ export function FdeReelStage({
               </div>
             </div>
 
-            {/* Lower: Quiet Horizontal Filmstrip Rail (Zero internal plumbing jargon!) */}
-            <div className="border-t pt-4 space-y-3" style={{ borderColor: rule }}>
-              <div className="flex items-center justify-between text-[12px]" style={{ color: inkMuted }}>
-                <span className="inline-flex items-center gap-2">
-                  <Film className="w-3.5 h-3.5" style={{ color: terracotta }} />
-                  <span>实拍片单（{filteredFilms.length} 支 · 持续更新）</span>
-                </span>
-              </div>
-
-              <div className="flex gap-4 overflow-x-auto pb-1 snap-x">
+            {/* Lower: Quiet Horizontal Filmstrip Rail */}
+            <div className="pt-2">
+              <div className="flex gap-5 overflow-x-auto pb-1 snap-x">
                 {filteredFilms.map((film) => {
                   const active = film.id === activeFilm.id
                   return (
@@ -533,10 +521,10 @@ export function FdeReelStage({
                         hapticSound.tick(620)
                         setSelectedId(film.id)
                       }}
-                      className="group relative cursor-pointer text-left border-t pt-3 pb-1 pr-3 flex items-center gap-3.5 transition-opacity min-w-[260px] flex-1 max-w-[360px] snap-start shrink-0"
+                      className="group relative cursor-pointer text-left border-t pt-3.5 pb-1 flex items-center gap-3.5 transition-opacity min-w-[270px] flex-1 max-w-[400px] snap-start shrink-0"
                       style={{
                         borderColor: active ? terracotta : rule,
-                        opacity: active ? 1 : 0.62,
+                        opacity: active ? 1 : 0.58,
                       }}
                     >
                       <div className="relative w-[84px] aspect-[4/3] shrink-0 overflow-hidden bg-black/50 border border-white/12">
@@ -546,13 +534,10 @@ export function FdeReelStage({
                           loading="eager"
                           className="w-full h-full object-cover"
                         />
-                        <span className="absolute bottom-1 right-1 px-1 bg-black/80 font-mono-tech text-[9.5px] text-white">
-                          {formatTime(film.durationSec)}
-                        </span>
                       </div>
                       <div className="min-w-0 space-y-1">
-                        <div className="font-mono-tech text-[10.5px]" style={{ color: active ? terracotta : inkMuted }}>
-                          {film.index} · {film.date}
+                        <div className="font-mono-tech text-[11px]" style={{ color: active ? terracotta : inkMuted }}>
+                          {film.index} · {formatTime(film.durationSec)}
                         </div>
                         <div className="font-serif-cn text-[14.5px] font-semibold leading-snug line-clamp-2">
                           {film.title}

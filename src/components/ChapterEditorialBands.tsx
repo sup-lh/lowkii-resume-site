@@ -116,13 +116,10 @@ function StillPrecisionBand({ chapter, registerSectionRef }: ChapterBandProps) {
     <section data-band="editorial-records" className="pt-14 sm:pt-18" aria-label="关键交付记录">
       {/* Still Tier 1 + Diffused-Dot 5×7 Interactive Diagonal Ripple North-Star Ledger */}
       <div className="mb-12">
-        <div className="flex items-baseline justify-between gap-4 mb-5">
+        <div className="mb-5">
           <div className="text-[13.5px] font-medium tracking-[0.02em]" style={{ color: theme.accent }}>
             交付体征
           </div>
-          <span className="text-[13px]" style={{ color: theme.muted }}>
-            华南 T0 飞书伙伴 · 广深交付盘
-          </span>
         </div>
 
         <div
@@ -677,11 +674,8 @@ function SwissBentoBand({ chapter, registerSectionRef }: ChapterBandProps) {
                     {isSel ? <span>●</span> : null}
                   </div>
                   <div>
-                    <div className="font-serif-cn text-[19px] font-semibold mb-1">{prod.name}</div>
-                    <div className="font-mono-tech text-[11px] mb-2" style={{ color: theme.muted }}>
-                      {prod.domain}
-                    </div>
-                    <div className="text-[12.5px] leading-snug" style={{ color: theme.body }}>
+                    <div className="font-serif-cn text-[19px] font-semibold mb-1.5">{prod.name}</div>
+                    <div className="text-[13px] leading-snug" style={{ color: theme.body }}>
                       {prod.role}
                     </div>
                   </div>
@@ -717,7 +711,7 @@ function SwissBentoBand({ chapter, registerSectionRef }: ChapterBandProps) {
                     style={{ backgroundColor: theme.accent }}
                   />
                 ) : null}
-                <div className="font-mono-tech text-[11px] mb-1.5" style={{ color: theme.accent }}>
+                <div className="font-mono-tech text-[12px] mb-1.5" style={{ color: theme.accent }}>
                   {mp.code}
                 </div>
                 <div className="font-serif-cn text-[16px] font-semibold mb-0.5">{mp.name}</div>

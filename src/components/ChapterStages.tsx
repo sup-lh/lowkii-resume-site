@@ -354,24 +354,19 @@ function FlagshipClientsStage({ chapter, onOpenChapter }: StageProps) {
 
           <div className="col-span-5 flex flex-col justify-between">
             <div className="p-7 lg:p-9 space-y-6 flex-1 flex flex-col justify-between">
-              <div className="space-y-4">
-                <div className="font-mono-tech text-[12px]" style={{ color: theme.accent }}>
-                  0{caseIdx + 1} · {activeCase.name}
-                </div>
-                <AnimatePresence mode="wait">
-                  <motion.p
-                    key={activeCase.id}
-                    initial={{ opacity: 0, y: 6 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -6 }}
-                    transition={{ duration: 0.26, ease: EASE_EDITORIAL }}
-                    className="text-[clamp(16px,1.18vw,19px)] leading-[1.85]"
-                    style={{ color: theme.body }}
-                  >
-                    {activeCase.summary}
-                  </motion.p>
-                </AnimatePresence>
-              </div>
+              <AnimatePresence mode="wait">
+                <motion.p
+                  key={activeCase.id}
+                  initial={{ opacity: 0, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -6 }}
+                  transition={{ duration: 0.26, ease: EASE_EDITORIAL }}
+                  className="text-[clamp(16px,1.18vw,19px)] leading-[1.85]"
+                  style={{ color: theme.body }}
+                >
+                  {activeCase.summary}
+                </motion.p>
+              </AnimatePresence>
 
               <AnimatePresence mode="wait">
                 <motion.div
@@ -380,24 +375,15 @@ function FlagshipClientsStage({ chapter, onOpenChapter }: StageProps) {
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
                   transition={{ duration: 0.24 }}
-                  className="space-y-4 pt-5 border-t"
+                  className="space-y-3.5 pt-5 border-t"
                   style={{ borderColor: theme.rule }}
                 >
-                  <div>
-                    <div className="font-mono-tech text-[11px] mb-1" style={{ color: theme.accent }}>
-                      核心工程取舍
-                    </div>
-                    <div className="text-[14px] leading-relaxed" style={{ color: theme.text }}>
-                      {activeCase.guardrail}
-                    </div>
+                  <div className="text-[14.5px] leading-relaxed" style={{ color: theme.text }}>
+                    <span className="inline-block w-1.5 h-1.5 rounded-full mr-2.5 align-middle" style={{ backgroundColor: theme.accent }} />
+                    {activeCase.guardrail}
                   </div>
-                  <div>
-                    <div className="font-mono-tech text-[11px] mb-1" style={{ color: theme.muted }}>
-                      生产技术栈
-                    </div>
-                    <div className="font-mono-tech text-[12.5px] leading-relaxed" style={{ color: theme.body }}>
-                      {activeCase.stack}
-                    </div>
+                  <div className="font-mono-tech text-[12.5px] leading-relaxed" style={{ color: theme.muted }}>
+                    {activeCase.stack}
                   </div>
                 </motion.div>
               </AnimatePresence>
@@ -744,9 +730,6 @@ function CraftPrinciplesStage({ chapter, onOpenChapter }: StageProps) {
                 transition={{ duration: 0.28, ease: EASE_EDITORIAL }}
                 className="space-y-5"
               >
-                <div className="font-mono-tech text-[12px] tracking-[0.10em]" style={{ color: terracotta }}>
-                  0{pIdx + 1} · {activePrinciple.indexTag}
-                </div>
                 <div className="font-serif-cn text-[clamp(26px,2.5vw,40px)] font-semibold leading-[1.24] [text-wrap:balance]">
                   {activePrinciple.heading}
                 </div>

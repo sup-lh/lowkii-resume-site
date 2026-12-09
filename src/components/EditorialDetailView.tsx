@@ -179,12 +179,11 @@ export function EditorialDetailView({
           </button>
 
           <div
-            className="hidden md:flex items-center gap-2 font-mono-tech text-[clamp(11.5px,0.82vw,13px)] tracking-[0.06em]"
+            className="hidden md:flex items-center gap-2 text-[clamp(12px,0.84vw,13.5px)]"
             style={{ color: theme.muted }}
           >
-            <span style={{ color: theme.accent }}>✳</span>
-            <span>{chapter.code}</span>
-            <span className="opacity-40">/</span>
+            <span className="font-mono-tech" style={{ color: theme.accent }}>{chapter.index}</span>
+            <span className="opacity-35">·</span>
             <span style={{ color: theme.text }}>{chapter.title}</span>
           </div>
 
@@ -230,18 +229,12 @@ export function EditorialDetailView({
       <div className="max-w-[1640px] mx-auto px-5 sm:px-8 lg:px-12 pb-28 xl:grid xl:grid-cols-12 xl:gap-16 items-start">
         {/* Left Sticky Reading Margin Rail (xl only — clean architectural index) */}
         <aside className="hidden xl:block xl:col-span-2 sticky top-24 pt-2 space-y-8">
-          <div className="space-y-1">
+          <div>
             <div
               className="font-display-serif italic text-[clamp(44px,3.4vw,56px)] leading-none"
               style={{ color: theme.accent }}
             >
               {chapter.index}
-            </div>
-            <div
-              className="font-mono-tech text-[11px] tracking-[0.12em] uppercase"
-              style={{ color: theme.muted }}
-            >
-              {chapter.code}
             </div>
           </div>
 
@@ -286,14 +279,14 @@ export function EditorialDetailView({
             })}
           </nav>
 
-          <div className="pt-4 border-t space-y-2 font-mono-tech text-[12px]" style={{ borderColor: theme.rule }}>
+          <div className="pt-4 border-t space-y-2 text-[12.5px]" style={{ borderColor: theme.rule }}>
             {prevChapter ? (
               <button
                 type="button"
                 onClick={(e) => onSelectChapter(prevChapter.id, { x: e.clientX, y: e.clientY })}
                 className="cursor-pointer block text-left opacity-60 hover:opacity-100 transition-opacity"
               >
-                ← {prevChapter.code}
+                ← 上一章
               </button>
             ) : null}
             {nextChapter ? (
@@ -303,7 +296,7 @@ export function EditorialDetailView({
                 className="cursor-pointer block text-left opacity-80 hover:opacity-100 transition-opacity"
                 style={{ color: theme.accent }}
               >
-                → {nextChapter.code}
+                → 下一章
               </button>
             ) : null}
           </div>
@@ -432,10 +425,10 @@ export function EditorialDetailView({
             >
               <div className="space-y-1.5 min-w-0">
                 <div
-                  className="font-mono-tech text-[11px] tracking-[0.10em]"
+                  className="font-mono-tech text-[12px]"
                   style={{ color: nextChapter.theme.accent }}
                 >
-                  下一章 · {nextChapter.code}
+                  下一章 · {nextChapter.index}
                 </div>
                 <div className="font-serif-cn text-[22px] sm:text-[26px] font-semibold leading-snug">
                   {nextChapter.title}
