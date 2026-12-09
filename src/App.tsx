@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { AnimatePresence, MotionConfig } from 'motion/react'
 import { EDITORIAL_CHAPTERS } from './data/editorialChapters'
-import { EditorialScrollExhibition } from './components/EditorialScrollExhibition'
+import { EditorialScrollExhibition, REEL_BEAT } from './components/EditorialScrollExhibition'
 import { EditorialDetailView } from './components/EditorialDetailView'
 import { LlmsDossierView } from './components/LlmsDossierView'
 import { hapticSound } from './utils/hapticSound'
@@ -36,9 +36,15 @@ function isLlmsRoute(): boolean {
   return /^\/(llms(\.txt|\.md)?|agent|dossier)\/?$/i.test(window.location.pathname)
 }
 
+function isReelRoute(): boolean {
+  if (typeof window === 'undefined') return false
+  return /^\/(reel|fde-reel|videos?)\/?$/i.test(window.location.pathname)
+}
+
 export function App() {
   const [activeSlug, setActiveSlug] = useState<string | null>(() => readSlugFromUrl())
   const [llmsOpen, setLlmsOpen] = useState<boolean>(() => isLlmsRoute())
+  const [initialBeat] = useState<number>(() => (isReelRoute() ? REEL_BEAT : 0))
   const [revealOrigin, setRevealOrigin] = useState<RevealOrigin | null>(null)
   const ctrlRef = useRef<{ jumpToBeat: (beat: number) => void; getBeat: () => number } | null>(null)
 
@@ -101,6 +107,7 @@ export function App() {
       <div className="min-h-screen overflow-x-clip bg-[#FAF9F5] text-[#141413] selection:bg-[#E8D5C4] selection:text-[#141413]">
         <EditorialScrollExhibition
           detailOpen={Boolean(activeChapter) || llmsOpen}
+          initialBeat={initialBeat}
           onOpenChapter={openChapter}
           onControllerRef={(ctrl) => {
             ctrlRef.current = ctrl

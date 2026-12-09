@@ -1,0 +1,31 @@
+{
+  "syncedAt": "2026-12-09T16:09:18.962Z",
+  "cdnOrigin": "https://cdn.exonflow.com",
+  "space": "exonflow-image",
+  "items": [
+    {
+      "id": "decision-workbench",
+      "sourceDir": "2026-12-08_经营决策工作台_作品集短片",
+      "date": "2026-12-08",
+      "videoUrl": "https://cdn.exonflow.com/fde-reel/decision-workbench/film.mp4",
+      "coverUrl": "https://cdn.exonflow.com/fde-reel/decision-workbench/cover.jpg",
+      "landscapeCoverUrl": "https://cdn.exonflow.com/fde-reel/decision-workbench/poster.jpg",
+      "width": 1080,
+      "height": 1920,
+      "durationSec": 43,
+      "sizeMb": 12.3
+    },
+    {
+      "id": "overseas-growth-workbench",
+      "sourceDir": "2026-12-07_海外增长工作台_作品集短片",
+      "date": "2026-12-07",
+      "videoUrl": "https://cdn.exonflow.com/fde-reel/overseas-growth-workbench/film.mp4",
+      "coverUrl": "https://cdn.exonflow.com/fde-reel/overseas-growth-workbench/cover.jpg",
+      "landscapeCoverUrl": "https://cdn.exonflow.com/fde-reel/overseas-growth-workbench/poster.jpg",
+      "width": 1080,
+      "height": 1920,
+      "durationSec": 40,
+      "sizeMb": 10.9
+    }
+  ]
+}

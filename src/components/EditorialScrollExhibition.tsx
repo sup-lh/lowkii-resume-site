@@ -5,13 +5,21 @@ import { EDITORIAL_CHAPTERS } from '../data/editorialChapters'
 import type { RevealOrigin } from '../App'
 import { ChapterStageDispatcher } from './ChapterStages'
 import { ChapterPosterSpecimen } from './StageInstruments'
+import { FdeReelStage } from './FdeReelStage'
 import { LowkiiSignature } from './LowkiiSignature'
 import { DotMatrixNumber } from './vault/DotMatrixNumber'
 import { JedMetaballCanvas } from './vault/JedMetaballCanvas'
 import { ParticleCopyButton } from './vault/ParticleCopyButton'
 import { hapticSound } from '../utils/hapticSound'
 
-const TOTAL_BEATS = 7 // 0 = Opening (Metaball + DotMatrix), 1..6 = 6 Chapters, 7 = Baked 3D Perspective Wall
+export const REEL_BEAT = 3
+const TOTAL_BEATS = 8 // 0 = Opening, 1..2 = Ch 01..02, 3 = FDE Video Reel, 4..7 = Ch 03..06, 8 = 3D Wall / VIP
+
+function chapterForBeat(beat: number) {
+  if (beat === 1 || beat === 2) return EDITORIAL_CHAPTERS[beat - 1]
+  if (beat >= 4 && beat <= 7) return EDITORIAL_CHAPTERS[beat - 2]
+  return null
+}
 const EASE_CURTAIN: [number, number, number, number] = [0.22, 1, 0.36, 1]
 const CURTAIN_DURATION = 0.68
 
@@ -417,13 +425,15 @@ function getSignatureClip(beat: number): { hidden: string; open: string } | null
     case 2:
       return { hidden: 'circle(0% at 50% 50%)', open: 'circle(110% at 50% 50%)' }
     case 3:
+      return { hidden: 'inset(0% 0% 100% 0%)', open: 'inset(0% 0% 0% 0%)' }
+    case 4:
       return { hidden: 'inset(0% 0% 0% 100%)', open: 'inset(0% 0% 0% 0%)' }
-    case 5:
+    case 6:
       return {
         hidden: 'polygon(100% 0%, 100% 0%, 100% 0%, 100% 0%)',
         open: 'polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)',
       }
-    case 6:
+    case 7:
       return { hidden: 'inset(0% 0% 100% 0%)', open: 'inset(0% 0% 0% 0%)' }
     default:
       return null
@@ -450,7 +460,7 @@ const curtainVariants = {
         zIndex: 20,
       }
     }
-    if (beat === 4) {
+    if (beat === 5) {
       return {
         scale: 1.1,
         y: 0,
@@ -458,7 +468,7 @@ const curtainVariants = {
         zIndex: 20,
       }
     }
-    if (beat === 7) {
+    if (beat === 8) {
       return {
         scale: 0.9,
         y: 16,
@@ -519,6 +529,7 @@ const curtainVariants = {
    ============================================================================ */
 interface EditorialScrollExhibitionProps {
   detailOpen: boolean
+  initialBeat?: number
   onOpenChapter: (slug: string, origin?: RevealOrigin) => void
   onControllerRef?: (ctrl: {
     jumpToBeat: (beat: number) => void
@@ -528,15 +539,16 @@ interface EditorialScrollExhibitionProps {
 
 export function EditorialScrollExhibition({
   detailOpen,
+  initialBeat = 0,
   onOpenChapter,
   onControllerRef,
 }: EditorialScrollExhibitionProps) {
-  const [[activeBeat, direction], setBeatState] = useState<[number, number]>([0, 1])
-  const [hasLeftOpening, setHasLeftOpening] = useState(false)
+  const [[activeBeat, direction], setBeatState] = useState<[number, number]>([initialBeat, 1])
+  const [hasLeftOpening, setHasLeftOpening] = useState(initialBeat > 0)
   const [soundOn, setSoundOn] = useState(true)
   const [wallExploded, setWallExploded] = useState(false)
 
-  const beatRef = useRef(0)
+  const beatRef = useRef(initialBeat)
   const wallExplodedRef = useRef(false)
   const lockUntilRef = useRef(0)
   const wheelGuardRef = useRef({
@@ -713,9 +725,9 @@ export function EditorialScrollExhibition({
     }
   }, [detailOpen, stepBeat, goToBeat, toggleWallExplode])
 
-  const activeChapter =
-    activeBeat >= 1 && activeBeat <= 6 ? EDITORIAL_CHAPTERS[activeBeat - 1] : null
-  const navIsDark = activeChapter ? activeChapter.theme.isDark : false
+  const activeChapter = chapterForBeat(activeBeat)
+  const navIsDark = activeBeat === REEL_BEAT || Boolean(activeChapter?.theme.isDark)
+  const activeAccent = activeBeat === REEL_BEAT ? '#D8724E' : activeChapter?.theme.accent ?? '#C46444'
 
   return (
     <>
@@ -742,6 +754,17 @@ export function EditorialScrollExhibition({
           </motion.button>
 
           <nav className="flex items-center gap-7 lg:gap-8 text-[clamp(12.5px,0.85vw,13.5px)] tracking-[0.02em] bg-transparent">
+            <button
+              type="button"
+              onClick={() => {
+                toggleWallExplode(false)
+                goToBeat(REEL_BEAT)
+              }}
+              className="cursor-pointer opacity-75 hover:opacity-100 transition-opacity"
+              style={activeBeat === REEL_BEAT ? { color: '#D8724E', opacity: 1 } : undefined}
+            >
+              FDE 作品
+            </button>
             <button
               type="button"
               onClick={() => {
@@ -783,8 +806,11 @@ export function EditorialScrollExhibition({
         >
           {[
             { beat: 0, explodedTarget: false, label: '00', tip: '开场扉页' },
-            ...EDITORIAL_CHAPTERS.map((c, idx) => ({
-              beat: idx + 1,
+            { beat: 1, explodedTarget: false, label: '01', tip: EDITORIAL_CHAPTERS[0].title },
+            { beat: 2, explodedTarget: false, label: '02', tip: EDITORIAL_CHAPTERS[1].title },
+            { beat: REEL_BEAT, explodedTarget: false, label: 'REEL', tip: 'FDE 产物放映厅' },
+            ...EDITORIAL_CHAPTERS.slice(2).map((c, idx) => ({
+              beat: idx + 4,
               explodedTarget: false,
               label: c.index,
               tip: c.title,
@@ -815,7 +841,7 @@ export function EditorialScrollExhibition({
                 {isCurrent ? (
                   <span
                     className="font-mono-tech text-[10.5px] tracking-[0.06em]"
-                    style={{ color: activeChapter?.theme.accent ?? '#C46444' }}
+                    style={{ color: activeAccent }}
                   >
                     {stop.label}
                   </span>
@@ -824,9 +850,7 @@ export function EditorialScrollExhibition({
                   className="block h-[1.5px] transition-all duration-300"
                   style={{
                     width: isCurrent ? '22px' : '9px',
-                    backgroundColor: isCurrent
-                      ? activeChapter?.theme.accent ?? '#C46444'
-                      : 'currentColor',
+                    backgroundColor: isCurrent ? activeAccent : 'currentColor',
                     opacity: isCurrent ? 1 : 0.28,
                   }}
                 />
@@ -853,18 +877,20 @@ export function EditorialScrollExhibition({
                 onGoNext={() => goToBeat(1)}
                 playSignature={!hasLeftOpening}
               />
+            ) : activeBeat === REEL_BEAT ? (
+              <FdeReelStage onOpenChapter={onOpenChapter} />
             ) : activeBeat === TOTAL_BEATS ? (
               <GalleryWallSlide
                 exploded={wallExploded}
                 onToggleExplode={toggleWallExplode}
                 onOpenChapter={onOpenChapter}
               />
-            ) : (
+            ) : activeChapter ? (
               <ChapterStageDispatcher
-                chapter={EDITORIAL_CHAPTERS[activeBeat - 1]}
+                chapter={activeChapter}
                 onOpenChapter={onOpenChapter}
               />
-            )}
+            ) : null}
           </motion.div>
         </AnimatePresence>
       </div>
@@ -875,6 +901,9 @@ export function EditorialScrollExhibition({
           <div className="flex items-center justify-between text-[12px] text-[#78756E]">
             <LowkiiSignature className="w-[62px] h-auto text-[#141413]" />
             <div className="flex items-center gap-5">
+              <a href="#mob-fde-reel" className="text-[#C46444] font-medium">
+                FDE 作品
+              </a>
               <a href="#mob-contact" className="text-[#141413] font-medium">
                 联系我
               </a>
@@ -911,7 +940,65 @@ export function EditorialScrollExhibition({
           </div>
         </section>
 
-        {EDITORIAL_CHAPTERS.map((chapter) => (
+        {EDITORIAL_CHAPTERS.slice(0, 2).map((chapter) => (
+          <motion.section
+            key={`mob-${chapter.id}`}
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.5, ease: EASE_CURTAIN }}
+            style={{
+              backgroundColor: chapter.theme.bg,
+              color: chapter.theme.text,
+            }}
+            className="px-6 py-16 space-y-6"
+          >
+            <div
+              className="inline-flex items-center gap-2 font-mono-tech text-[11px] tracking-[0.10em] uppercase"
+              style={{ color: chapter.theme.accent }}
+            >
+              <span>✳</span>
+              <span>
+                {chapter.index} / 06 · {chapter.code}
+              </span>
+            </div>
+
+            <div className="py-1">
+              <ChapterPosterSpecimen
+                chapterId={chapter.id}
+                accent={chapter.theme.accent}
+                text={chapter.theme.text}
+                muted={chapter.theme.muted}
+                rule={chapter.theme.rule}
+              />
+            </div>
+
+            <h2 className="font-serif-cn text-[26px] font-semibold leading-[1.28]">
+              {chapter.title}
+            </h2>
+
+            <p className="text-[14.5px] leading-[1.82]" style={{ color: chapter.theme.body }}>
+              {chapter.oneLiner}
+            </p>
+
+            <button
+              type="button"
+              onClick={(e) => onOpenChapter(chapter.id, { x: e.clientX, y: e.clientY })}
+              className="cursor-pointer inline-flex items-center gap-2 px-4 py-2.5 rounded-[4px] text-[13.5px] font-medium"
+              style={{
+                backgroundColor: chapter.theme.text,
+                color: chapter.theme.bg,
+              }}
+            >
+              <span>阅读完整实录</span>
+              <ArrowRight className="w-4 h-4" />
+            </button>
+          </motion.section>
+        ))}
+
+        <FdeReelStage compactMobile onOpenChapter={onOpenChapter} />
+
+        {EDITORIAL_CHAPTERS.slice(2).map((chapter) => (
           <motion.section
             key={`mob-${chapter.id}`}
             initial={{ opacity: 0, y: 24 }}
