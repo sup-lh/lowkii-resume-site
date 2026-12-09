@@ -66,8 +66,8 @@ export function SwissRedactionBoard({
       }}
     >
       <div className="flex items-center justify-between gap-4 pb-4 mb-5 border-b" style={{ borderColor: ruleColor }}>
-        <span className="font-mono-tech text-[11px] tracking-[0.12em] uppercase" style={{ color: accentColor }}>
-          工程宣言 · 触碰黑条翻开底层注释
+        <span className="text-[13.5px] font-medium" style={{ color: accentColor }}>
+          工程宣言
         </span>
         <button
           type="button"
@@ -86,7 +86,7 @@ export function SwissRedactionBoard({
               setRevealedIds(next)
             }
           }}
-          className="cursor-pointer font-mono-tech text-[11px] opacity-70 hover:opacity-100 transition-opacity"
+          className="cursor-pointer text-[12.5px] opacity-75 hover:opacity-100 transition-opacity"
           style={{ color: mutedColor }}
         >
           {Object.values(revealedIds).filter(Boolean).length >= 5 ? '全部遮回' : '全部揭开'}

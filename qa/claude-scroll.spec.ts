@@ -15,7 +15,7 @@ test.describe('Six Distinct Main-Stage Worlds + Six Transitions + Six Interactiv
   test('verifies all 8 main beats, unique transitions, stage interactions, 6 detail chapters, and zero errors', async ({
     page,
   }) => {
-    const outDir = resolve(process.cwd(), 'qa/runs/claude-scroll-v5')
+    const outDir = resolve(process.cwd(), 'qa/runs/claude-scroll-v6')
     mkdirSync(outDir, { recursive: true })
 
     const consoleErrors: string[] = []
@@ -38,37 +38,43 @@ test.describe('Six Distinct Main-Stage Worlds + Six Transitions + Six Interactiv
     await page.waitForTimeout(350)
     await page.screenshot({ path: resolve(outDir, 'stage-00-opening.png') })
 
-    // Wheel -> Beat 1 (Split-Gate Broadsheet)
+    // Wheel -> Beat 1 (Split-Gate Broadsheet + Interactive Core/Growth Ledger Switcher)
     await page.mouse.move(720, 450)
     await page.mouse.wheel(0, 120)
     await page.waitForTimeout(820)
     expect(await page.evaluate(() => window.__EDITORIAL_DEBUG__?.getBeat())).toBe(1)
+    await page.getByRole('button', { name: '增长与复用' }).click()
+    await page.waitForTimeout(340)
+    await expect(page.getByText('106.65')).toBeVisible()
     await page.screenshot({ path: resolve(outDir, 'stage-01-broadsheet.png') })
 
-    // Wheel -> Beat 2 (Iris Circle -> Reversed Dark ISO Console + Magnetic Dots)
+    // Wheel -> Beat 2 (Iris Circle -> Interactive 4-Client ISO Console)
     await page.mouse.wheel(0, 120)
     await page.waitForTimeout(820)
     expect(await page.evaluate(() => window.__EDITORIAL_DEBUG__?.getBeat())).toBe(2)
-    await page.mouse.move(900, 420)
-    await page.waitForTimeout(260)
+    await page.getByRole('button', { name: /广联智通/ }).click()
+    await page.waitForTimeout(340)
+    await expect(page.getByText('跨生态套件月活').first()).toBeVisible()
     await page.screenshot({ path: resolve(outDir, 'stage-02-iso-console.png') })
 
-    // Wheel -> Beat 3 (Horizontal Wipe -> Interactive 3-Col Swiss Bento Panorama)
+    // Wheel -> Beat 3 (Horizontal Wipe -> Progressive Focus 3-Col Swiss Bento)
     await page.mouse.wheel(0, 120)
     await page.waitForTimeout(820)
     expect(await page.evaluate(() => window.__EDITORIAL_DEBUG__?.getBeat())).toBe(3)
-    await page.getByRole('button', { name: /笔尖数据/ }).hover()
+    await page.getByRole('button', { name: '笔尖数据' }).hover()
     await page.waitForTimeout(260)
-    await expect(page.getByText('笔尖数据 (3/5)')).toBeVisible()
+    await expect(page.getByText('笔尖数据 · 3/5')).toBeVisible()
     await page.screenshot({ path: resolve(outDir, 'stage-03-bento-panorama.png') })
 
-    // Wheel -> Beat 4 (Depth Zoom -> Centered V1->V3 RAG Evolution + Bayer Strata Canvas)
+    // Wheel -> Beat 4 (Depth Zoom -> Interactive V1/V2/V3 Focus Rail + Bayer Strata)
     await page.mouse.wheel(0, 120)
     await page.waitForTimeout(820)
     expect(await page.evaluate(() => window.__EDITORIAL_DEBUG__?.getBeat())).toBe(4)
+    await page.getByRole('button', { name: /V3/ }).click()
+    await page.waitForTimeout(320)
     await page.screenshot({ path: resolve(outDir, 'stage-04-rag-strata.png') })
 
-    // Wheel -> Beat 5 (Diagonal Slash -> Botanical Pixel-Cloud + 4-Row Craft Index Wall)
+    // Wheel -> Beat 5 (Diagonal Slash -> Left Showcase + Pure Right Gallery Directory)
     await page.mouse.wheel(0, 120)
     await page.waitForTimeout(820)
     expect(await page.evaluate(() => window.__EDITORIAL_DEBUG__?.getBeat())).toBe(5)
@@ -76,10 +82,13 @@ test.describe('Six Distinct Main-Stage Worlds + Six Transitions + Six Interactiv
     await page.waitForTimeout(280)
     await page.screenshot({ path: resolve(outDir, 'stage-05-craft-wall.png') })
 
-    // Wheel -> Beat 6 (Top-Down Velvet Drop -> DDB Cinema Poster + Topology + Particle Copy)
+    // Wheel -> Beat 6 (Top-Down Velvet Drop -> 4-Principle Cinema Switcher + Particle Copy)
     await page.mouse.wheel(0, 120)
     await page.waitForTimeout(820)
     expect(await page.evaluate(() => window.__EDITORIAL_DEBUG__?.getBeat())).toBe(6)
+    await page.getByRole('button', { name: /确定性边界/ }).click()
+    await page.waitForTimeout(320)
+    await expect(page.getByText('用确定性规则，护住模型边界')).toBeVisible()
     await page.screenshot({ path: resolve(outDir, 'stage-06-ddb-cinema.png') })
 
     await page.getByRole('button', { name: 'suplin00001@gmail.com' }).click()

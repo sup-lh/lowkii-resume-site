@@ -67,9 +67,9 @@ function OpeningSlide({
           className="mt-8 pt-6 border-t w-full max-w-[760px] grid grid-cols-3 gap-6 text-center"
         >
           {[
-            { matrix: '142', unit: '家', label: '866 万 ARR 老客盘', accent: '#141413' },
-            { matrix: '20W+', unit: '/月', label: '3 人 0→1 五款 SaaS', accent: '#C46444' },
-            { matrix: '1→9', unit: '人', label: '广深 FDE 认证梯队', accent: '#141413' },
+            { matrix: '142', unit: '家', label: '老客盘 · 866万 ARR', accent: '#141413' },
+            { matrix: '20W+', unit: '/月', label: '5 款线上 AI SaaS', accent: '#C46444' },
+            { matrix: '1→9', unit: '人', label: '广深 FDE 梯队', accent: '#141413' },
           ].map((item) => (
             <div key={item.label} className="flex flex-col items-center">
               <div className="inline-flex items-end gap-1.5">
@@ -79,11 +79,11 @@ function OpeningSlide({
                   activeColor={item.accent}
                   inactiveColor="rgba(20, 20, 19, 0.08)"
                 />
-                <span className="font-sans text-[12px] font-medium text-[#78756E] mb-0.5">
+                <span className="font-sans text-[13px] font-medium text-[#78756E] mb-0.5">
                   {item.unit}
                 </span>
               </div>
-              <div className="mt-2.5 text-[clamp(11.5px,0.82vw,13px)] text-[#78756E]">
+              <div className="mt-2.5 text-[13.5px] text-[#55534E]">
                 {item.label}
               </div>
             </div>
@@ -204,15 +204,9 @@ function GalleryWallSlide({
           style={{ pointerEvents: exploded ? 'none' : 'auto' }}
           className="flex items-end justify-between gap-6 mb-8 relative z-30"
         >
-          <div>
-            <div className="inline-flex items-center gap-2 font-mono-tech text-[clamp(11.5px,0.85vw,13.5px)] tracking-[0.14em] text-[#C46444] mb-2">
-              <span>✳</span>
-              <span>01 — 06</span>
-            </div>
-            <h2 className="font-serif-cn text-[clamp(28px,2.5vw,44px)] font-semibold tracking-[-0.015em]">
-              六章工程实录
-            </h2>
-          </div>
+          <h2 className="font-serif-cn text-[clamp(28px,2.5vw,44px)] font-semibold tracking-[-0.015em]">
+            六章工程实录
+          </h2>
 
           <button
             type="button"
@@ -703,17 +697,21 @@ export function EditorialScrollExhibition({
         </header>
       ) : null}
 
-      {/* DESKTOP RIGHT-EDGE PROGRESS RULER */}
+      {/* DESKTOP RIGHT-EDGE PROGRESS RULER (Pure geometric ticks at rest; reveals chapter name on hover!) */}
       {!detailOpen ? (
         <aside
           aria-label="章节滚动刻度"
-          className="hidden lg:flex fixed right-5 top-1/2 -translate-y-1/2 z-30 flex-col items-end gap-3 transition-colors duration-400"
+          className="hidden lg:flex fixed right-5 top-1/2 -translate-y-1/2 z-30 flex-col items-end gap-3.5 transition-colors duration-400"
           style={{ color: navIsDark ? '#F2EFE6' : '#141413' }}
         >
           {[
-            { beat: 0, label: '✳' },
-            ...EDITORIAL_CHAPTERS.map((c, idx) => ({ beat: idx + 1, label: c.index })),
-            { beat: TOTAL_BEATS, label: 'ALL' },
+            { beat: 0, label: '00', tip: '开场扉页' },
+            ...EDITORIAL_CHAPTERS.map((c, idx) => ({
+              beat: idx + 1,
+              label: c.index,
+              tip: c.title,
+            })),
+            { beat: TOTAL_BEATS, label: 'ALL', tip: '3D 六联展墙' },
           ].map((stop) => {
             const isCurrent = activeBeat === stop.beat
             return (
@@ -721,23 +719,28 @@ export function EditorialScrollExhibition({
                 key={stop.label}
                 type="button"
                 onClick={() => goToBeat(stop.beat)}
-                className="cursor-pointer group flex items-center gap-2 py-0.5"
-                aria-label={`跳至第 ${stop.label} 节`}
+                className="cursor-pointer group flex items-center gap-2.5 py-0.5"
+                aria-label={`跳至 ${stop.tip}`}
               >
-                <span
-                  className="font-mono-tech text-[10px] tracking-[0.08em] transition-opacity duration-200"
-                  style={{ opacity: isCurrent ? 0.92 : 0.34 }}
-                >
-                  {stop.label}
+                <span className="pointer-events-none text-[11.5px] opacity-0 translate-x-1 transition-all duration-200 group-hover:opacity-85 group-hover:translate-x-0 whitespace-nowrap">
+                  {stop.tip}
                 </span>
+                {isCurrent ? (
+                  <span
+                    className="font-mono-tech text-[10.5px] tracking-[0.06em]"
+                    style={{ color: activeChapter?.theme.accent ?? '#C46444' }}
+                  >
+                    {stop.label}
+                  </span>
+                ) : null}
                 <span
                   className="block h-[1.5px] transition-all duration-300"
                   style={{
-                    width: isCurrent ? '22px' : '8px',
+                    width: isCurrent ? '22px' : '9px',
                     backgroundColor: isCurrent
                       ? activeChapter?.theme.accent ?? '#C46444'
                       : 'currentColor',
-                    opacity: isCurrent ? 1 : 0.3,
+                    opacity: isCurrent ? 1 : 0.28,
                   }}
                 />
               </button>

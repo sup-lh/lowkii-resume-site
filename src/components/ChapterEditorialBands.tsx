@@ -96,7 +96,7 @@ const STILL_LOOP_STEPS = [
     matrix: '142',
     unit: '家',
     metricTitle: '统筹老客服务盘 · 866 万 ARR',
-    metricSub: 'Q4 实际 NDR 106.65% · 45 家 AI 达标 · 日消耗 8.8 万 → 30 万（+240%）',
+    metricSub: 'Q4 NDR 106.65% · 45 家 AI 达标 · 日耗 8.8 万 → 30 万',
     input: '广深 1→9 人在岗梯队（11/11 飞书官方认证）与 142 家老客服务盘',
     mechanism: '6 个月实习与试用期双轨量化考核 SOP：一线交付指标与案例反哺并重',
     output: '866 万 ARR · Q4 NDR 106.65% · 区域 AI 日消耗 8.8 万 → 30 万（+240%）',
@@ -113,10 +113,10 @@ function StillPrecisionBand({ chapter, registerSectionRef }: ChapterBandProps) {
       {/* Still Tier 1 + Diffused-Dot 5×7 Interactive Diagonal Ripple North-Star Ledger */}
       <div className="mb-12">
         <div className="flex items-baseline justify-between gap-4 mb-5">
-          <div className="text-[12.5px] font-medium tracking-[0.04em]" style={{ color: theme.accent }}>
-            交付体征 · 点选下方四步闭环实时切换点阵指标
+          <div className="text-[13.5px] font-medium tracking-[0.02em]" style={{ color: theme.accent }}>
+            交付体征
           </div>
-          <span className="text-[12px]" style={{ color: theme.muted }}>
+          <span className="text-[13px]" style={{ color: theme.muted }}>
             华南 T0 飞书伙伴 · 广深交付盘
           </span>
         </div>
@@ -367,10 +367,10 @@ function StillPrecisionBand({ chapter, registerSectionRef }: ChapterBandProps) {
    - Corner registration crosshairs (+) framing warm-ivory & terracotta plates
    ============================================================================ */
 const BLUEPRINT_TAGS = [
-  { dwg: 'DWG.01 · AIR-GAPPED DOCKER', scope: 'PENGNI TECH · P0', constraint: 'INTRANET ONLY' },
-  { dwg: 'DWG.02 · CROSS-ECOSYSTEM BRIDGE', scope: 'GL.INET · 500+ STAFF', constraint: 'SAP READ-ONLY' },
-  { dwg: 'DWG.03 · 1H MULTIMODAL SUITE', scope: '5+ ENTERPRISES · SHANO', constraint: 'ZERO-LOSS 199 TABLES' },
-  { dwg: 'DWG.04 · WORKBENCH & META v25.0', scope: 'REEYO · MIUTENN · HANLIN', constraint: 'BIG.RAT · 10/10 PASS' },
+  { dwg: '01 · 澎尼科技', constraint: '内网 Docker Dify' },
+  { dwg: '02 · 广联智通', constraint: 'SAP 严禁写回' },
+  { dwg: '03 · 财税套件与莎诺', constraint: '1 小时复刻 · 199 表零损' },
+  { dwg: '04 · Reeyo & Miutenn', constraint: 'big.Rat · Meta API 10/10' },
 ] as const
 
 function IsoBlueprintBand({ chapter, registerSectionRef }: ChapterBandProps) {
@@ -433,26 +433,20 @@ function IsoBlueprintBand({ chapter, registerSectionRef }: ChapterBandProps) {
                   : undefined,
               }}
             >
-              {/* 0px Sharp ISO Engineering Title Strip */}
+              {/* Clean Two-Sided Engineering Sheet Header (Zero cramped 10px English strips!) */}
               <div
-                className="grid grid-cols-2 sm:grid-cols-3 border-b font-mono-tech text-[10.5px] sm:text-[11px] tracking-[0.09em] uppercase divide-x"
+                className="flex items-center justify-between border-b px-6 sm:px-8 py-3 text-[13px]"
                 style={{
                   borderColor: theme.rule,
                   backgroundColor: theme.terminalBg,
                 }}
               >
-                <div className="px-4 sm:px-6 py-2.5" style={{ color: theme.accent, borderColor: theme.rule }}>
+                <span className="font-medium" style={{ color: theme.accent }}>
                   {tag.dwg}
-                </div>
-                <div className="px-4 sm:px-6 py-2.5" style={{ color: theme.muted, borderColor: theme.rule }}>
-                  {tag.scope}
-                </div>
-                <div
-                  className="hidden sm:block px-4 sm:px-6 py-2.5 text-right"
-                  style={{ color: theme.text, borderColor: theme.rule }}
-                >
+                </span>
+                <span style={{ color: theme.muted }}>
                   {tag.constraint}
-                </div>
+                </span>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-12 items-center">
@@ -481,7 +475,7 @@ function IsoBlueprintBand({ chapter, registerSectionRef }: ChapterBandProps) {
                 </div>
 
                 <div
-                  className={`md:col-span-5 relative p-8 sm:p-10 flex flex-col items-center justify-center ${
+                  className={`md:col-span-5 relative p-8 sm:p-10 flex items-center justify-center ${
                     isReversed ? 'md:order-1' : 'md:order-2'
                   }`}
                 >
@@ -490,14 +484,8 @@ function IsoBlueprintBand({ chapter, registerSectionRef }: ChapterBandProps) {
                     alt={item.illustrationAlt}
                     loading="eager"
                     draggable={false}
-                    className="block w-full max-w-[clamp(230px,22vw,370px)] aspect-square object-contain select-none pointer-events-none"
+                    className="block w-full max-w-[clamp(240px,23vw,380px)] aspect-square object-contain select-none pointer-events-none"
                   />
-                  <div
-                    className="mt-4 font-mono-tech text-[10px] tracking-[0.14em] uppercase"
-                    style={{ color: theme.muted }}
-                  >
-                    FIG.0{rIdx + 1} · {tag.constraint}
-                  </div>
                 </div>
               </div>
             </motion.article>
@@ -716,8 +704,8 @@ function SwissBentoBand({ chapter, registerSectionRef }: ChapterBandProps) {
         <h2 className="font-serif-cn text-[clamp(21px,1.5vw,26px)] font-semibold tracking-[-0.01em]">
           产品矩阵与五大共享中台
         </h2>
-        <span className="font-mono-tech text-[11.5px]" style={{ color: theme.accent }}>
-          点击任意产品透视中台依赖 · 当前：{activeProdName} ({activeDeps.length}/5)
+        <span className="text-[13px] font-medium" style={{ color: theme.accent }}>
+          当前透视：{activeProdName} · 复用 {activeDeps.length}/5 中台
         </span>
       </div>
 
@@ -843,12 +831,11 @@ function SwissBentoBand({ chapter, registerSectionRef }: ChapterBandProps) {
                     style={{ backgroundColor: theme.accent }}
                   />
                 ) : null}
-                <div className="flex items-center justify-between font-mono-tech text-[10.5px] mb-1.5" style={{ color: theme.accent }}>
-                  <span>{mp.code}</span>
-                  <span>{linked ? 'LINKED' : '—'}</span>
+                <div className="font-mono-tech text-[11px] mb-1.5" style={{ color: theme.accent }}>
+                  {mp.code}
                 </div>
-                <div className="font-serif-cn text-[15.5px] font-semibold mb-0.5">{mp.name}</div>
-                <div className="text-[12px] leading-snug" style={{ color: theme.muted }}>
+                <div className="font-serif-cn text-[16px] font-semibold mb-0.5">{mp.name}</div>
+                <div className="text-[12.5px] leading-snug" style={{ color: theme.muted }}>
                   {mp.spec}
                 </div>
               </div>

@@ -384,10 +384,10 @@ export function EditorialDetailView({
                 )}
               </div>
 
-              {/* Right 5 Cols: Authentic Claude Code Dispatch + 4-Item Quick-Jump Ledger */}
-              <div className="lg:col-span-5 space-y-6">
+              {/* Right 5 Cols: Clean Engineering Trace Card (Eliminated duplicate 4-row TOC that echoed Left Sticky Rail!) */}
+              <div className="lg:col-span-5">
                 <div
-                  className="rounded-[4px] border px-4 py-3.5 font-mono-tech text-[clamp(11.5px,0.82vw,13px)] leading-[1.72] space-y-1"
+                  className="rounded-[2px] border px-5 py-5 font-mono-tech text-[13px] leading-[1.85] space-y-1.5"
                   style={{
                     backgroundColor: theme.terminalBg,
                     borderColor: theme.terminalBorder,
@@ -400,30 +400,6 @@ export function EditorialDetailView({
                     <div key={line} style={{ color: theme.body }}>
                       {line}
                     </div>
-                  ))}
-                </div>
-
-                {/* Compact Quick-Jump Record Index (click any line to scroll straight to that plate) */}
-                <div className="divide-y border-y" style={{ borderColor: theme.rule }}>
-                  {chapter.records.map((rec, i) => (
-                    <button
-                      key={`qj-${rec.heading}`}
-                      type="button"
-                      onClick={() => jumpToAnchor(`rec-${i}`)}
-                      className="cursor-pointer w-full py-3 flex items-center justify-between gap-3 text-left text-[clamp(13px,0.92vw,14.5px)] transition-opacity hover:opacity-65"
-                      style={{ borderColor: theme.rule }}
-                    >
-                      <span className="flex items-baseline gap-2.5 min-w-0">
-                        <span
-                          className="font-mono-tech text-[11.5px] shrink-0"
-                          style={{ color: theme.accent }}
-                        >
-                          0{i + 1}
-                        </span>
-                        <span className="truncate">{rec.heading}</span>
-                      </span>
-                      <ArrowRight className="w-3.5 h-3.5 shrink-0 opacity-45" />
-                    </button>
                   ))}
                 </div>
               </div>
