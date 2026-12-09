@@ -904,7 +904,7 @@ export function ChapterPosterSpecimen({
     'fde-reel': { big: '9:16', unit: '实拍', sub: 'FDE 工作台短片放映厅', motif: 'wave' },
     'flagship-clients': { big: '4', unit: '大标杆', sub: '内网 · RAG · Multi-Agent', motif: 'grid' },
     'smart-nib-matrix': { big: '20W+', unit: '/月', sub: '3 应用 · 租户平台 · 5 底座', motif: 'bus' },
-    'builder-craft': { big: '04', unit: '条', sub: '克制判断 × Swift / Skills', motif: 'quad' },
+    'builder-craft': { big: '6+', unit: '项', sub: '开源 · 私有自研 · 全栈底盘', motif: 'quad' },
   }
 
   const s = SPECIMENS[chapterId] ?? SPECIMENS['fde-engine']

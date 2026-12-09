@@ -6,7 +6,7 @@ const ALL_CHAPTERS = [
   { slug: 'fde-engine', file: 'detail-01-leader', scrollY: 540 },
   { slug: 'flagship-clients', file: 'detail-03-clients', scrollY: 620 },
   { slug: 'smart-nib-matrix', file: 'detail-04-saas', scrollY: 560 },
-  { slug: 'builder-craft', file: 'detail-05-craft', scrollY: 1180 },
+  { slug: 'builder-craft', file: 'detail-05-craft', scrollY: 560 },
 ] as const
 
 test.describe('Five-Pillar Golden 7-Beat Exhibition QA', () => {
@@ -85,14 +85,17 @@ test.describe('Five-Pillar Golden 7-Beat Exhibition QA', () => {
     await expect(page.getByText('统筹作文 · 作图 · 学习中心的租户与后台管理')).toBeVisible()
     await page.screenshot({ path: resolve(outDir, 'stage-04-saas-hub.png') })
 
-    // Beat 5: 05 Engineering Restraint & Independent Craft (Obsidian 2x2 Matrix + Swiss Contrast Proof Sheet)
+    // Beat 5: 05 Builder Foundation, Career Timeline, Production Stack & 6 Real Self-Built Projects
     await page.mouse.wheel(0, 120)
     await page.waitForTimeout(820)
     expect(await page.evaluate(() => window.__EDITORIAL_DEBUG__?.getBeat())).toBe(5)
+    await expect(page.getByText('履历、技术栈与工作之外写的项目')).toBeVisible()
+    await page.getByRole('button', { name: /豆桥 BeanBridge/ }).first().click()
+    await page.waitForTimeout(260)
     await page.screenshot({ path: resolve(outDir, 'stage-05-craft-01.png') })
-    await page.getByRole('button', { name: /持续造物/ }).click()
-    await page.waitForTimeout(320)
-    await expect(page.getByText('业余造工具，保持一线手感').first()).toBeVisible()
+    await page.getByRole('button', { name: /AirDrop Win/ }).first().click()
+    await page.waitForTimeout(280)
+    await expect(page.getByText(/单文件 ~9MB/).first()).toBeVisible()
     await page.screenshot({ path: resolve(outDir, 'stage-05-craft.png') })
 
     await page.getByRole('button', { name: 'suplin00001@gmail.com' }).click()

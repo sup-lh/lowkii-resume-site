@@ -4,13 +4,10 @@ import type { EditorialChapter, EditorialRecord } from '../data/editorialChapter
 import { AnimatedMetricValue } from './AnimatedMetricValue'
 import { DotMatrixNumber } from './vault/DotMatrixNumber'
 import { StackedDecisionDeck } from './vault/StackedDecisionDeck'
-import { SwissRedactionBoard } from './vault/SwissRedactionBoard'
 import { ParticleCopyButton } from './vault/ParticleCopyButton'
-import {
-  CraftSpecimenInstrument,
-  EnterpriseTopologyInstrument,
-} from './StageInstruments'
+import { EnterpriseTopologyInstrument } from './StageInstruments'
 import { SaasStrataArchitecture } from './SaasStrataArchitecture'
+import { BuilderProjectsBench, CAREER_TIMELINE } from './BuilderProjectsBench'
 import { hapticSound } from '../utils/hapticSound'
 
 const EASE_EDITORIAL: [number, number, number, number] = [0.22, 1, 0.36, 1]
@@ -623,60 +620,31 @@ function TwoInkStrataBand({ chapter, registerSectionRef }: ChapterBandProps) {
 }
 
 /* ============================================================================
-   NOTE.06 · 构建原则与联系方式
-   UI Vault Inspiration: `classic-ddb-advertising` (66% negative space poster)
-                         + `swiss-grid-redaction` (6-column contact nameplate)
-   - Dramatic aphorism poster spreads with monumental negative space
-   - Zero-radius Swiss contact nameplate with 1-click Copy Email
+   NOTE.05 · 个人底盘与自造项目（开源 + 私有真实项目台 × 4 条务实工作习惯 × 履历联络）
    ============================================================================ */
-function ClassicDdbManifestoBand({ chapter, registerSectionRef }: ChapterBandProps) {
+function BuilderDossierBand({ chapter, registerSectionRef }: ChapterBandProps) {
   const { theme } = chapter
-  const [craftIdx, setCraftIdx] = useState(0)
-  const craftItems = [
-    {
-      id: 'beanbridge',
-      label: '豆桥 BeanBridge',
-      tag: 'macOS Swift 5.10 · Apache-2.0',
-      summary: '把安克 AI 录音豆（D3200）接入 Mac，按一下说话、本地 whisper.cpp 实时转写并投递给 Codex / 豆包 / Paseo（49 Swift + 16 Python 测试）。',
-    },
-    {
-      id: 'skills',
-      label: 'Agent Skills & UI Vault',
-      tag: '17+ Skills · 31 套界面总库',
-      summary: '沉淀 17+ 生产级渐进披露 Skills、索引 31 套高审美界面体系的 UI Vault 与 StillCast 本地多平台视频发布中枢。',
-    },
-    {
-      id: 'oss',
-      label: 'SalesUp 与开源手册',
-      tag: 'React · NestJS · PG · MinIO',
-      summary: '开源全栈销售管理系统 github.com/sup-lh/salesup，以及企业 ICP/公安双备案、Miutenn 海外投流赛马等生产级实操手册。',
-    },
-    {
-      id: 'goose',
-      label: '马冈鹅双模态科研',
-      tag: 'YOLO · ByteTrack · 8Hz IMU',
-      summary: '顶视 YOLO + 双色颈环 ByteTrack 轨迹融合翅下 8Hz 三轴加速度计特征（ODBA/VeDBA），实现 7×24h 群体活跃度量化。',
-    },
-  ] as const
-  const activeCraft = craftItems[craftIdx]
 
   return (
     <section data-band="editorial-records" className="pt-14 sm:pt-18" aria-label="关键交付记录">
-      {/* Interactive Swiss 12-Column Rhythm Redaction Board (`swiss-grid-redaction`) */}
-      <SwissRedactionBoard
-        accentColor={theme.accent}
-        ruleColor={theme.ruleStrong}
-        textColor={theme.text}
-        mutedColor={theme.muted}
-      />
+      {/* Grounded 6-Project Self-Built Bench (Open-Source + Private Production & Research) */}
+      <div className="mb-16">
+        <div className="mb-6">
+          <h2 className="font-serif-cn text-[clamp(21px,1.5vw,26px)] font-semibold tracking-[-0.01em]">
+            工作之外写的真实项目（开源 + 私有）
+          </h2>
+        </div>
+
+        <BuilderProjectsBench />
+      </div>
 
       <div className="mb-6">
         <h2 className="font-serif-cn text-[clamp(21px,1.5vw,26px)] font-semibold tracking-[-0.01em]">
-          四条工程判断与构建习惯
+          四条做事习惯
         </h2>
       </div>
 
-      {/* 2×2 Monumental Obsidian Cinema Poster Grid */}
+      {/* 2×2 Clean Grounded Habits Grid */}
       <div
         className="grid grid-cols-1 lg:grid-cols-2 border"
         style={{ borderColor: theme.ruleStrong }}
@@ -736,92 +704,25 @@ function ClassicDdbManifestoBand({ chapter, registerSectionRef }: ChapterBandPro
         ))}
       </div>
 
-      {/* Compact Independent Craft Specimens Showcase (Absorbs old Ch 05 cleanly!) */}
-      <div className="mt-14 border" style={{ borderColor: theme.ruleStrong, backgroundColor: theme.bgSubtle }}>
-        <div
-          className="px-6 py-4 border-b flex flex-wrap items-center justify-between gap-3"
-          style={{ borderColor: theme.rule }}
-        >
-          <span className="font-serif-cn text-[19px] font-semibold">独立造物与开源实证</span>
-          <div className="flex flex-wrap gap-1.5">
-            {craftItems.map((c, idx) => {
-              const active = idx === craftIdx
-              return (
-                <button
-                  key={c.id}
-                  type="button"
-                  onClick={() => {
-                    hapticSound.tick(540 + idx * 60)
-                    setCraftIdx(idx)
-                  }}
-                  className="cursor-pointer px-3 py-1.5 text-[12px] border transition-colors"
-                  style={{
-                    borderColor: active ? theme.accent : theme.rule,
-                    backgroundColor: active ? 'rgba(216,114,78,0.14)' : 'transparent',
-                    color: active ? theme.text : theme.muted,
-                  }}
-                >
-                  {c.label}
-                </button>
-              )
-            })}
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 p-6 sm:p-8 items-center">
-          <div className="lg:col-span-5 space-y-3">
-            <div className="font-mono-tech text-[11.5px]" style={{ color: theme.accent }}>
-              {activeCraft.tag}
-            </div>
-            <div className="font-serif-cn text-[24px] font-semibold">{activeCraft.label}</div>
-            <p className="text-[14.5px] leading-[1.82]" style={{ color: theme.body }}>
-              {activeCraft.summary}
-            </p>
-          </div>
-          <div className="lg:col-span-7">
-            <CraftSpecimenInstrument
-              activeId={activeCraft.id}
-              accent={theme.accent}
-              text={theme.text}
-              muted={theme.muted}
-              rule={theme.rule}
-            />
-          </div>
-        </div>
-      </div>
-
       {/* Compact Career & Education Timeline Anchor */}
       <div
-        className="mt-10 grid grid-cols-1 md:grid-cols-3 border-y divide-y md:divide-y-0 md:divide-x"
+        className="mt-12 grid grid-cols-1 md:grid-cols-3 border-y divide-y md:divide-y-0 md:divide-x"
         style={{ borderColor: theme.ruleStrong }}
       >
-        <div className="p-6" style={{ borderColor: theme.rule }}>
-          <div className="font-mono-tech text-[11px] mb-1.5" style={{ color: theme.accent }}>
-            2026.02 — 至今
+        {CAREER_TIMELINE.map((c, idx) => (
+          <div key={c.org} className="p-6" style={{ borderColor: theme.rule }}>
+            <div
+              className="font-mono-tech text-[12px] mb-1.5"
+              style={{ color: idx < 2 ? theme.accent : theme.muted }}
+            >
+              {c.period}
+            </div>
+            <div className="font-serif-cn text-[19px] font-semibold mb-1">{c.org}</div>
+            <div className="text-[13px] leading-relaxed" style={{ color: theme.body }}>
+              {c.role}
+            </div>
           </div>
-          <div className="font-serif-cn text-[19px] font-semibold mb-1">数智玄策科技</div>
-          <div className="text-[13px] leading-relaxed" style={{ color: theme.body }}>
-            AI 咨询架构师 → 方案研究院主 R → 广深 9 人 FDE 团队负责人
-          </div>
-        </div>
-        <div className="p-6" style={{ borderColor: theme.rule }}>
-          <div className="font-mono-tech text-[11px] mb-1.5" style={{ color: theme.accent }}>
-            2025.01 — 2026.01
-          </div>
-          <div className="font-serif-cn text-[19px] font-semibold mb-1">知墨觉醒 AI</div>
-          <div className="text-[13px] leading-relaxed" style={{ color: theme.body }}>
-            3 人核心全栈与产品负责人 · 5 款线上 SaaS × 五大中台
-          </div>
-        </div>
-        <div className="p-6" style={{ borderColor: theme.rule }}>
-          <div className="font-mono-tech text-[11px] mb-1.5" style={{ color: theme.muted }}>
-            2025.06 · 教育背景
-          </div>
-          <div className="font-serif-cn text-[19px] font-semibold mb-1">广州商学院（黄埔）</div>
-          <div className="text-[13px] leading-relaxed" style={{ color: theme.body }}>
-            全日制本科 · 软件工程与 AI 应用实践背景
-          </div>
-        </div>
+        ))}
       </div>
 
       {/* Swiss Open-Canvas Contact & Public Verification Ledger */}
@@ -863,7 +764,7 @@ function ClassicDdbManifestoBand({ chapter, registerSectionRef }: ChapterBandPro
             <div className="text-[11.5px] mb-2" style={{ color: theme.muted }}>
               当前关注
             </div>
-            <div className="text-[13.5px] leading-relaxed">AI 架构 · Agent 工程 · 0→1 技术合伙</div>
+            <div className="text-[13.5px] leading-relaxed">AI 架构 · FDE 负责人 · 0→1 技术合伙</div>
           </div>
         </div>
       </div>
@@ -883,7 +784,7 @@ export function ChapterEditorialBand(props: ChapterBandProps) {
     case 'smart-nib-matrix':
       return <TwoInkStrataBand {...props} />
     case 'builder-craft':
-      return <ClassicDdbManifestoBand {...props} />
+      return <BuilderDossierBand {...props} />
     default:
       return <StillPrecisionBand {...props} />
   }
