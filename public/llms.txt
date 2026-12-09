@@ -16,15 +16,14 @@ Lowkii is a hands-on AI Application Architect, Forward-Deployed Engineering (FDE
 2. **Commercial AI SaaS (0 -> 1)**: Inside a 3-person core team, independently architected and shipped **5 live commercial AI SaaS platforms** (**15,000+ registered users**, **20W+/month GMV**) backed by **5 shared mid-platforms** with 100% core SDK reuse, compressing new platform launches from 3-4 months to 1 month.
 3. **Deterministic AI Architecture & Independent Craft**: Pragmatic engineering across Go, Java, TypeScript, Python, and Swift — combining hard deterministic guardrails (`big.Rat` financial ledgers, read-only ERP gateways, certification/IP circuit breakers, Hook tracing) with Multi-Agent, RAG, and native macOS hardware tooling.
 
-## Primary Deep Routes
+## Primary Deep Routes (Five-Pillar Architecture)
 
-- [Interactive Exhibition Home](https://notes.exonflow.com/): 6-chapter pure-2D motion narrative exhibition with interactive architecture stages
-- [NOTE.01 — FDE Delivery Engine & Digital Coworkers](https://notes.exonflow.com/note/fde-engine): Team scaling 1->9, FFCC 137-case center, 58 replication kits, 91.8% dispatch agent, Feishu Tag digital coworkers
-- [NOTE.02 — Enterprise Private AI & Business Workbenches](https://notes.exonflow.com/note/enterprise-private-ai): Pengni Tech intranet Docker Dify, GL.iNet 500+ cross-ecosystem sync & SAP read-only reconciliation, 1-hour multimodal finance kit, Reeyo & Miutenn production workbenches
-- [NOTE.03 — Smart Nib AI SaaS Matrix & Five Mid-Platforms](https://notes.exonflow.com/note/smart-nib-matrix): 5 live AI SaaS domains, 5 shared mid-platforms, 3-tier billing state machine, centralized AI gateway
-- [NOTE.04 — RAG Three-Generation Evolution & Multi-Agent](https://notes.exonflow.com/note/rag-multi-agent): Bailu Club V1->V2->V3 pragmatic trade-offs, Yifangwei v0->v4.2 hard-redline selection engine, Haixing 4-role AI roundtable blind review, Yunze (Beelink) visual stop-loss & browser RPA
-- [NOTE.05 — Independent Craft & Open-Source Tooling](https://notes.exonflow.com/note/independent-craft): BeanBridge native macOS Swift + whisper.cpp hardware voice bridge, 17+ Agent Skills & 31-system UI Vault, SalesUp OSS, multimodal goose activity research
-- [NOTE.06 — Engineering Restraint & Contact](https://notes.exonflow.com/note/builder-manifesto): Four production engineering principles, stack overview, and direct contact channels
+- [Interactive Exhibition Home](https://notes.exonflow.com/): 5-pillar pure-2D motion narrative exhibition
+- [01 · From Frontline Execution to Team Scale](https://notes.exonflow.com/note/fde-engine): Frontline-rooted leadership (39 authored cases -> 1->9 FDE team 11/11 certified -> 142 clients / 866W ARR / 106.65% NDR / +240% daily burn)
+- [02 · FDE Artifacts Video Screening Room](https://notes.exonflow.com/reel): Live 9:16 keynote screening films streamed from DogeCloud CDN (Decision Workbench 43s, Overseas Growth Workbench 40s, continuously synced from StillCast)
+- [03 · Flagship Client Architectures](https://notes.exonflow.com/note/flagship-clients): Pengni intranet Docker Dify, GL.iNet 500+ cross-ecosystem sync & SAP read-only reconciliation, Bailu Club RAG V1->V3 trade-offs, Yifangwei & Haixing Multi-Agent blind review, 1-hour multimodal finance kit, 12 institute topics
+- [04 · Commercial AI SaaS & Five Mid-Platforms (2025)](https://notes.exonflow.com/note/smart-nib-matrix): Previous role at Zhimo Juexing AI — 3-person team shipped 5 live AI SaaS domains (15,000+ users, 20W+/mo GMV) & 5 shared mid-platforms (100% SDK reuse, 3-4mo -> 1mo launch)
+- [05 · Engineering Restraint, Craft & Contact](https://notes.exonflow.com/note/builder-craft): Four production engineering principles + independent craft proof (BeanBridge Swift/whisper.cpp, 17+ Agent Skills & 31 UI Vault, SalesUp OSS, multimodal research) + full career timeline & direct contact
 
 ## Verified Quantitative Outcomes
 

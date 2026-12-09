@@ -198,7 +198,7 @@ export function EnterpriseTopologyInstrument({
   muted,
   rule,
 }: {
-  caseId: 'pengni' | 'glinet' | 'finance' | 'workbench'
+  caseId: 'pengni' | 'glinet' | 'bailu' | 'multiagent'
   accent: string
   text: string
   muted: string
@@ -207,9 +207,9 @@ export function EnterpriseTopologyInstrument({
   if (caseId === 'pengni') {
     return (
       <div className="w-full h-full flex flex-col justify-between gap-5">
-        <div className="flex items-center justify-between font-mono-tech text-[11.5px]" style={{ color: muted }}>
-          <span>TOPOLOGY 01 · AIR-GAPPED INTRANET</span>
-          <span style={{ color: accent }}>LATENCY ↓ · ZERO CLOUD LEAK</span>
+        <div className="flex items-center justify-between gap-3 font-mono-tech text-[11px] whitespace-nowrap" style={{ color: muted }}>
+          <span>TOPOLOGY 01 · AIR-GAPPED</span>
+          <span style={{ color: accent }}>ZERO CLOUD LEAK</span>
         </div>
 
         <svg viewBox="0 0 460 250" className="w-full h-auto" aria-hidden="true">
@@ -359,59 +359,55 @@ export function EnterpriseTopologyInstrument({
     )
   }
 
-  if (caseId === 'finance') {
-    const clients = [
-      { name: '柯达尔', pct: 99.5 },
-      { name: '什方智造', pct: 97.97 },
-      { name: '新引力', pct: 92.27 },
-      { name: '两三事', pct: 85.55 },
+  if (caseId === 'bailu') {
+    const gens = [
+      { code: 'V1', title: 'Go + pgvector 自研独立站', detail: '双协程向量/联网检索 + Rerank 门控 + PDF 语义切片', tag: 'ai.bailuclub.com', highlight: false },
+      { code: 'V2', title: '主动弃自研 → 零运维飞书空间', detail: '客户无专职 IT，果断止损服务器维护；三轨意图路由 + 毛利 BI', tag: 'OPS ↓ 100%', highlight: true },
+      { code: 'V3', title: '单库复用 + MCP / OpenAPI 轻桥接', detail: '诊断原图检索与小程序鉴权边界，零双库维护平滑补齐多端', tag: 'HYBRID BRIDGE', highlight: false },
     ]
     return (
       <div className="w-full h-full flex flex-col justify-between gap-5">
         <div className="flex items-center justify-between font-mono-tech text-[11.5px]" style={{ color: muted }}>
-          <span>TOPOLOGY 03 · 1-HOUR REPLICATION KIT</span>
-          <span style={{ color: accent }}>5+ ENTERPRISES LIVE</span>
+          <span>TOPOLOGY 03 · RAG V1 → V2 → V3 EVOLUTION</span>
+          <span style={{ color: accent }}>PRAGMATIC TRADE-OFF</span>
         </div>
 
-        <div className="space-y-4 py-2">
-          <div className="grid grid-cols-3 gap-2.5 text-center font-mono-tech text-[11.5px]">
-            <div className="p-3 border border-white/15 bg-white/[0.03]" style={{ color: text }}>
-              原生多模态解析
-            </div>
-            <div className="p-3 border bg-white/[0.05]" style={{ borderColor: accent, color: accent }}>
-              发票查重状态池
-            </div>
-            <div className="p-3 border border-white/15 bg-white/[0.03]" style={{ color: text }}>
-              莎诺 199 表零损迁
-            </div>
-          </div>
-
-          <div className="space-y-3 pt-2">
-            {clients.map((c, idx) => (
-              <div key={c.name} className="space-y-1.5">
-                <div className="flex items-center justify-between text-[13px]">
-                  <span style={{ color: text }}>{c.name}</span>
-                  <span className="font-mono-tech text-[12px]" style={{ color: idx === 0 ? accent : muted }}>
-                    {c.pct}%
+        <div className="space-y-3 my-auto">
+          {gens.map((g) => (
+            <div
+              key={g.code}
+              className="p-4 border flex items-start justify-between gap-4"
+              style={{
+                borderColor: g.highlight ? accent : 'rgba(242,239,230,0.16)',
+                backgroundColor: g.highlight ? 'rgba(223, 148, 112, 0.09)' : 'rgba(255,255,255,0.025)',
+              }}
+            >
+              <div className="space-y-1 min-w-0">
+                <div className="flex items-baseline gap-2.5">
+                  <span className="font-display-serif italic text-[22px] leading-none" style={{ color: g.highlight ? accent : text }}>
+                    {g.code}
+                  </span>
+                  <span className="text-[14.5px] font-semibold" style={{ color: text }}>
+                    {g.title}
                   </span>
                 </div>
-                <div className="h-[5px] w-full bg-white/10 overflow-hidden">
-                  <motion.div
-                    initial={{ scaleX: 0 }}
-                    animate={{ scaleX: c.pct / 100 }}
-                    transition={{ duration: 0.65, delay: idx * 0.08, ease: EASE_EDITORIAL }}
-                    className="h-full origin-left"
-                    style={{ backgroundColor: idx < 2 ? accent : 'rgba(242,239,230,0.55)' }}
-                  />
+                <div className="text-[12.5px] leading-relaxed" style={{ color: muted }}>
+                  {g.detail}
                 </div>
               </div>
-            ))}
-          </div>
+              <span
+                className="font-mono-tech text-[10.5px] shrink-0 px-2 py-0.5 border"
+                style={{ borderColor: g.highlight ? accent : rule, color: g.highlight ? accent : muted }}
+              >
+                {g.tag}
+              </span>
+            </div>
+          ))}
         </div>
 
         <div className="pt-3 border-t flex items-center justify-between font-mono-tech text-[11.5px]" style={{ borderColor: rule, color: muted }}>
-          <span>A888 REVIEW SKILL · END-TO-END</span>
-          <span style={{ color: text }}>2m49s VERIFIED</span>
+          <span>ARCHITECTURE FOLLOWS TEAM CAPACITY</span>
+          <span style={{ color: text }}>ZERO DEDICATED IT NEEDED</span>
         </div>
       </div>
     )
@@ -420,55 +416,57 @@ export function EnterpriseTopologyInstrument({
   return (
     <div className="w-full h-full flex flex-col justify-between gap-5">
       <div className="flex items-center justify-between font-mono-tech text-[11.5px]" style={{ color: muted }}>
-        <span>TOPOLOGY 04 · PRODUCTION WORKBENCHES</span>
-        <span style={{ color: accent }}>2 LIVE SYSTEMS</span>
+        <span>TOPOLOGY 04 · MULTI-AGENT BLIND REVIEW</span>
+        <span style={{ color: accent }}>HARD REDLINE GUARD</span>
       </div>
 
-      <div className="grid grid-cols-1 gap-3.5 py-1">
-        <div className="p-4 border border-white/14 bg-white/[0.03] space-y-2">
-          <div className="flex items-center justify-between">
-            <span className="font-serif-cn text-[18px] font-semibold" style={{ color: text }}>
-              Reeyo 经营工作台
-            </span>
-            <span className="font-mono-tech text-[11px]" style={{ color: accent }}>
-              Go 1.27 · React 19
-            </span>
-          </div>
-          <div className="font-mono-tech text-[12px]" style={{ color: muted }}>
-            big.Rat 确定性分子分母核算 · 行级权限 · 对齐领星 & TikTok 口径
-          </div>
+      <div className="grid grid-cols-12 gap-4 items-center my-auto">
+        <div className="col-span-6 p-3 border border-white/12 bg-white/[0.02]">
+          <svg viewBox="0 0 240 168" className="w-full h-[156px]" aria-hidden="true">
+            <circle cx="120" cy="84" r="56" fill="none" stroke={accent} strokeOpacity="0.4" strokeDasharray="4 4" />
+            <circle cx="120" cy="84" r="24" fill="#252330" stroke={accent} strokeWidth="1.4" />
+            <text x="120" y="81" textAnchor="middle" fill={text} fontSize="10" fontWeight="600">
+              硬红线
+            </text>
+            <text x="120" y="94" textAnchor="middle" fill={accent} fontSize="9" fontFamily="monospace">
+              熔断门控
+            </text>
+            {[
+              { x: 120, y: 18, label: '认证/侵权' },
+              { x: 202, y: 84, label: '四角色盲审' },
+              { x: 120, y: 150, label: '多维表中枢' },
+              { x: 38, y: 84, label: '白盒止损阀' },
+            ].map((node) => (
+              <g key={node.label}>
+                <rect x={node.x - 34} y={node.y - 13} width="68" height="26" fill="#1B1A23" stroke="rgba(242,239,230,0.3)" />
+                <text x={node.x} y={node.y + 4} textAnchor="middle" fill={text} fontSize="10.5" fontWeight="600">
+                  {node.label}
+                </text>
+              </g>
+            ))}
+          </svg>
         </div>
 
-        <div className="p-4 border bg-white/[0.04] space-y-2.5" style={{ borderColor: accent }}>
-          <div className="flex items-center justify-between">
-            <span className="font-serif-cn text-[18px] font-semibold" style={{ color: text }}>
-              Miutenn 增长中控台
-            </span>
-            <span className="font-mono-tech text-[11px]" style={{ color: accent }}>
-              Meta API v25.0 · 10/10
-            </span>
-          </div>
-          <div className="grid grid-cols-10 gap-1.5 pt-1" aria-hidden="true">
-            {Array.from({ length: 10 }).map((_, idx) => (
-              <motion.span
-                key={idx}
-                initial={{ opacity: 0.25 }}
-                animate={{ opacity: 1 }}
-                transition={{ duration: 0.25, delay: idx * 0.04 }}
-                className="h-3 rounded-[1px]"
-                style={{ backgroundColor: accent }}
-              />
-            ))}
-          </div>
-          <div className="font-mono-tech text-[11.5px]" style={{ color: muted }}>
-            Node 22 + PG 17 + 韩国执行节点 7 Cron · 翰林国际 100% 消耗闭环
-          </div>
+        <div className="col-span-6 space-y-2.5">
+          {[
+            { name: '一方蔚 · 英国 9 品类', delta: '30% → 60%', sub: '10 组离线盲测 · 移交研发' },
+            { name: '氦星 · 四角色圆桌选品', delta: '2–3h → 10–15m', sub: '4 万字 Prompt 拆五段流水' },
+            { name: '云泽 · 白盒主图 & RPA', delta: '2 周 → 2 天', sub: '物理硬约束 · 采数 95%+' },
+          ].map((row) => (
+            <div key={row.name} className="p-3 border border-white/12 bg-white/[0.025]">
+              <div className="flex items-baseline justify-between gap-2">
+                <span className="text-[12.5px] font-medium" style={{ color: text }}>{row.name}</span>
+                <span className="font-mono-tech text-[11.5px] font-semibold" style={{ color: accent }}>{row.delta}</span>
+              </div>
+              <div className="text-[11px] mt-0.5" style={{ color: muted }}>{row.sub}</div>
+            </div>
+          ))}
         </div>
       </div>
 
       <div className="pt-3 border-t flex items-center justify-between font-mono-tech text-[11.5px]" style={{ borderColor: rule, color: muted }}>
-        <span>DETERMINISTIC FINANCE × AD RACING</span>
-        <span style={{ color: text }}>ZERO HALLUCINATION</span>
+        <span>AI SOLUTION RESEARCH INSTITUTE</span>
+        <span style={{ color: text }}>12 TOPICS PUBLISHED</span>
       </div>
     </div>
   )
@@ -971,11 +969,10 @@ export function ChapterPosterSpecimen({
 }) {
   const SPECIMENS: Record<string, { big: string; unit: string; sub: string; motif: 'bars' | 'grid' | 'bus' | 'strata' | 'wave' | 'quad' }> = {
     'fde-engine': { big: '142', unit: '家', sub: '866万 ARR · +240%', motif: 'bars' },
-    'enterprise-private-ai': { big: '616', unit: 'MAU', sub: '内网 Dify · 只读对账', motif: 'grid' },
-    'smart-nib-matrix': { big: '20W+', unit: '/月', sub: '5 产品 × 5 中台', motif: 'bus' },
-    'rag-multi-agent': { big: 'V1→V3', unit: '', sub: '盲测 30% → 60%', motif: 'strata' },
-    'independent-craft': { big: '31', unit: 'UI', sub: 'Swift · 17+ Skills', motif: 'wave' },
-    'builder-manifesto': { big: '04', unit: '条', sub: '工程克制与判断', motif: 'quad' },
+    'fde-reel': { big: '9:16', unit: '实拍', sub: 'FDE 工作台短片放映厅', motif: 'wave' },
+    'flagship-clients': { big: '4', unit: '大标杆', sub: '内网 · RAG · Multi-Agent', motif: 'grid' },
+    'smart-nib-matrix': { big: '20W+', unit: '/月', sub: '5 产品 × 5 共享中台', motif: 'bus' },
+    'builder-craft': { big: '04', unit: '条', sub: '克制判断 × Swift / Skills', motif: 'quad' },
   }
 
   const s = SPECIMENS[chapterId] ?? SPECIMENS['fde-engine']

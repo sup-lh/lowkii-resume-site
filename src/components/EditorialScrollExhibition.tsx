@@ -12,12 +12,12 @@ import { JedMetaballCanvas } from './vault/JedMetaballCanvas'
 import { ParticleCopyButton } from './vault/ParticleCopyButton'
 import { hapticSound } from '../utils/hapticSound'
 
-export const REEL_BEAT = 3
-const TOTAL_BEATS = 8 // 0 = Opening, 1..2 = Ch 01..02, 3 = FDE Video Reel, 4..7 = Ch 03..06, 8 = 3D Wall / VIP
+export const REEL_BEAT = 2
+const TOTAL_BEATS = 6 // 0 = Opening, 1 = Ch 01, 2 = FDE Video Reel, 3..5 = Ch 03..05, 6 = 5-Card 3D Wall / VIP
 
 function chapterForBeat(beat: number) {
-  if (beat === 1 || beat === 2) return EDITORIAL_CHAPTERS[beat - 1]
-  if (beat >= 4 && beat <= 7) return EDITORIAL_CHAPTERS[beat - 2]
+  if (beat === 1) return EDITORIAL_CHAPTERS[0]
+  if (beat >= 3 && beat <= 5) return EDITORIAL_CHAPTERS[beat - 2]
   return null
 }
 const EASE_CURTAIN: [number, number, number, number] = [0.22, 1, 0.36, 1]
@@ -62,8 +62,10 @@ function OpeningSlide({
           <h1 className="font-serif-cn text-[clamp(25px,2.35vw,44px)] font-semibold tracking-[-0.015em] leading-[1.3] [text-wrap:balance]">
             AI 应用架构师 · FDE 负责人 · 独立构建者
           </h1>
-          <p className="text-[clamp(15px,1.12vw,18.5px)] leading-[1.82] text-[#55534E] max-w-[44ch] mx-auto [text-wrap:balance]">
-            兼顾 0→1 商业化 AI 产品与 142 家企业生产交付，用六篇实录记下这两年的架构与取舍。
+          <p className="text-[clamp(15px,1.12vw,18.5px)] leading-[1.82] text-[#55534E] max-w-[46ch] mx-auto">
+            兼顾 0→1 商业化 AI 产品与 142 家企业交付，
+            <br className="hidden sm:block" />
+            用五维实录与短片记下这两年的架构与取舍。
           </p>
         </motion.div>
 
@@ -132,10 +134,12 @@ function GalleryWallSlide({
   exploded,
   onToggleExplode,
   onOpenChapter,
+  onOpenReel,
 }: {
   exploded: boolean
   onToggleExplode: (next?: boolean) => void
   onOpenChapter: (slug: string, origin?: RevealOrigin) => void
+  onOpenReel: () => void
 }) {
   const [tilt, setTilt] = useState({ rx: 0, ry: 0 })
   const [dockHover, setDockHover] = useState(false)
@@ -242,11 +246,11 @@ function GalleryWallSlide({
           className="flex items-end justify-between gap-6 mb-6 relative z-30"
         >
           <h2 className="font-serif-cn text-[clamp(28px,2.5vw,44px)] font-semibold tracking-[-0.015em]">
-            六章工程实录
+            五维工程实录
           </h2>
         </motion.div>
 
-        {/* 3D Perspective 6-Column Spatial Wall (`baked-3d-perspective-wall`) */}
+        {/* 3D Perspective 5-Column Spatial Wall (`baked-3d-perspective-wall`) */}
         <div
           style={{
             transformStyle: 'preserve-3d',
@@ -254,29 +258,66 @@ function GalleryWallSlide({
             transition: 'transform 180ms ease-out',
             pointerEvents: exploded ? 'none' : 'auto',
           }}
-          className="relative z-10 grid grid-cols-3 xl:grid-cols-6 gap-3 lg:gap-4"
+          className="relative z-10 grid grid-cols-2 lg:grid-cols-5 gap-3.5 lg:gap-4"
         >
-          {EDITORIAL_CHAPTERS.map((chapter, idx) => {
-            const dx = idx - 2.5
+          {[
+            {
+              id: EDITORIAL_CHAPTERS[0].id,
+              index: '01',
+              title: EDITORIAL_CHAPTERS[0].title,
+              bg: EDITORIAL_CHAPTERS[0].theme.bg,
+              text: EDITORIAL_CHAPTERS[0].theme.text,
+              accent: EDITORIAL_CHAPTERS[0].theme.accent,
+              muted: EDITORIAL_CHAPTERS[0].theme.muted,
+              rule: EDITORIAL_CHAPTERS[0].theme.rule,
+              isDark: EDITORIAL_CHAPTERS[0].theme.isDark,
+              isReel: false,
+            },
+            {
+              id: 'fde-reel',
+              index: '02',
+              title: 'FDE 产物放映厅',
+              bg: '#0E0E11',
+              text: '#F4F1EA',
+              accent: '#D8724E',
+              muted: 'rgba(244, 241, 234, 0.50)',
+              rule: 'rgba(244, 241, 234, 0.12)',
+              isDark: true,
+              isReel: true,
+            },
+            ...EDITORIAL_CHAPTERS.slice(1).map((c) => ({
+              id: c.id,
+              index: c.index,
+              title: c.title,
+              bg: c.theme.bg,
+              text: c.theme.text,
+              accent: c.theme.accent,
+              muted: c.theme.muted,
+              rule: c.theme.rule,
+              isDark: c.theme.isDark,
+              isReel: false,
+            })),
+          ].map((card, idx) => {
+            const dx = idx - 2
             const colOffsetY = idx % 2 === 0 ? -9 : 11
-            // Pre-tension spread when user hovers the center spatial burst button!
-            const preX = !exploded && dockHover ? dx * 12 : 0
+            const preX = !exploded && dockHover ? dx * 14 : 0
             const preY = !exploded && dockHover ? (idx % 2 === 0 ? -15 : 15) : colOffsetY
-            const preRotY = !exploded && dockHover ? dx * 3.8 : 0
+            const preRotY = !exploded && dockHover ? dx * 4.2 : 0
 
-            // Sculptural 3D orbital constellation when exploded (stays visible in peripheral depth!)
-            const tx = exploded ? dx * 270 : preX
+            const tx = exploded ? dx * 290 : preX
             const ty = exploded ? (idx % 2 === 0 ? -215 : 225) : preY
-            const tz = exploded ? 190 + Math.abs(dx) * 85 : dockHover ? 26 : 0
+            const tz = exploded ? 190 + Math.abs(dx) * 90 : dockHover ? 26 : 0
             const rotY = exploded ? dx * 26 : preRotY
             const rotX = exploded ? (idx % 2 === 0 ? 12 : -12) : 0
 
             return (
               <motion.button
-                key={chapter.id}
+                key={card.id}
                 type="button"
                 onClick={(e) => {
-                  if (!exploded) onOpenChapter(chapter.id, { x: e.clientX, y: e.clientY })
+                  if (exploded) return
+                  if (card.isReel) onOpenReel()
+                  else onOpenChapter(card.id, { x: e.clientX, y: e.clientY })
                 }}
                 initial={{ opacity: 0, y: 36 }}
                 animate={{
@@ -294,9 +335,9 @@ function GalleryWallSlide({
                   ease: EASE_CURTAIN,
                 }}
                 style={{
-                  backgroundColor: chapter.theme.bg,
-                  color: chapter.theme.text,
-                  borderColor: chapter.theme.isDark
+                  backgroundColor: card.bg,
+                  color: card.text,
+                  borderColor: card.isDark
                     ? 'rgba(255, 255, 255, 0.12)'
                     : 'rgba(20, 20, 19, 0.12)',
                   transformStyle: 'preserve-3d',
@@ -307,29 +348,29 @@ function GalleryWallSlide({
                 <div className="flex items-center justify-between gap-2">
                   <span
                     className="font-mono-tech text-[12px] tracking-[0.10em]"
-                    style={{ color: chapter.theme.accent }}
+                    style={{ color: card.accent }}
                   >
-                    {chapter.index}
+                    {card.index}
                   </span>
                   <ArrowRight className="w-3.5 h-3.5 opacity-0 -translate-x-1 transition-all duration-300 group-hover:opacity-75 group-hover:translate-x-0" />
                 </div>
 
                 <div className="my-auto py-3 flex items-center justify-center">
                   <ChapterPosterSpecimen
-                    chapterId={chapter.id}
-                    accent={chapter.theme.accent}
-                    text={chapter.theme.text}
-                    muted={chapter.theme.muted}
-                    rule={chapter.theme.rule}
+                    chapterId={card.id}
+                    accent={card.accent}
+                    text={card.text}
+                    muted={card.muted}
+                    rule={card.rule}
                   />
                 </div>
 
                 <div
                   className="pt-4 border-t"
-                  style={{ borderColor: chapter.theme.rule }}
+                  style={{ borderColor: card.rule }}
                 >
                   <div className="font-serif-cn text-[clamp(14.5px,1vw,18px)] font-semibold leading-[1.42] transition-opacity duration-200 group-hover:opacity-75">
-                    {chapter.title}
+                    {card.title}
                   </div>
                 </div>
               </motion.button>
@@ -423,18 +464,16 @@ function getSignatureClip(beat: number): { hidden: string; open: string } | null
     case 1:
       return { hidden: 'inset(0% 50% 0% 50%)', open: 'inset(0% 0% 0% 0%)' }
     case 2:
-      return { hidden: 'circle(0% at 50% 50%)', open: 'circle(110% at 50% 50%)' }
-    case 3:
       return { hidden: 'inset(0% 0% 100% 0%)', open: 'inset(0% 0% 0% 0%)' }
+    case 3:
+      return { hidden: 'circle(0% at 50% 50%)', open: 'circle(110% at 50% 50%)' }
     case 4:
       return { hidden: 'inset(0% 0% 0% 100%)', open: 'inset(0% 0% 0% 0%)' }
-    case 6:
+    case 5:
       return {
         hidden: 'polygon(100% 0%, 100% 0%, 100% 0%, 100% 0%)',
         open: 'polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)',
       }
-    case 7:
-      return { hidden: 'inset(0% 0% 100% 0%)', open: 'inset(0% 0% 0% 0%)' }
     default:
       return null
   }
@@ -460,15 +499,7 @@ const curtainVariants = {
         zIndex: 20,
       }
     }
-    if (beat === 5) {
-      return {
-        scale: 1.1,
-        y: 0,
-        opacity: 0,
-        zIndex: 20,
-      }
-    }
-    if (beat === 8) {
+    if (beat === 6) {
       return {
         scale: 0.9,
         y: 16,
@@ -807,15 +838,14 @@ export function EditorialScrollExhibition({
           {[
             { beat: 0, explodedTarget: false, label: '00', tip: '开场扉页' },
             { beat: 1, explodedTarget: false, label: '01', tip: EDITORIAL_CHAPTERS[0].title },
-            { beat: 2, explodedTarget: false, label: '02', tip: EDITORIAL_CHAPTERS[1].title },
-            { beat: REEL_BEAT, explodedTarget: false, label: 'REEL', tip: 'FDE 产物放映厅' },
-            ...EDITORIAL_CHAPTERS.slice(2).map((c, idx) => ({
-              beat: idx + 4,
+            { beat: REEL_BEAT, explodedTarget: false, label: '02', tip: 'FDE 产物放映厅' },
+            ...EDITORIAL_CHAPTERS.slice(1).map((c, idx) => ({
+              beat: idx + 3,
               explodedTarget: false,
               label: c.index,
               tip: c.title,
             })),
-            { beat: TOTAL_BEATS, explodedTarget: false, label: 'ALL', tip: '3D 六联展墙' },
+            { beat: TOTAL_BEATS, explodedTarget: false, label: 'ALL', tip: '3D 五联展墙' },
             { beat: TOTAL_BEATS, explodedTarget: true, label: 'VIP', tip: '3D 空间名片' },
           ].map((stop) => {
             const isCurrent =
@@ -884,6 +914,7 @@ export function EditorialScrollExhibition({
                 exploded={wallExploded}
                 onToggleExplode={toggleWallExplode}
                 onOpenChapter={onOpenChapter}
+                onOpenReel={() => goToBeat(REEL_BEAT)}
               />
             ) : activeChapter ? (
               <ChapterStageDispatcher
@@ -940,7 +971,7 @@ export function EditorialScrollExhibition({
           </div>
         </section>
 
-        {EDITORIAL_CHAPTERS.slice(0, 2).map((chapter) => (
+        {EDITORIAL_CHAPTERS.slice(0, 1).map((chapter) => (
           <motion.section
             key={`mob-${chapter.id}`}
             initial={{ opacity: 0, y: 24 }}
@@ -959,7 +990,7 @@ export function EditorialScrollExhibition({
             >
               <span>✳</span>
               <span>
-                {chapter.index} / 06 · {chapter.code}
+                {chapter.index} / 05 · {chapter.code}
               </span>
             </div>
 
@@ -998,7 +1029,7 @@ export function EditorialScrollExhibition({
 
         <FdeReelStage compactMobile onOpenChapter={onOpenChapter} />
 
-        {EDITORIAL_CHAPTERS.slice(2).map((chapter) => (
+        {EDITORIAL_CHAPTERS.slice(1).map((chapter) => (
           <motion.section
             key={`mob-${chapter.id}`}
             initial={{ opacity: 0, y: 24 }}
@@ -1017,7 +1048,7 @@ export function EditorialScrollExhibition({
             >
               <span>✳</span>
               <span>
-                {chapter.index} / 06 · {chapter.code}
+                {chapter.index} / 05 · {chapter.code}
               </span>
             </div>
 

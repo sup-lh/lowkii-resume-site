@@ -4,7 +4,6 @@ import type { EditorialChapter, EditorialRecord } from '../data/editorialChapter
 import { AnimatedMetricValue } from './AnimatedMetricValue'
 import { DotMatrixNumber } from './vault/DotMatrixNumber'
 import { StackedDecisionDeck } from './vault/StackedDecisionDeck'
-import { PixelCraftBanner } from './vault/PixelCraftBanner'
 import { SwissRedactionBoard } from './vault/SwissRedactionBoard'
 import { ParticleCopyButton } from './vault/ParticleCopyButton'
 import {
@@ -407,9 +406,9 @@ function StillPrecisionBand({ chapter, registerSectionRef }: ChapterBandProps) {
    ============================================================================ */
 const BLUEPRINT_TAGS = [
   { dwg: '01 · 澎尼科技', constraint: '内网 Docker Dify' },
-  { dwg: '02 · 广联智通', constraint: 'SAP 严禁写回' },
-  { dwg: '03 · 财税套件与莎诺', constraint: '1 小时复刻 · 199 表零损' },
-  { dwg: '04 · Reeyo & Miutenn', constraint: 'big.Rat · Meta API 10/10' },
+  { dwg: '02 · 广联智通', constraint: '500+ 人跨端 · SAP 严禁写回' },
+  { dwg: '03 · 白鹿会 RAG', constraint: 'V1 自研 → V2 零运维 → V3 MCP' },
+  { dwg: '04 · 一方蔚 & 氦星', constraint: '硬红线熔断 · 四角色圆桌盲审' },
 ] as const
 
 function IsoBlueprintBand({ chapter, registerSectionRef }: ChapterBandProps) {
@@ -519,7 +518,7 @@ function IsoBlueprintBand({ chapter, registerSectionRef }: ChapterBandProps) {
                   }`}
                 >
                   <EnterpriseTopologyInstrument
-                    caseId={(['pengni', 'glinet', 'finance', 'workbench'] as const)[rIdx] ?? 'pengni'}
+                    caseId={(['pengni', 'glinet', 'bailu', 'multiagent'] as const)[rIdx] ?? 'pengni'}
                     accent={theme.accent}
                     text={theme.text}
                     muted={theme.muted}
@@ -531,189 +530,50 @@ function IsoBlueprintBand({ chapter, registerSectionRef }: ChapterBandProps) {
           )
         })}
       </div>
-    </section>
-  )
-}
 
-/* ============================================================================
-   NOTE.03 · RAG 三代演进与多智能体选品
-   UI Vault Inspiration: `two-ink-infographic` (Tier 2)
-   - Strict Two-Ink discipline (#1E1916 charcoal + #C66642 burnt clay)
-   - Top 3-Gen Architecture Evolution Strip (V1 -> V2 -> V3)
-   - Continuous Vertical Evolution Spine with 90° orthogonal L-connectors
-   ============================================================================ */
-const EVOLUTION_STAGES = [
-  { badge: 'V1 → V3', note: '从自研退回零运维，再做混合桥接' },
-  { badge: 'v0 → v4.2', note: '硬红线前置熔断 + 10 组离线盲测' },
-  { badge: '五段盲审', note: '拆 4 万字 Prompt 为四角色圆桌' },
-  { badge: '12 项课题', note: '业务 + 技术双审上架工程底座' },
-] as const
-
-function TwoInkSpineBand({ chapter, registerSectionRef }: ChapterBandProps) {
-  const { theme } = chapter
-
-  return (
-    <section data-band="editorial-records" className="pt-14 sm:pt-18" aria-label="关键交付记录">
-      {/* Top 3-Gen Evolution Profile Strip */}
-      <div className="mb-14">
-        <div className="flex items-baseline justify-between gap-4 mb-5">
-          <div className="text-[12.5px] font-medium tracking-[0.04em]" style={{ color: theme.accent }}>
-            白鹿会三代取舍
-          </div>
-          <span className="font-mono-tech text-[11px]" style={{ color: theme.muted }}>
-            V1 → V2 → V3
-          </span>
-        </div>
-
-        <div
-          className="grid grid-cols-1 md:grid-cols-3 border-y divide-y md:divide-y-0 md:divide-x"
-          style={{ borderColor: theme.ruleStrong }}
-        >
-          {[
-            {
-              gen: 'V1 · 自研全栈',
-              stack: 'Go (Gin) + pgvector + Redis + Next.js',
-              verdict: '独立上线 ai.bailuclub.com，含双协程检索、Rerank 门控与 PDF 命题切片。',
-            },
-            {
-              gen: 'V2 · 主动退回零运维',
-              stack: '飞书知识空间 + 三轨意图路由 + 毛利 BI',
-              verdict: '客户无专职 IT，果断停掉自研服务迁回零运维生态，对齐组织承载力。',
-            },
-            {
-              gen: 'V3 · 单库混合桥接',
-              stack: '单知识库复用 + MCP / OpenAPI 桥接',
-              verdict: '精准诊断原图检索与小程序接入边界，用轻桥接补齐最后一公里。',
-            },
-          ].map((col, i) => (
-            <div key={col.gen} className="py-6 md:px-6 first:md:pl-0 last:md:pr-0" style={{ borderColor: theme.rule }}>
-              <div className="flex items-center gap-2 mb-2">
-                <span
-                  className="inline-block w-2 h-2 rounded-full"
-                  style={{ backgroundColor: i === 1 ? theme.accent : theme.text }}
-                />
-                <span className="font-serif-cn text-[17px] font-semibold">{col.gen}</span>
-              </div>
-              <div className="font-mono-tech text-[11.5px] mb-2" style={{ color: theme.accent }}>
-                {col.stack}
-              </div>
-              <p className="text-[13.5px] leading-[1.72]" style={{ color: theme.body }}>
-                {col.verdict}
-              </p>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* MicroCraft Spring Staggered Architecture Decision Card Stack */}
-      <StackedDecisionDeck
-        bgSurface={theme.bg}
-        accentColor={theme.accent}
-        textColor={theme.text}
-        bodyColor={theme.body}
-        mutedColor={theme.muted}
-        ruleColor={theme.rule}
-        ruleStrong={theme.ruleStrong}
-      />
-
-      {/* Continuous Vertical Narrative Spine connecting all 4 records with 90° L-connectors */}
-      <div className="mb-6">
-        <h2 className="font-serif-cn text-[clamp(21px,1.5vw,26px)] font-semibold tracking-[-0.01em]">
-          演进与多智能体实录
-        </h2>
-      </div>
-
-      <div className="relative pl-6 sm:pl-10">
-        {/* Vertical Continuous Two-Ink Spine */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute left-[7px] sm:left-[11px] top-6 bottom-6 w-[1.5px]"
-          style={{ backgroundColor: theme.accent, opacity: 0.45 }}
+      {/* Merged Architecture Trade-Off Spring Stack + 1-Hour Multimodal Kit Companion Strip */}
+      <div className="mt-14">
+        <StackedDecisionDeck
+          bgSurface={theme.bgSubtle}
+          accentColor={theme.accent}
+          textColor={theme.text}
+          bodyColor={theme.body}
+          mutedColor={theme.muted}
+          ruleColor={theme.rule}
+          ruleStrong={theme.ruleStrong}
         />
+      </div>
 
-        <div className="flex flex-col">
-          {chapter.records.map((item, rIdx) => {
-            const st = EVOLUTION_STAGES[rIdx]
-            return (
-              <motion.article
-                key={item.heading}
-                ref={(el) => registerSectionRef(`rec-${rIdx}`, el)}
-                initial={{ opacity: 0, y: 18 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.15 }}
-                transition={{ duration: 0.52, ease: EASE_EDITORIAL }}
-                className={`relative py-12 sm:py-16 ${
-                  rIdx < chapter.records.length - 1 ? 'border-b' : ''
-                }`}
-                style={{ borderColor: theme.rule }}
-              >
-                {/* Solid Burnt-Clay Node + 90° Orthogonal Horizontal Leader Tick */}
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -left-[22px] sm:-left-[34px] top-[58px] sm:top-[74px] w-[9px] h-[9px] rounded-full"
-                  style={{ backgroundColor: theme.accent }}
-                />
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none hidden sm:block absolute -left-[25px] top-[78px] w-[20px] h-[1px]"
-                  style={{ backgroundColor: theme.accent, opacity: 0.6 }}
-                />
-
-                <div className="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-14 items-center">
-                  <div className="md:col-span-7 max-w-[660px]">
-                    <div className="flex flex-wrap items-center gap-3 font-mono-tech text-[11.5px] mb-4">
-                      <span className="tracking-[0.10em] font-medium" style={{ color: theme.accent }}>
-                        {st.badge}
-                      </span>
-                      <span className="opacity-35">/</span>
-                      <span style={{ color: theme.muted }}>{st.note}</span>
-                    </div>
-
-                    <h3 className="font-serif-cn text-[clamp(25px,2.2vw,37px)] font-semibold leading-[1.28] tracking-[-0.015em] mb-4 [text-wrap:balance]">
-                      {item.heading}
-                    </h3>
-
-                    <p className="text-[clamp(15.5px,1.1vw,18.5px)] leading-[1.88] mb-8" style={{ color: theme.body }}>
-                      {item.body}
-                    </p>
-
-                    <RecordMetricsRow item={item} ruleColor={theme.rule} mutedColor={theme.muted} />
-                  </div>
-
-                  <div className="md:col-span-5">
-                    <div
-                      className="border p-6 sm:p-7 space-y-5"
-                      style={{ borderColor: theme.ruleStrong, backgroundColor: theme.bgSubtle }}
-                    >
-                      <div className="flex items-center justify-between font-mono-tech text-[11px]" style={{ color: theme.accent }}>
-                        <span>{st.badge}</span>
-                        <span style={{ color: theme.muted }}>0{rIdx + 1} / 04</span>
-                      </div>
-                      {item.metrics[0] ? (
-                        <div>
-                          <div className="font-display-serif text-[clamp(40px,3.6vw,60px)] leading-none">
-                            {item.metrics[0].prefix ?? ''}
-                            {item.metrics[0].value}
-                            {item.metrics[0].unit ? (
-                              <span className="font-sans text-[16px] ml-1" style={{ color: theme.accent }}>
-                                {item.metrics[0].unit}
-                              </span>
-                            ) : null}
-                          </div>
-                          <div className="mt-2 text-[13.5px]" style={{ color: theme.body }}>
-                            {item.metrics[0].label}
-                          </div>
-                        </div>
-                      ) : null}
-                      <div className="pt-4 border-t text-[13px] leading-relaxed" style={{ borderColor: theme.rule, color: theme.muted }}>
-                        {st.note}
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </motion.article>
-            )
-          })}
+      <div
+        className="mt-8 grid grid-cols-1 md:grid-cols-3 border divide-y md:divide-y-0 md:divide-x"
+        style={{ borderColor: theme.ruleStrong, backgroundColor: theme.bgSubtle }}
+      >
+        <div className="p-6" style={{ borderColor: theme.rule }}>
+          <div className="font-mono-tech text-[11px] mb-1.5" style={{ color: theme.accent }}>
+            1 小时多模态财税复刻套件
+          </div>
+          <div className="font-serif-cn text-[19px] font-semibold mb-1">柯达尔 99.5% · 什方 97.97%</div>
+          <div className="text-[13px] leading-relaxed" style={{ color: theme.body }}>
+            原生多模态 + 发票查重池替代外采 OCR，1 小时级复刻落地 5+ 企业。
+          </div>
+        </div>
+        <div className="p-6" style={{ borderColor: theme.rule }}>
+          <div className="font-mono-tech text-[11px] mb-1.5" style={{ color: theme.accent }}>
+            大规模迁移与自动化 Skill
+          </div>
+          <div className="font-serif-cn text-[19px] font-semibold mb-1">莎诺 199 表 · A888 2m49s</div>
+          <div className="text-[13px] leading-relaxed" style={{ color: theme.body }}>
+            零损迁移 199 张 WPS 业务表，A888 审图返图 Skill 端到端 2 分 49 秒。
+          </div>
+        </div>
+        <div className="p-6" style={{ borderColor: theme.rule }}>
+          <div className="font-mono-tech text-[11px] mb-1.5" style={{ color: theme.accent }}>
+            内部 AI 方案研究院
+          </div>
+          <div className="font-serif-cn text-[19px] font-semibold mb-1">12 项双审上架课题</div>
+          <div className="text-[13px] leading-relaxed" style={{ color: theme.body }}>
+            覆盖 Browser Harness、Hook 调用溯源与 Codex Multi-Agent 工程底座。
+          </div>
         </div>
       </div>
     </section>
@@ -978,136 +838,6 @@ function SwissBentoBand({ chapter, registerSectionRef }: ChapterBandProps) {
 }
 
 /* ============================================================================
-   NOTE.05 · 独立造物与开源工具
-   UI Vault Inspiration: `microcraft` side index + `swiss-paper-editorial` craft log
-   - Calibrated left stack/domain axis + 4 real local craft builds
-   - Compact 3-column Career & Education Footnote Strip at bottom (zero repetition!)
-   ============================================================================ */
-const CRAFT_META = [
-  { range: 'MACOS · HARDWARE', domain: 'BeanBridge', stack: 'Swift 5.10 · whisper.cpp' },
-  { range: 'SKILLS · AESTHETICS', domain: 'Agent Skills & UI Vault', stack: '17+ Skills · 31 Systems' },
-  { range: 'OPEN SOURCE · PLAYBOOK', domain: 'SalesUp & Manuals', stack: 'NestJS · PostgreSQL · Docs' },
-  { range: 'RESEARCH · MULTIMODAL', domain: 'Goose Activity', stack: 'YOLO · ByteTrack · IMU' },
-] as const
-
-function CraftArchiveBand({ chapter, registerSectionRef }: ChapterBandProps) {
-  const { theme } = chapter
-
-  return (
-    <section data-band="editorial-records" className="pt-14 sm:pt-18" aria-label="关键交付记录">
-      <div className="flex items-baseline justify-between gap-4 mb-10">
-        <h2 className="font-serif-cn text-[clamp(21px,1.5vw,26px)] font-semibold tracking-[-0.01em]">
-          四项独立造物与开源实践
-        </h2>
-        <span className="hidden sm:inline font-mono-tech text-[11.5px]" style={{ color: theme.muted }}>
-          Swift · Skills · OSS · Multimodal
-        </span>
-      </div>
-
-      {/* Andreas-Style Interactive Botanical Pixel-Cloud Craft Morph Header */}
-      <PixelCraftBanner
-        accentColor={theme.accent}
-        ruleStrong={theme.ruleStrong}
-        bgSubtle={theme.bgSubtle}
-        textColor={theme.text}
-        bodyColor={theme.body}
-        mutedColor={theme.muted}
-      />
-
-      {/* Calibrated Editorial Craft Rows */}
-      <div className="border-t" style={{ borderColor: theme.ruleStrong }}>
-        {chapter.records.map((item, rIdx) => {
-          const meta = CRAFT_META[rIdx]
-          return (
-            <motion.article
-              key={item.heading}
-              ref={(el) => registerSectionRef(`rec-${rIdx}`, el)}
-              initial={{ opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.15 }}
-              transition={{ duration: 0.52, ease: EASE_EDITORIAL }}
-              className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 py-14 sm:py-16 border-b items-start"
-              style={{ borderColor: theme.rule }}
-            >
-              {/* Left Calibrated Domain & Stack Axis (3 cols) */}
-              <div className="lg:col-span-3 lg:pt-1.5 space-y-1.5">
-                <div className="inline-flex items-center gap-2 font-mono-tech text-[11.5px] tracking-[0.06em]" style={{ color: theme.accent }}>
-                  <span className="inline-block w-2 h-2 rounded-full" style={{ backgroundColor: theme.accent }} />
-                  <span>{meta.range}</span>
-                </div>
-                <div className="font-serif-cn text-[17px] font-semibold pl-4">{meta.domain}</div>
-                <div className="font-mono-tech text-[11px] pl-4" style={{ color: theme.muted }}>
-                  {meta.stack}
-                </div>
-              </div>
-
-              {/* Middle Narrative & Metrics (5 cols) */}
-              <div className="lg:col-span-5">
-                <h3 className="font-serif-cn text-[clamp(23px,2vw,33px)] font-semibold leading-[1.3] tracking-[-0.015em] mb-4 [text-wrap:balance]">
-                  {item.heading}
-                </h3>
-                <p className="text-[clamp(15px,1.06vw,18px)] leading-[1.88] mb-7" style={{ color: theme.body }}>
-                  {item.body}
-                </p>
-                <RecordMetricsRow item={item} ruleColor={theme.rule} mutedColor={theme.muted} />
-              </div>
-
-              {/* Right Interactive Studio Specimen (4 cols — zero cartoon bitmaps!) */}
-              <div className="lg:col-span-4 lg:pt-1">
-                <CraftSpecimenInstrument
-                  activeId={(['beanbridge', 'skills', 'oss', 'goose'] as const)[rIdx] ?? 'beanbridge'}
-                  accent={theme.accent}
-                  text={theme.text}
-                  muted={theme.muted}
-                  rule={theme.rule}
-                />
-              </div>
-            </motion.article>
-          )
-        })}
-      </div>
-
-      {/* Compact Career & Education Anchor Strip (Keeps full timeline visible without repeating chapters 01-04) */}
-      <div
-        className="mt-10 grid grid-cols-1 md:grid-cols-3 border divide-y md:divide-y-0 md:divide-x"
-        style={{
-          borderColor: theme.ruleStrong,
-          backgroundColor: theme.bgSubtle,
-        }}
-      >
-        <div className="p-6" style={{ borderColor: theme.rule }}>
-          <div className="font-mono-tech text-[11px] mb-1.5" style={{ color: theme.accent }}>
-            2026.02 — 至今
-          </div>
-          <div className="font-serif-cn text-[19px] font-semibold mb-1">数智玄策科技</div>
-          <div className="text-[13px] leading-relaxed" style={{ color: theme.body }}>
-            AI 咨询架构师 → 方案研究院主 R → 广深 FDE 团队负责人
-          </div>
-        </div>
-        <div className="p-6" style={{ borderColor: theme.rule }}>
-          <div className="font-mono-tech text-[11px] mb-1.5" style={{ color: theme.accent }}>
-            2025.01 — 2026.01
-          </div>
-          <div className="font-serif-cn text-[19px] font-semibold mb-1">知墨觉醒 AI</div>
-          <div className="text-[13px] leading-relaxed" style={{ color: theme.body }}>
-            3 人核心全栈与产品负责人 · 5 款线上 SaaS × 五大中台
-          </div>
-        </div>
-        <div className="p-6" style={{ borderColor: theme.rule }}>
-          <div className="font-mono-tech text-[11px] mb-1.5" style={{ color: theme.muted }}>
-            2025.06 · 教育背景
-          </div>
-          <div className="font-serif-cn text-[19px] font-semibold mb-1">广州商学院（黄埔）</div>
-          <div className="text-[13px] leading-relaxed" style={{ color: theme.body }}>
-            全日制本科 · 工程与软件实践背景
-          </div>
-        </div>
-      </div>
-    </section>
-  )
-}
-
-/* ============================================================================
    NOTE.06 · 构建原则与联系方式
    UI Vault Inspiration: `classic-ddb-advertising` (66% negative space poster)
                          + `swiss-grid-redaction` (6-column contact nameplate)
@@ -1116,6 +846,34 @@ function CraftArchiveBand({ chapter, registerSectionRef }: ChapterBandProps) {
    ============================================================================ */
 function ClassicDdbManifestoBand({ chapter, registerSectionRef }: ChapterBandProps) {
   const { theme } = chapter
+  const [craftIdx, setCraftIdx] = useState(0)
+  const craftItems = [
+    {
+      id: 'beanbridge',
+      label: '豆桥 BeanBridge',
+      tag: 'macOS Swift 5.10 · Apache-2.0',
+      summary: '把安克 AI 录音豆（D3200）接入 Mac，按一下说话、本地 whisper.cpp 实时转写并投递给 Codex / 豆包 / Paseo（49 Swift + 16 Python 测试）。',
+    },
+    {
+      id: 'skills',
+      label: 'Agent Skills & UI Vault',
+      tag: '17+ Skills · 31 套界面总库',
+      summary: '沉淀 17+ 生产级渐进披露 Skills、索引 31 套高审美界面体系的 UI Vault 与 StillCast 本地多平台视频发布中枢。',
+    },
+    {
+      id: 'oss',
+      label: 'SalesUp 与开源手册',
+      tag: 'React · NestJS · PG · MinIO',
+      summary: '开源全栈销售管理系统 github.com/sup-lh/salesup，以及企业 ICP/公安双备案、Miutenn 海外投流赛马等生产级实操手册。',
+    },
+    {
+      id: 'goose',
+      label: '马冈鹅双模态科研',
+      tag: 'YOLO · ByteTrack · 8Hz IMU',
+      summary: '顶视 YOLO + 双色颈环 ByteTrack 轨迹融合翅下 8Hz 三轴加速度计特征（ODBA/VeDBA），实现 7×24h 群体活跃度量化。',
+    },
+  ] as const
+  const activeCraft = craftItems[craftIdx]
 
   return (
     <section data-band="editorial-records" className="pt-14 sm:pt-18" aria-label="关键交付记录">
@@ -1129,11 +887,11 @@ function ClassicDdbManifestoBand({ chapter, registerSectionRef }: ChapterBandPro
 
       <div className="mb-6">
         <h2 className="font-serif-cn text-[clamp(21px,1.5vw,26px)] font-semibold tracking-[-0.01em]">
-          四条工程判断
+          四条工程判断与构建习惯
         </h2>
       </div>
 
-      {/* 2×2 Monumental Obsidian-Gold Cinema Poster Grid (Distinct from all 5 preceding chapters!) */}
+      {/* 2×2 Monumental Obsidian Cinema Poster Grid */}
       <div
         className="grid grid-cols-1 lg:grid-cols-2 border"
         style={{ borderColor: theme.ruleStrong }}
@@ -1171,7 +929,7 @@ function ClassicDdbManifestoBand({ chapter, registerSectionRef }: ChapterBandPro
                   className="font-mono-tech text-[11px] px-2.5 py-1 border tracking-[0.06em]"
                   style={{ borderColor: theme.ruleStrong, color: theme.accent }}
                 >
-                  {(['OPS == 0', 'BIG.RAT · READ-ONLY', 'SDK 100%', 'HUMAN + AGENT'] as const)[rIdx]}
+                  {(['OPS == 0', 'BIG.RAT · READ-ONLY', 'SDK 100%', 'SWIFT · 17+ SKILLS'] as const)[rIdx]}
                 </span>
               </div>
 
@@ -1199,6 +957,94 @@ function ClassicDdbManifestoBand({ chapter, registerSectionRef }: ChapterBandPro
             </div>
           </motion.article>
         ))}
+      </div>
+
+      {/* Compact Independent Craft Specimens Showcase (Absorbs old Ch 05 cleanly!) */}
+      <div className="mt-14 border" style={{ borderColor: theme.ruleStrong, backgroundColor: theme.bgSubtle }}>
+        <div
+          className="px-6 py-4 border-b flex flex-wrap items-center justify-between gap-3"
+          style={{ borderColor: theme.rule }}
+        >
+          <span className="font-serif-cn text-[19px] font-semibold">独立造物与开源实证</span>
+          <div className="flex flex-wrap gap-1.5">
+            {craftItems.map((c, idx) => {
+              const active = idx === craftIdx
+              return (
+                <button
+                  key={c.id}
+                  type="button"
+                  onClick={() => {
+                    hapticSound.tick(540 + idx * 60)
+                    setCraftIdx(idx)
+                  }}
+                  className="cursor-pointer px-3 py-1.5 text-[12px] border transition-colors"
+                  style={{
+                    borderColor: active ? theme.accent : theme.rule,
+                    backgroundColor: active ? 'rgba(216,114,78,0.14)' : 'transparent',
+                    color: active ? theme.text : theme.muted,
+                  }}
+                >
+                  {c.label}
+                </button>
+              )
+            })}
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 p-6 sm:p-8 items-center">
+          <div className="lg:col-span-5 space-y-3">
+            <div className="font-mono-tech text-[11.5px]" style={{ color: theme.accent }}>
+              {activeCraft.tag}
+            </div>
+            <div className="font-serif-cn text-[24px] font-semibold">{activeCraft.label}</div>
+            <p className="text-[14.5px] leading-[1.82]" style={{ color: theme.body }}>
+              {activeCraft.summary}
+            </p>
+          </div>
+          <div className="lg:col-span-7">
+            <CraftSpecimenInstrument
+              activeId={activeCraft.id}
+              accent={theme.accent}
+              text={theme.text}
+              muted={theme.muted}
+              rule={theme.rule}
+            />
+          </div>
+        </div>
+      </div>
+
+      {/* Compact Career & Education Timeline Anchor */}
+      <div
+        className="mt-8 grid grid-cols-1 md:grid-cols-3 border divide-y md:divide-y-0 md:divide-x"
+        style={{ borderColor: theme.ruleStrong, backgroundColor: theme.bgSubtle }}
+      >
+        <div className="p-6" style={{ borderColor: theme.rule }}>
+          <div className="font-mono-tech text-[11px] mb-1.5" style={{ color: theme.accent }}>
+            2026.02 — 至今
+          </div>
+          <div className="font-serif-cn text-[19px] font-semibold mb-1">数智玄策科技</div>
+          <div className="text-[13px] leading-relaxed" style={{ color: theme.body }}>
+            AI 咨询架构师 → 方案研究院主 R → 广深 9 人 FDE 团队负责人
+          </div>
+        </div>
+        <div className="p-6" style={{ borderColor: theme.rule }}>
+          <div className="font-mono-tech text-[11px] mb-1.5" style={{ color: theme.accent }}>
+            2025.01 — 2026.01
+          </div>
+          <div className="font-serif-cn text-[19px] font-semibold mb-1">知墨觉醒 AI</div>
+          <div className="text-[13px] leading-relaxed" style={{ color: theme.body }}>
+            3 人核心全栈与产品负责人 · 5 款线上 SaaS × 五大中台
+          </div>
+        </div>
+        <div className="p-6" style={{ borderColor: theme.rule }}>
+          <div className="font-mono-tech text-[11px] mb-1.5" style={{ color: theme.muted }}>
+            2025.06 · 教育背景
+          </div>
+          <div className="font-serif-cn text-[19px] font-semibold mb-1">广州商学院（黄埔）</div>
+          <div className="text-[13px] leading-relaxed" style={{ color: theme.body }}>
+            全日制本科 · 软件工程与 AI 应用实践背景
+          </div>
+        </div>
       </div>
 
       {/* Swiss 0px Contact & Public Verification Nameplate (Zero SVGs!) */}
@@ -1263,15 +1109,11 @@ export function ChapterEditorialBand(props: ChapterBandProps) {
   switch (props.chapter.id) {
     case 'fde-engine':
       return <StillPrecisionBand {...props} />
-    case 'enterprise-private-ai':
+    case 'flagship-clients':
       return <IsoBlueprintBand {...props} />
-    case 'rag-multi-agent':
-      return <TwoInkSpineBand {...props} />
     case 'smart-nib-matrix':
       return <SwissBentoBand {...props} />
-    case 'independent-craft':
-      return <CraftArchiveBand {...props} />
-    case 'builder-manifesto':
+    case 'builder-craft':
       return <ClassicDdbManifestoBand {...props} />
     default:
       return <StillPrecisionBand {...props} />

@@ -262,7 +262,7 @@ export function FdeReelStage({
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div className="space-y-1.5">
             <div className="flex items-center gap-3 font-mono-tech text-[12.5px] tracking-[0.14em]" style={{ color: terracotta }}>
-              <span>REEL · FDE ARTIFACTS SCREENING ROOM</span>
+              <span>02 · FDE ARTIFACTS SCREENING ROOM</span>
               <span className="opacity-40">/</span>
               <span style={{ color: inkMuted }}>
                 {activeFilm.index} / {String(filteredFilms.length).padStart(2, '0')} · CDN LIVE

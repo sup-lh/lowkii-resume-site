@@ -142,7 +142,7 @@ export function LlmsDossierView({ onClose, onOpenChapter }: LlmsDossierViewProps
           className="cursor-pointer inline-flex items-center gap-2 text-[13.5px] text-[#141413] hover:opacity-65 transition-opacity"
         >
           <ArrowLeft className="w-4 h-4" />
-          <span>返回六章展厅</span>
+          <span>返回五维展厅</span>
         </button>
 
         <div className="hidden sm:flex items-center gap-2 font-mono-tech text-[12px] text-[#78756E]">
@@ -184,7 +184,7 @@ export function LlmsDossierView({ onClose, onOpenChapter }: LlmsDossierViewProps
               面向 AI Agent 与决策者的结构化事实档案
             </h1>
             <p className="text-[16px] leading-[1.82] text-[#4A4945] max-w-[82ch]">
-              此独立路由汇总 Lowkii 全部已核实的量化结果、架构权衡、代码仓库与六章深链，既支持 Claude / ChatGPT / Cursor 直接抓取纯文本端点，也可一键复制决策评估提示词快速审阅。
+              此独立路由汇总 Lowkii 全部已核实的量化结果、架构权衡、代码仓库与五维展厅深链，既支持 Claude / ChatGPT / Cursor 直接抓取纯文本端点，也可一键复制决策评估提示词快速审阅。
             </p>
           </div>
 
@@ -281,8 +281,8 @@ export function LlmsDossierView({ onClose, onOpenChapter }: LlmsDossierViewProps
             {/* Six Deep Routes */}
             <section className="space-y-4">
               <div className="flex items-baseline justify-between gap-4">
-                <h2 className="font-serif-cn text-[22px] font-semibold">六篇深度实录直达</h2>
-                <span className="font-mono-tech text-[12px] text-[#78756E]">6 CANONICAL CHAPTER ROUTES</span>
+                <h2 className="font-serif-cn text-[22px] font-semibold">核心工程实录直达</h2>
+                <span className="font-mono-tech text-[12px] text-[#78756E]">CANONICAL CHAPTER ROUTES</span>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 border border-[#141413]/14 bg-white/72">
                 {EDITORIAL_CHAPTERS.map((chapter, idx) => (

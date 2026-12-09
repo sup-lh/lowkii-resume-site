@@ -22,13 +22,25 @@ declare global {
   }
 }
 
+const LEGACY_SLUG_MAP: Record<string, string> = {
+  'enterprise-private-ai': 'flagship-clients',
+  'rag-multi-agent': 'flagship-clients',
+  'independent-craft': 'builder-craft',
+  'career-chronicle': 'builder-craft',
+  'builder-manifesto': 'builder-craft',
+}
+
+function resolveSlug(raw: string): string | null {
+  const key = raw.toLowerCase()
+  const mapped = LEGACY_SLUG_MAP[key] ?? key
+  return EDITORIAL_CHAPTERS.some((c) => c.id === mapped) ? mapped : null
+}
+
 function readSlugFromUrl(): string | null {
   if (typeof window === 'undefined') return null
   const m = window.location.pathname.match(/^\/note\/([a-z0-9-]+)\/?$/i)
   if (!m) return null
-  const raw = m[1].toLowerCase()
-  const slug = raw === 'career-chronicle' ? 'independent-craft' : raw
-  return EDITORIAL_CHAPTERS.some((c) => c.id === slug) ? slug : null
+  return resolveSlug(m[1])
 }
 
 function isLlmsRoute(): boolean {
@@ -63,8 +75,9 @@ export function App() {
     return () => window.removeEventListener('popstate', onPopState)
   }, [])
 
-  const openChapter = useCallback((slug: string, origin?: RevealOrigin) => {
-    if (!EDITORIAL_CHAPTERS.some((c) => c.id === slug)) return
+  const openChapter = useCallback((rawSlug: string, origin?: RevealOrigin) => {
+    const slug = resolveSlug(rawSlug)
+    if (!slug) return
     hapticSound.pop(560)
     setLlmsOpen(false)
     setRevealOrigin(
@@ -86,6 +99,16 @@ export function App() {
     setLlmsOpen(false)
     if (window.location.pathname !== '/') {
       window.history.pushState({}, '', `/${window.location.search}`)
+    }
+  }, [])
+
+  const openReel = useCallback(() => {
+    hapticSound.tick(520)
+    setActiveSlug(null)
+    setLlmsOpen(false)
+    ctrlRef.current?.jumpToBeat(2)
+    if (window.location.pathname !== '/reel') {
+      window.history.pushState({}, '', `/reel${window.location.search}`)
     }
   }, [])
 
@@ -122,6 +145,7 @@ export function App() {
               revealOrigin={revealOrigin}
               onClose={closeDetail}
               onSelectChapter={openChapter}
+              onOpenReel={openReel}
             />
           ) : llmsOpen ? (
             <LlmsDossierView

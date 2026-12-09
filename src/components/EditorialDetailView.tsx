@@ -22,6 +22,7 @@ interface EditorialDetailViewProps {
   revealOrigin?: RevealOrigin | null
   onClose: () => void
   onSelectChapter: (slug: string, origin?: RevealOrigin) => void
+  onOpenReel?: () => void
 }
 
 export function EditorialDetailView({
@@ -29,6 +30,7 @@ export function EditorialDetailView({
   revealOrigin,
   onClose,
   onSelectChapter,
+  onOpenReel,
 }: EditorialDetailViewProps) {
   const scrollerRef = useRef<HTMLDivElement>(null)
   const sectionRefs = useRef<Record<string, HTMLElement | null>>({})
@@ -187,13 +189,24 @@ export function EditorialDetailView({
           </div>
 
           <div className="flex items-center gap-1.5">
-            {EDITORIAL_CHAPTERS.map((c) => {
-              const active = c.id === chapter.id
+            {[
+              EDITORIAL_CHAPTERS[0],
+              { id: '__reel__', index: '02', code: 'REEL.02', title: 'FDE 产物放映厅' } as const,
+              ...EDITORIAL_CHAPTERS.slice(1),
+            ].map((c) => {
+              const isReel = c.id === '__reel__'
+              const active = !isReel && c.id === chapter.id
               return (
                 <button
                   key={c.id}
                   type="button"
-                  onClick={(e) => onSelectChapter(c.id, { x: e.clientX, y: e.clientY })}
+                  onClick={(e) => {
+                    if (isReel) {
+                      onOpenReel?.()
+                    } else {
+                      onSelectChapter(c.id, { x: e.clientX, y: e.clientY })
+                    }
+                  }}
                   aria-label={`切换到 ${c.code} ${c.title}`}
                   className="cursor-pointer font-mono-tech text-[12px] px-2.5 py-1 rounded transition-opacity hover:opacity-100"
                   style={{
@@ -506,7 +519,7 @@ export function EditorialDetailView({
               className="cursor-pointer inline-flex items-center gap-2 font-mono-tech text-[12px] opacity-75 hover:opacity-100 transition-opacity"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
-              <span>返回六章展厅</span>
+              <span>返回五维展厅</span>
             </button>
           </footer>
         </main>

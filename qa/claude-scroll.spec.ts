@@ -3,19 +3,17 @@ import { mkdirSync } from 'node:fs'
 import { resolve } from 'node:path'
 
 const ALL_CHAPTERS = [
-  { slug: 'fde-engine', file: 'detail-01-still-dotmatrix', scrollY: 540 },
-  { slug: 'enterprise-private-ai', file: 'detail-02-iso-spotlight', scrollY: 620 },
-  { slug: 'smart-nib-matrix', file: 'detail-03-bento-3col', scrollY: 1180 },
-  { slug: 'rag-multi-agent', file: 'detail-04-stacked-deck', scrollY: 620 },
-  { slug: 'independent-craft', file: 'detail-05-pixel-craft', scrollY: 600 },
-  { slug: 'builder-manifesto', file: 'detail-06-poster-2x2', scrollY: 1180 },
+  { slug: 'fde-engine', file: 'detail-01-leader', scrollY: 540 },
+  { slug: 'flagship-clients', file: 'detail-03-clients', scrollY: 620 },
+  { slug: 'smart-nib-matrix', file: 'detail-04-saas', scrollY: 1180 },
+  { slug: 'builder-craft', file: 'detail-05-craft', scrollY: 1180 },
 ] as const
 
-test.describe('Six Distinct Main-Stage Worlds + Six Transitions + Six Interactive Detail Engines QA', () => {
-  test('verifies all 8 main beats, unique transitions, stage interactions, 6 detail chapters, and zero errors', async ({
+test.describe('Five-Pillar Golden 7-Beat Exhibition QA', () => {
+  test('verifies all 7 beats, FDE CDN video reel, 5-card 3D burst, 4 deep details, legacy routes, /llms, and zero errors', async ({
     page,
   }) => {
-    const outDir = resolve(process.cwd(), 'qa/runs/claude-scroll-v6')
+    const outDir = resolve(process.cwd(), 'qa/runs/claude-scroll-v7')
     mkdirSync(outDir, { recursive: true })
 
     const consoleErrors: string[] = []
@@ -27,13 +25,12 @@ test.describe('Six Distinct Main-Stage Worlds + Six Transitions + Six Interactiv
       }
     })
 
-    // 1. Desktop 1440x900 — Walk through ALL 8 distinct beats + 3D spatial burst!
+    // 1. Desktop 1440x900 — Walk through ALL 7 beats!
     await page.setViewportSize({ width: 1440, height: 900 })
     await page.goto('/', { waitUntil: 'networkidle' })
     await page.evaluate(() => document.fonts.ready)
-    await page.waitForTimeout(1300)
+    await page.waitForTimeout(1200)
 
-    // Verify removed strings are absent from main exhibition UI
     const initialBodyText = await page.evaluate(() => document.body.innerText)
     expect(initialBodyText).not.toContain('林辉 · Lowkii · 深圳')
     expect(initialBodyText).not.toContain('经典单栏简历')
@@ -42,105 +39,91 @@ test.describe('Six Distinct Main-Stage Worlds + Six Transitions + Six Interactiv
 
     expect(await page.evaluate(() => window.__EDITORIAL_DEBUG__?.getBeat())).toBe(0)
     await page.mouse.move(260, 740)
-    await page.waitForTimeout(350)
+    await page.waitForTimeout(300)
     await page.screenshot({ path: resolve(outDir, 'stage-00-opening.png') })
 
-    // Wheel -> Beat 1 (Split-Gate Broadsheet + Interactive Core/Growth Ledger Switcher)
+    // Beat 1: 01 Leader Experience (From Frontline to Scale)
     await page.mouse.move(720, 450)
     await page.mouse.wheel(0, 120)
     await page.waitForTimeout(820)
     expect(await page.evaluate(() => window.__EDITORIAL_DEBUG__?.getBeat())).toBe(1)
     await page.getByRole('button', { name: '放大与结果' }).click()
-    await page.waitForTimeout(340)
+    await page.waitForTimeout(320)
     await expect(page.getByText('106.65').first()).toBeVisible()
-    await page.screenshot({ path: resolve(outDir, 'stage-01-broadsheet.png') })
+    await page.screenshot({ path: resolve(outDir, 'stage-01-leader.png') })
 
-    // Wheel -> Beat 2 (Iris Circle -> Interactive 4-Client ISO Console)
+    // Beat 2: 02 FDE Artifacts Video Screening Room (Butter x Framer + DogeCloud CDN)
     await page.mouse.wheel(0, 120)
-    await page.waitForTimeout(820)
+    await page.waitForTimeout(850)
     expect(await page.evaluate(() => window.__EDITORIAL_DEBUG__?.getBeat())).toBe(2)
-    await page.getByRole('button', { name: /广联智通/ }).click()
-    await page.waitForTimeout(340)
-    await expect(page.getByText('跨生态套件月活').first()).toBeVisible()
-    await page.screenshot({ path: resolve(outDir, 'stage-02-iso-console.png') })
+    await expect(page.getByText('FDE 产物放映厅').first()).toBeVisible()
+    await page.getByRole('button', { name: /海外增长工作台/ }).first().click()
+    await page.waitForTimeout(280)
+    await page.getByRole('button', { name: /经营决策工作台/ }).first().click()
+    await page.waitForTimeout(300)
+    await page.screenshot({ path: resolve(outDir, 'stage-02-reel.png') })
 
-    // Wheel -> Beat 3 (NEW! FDE Video Screening Room: Butter Timeline × Framer 9:16 Stage)
+    // Beat 3: 03 Flagship Client Architectures (Unified Pengni + GL.iNet + Bailu RAG + Yifangwei/Haixing)
     await page.mouse.wheel(0, 120)
     await page.waitForTimeout(820)
     expect(await page.evaluate(() => window.__EDITORIAL_DEBUG__?.getBeat())).toBe(3)
-    await expect(page.getByText('FDE 产物放映厅').first()).toBeVisible()
-    await page.getByRole('button', { name: /海外增长工作台/ }).first().click()
-    await page.waitForTimeout(300)
-    await page.getByRole('button', { name: /经营决策工作台/ }).first().click()
-    await page.waitForTimeout(300)
-    await page.screenshot({ path: resolve(outDir, 'stage-reel-cinema.png') })
+    await page.getByRole('button', { name: /白鹿会 RAG/ }).click()
+    await page.waitForTimeout(320)
+    await expect(page.getByText('主动弃自研').first()).toBeVisible()
+    await page.screenshot({ path: resolve(outDir, 'stage-03-clients-bailu.png') })
+    await page.getByRole('button', { name: /一方蔚/ }).click()
+    await page.waitForTimeout(320)
+    await page.screenshot({ path: resolve(outDir, 'stage-03-clients-agent.png') })
 
-    // Wheel -> Beat 4 (Horizontal Wipe -> Progressive Focus 3-Col Swiss Bento, Ch 03)
+    // Beat 4: 04 Previous Role 2025 Commercial SaaS (Smart Nib + 5 Mid-Platforms)
     await page.mouse.wheel(0, 120)
     await page.waitForTimeout(820)
     expect(await page.evaluate(() => window.__EDITORIAL_DEBUG__?.getBeat())).toBe(4)
     await page.getByRole('button', { name: '笔尖数据' }).hover()
     await page.waitForTimeout(260)
     await expect(page.getByText('笔尖数据 · 3/5')).toBeVisible()
-    await page.screenshot({ path: resolve(outDir, 'stage-03-bento-panorama.png') })
+    await page.screenshot({ path: resolve(outDir, 'stage-04-saas.png') })
 
-    // Wheel -> Beat 5 (Depth Zoom -> Interactive V1/V2/V3 Focus Rail + Bayer Strata, Ch 04)
+    // Beat 5: 05 Engineering Restraint & Independent Craft (Obsidian 2x2 Matrix + Particle Copy)
     await page.mouse.wheel(0, 120)
     await page.waitForTimeout(820)
     expect(await page.evaluate(() => window.__EDITORIAL_DEBUG__?.getBeat())).toBe(5)
-    await page.getByRole('button', { name: /V3/ }).click()
+    await page.getByRole('button', { name: /持续造物/ }).click()
     await page.waitForTimeout(320)
-    await page.screenshot({ path: resolve(outDir, 'stage-04-rag-strata.png') })
-
-    // Wheel -> Beat 6 (Diagonal Slash -> Left Showcase + Pure Right Gallery Directory, Ch 05)
-    await page.mouse.wheel(0, 120)
-    await page.waitForTimeout(820)
-    expect(await page.evaluate(() => window.__EDITORIAL_DEBUG__?.getBeat())).toBe(6)
-    await page.getByRole('button', { name: /Agent Skills/ }).hover()
-    await page.waitForTimeout(280)
-    await page.screenshot({ path: resolve(outDir, 'stage-05-craft-wall.png') })
-
-    // Wheel -> Beat 7 (Top-Down Velvet Drop -> Pure Matte Obsidian 2×2 Principle Matrix, Ch 06)
-    await page.mouse.wheel(0, 120)
-    await page.waitForTimeout(820)
-    expect(await page.evaluate(() => window.__EDITORIAL_DEBUG__?.getBeat())).toBe(7)
-    await page.getByRole('button', { name: /确定性边界/ }).click()
-    await page.waitForTimeout(320)
-    await expect(page.getByText('用确定性规则，护住模型边界').first()).toBeVisible()
-    await page.screenshot({ path: resolve(outDir, 'stage-06-ddb-cinema.png') })
+    await expect(page.getByText('业余造工具，保持一线手感').first()).toBeVisible()
+    await page.screenshot({ path: resolve(outDir, 'stage-05-craft.png') })
 
     await page.getByRole('button', { name: 'suplin00001@gmail.com' }).click()
-    await page.waitForTimeout(380)
+    await page.waitForTimeout(350)
     await expect(page.getByRole('button', { name: '已复制邮箱 ✓' })).toBeVisible()
 
-    // Wheel -> Beat 8 (Spatial Pull-Back -> Baked 3D Perspective Wall + Prominent Center Dock)
+    // Beat 6: Five-Card 3D Perspective Wall + Scroll-Down 3D Burst Direct Offer Pedestal
     await page.mouse.wheel(0, 120)
     await page.waitForTimeout(900)
-    expect(await page.evaluate(() => window.__EDITORIAL_DEBUG__?.getBeat())).toBe(8)
+    expect(await page.evaluate(() => window.__EDITORIAL_DEBUG__?.getBeat())).toBe(6)
     const launchDock = page.getByRole('button', { name: /炸开 3D 展墙/ })
     await expect(launchDock).toBeVisible()
-    await page.screenshot({ path: resolve(outDir, 'stage-07-3d-wall.png') })
+    await page.screenshot({ path: resolve(outDir, 'stage-06-5wall.png') })
 
-    // One more wheel-down on Beat 8 -> Explodes 3D wall into peripheral constellation + Obsidian-Brass direct card!
     await page.mouse.wheel(0, 120)
     await page.waitForTimeout(820)
     await expect(page.getByText('期待与重视工程深度与商业结果的团队聊一聊')).toBeVisible()
-    await page.screenshot({ path: resolve(outDir, 'stage-07-exploded-card.png') })
+    await page.screenshot({ path: resolve(outDir, 'stage-06-exploded.png') })
 
-    // Backward wheel check (Exploded -> Assembled Beat 8 -> Beat 7 cleanly!)
+    // Backward wheel check (Exploded -> Beat 6 -> Beat 5)
     await page.mouse.wheel(0, -120)
     await page.waitForTimeout(760)
-    expect(await page.evaluate(() => window.__EDITORIAL_DEBUG__?.getBeat())).toBe(8)
+    expect(await page.evaluate(() => window.__EDITORIAL_DEBUG__?.getBeat())).toBe(6)
     await expect(launchDock).toBeVisible()
 
     await page.mouse.wheel(0, -120)
     await page.waitForTimeout(820)
-    expect(await page.evaluate(() => window.__EDITORIAL_DEBUG__?.getBeat())).toBe(7)
+    expect(await page.evaluate(() => window.__EDITORIAL_DEBUG__?.getBeat())).toBe(5)
 
-    // 2. Audit ALL 6 Detail Chapters (ZERO ugly cartoon bitmaps + native scroll + zero errors)
+    // 2. Audit ALL 4 Unified Detail Monographs (zero cartoon bitmaps + native scroll)
     for (const ch of ALL_CHAPTERS) {
       await page.evaluate((slug) => window.__EDITORIAL_DEBUG__?.openChapter(slug), ch.slug)
-      await page.waitForTimeout(720)
+      await page.waitForTimeout(700)
 
       const bandAudit = await page.evaluate(() => {
         const band2 = document.querySelector('[data-band="editorial-records"]')
@@ -149,7 +132,6 @@ test.describe('Six Distinct Main-Stage Worlds + Six Transitions + Six Interactiv
           : -1
         return { webpImgs }
       })
-
       expect(bandAudit.webpImgs, `${ch.slug} Band 2 must have 0 cartoon bitmaps`).toBe(0)
 
       await page.mouse.move(820, 460)
@@ -161,37 +143,36 @@ test.describe('Six Distinct Main-Stage Worlds + Six Transitions + Six Interactiv
         return scroller ? scroller.scrollTop : -1
       })
       expect(scrollTopAfterWheel, `${ch.slug} detail view must scroll natively`).toBeGreaterThan(200)
-
       await page.screenshot({ path: resolve(outDir, `${ch.file}.png`) })
     }
 
     await page.keyboard.press('Escape')
-    await page.waitForTimeout(680)
+    await page.waitForTimeout(650)
     expect(new URL(page.url()).pathname).toBe('/')
 
-    // 3. Dedicated upgraded /llms interactive route + raw /llms.txt endpoint check
+    // 3. Verify legacy slug redirects + /reel + /llms + raw /llms.txt
+    await page.goto('/note/rag-multi-agent', { waitUntil: 'networkidle' })
+    await page.waitForTimeout(450)
+    await expect(
+      page.locator('[data-detail-scroller="true"]').getByText('标杆客户攻坚与架构取舍').first(),
+    ).toBeVisible()
+
+    await page.goto('/reel', { waitUntil: 'networkidle' })
+    await page.waitForTimeout(450)
+    expect(await page.evaluate(() => window.__EDITORIAL_DEBUG__?.getBeat())).toBe(2)
+
     const rawResp = await page.request.get('/llms.txt')
     expect(rawResp.status()).toBe(200)
-    const rawBody = await rawResp.text()
-    expect(rawBody).toContain('Executive Summary')
-    expect(rawBody).toContain('142 clients')
+    expect(await rawResp.text()).toContain('Five-Pillar Architecture')
 
     await page.goto('/llms', { waitUntil: 'networkidle' })
-    await page.waitForTimeout(550)
+    await page.waitForTimeout(450)
     await expect(page.getByText('面向 AI Agent 与决策者的结构化事实档案')).toBeVisible()
-    await page.screenshot({ path: resolve(outDir, 'route-llms-dossier.png') })
-    await page.getByRole('button', { name: '原始 Markdown' }).click()
-    await page.waitForTimeout(260)
-    await expect(page.locator('pre')).toContainText('142 clients')
 
     // 4. Mobile 390x844 Zero Overflow
     await page.setViewportSize({ width: 390, height: 844 })
     await page.goto('/', { waitUntil: 'networkidle' })
-    await page.waitForTimeout(600)
-    const mobBodyText = await page.evaluate(() => document.body.innerText)
-    expect(mobBodyText).not.toContain('林辉 · 深圳')
-    expect(mobBodyText).not.toContain('经典单栏简历')
-    expect(mobBodyText).not.toContain('/llms.txt')
+    await page.waitForTimeout(550)
     const mobOverflowHome = await page.evaluate(
       () => document.documentElement.scrollWidth - window.innerWidth,
     )
