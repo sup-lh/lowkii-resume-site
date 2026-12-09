@@ -480,12 +480,12 @@ export function EditorialDetailView({
               </div>
 
               <div className="flex items-center gap-5 shrink-0">
-                <img
-                  src={nextChapter.heroPlate}
-                  alt={nextChapter.heroPlateAlt}
-                  draggable={false}
-                  className="hidden sm:block w-[78px] h-[78px] object-contain select-none pointer-events-none"
-                />
+                <span
+                  className="hidden sm:block font-display-serif italic text-[52px] leading-none opacity-80"
+                  style={{ color: nextChapter.theme.accent }}
+                >
+                  {nextChapter.index}
+                </span>
                 <ArrowRight className="w-5 h-5 opacity-75 transition-transform duration-300 group-hover:translate-x-1" />
               </div>
             </button>

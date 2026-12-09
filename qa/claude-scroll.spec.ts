@@ -52,7 +52,7 @@ test.describe('Six Distinct Main-Stage Worlds + Six Transitions + Six Interactiv
     expect(await page.evaluate(() => window.__EDITORIAL_DEBUG__?.getBeat())).toBe(1)
     await page.getByRole('button', { name: '增长与复用' }).click()
     await page.waitForTimeout(340)
-    await expect(page.getByText('106.65')).toBeVisible()
+    await expect(page.getByText('106.65').first()).toBeVisible()
     await page.screenshot({ path: resolve(outDir, 'stage-01-broadsheet.png') })
 
     // Wheel -> Beat 2 (Iris Circle -> Interactive 4-Client ISO Console)
@@ -89,13 +89,13 @@ test.describe('Six Distinct Main-Stage Worlds + Six Transitions + Six Interactiv
     await page.waitForTimeout(280)
     await page.screenshot({ path: resolve(outDir, 'stage-05-craft-wall.png') })
 
-    // Wheel -> Beat 6 (Top-Down Velvet Drop -> 4-Principle Cinema Switcher + Particle Copy)
+    // Wheel -> Beat 6 (Top-Down Velvet Drop -> Pure Matte Obsidian 2×2 Principle Matrix + Particle Copy)
     await page.mouse.wheel(0, 120)
     await page.waitForTimeout(820)
     expect(await page.evaluate(() => window.__EDITORIAL_DEBUG__?.getBeat())).toBe(6)
     await page.getByRole('button', { name: /确定性边界/ }).click()
     await page.waitForTimeout(320)
-    await expect(page.getByText('用确定性规则，护住模型边界')).toBeVisible()
+    await expect(page.getByText('用确定性规则，护住模型边界').first()).toBeVisible()
     await page.screenshot({ path: resolve(outDir, 'stage-06-ddb-cinema.png') })
 
     await page.getByRole('button', { name: 'suplin00001@gmail.com' }).click()
@@ -126,40 +126,20 @@ test.describe('Six Distinct Main-Stage Worlds + Six Transitions + Six Interactiv
     await page.waitForTimeout(820)
     expect(await page.evaluate(() => window.__EDITORIAL_DEBUG__?.getBeat())).toBe(6)
 
-    // 2. Audit ALL 6 Detail Chapters (zero SVGs + 4 unique WebPs + native scroll + new grids)
+    // 2. Audit ALL 6 Detail Chapters (ZERO ugly cartoon bitmaps + native scroll + zero errors)
     for (const ch of ALL_CHAPTERS) {
       await page.evaluate((slug) => window.__EDITORIAL_DEBUG__?.openChapter(slug), ch.slug)
       await page.waitForTimeout(720)
 
-      const bandAudit = await page.evaluate(async () => {
+      const bandAudit = await page.evaluate(() => {
         const band2 = document.querySelector('[data-band="editorial-records"]')
-        const svgs = band2 ? band2.querySelectorAll('svg').length : -1
-        const imgs = band2 ? [...band2.querySelectorAll('img')] : []
-        await Promise.all(
-          imgs.map(
-            (img) =>
-              img.complete ||
-              new Promise<void>((res) => {
-                img.addEventListener('load', () => res(), { once: true })
-                img.addEventListener('error', () => res(), { once: true })
-              }),
-          ),
-        )
-        const srcs = imgs.map((i) => i.getAttribute('src') || '')
-        return {
-          svgCount: svgs,
-          imgCount: imgs.length,
-          uniqueCount: new Set(srcs).size,
-          broken: imgs
-            .filter((i) => !i.complete || i.naturalWidth < 400)
-            .map((i) => i.getAttribute('src')),
-        }
+        const webpImgs = band2
+          ? [...band2.querySelectorAll('img')].filter((i) => (i.getAttribute('src') || '').includes('/illustrations/')).length
+          : -1
+        return { webpImgs }
       })
 
-      expect(bandAudit.svgCount, `${ch.slug} Band 2 must have 0 SVGs`).toBe(0)
-      expect(bandAudit.imgCount, `${ch.slug} Band 2 must have 4 plates`).toBe(4)
-      expect(bandAudit.uniqueCount, `${ch.slug} Band 2 must have 4 unique plates`).toBe(4)
-      expect(bandAudit.broken, `${ch.slug} Band 2 broken images`).toEqual([])
+      expect(bandAudit.webpImgs, `${ch.slug} Band 2 must have 0 cartoon bitmaps`).toBe(0)
 
       await page.mouse.move(820, 460)
       await page.mouse.wheel(0, ch.scrollY)

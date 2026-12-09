@@ -1,13 +1,19 @@
-import { useRef, useState } from 'react'
-import { AnimatePresence, motion, useMotionValue, useSpring, useTransform } from 'motion/react'
-import { ArrowRight } from 'lucide-react'
+import { useState } from 'react'
+import { AnimatePresence, motion } from 'motion/react'
+import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import type { EditorialChapter } from '../data/editorialChapters'
 import type { RevealOrigin } from '../App'
 import { AnimatedMetricValue } from './AnimatedMetricValue'
 import { MagneticDotCanvas } from './vault/MagneticDotCanvas'
-import { TopologyWaveCanvas } from './vault/TopologyWaveCanvas'
 import { ContourWaveCanvas } from './vault/ContourWaveCanvas'
 import { ParticleCopyButton } from './vault/ParticleCopyButton'
+import {
+  CraftSpecimenInstrument,
+  EnterpriseTopologyInstrument,
+  FdeEngineInstrument,
+  RagEvolutionInstrument,
+  SaasBusInstrument,
+} from './StageInstruments'
 import { hapticSound } from '../utils/hapticSound'
 
 const EASE_EDITORIAL: [number, number, number, number] = [0.22, 1, 0.36, 1]
@@ -19,13 +25,12 @@ interface StageProps {
 
 /* ============================================================================
    STAGE 01 · 交付引擎与数字同事 (Warm Bone #FAF9F5)
-   Anti-micro-text decision: Replaced cramped 11.5px ruler bar & parentheses
-   with a clean toggleable bottom 3-figure ledger (核心大盘 ⇄ 增长复利) so
-   NDR 106.65% & +240% become 44px serif headlines instead of tiny captions!
+   Tight, full-height 12-col broadsheet pairing editorial copy + live FDE Telemetry Rig
+   Zero cartoon bitmaps, zero empty middle gap!
    ============================================================================ */
 const STAGE01_LEDGER_MODES = [
   {
-    id: 'core',
+    id: 'core' as const,
     label: '核心大盘',
     figures: [
       { value: '1→9', unit: '人', label: '广深 FDE 认证梯队' },
@@ -34,7 +39,7 @@ const STAGE01_LEDGER_MODES = [
     ],
   },
   {
-    id: 'growth',
+    id: 'growth' as const,
     label: '增长与复用',
     figures: [
       { value: '106.65', unit: '%', label: 'Q4 实际净留存 NDR' },
@@ -47,29 +52,10 @@ const STAGE01_LEDGER_MODES = [
 function DeliveryBroadsheetStage({ chapter, onOpenChapter }: StageProps) {
   const { theme } = chapter
   const [ledgerIdx, setLedgerIdx] = useState(0)
-  const stageRef = useRef<HTMLDivElement>(null)
-  const rawX = useMotionValue(0)
-  const rawY = useMotionValue(0)
-  const px = useSpring(rawX, { stiffness: 120, damping: 24, mass: 0.6 })
-  const py = useSpring(rawY, { stiffness: 120, damping: 24, mass: 0.6 })
-  const artX = useTransform(px, (v) => v * 14)
-  const artY = useTransform(py, (v) => v * 10)
-
   const activeLedger = STAGE01_LEDGER_MODES[ledgerIdx]
 
   return (
     <div
-      ref={stageRef}
-      onMouseMove={(e) => {
-        const rect = stageRef.current?.getBoundingClientRect()
-        if (!rect) return
-        rawX.set(((e.clientX - rect.left) / rect.width - 0.5) * 2)
-        rawY.set(((e.clientY - rect.top) / rect.height - 0.5) * 2)
-      }}
-      onMouseLeave={() => {
-        rawX.set(0)
-        rawY.set(0)
-      }}
       className="relative w-full h-full flex flex-col justify-between overflow-hidden"
       style={{
         backgroundColor: theme.bg,
@@ -81,115 +67,113 @@ function DeliveryBroadsheetStage({ chapter, onOpenChapter }: StageProps) {
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-24 right-[-6%] w-[52vw] h-[52vw] rounded-full"
+        className="pointer-events-none absolute -top-24 right-[-6%] w-[48vw] h-[48vw] rounded-full"
         style={{
           background:
-            'radial-gradient(circle, rgba(204, 120, 92, 0.13) 0%, rgba(255, 227, 130, 0.08) 38%, transparent 70%)',
+            'radial-gradient(circle, rgba(204, 120, 92, 0.11) 0%, rgba(255, 227, 130, 0.06) 40%, transparent 72%)',
         }}
       />
 
-      <div className="relative z-10 w-full max-w-[1680px] mx-auto pl-10 pr-16 lg:pl-16 lg:pr-24 pt-22 pb-9 flex-1 flex flex-col justify-between">
-        {/* Clean 3-Tier Broadsheet Upper Stage */}
-        <div className="grid grid-cols-12 gap-10 lg:gap-14 items-center my-auto">
+      <div className="relative z-10 w-full max-w-[1680px] mx-auto pl-10 pr-16 lg:pl-16 lg:pr-24 pt-20 pb-8 flex-1 flex flex-col justify-between gap-6">
+        <div className="grid grid-cols-12 gap-8 lg:gap-12 items-center my-auto">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, delay: 0.12, ease: EASE_EDITORIAL }}
-            className="col-span-7 space-y-6"
+            transition={{ duration: 0.52, delay: 0.08, ease: EASE_EDITORIAL }}
+            className="col-span-6 space-y-6"
           >
             <div className="font-mono-tech text-[13px] tracking-[0.14em]" style={{ color: theme.accent }}>
-              01
+              01 · DELIVERY ENGINE
             </div>
 
-            <h2 className="font-serif-cn text-[clamp(42px,4.2vw,78px)] font-semibold leading-[1.12] tracking-[-0.025em]">
+            <h2 className="font-serif-cn text-[clamp(40px,4vw,72px)] font-semibold leading-[1.12] tracking-[-0.025em]">
               {chapter.title}
             </h2>
 
-            <p className="text-[clamp(17px,1.25vw,21px)] leading-[1.85] max-w-[44ch] [text-wrap:balance]" style={{ color: theme.body }}>
+            <p className="text-[clamp(16.5px,1.2vw,20px)] leading-[1.82] max-w-[42ch] [text-wrap:balance]" style={{ color: theme.body }}>
               {chapter.oneLiner}
             </p>
 
-            {/* Interactive Ledger Switcher — promotes NDR & +240% out of micro-text into headline figures! */}
-            <div className="pt-2 inline-flex items-center gap-1 border p-1" style={{ borderColor: theme.ruleStrong, backgroundColor: 'rgba(250,249,245,0.7)' }}>
-              {STAGE01_LEDGER_MODES.map((m, idx) => {
-                const active = idx === ledgerIdx
-                return (
-                  <button
-                    key={m.id}
-                    type="button"
-                    onClick={() => {
-                      hapticSound.tick(580 + idx * 80)
-                      setLedgerIdx(idx)
-                    }}
-                    className="relative cursor-pointer px-4 py-1.5 text-[13px] transition-colors"
-                    style={{ color: active ? theme.bg : theme.muted }}
-                  >
-                    {active ? (
-                      <motion.span
-                        layoutId="stage01-ledger-pill"
-                        transition={{ type: 'spring', stiffness: 440, damping: 32 }}
-                        className="absolute inset-0"
-                        style={{ backgroundColor: theme.text }}
-                      />
-                    ) : null}
-                    <span className="relative z-10">{m.label}</span>
-                  </button>
-                )
-              })}
+            {/* Interactive Ledger Switcher + Primary CTA */}
+            <div className="pt-2 flex flex-wrap items-center gap-4">
+              <div
+                className="inline-flex items-center gap-1 border p-1"
+                style={{ borderColor: theme.ruleStrong, backgroundColor: 'rgba(250,249,245,0.82)' }}
+              >
+                {STAGE01_LEDGER_MODES.map((m, idx) => {
+                  const active = idx === ledgerIdx
+                  return (
+                    <button
+                      key={m.id}
+                      type="button"
+                      onClick={() => {
+                        hapticSound.tick(580 + idx * 80)
+                        setLedgerIdx(idx)
+                      }}
+                      className="relative cursor-pointer px-4 py-2 text-[13px] transition-colors"
+                      style={{ color: active ? theme.bg : theme.muted }}
+                    >
+                      {active ? (
+                        <motion.span
+                          layoutId="stage01-ledger-pill"
+                          transition={{ type: 'spring', stiffness: 440, damping: 32 }}
+                          className="absolute inset-0"
+                          style={{ backgroundColor: theme.text }}
+                        />
+                      ) : null}
+                      <span className="relative z-10">{m.label}</span>
+                    </button>
+                  )
+                })}
+              </div>
+
+              <button
+                type="button"
+                onClick={(e) => onOpenChapter(chapter.id, { x: e.clientX, y: e.clientY })}
+                className="group cursor-pointer inline-flex items-center gap-2.5 px-6 py-3 rounded-[2px] text-[14px] font-medium transition-opacity hover:opacity-85"
+                style={{ backgroundColor: theme.text, color: theme.bg }}
+              >
+                <span>阅读完整实录</span>
+                <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5" />
+              </button>
             </div>
           </motion.div>
 
-          {/* Right Framed Art Plate */}
+          {/* Right 6 Cols: Live Interactive FDE Telemetry Instrument */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.96 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.62, delay: 0.16, ease: EASE_EDITORIAL }}
-            style={{ x: artX, y: artY }}
-            className="col-span-5 relative flex items-center justify-center will-change-transform"
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.56, delay: 0.14, ease: EASE_EDITORIAL }}
+            className="col-span-6"
           >
-            <div className="relative p-7 lg:p-11 border" style={{ borderColor: theme.rule, backgroundColor: 'rgba(250, 249, 245, 0.78)' }}>
-              <span className="pointer-events-none select-none absolute -top-2.5 -left-1.5 font-mono-tech text-[12px] opacity-35">+</span>
-              <span className="pointer-events-none select-none absolute -top-2.5 -right-1.5 font-mono-tech text-[12px] opacity-35">+</span>
-              <span className="pointer-events-none select-none absolute -bottom-2.5 -left-1.5 font-mono-tech text-[12px] opacity-35">+</span>
-              <span className="pointer-events-none select-none absolute -bottom-2.5 -right-1.5 font-mono-tech text-[12px] opacity-35">+</span>
-              <img
-                src={chapter.heroPlate}
-                alt={chapter.heroPlateAlt}
-                draggable={false}
-                className="block w-full max-w-[clamp(270px,25vw,440px)] aspect-square object-contain select-none pointer-events-none"
-              />
-            </div>
+            <FdeEngineInstrument
+              mode={activeLedger.id}
+              accent={theme.accent}
+              text={theme.text}
+              muted={theme.muted}
+              rule={theme.rule}
+              ruleStrong={theme.ruleStrong}
+            />
           </motion.div>
         </div>
 
-        {/* Bottom Full-Bleed Architectural 4-Column Hairline Ledger */}
+        {/* Bottom Full-Bleed Architectural 3-Column Hairline Ledger */}
         <motion.div
           key={activeLedger.id}
-          initial={{ opacity: 0.65, y: 6 }}
+          initial={{ opacity: 0.7, y: 5 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.35, ease: EASE_EDITORIAL }}
-          className="grid grid-cols-12 border-t pt-6 items-center gap-6"
+          transition={{ duration: 0.32, ease: EASE_EDITORIAL }}
+          className="grid grid-cols-3 border-t pt-5 gap-6"
           style={{ borderColor: theme.ruleStrong }}
         >
           {activeLedger.figures.map((fig) => (
-            <div key={fig.label} className="col-span-3">
+            <div key={fig.label}>
               <AnimatedMetricValue metric={fig} roll size="stage" />
               <div className="text-[13.5px] leading-snug" style={{ color: theme.muted }}>
                 {fig.label}
               </div>
             </div>
           ))}
-          <div className="col-span-3 flex justify-end">
-            <button
-              type="button"
-              onClick={(e) => onOpenChapter(chapter.id, { x: e.clientX, y: e.clientY })}
-              className="group cursor-pointer inline-flex items-center gap-2.5 px-6 py-3.5 rounded-[2px] text-[14.5px] font-medium transition-opacity hover:opacity-85"
-              style={{ backgroundColor: theme.text, color: theme.bg }}
-            >
-              <span>阅读完整实录</span>
-              <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5" />
-            </button>
-          </div>
         </motion.div>
       </div>
     </div>
@@ -197,17 +181,16 @@ function DeliveryBroadsheetStage({ chapter, onOpenChapter }: StageProps) {
 }
 
 /* ============================================================================
-   STAGE 02 · 企业内网与业务工作台 (Midnight Charcoal #191820)
-   Anti-micro-text decision: Replaced all 4 strips of 10.5px ALL-CAPS English specs
-   with an interactive 4-Client Live Case Inspector — clicking each client swaps the
-   left hand-inked plate (`priv-01..04.webp`), summary, and large headline metrics!
+   STAGE 02 · 企业内网与业务工作台 (Midnight Charcoal #17161E)
+   Full-height dark engineering CAD command deck with 4 real live topology schematics!
    ============================================================================ */
 const STAGE02_CASES = [
   {
-    id: 'pengni',
+    id: 'pengni' as const,
     name: '澎尼科技',
-    plate: '/illustrations/priv-01.webp',
     summary: '把高延迟云端流程沉回内网 Docker Dify，接豆包工作伙伴与异步 PDF 审批，只在关键节点调 AI。',
+    guardrail: '纯云端排队与内网隔离冲突 → 沉回内网容器，零外泄且响应提稳',
+    stack: 'Docker Dify · OpenAPI 长连接 · 异步 PDF · 报关预制单',
     metrics: [
       { value: '156', label: '内网 AI 峰值月活' },
       { value: '68.43', unit: '%', label: '实际消耗率' },
@@ -215,10 +198,11 @@ const STAGE02_CASES = [
     ],
   },
   {
-    id: 'glinet',
+    id: 'glinet' as const,
     name: '广联智通',
-    plate: '/illustrations/priv-02.webp',
     summary: '用双端自建应用 + Python 中转打通 500+ 人钉钉与飞书审批，配套 SAP 只读对账严禁写回 ERP。',
+    guardrail: '放弃脆弱 iframe 页面嵌入，代码层锁死 SAP 只读红线零风险',
+    stack: '飞书/钉钉双端应用 · Python 中转服务 · IT 工单 · SAP 只读对账',
     metrics: [
       { value: '616', label: '跨生态套件月活' },
       { value: '500+', unit: '人', label: '双向审批覆盖' },
@@ -226,10 +210,11 @@ const STAGE02_CASES = [
     ],
   },
   {
-    id: 'finance',
+    id: 'finance' as const,
     name: '多模态财税',
-    plate: '/illustrations/priv-03.webp',
     summary: '以原生多模态加发票查重池做成 1 小时复刻套件落地 5+ 企业，并完成莎诺 199 表零损迁移。',
+    guardrail: '原生多模态替代高成本外采 OCR，1 小时即可跨企业标准复刻',
+    stack: '原生多模态 AI · 发票查重池 · WPS 199 表迁移 · A888 审图 Skill',
     metrics: [
       { value: '99.5', unit: '%', label: '柯达尔消耗率' },
       { value: '199', unit: '张', label: '莎诺零损迁表' },
@@ -237,10 +222,11 @@ const STAGE02_CASES = [
     ],
   },
   {
-    id: 'workbench',
+    id: 'workbench' as const,
     name: 'Reeyo & Miutenn',
-    plate: '/illustrations/priv-04.webp',
     summary: '自研两套生产级业务工作台：Reeyo 用 big.Rat 锁死经营财务口径，Miutenn 跑通 Meta API v25.0 赛马中控。',
+    guardrail: '所有经营账务用分子分母有理数精确核算，彻底隔离模型幻觉',
+    stack: 'Go 1.27 + React 19 · Node 22 + PG 17 · 韩国节点 7 Cron · Meta v25',
     metrics: [
       { value: '10/10', label: 'Meta API 实测绿灯' },
       { value: 'big.Rat', label: '零幻觉财务核算' },
@@ -257,7 +243,7 @@ function IsoConsoleStage({ chapter, onOpenChapter }: StageProps) {
 
   return (
     <div
-      className="relative w-full h-full flex items-center justify-center overflow-hidden"
+      className="relative w-full h-full flex flex-col justify-between overflow-hidden"
       style={{
         backgroundColor: theme.bg,
         backgroundImage:
@@ -268,28 +254,46 @@ function IsoConsoleStage({ chapter, onOpenChapter }: StageProps) {
     >
       <MagneticDotCanvas accentRgb="223, 148, 112" baseRgb="242, 239, 230" />
 
-      <div className="relative z-10 w-full max-w-[1660px] mx-auto pl-10 pr-16 lg:pl-16 lg:pr-24 pt-14 pb-6">
+      <div className="relative z-10 w-full max-w-[1680px] mx-auto pl-10 pr-16 lg:pl-16 lg:pr-24 pt-20 pb-8 flex-1 flex flex-col justify-between gap-6">
+        {/* Top Stage Header */}
+        <div className="flex items-end justify-between gap-6">
+          <div className="space-y-1.5">
+            <div className="font-mono-tech text-[12.5px] tracking-[0.14em]" style={{ color: theme.accent }}>
+              02 · ENTERPRISE SYSTEMS
+            </div>
+            <h2 className="font-serif-cn text-[clamp(34px,3.3vw,56px)] font-semibold leading-none tracking-[-0.02em]">
+              {chapter.title}
+            </h2>
+          </div>
+
+          <button
+            type="button"
+            onClick={(e) => onOpenChapter(chapter.id, { x: e.clientX, y: e.clientY })}
+            className="group cursor-pointer inline-flex items-center gap-2.5 px-6 py-3 rounded-[2px] text-[14px] font-medium transition-opacity hover:opacity-85 shrink-0"
+            style={{ backgroundColor: theme.text, color: theme.bg }}
+          >
+            <span>进入完整工程图签</span>
+            <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5" />
+          </button>
+        </div>
+
+        {/* Full-Height CAD Command Console */}
         <div
           onMouseMove={(e) => {
             const rect = e.currentTarget.getBoundingClientRect()
             setSpot({ x: e.clientX - rect.left, y: e.clientY - rect.top })
           }}
           onMouseLeave={() => setSpot(null)}
-          className="relative grid grid-cols-12 border"
+          className="relative flex-1 grid grid-cols-12 grid-rows-[auto_1fr] border"
           style={{
             borderColor: theme.ruleStrong,
-            backgroundColor: 'rgba(25, 24, 32, 0.80)',
+            backgroundColor: 'rgba(25, 24, 32, 0.84)',
             backgroundImage: spot
-              ? `radial-gradient(320px circle at ${spot.x}px ${spot.y}px, rgba(223, 148, 112, 0.14), transparent 72%)`
+              ? `radial-gradient(340px circle at ${spot.x}px ${spot.y}px, rgba(223, 148, 112, 0.13), transparent 72%)`
               : undefined,
           }}
         >
-          <span className="pointer-events-none select-none absolute -top-2.5 -left-1.5 font-mono-tech text-[13px] opacity-45">+</span>
-          <span className="pointer-events-none select-none absolute -top-2.5 -right-1.5 font-mono-tech text-[13px] opacity-45">+</span>
-          <span className="pointer-events-none select-none absolute -bottom-2.5 -left-1.5 font-mono-tech text-[13px] opacity-45">+</span>
-          <span className="pointer-events-none select-none absolute -bottom-2.5 -right-1.5 font-mono-tech text-[13px] opacity-45">+</span>
-
-          {/* Top Interactive 4-Client Tab Strip (Replaces dense 10.5px English spec clutter!) */}
+          {/* Top 4-Client Interactive Strip */}
           <div
             className="col-span-12 grid grid-cols-4 border-b divide-x"
             style={{ borderColor: theme.ruleStrong, backgroundColor: theme.terminalBg }}
@@ -304,7 +308,7 @@ function IsoConsoleStage({ chapter, onOpenChapter }: StageProps) {
                     hapticSound.tick(540 + idx * 65)
                     setCaseIdx(idx)
                   }}
-                  className="relative cursor-pointer px-6 py-3.5 text-left text-[13.5px] transition-colors flex items-center justify-between"
+                  className="relative cursor-pointer px-6 py-4 text-left text-[14px] transition-colors flex items-center justify-between"
                   style={{
                     borderColor: theme.rule,
                     color: active ? theme.text : theme.muted,
@@ -312,7 +316,7 @@ function IsoConsoleStage({ chapter, onOpenChapter }: StageProps) {
                   }}
                 >
                   <span className={active ? 'font-medium' : ''}>{c.name}</span>
-                  <span className="font-mono-tech text-[11px]" style={{ color: active ? theme.accent : theme.muted }}>
+                  <span className="font-mono-tech text-[11.5px]" style={{ color: active ? theme.accent : theme.muted }}>
                     0{idx + 1}
                   </span>
                   {active ? (
@@ -328,71 +332,88 @@ function IsoConsoleStage({ chapter, onOpenChapter }: StageProps) {
             })}
           </div>
 
-          {/* LEFT 5 COLS: Live Switching Client Plate (`priv-01..04.webp`) */}
+          {/* LEFT 7 COLS: Live Switching CAD Architecture Schematic */}
           <div
-            className="col-span-5 border-r p-8 lg:p-12 flex items-center justify-center relative"
+            className="col-span-7 border-r p-7 lg:p-10 flex flex-col justify-between"
             style={{ borderColor: theme.ruleStrong }}
           >
-            <span
-              aria-hidden="true"
-              className="pointer-events-none select-none absolute top-4 left-6 font-display-serif italic text-[96px] leading-none opacity-[0.06]"
-            >
-              02
-            </span>
             <AnimatePresence mode="wait">
-              <motion.img
+              <motion.div
                 key={activeCase.id}
-                src={activeCase.plate}
-                alt={activeCase.name}
-                initial={{ opacity: 0, scale: 0.94 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.96 }}
-                transition={{ duration: 0.32, ease: EASE_EDITORIAL }}
-                draggable={false}
-                className="relative z-10 block w-full max-w-[clamp(250px,24vw,400px)] aspect-square object-contain select-none pointer-events-none"
-              />
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.28, ease: EASE_EDITORIAL }}
+                className="w-full h-full flex flex-col justify-between"
+              >
+                <EnterpriseTopologyInstrument
+                  caseId={activeCase.id}
+                  accent={theme.accent}
+                  text={theme.text}
+                  muted={theme.muted}
+                  rule={theme.rule}
+                />
+              </motion.div>
             </AnimatePresence>
           </div>
 
-          {/* RIGHT 7 COLS: Focused Title + Live Case Story + 3 Large Figures */}
-          <div className="col-span-7 flex flex-col justify-between">
-            <div className="p-8 lg:p-12 space-y-6">
-              <h2 className="font-serif-cn text-[clamp(36px,3.4vw,60px)] font-semibold leading-[1.14] tracking-[-0.02em]">
-                {chapter.title}
-              </h2>
+          {/* RIGHT 5 COLS: Focused Engineering Summary + Architectural Guardrail + 3 Metrics */}
+          <div className="col-span-5 flex flex-col justify-between">
+            <div className="p-7 lg:p-9 space-y-6 flex-1 flex flex-col justify-between">
+              <div className="space-y-4">
+                <div className="font-mono-tech text-[12px]" style={{ color: theme.accent }}>
+                  CASE 0{caseIdx + 1} · {activeCase.name}
+                </div>
+                <AnimatePresence mode="wait">
+                  <motion.p
+                    key={activeCase.id}
+                    initial={{ opacity: 0, y: 6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -6 }}
+                    transition={{ duration: 0.26, ease: EASE_EDITORIAL }}
+                    className="text-[clamp(16px,1.18vw,19px)] leading-[1.85]"
+                    style={{ color: theme.body }}
+                  >
+                    {activeCase.summary}
+                  </motion.p>
+                </AnimatePresence>
+              </div>
 
               <AnimatePresence mode="wait">
-                <motion.p
-                  key={activeCase.id}
-                  initial={{ opacity: 0, y: 6 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -6 }}
-                  transition={{ duration: 0.28, ease: EASE_EDITORIAL }}
-                  className="text-[clamp(16.5px,1.2vw,20px)] leading-[1.85] max-w-[40ch] min-h-[76px]"
-                  style={{ color: theme.body }}
+                <motion.div
+                  key={`spec-${activeCase.id}`}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.24 }}
+                  className="space-y-4 pt-5 border-t"
+                  style={{ borderColor: theme.rule }}
                 >
-                  {activeCase.summary}
-                </motion.p>
+                  <div>
+                    <div className="font-mono-tech text-[11px] mb-1" style={{ color: theme.accent }}>
+                      核心工程护栏
+                    </div>
+                    <div className="text-[14px] leading-relaxed" style={{ color: theme.text }}>
+                      {activeCase.guardrail}
+                    </div>
+                  </div>
+                  <div>
+                    <div className="font-mono-tech text-[11px] mb-1" style={{ color: theme.muted }}>
+                      生产技术栈
+                    </div>
+                    <div className="font-mono-tech text-[12.5px] leading-relaxed" style={{ color: theme.body }}>
+                      {activeCase.stack}
+                    </div>
+                  </div>
+                </motion.div>
               </AnimatePresence>
-
-              <div className="pt-1">
-                <button
-                  type="button"
-                  onClick={(e) => onOpenChapter(chapter.id, { x: e.clientX, y: e.clientY })}
-                  className="group cursor-pointer inline-flex items-center gap-2.5 px-6 py-3 rounded-[2px] text-[14.5px] font-medium transition-opacity hover:opacity-85"
-                  style={{ backgroundColor: theme.text, color: theme.bg }}
-                >
-                  <span>进入完整工程图签</span>
-                  <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5" />
-                </button>
-              </div>
             </div>
 
             <div className="grid grid-cols-3 border-t divide-x" style={{ borderColor: theme.ruleStrong }}>
               {activeCase.metrics.map((fig) => (
-                <div key={`${activeCase.id}-${fig.label}`} className="p-6 lg:px-8" style={{ borderColor: theme.rule }}>
+                <div key={`${activeCase.id}-${fig.label}`} className="p-5 lg:p-6" style={{ borderColor: theme.rule }}>
                   <AnimatedMetricValue metric={fig} roll size="stage" />
-                  <div className="text-[13px] leading-snug" style={{ color: theme.muted }}>
+                  <div className="text-[12.5px] leading-snug" style={{ color: theme.muted }}>
                     {fig.label}
                   </div>
                 </div>
@@ -407,10 +428,7 @@ function IsoConsoleStage({ chapter, onOpenChapter }: StageProps) {
 
 /* ============================================================================
    STAGE 03 · 智能笔尖与五大中台 (French Porcelain Blue-Mist #E6ECF2)
-   Anti-micro-text decision: Collapsed 25 micro-text cells into progressive focus!
-   Middle 5 product rows show ONLY clean product names; hovering any product unfolds
-   its domain + story cleanly in the left focal column & highlights M1-M5 without
-   repeating `LINKED` 5 times!
+   Full-height 3-column Swiss Bento featuring the Live SaaS-to-Midplatform Bus Matrix!
    ============================================================================ */
 const STAGE_SAAS_PRODUCTS = [
   {
@@ -465,7 +483,7 @@ function SwissBentoPanoramaStage({ chapter, onOpenChapter }: StageProps) {
 
   return (
     <div
-      className="relative w-full h-full flex items-center justify-center overflow-hidden"
+      className="relative w-full h-full flex flex-col justify-between overflow-hidden"
       style={{
         backgroundColor: theme.bg,
         backgroundImage:
@@ -473,13 +491,13 @@ function SwissBentoPanoramaStage({ chapter, onOpenChapter }: StageProps) {
         color: theme.text,
       }}
     >
-      <div className="relative z-10 w-full max-w-[1660px] mx-auto pl-10 pr-16 lg:pl-16 lg:pr-24 pt-16 pb-6">
-        <div className="flex items-end justify-between gap-6 mb-6">
+      <div className="relative z-10 w-full max-w-[1680px] mx-auto pl-10 pr-16 lg:pl-16 lg:pr-24 pt-20 pb-8 flex-1 flex flex-col justify-between gap-6">
+        <div className="flex items-end justify-between gap-6">
           <div className="space-y-1.5">
-            <div className="font-mono-tech text-[13px] tracking-[0.14em]" style={{ color: theme.accent }}>
-              03
+            <div className="font-mono-tech text-[12.5px] tracking-[0.14em]" style={{ color: theme.accent }}>
+              03 · SAAS MATRIX
             </div>
-            <h2 className="font-serif-cn text-[clamp(34px,3.2vw,54px)] font-semibold leading-none tracking-[-0.02em]">
+            <h2 className="font-serif-cn text-[clamp(34px,3.3vw,56px)] font-semibold leading-none tracking-[-0.02em]">
               {chapter.title}
             </h2>
           </div>
@@ -487,7 +505,7 @@ function SwissBentoPanoramaStage({ chapter, onOpenChapter }: StageProps) {
           <button
             type="button"
             onClick={(e) => onOpenChapter(chapter.id, { x: e.clientX, y: e.clientY })}
-            className="group cursor-pointer inline-flex items-center gap-2.5 px-5 py-3 rounded-[2px] text-[14px] font-medium transition-opacity hover:opacity-85 shrink-0"
+            className="group cursor-pointer inline-flex items-center gap-2.5 px-6 py-3 rounded-[2px] text-[14px] font-medium transition-opacity hover:opacity-85 shrink-0"
             style={{ backgroundColor: theme.text, color: theme.bg }}
           >
             <span>查看完整架构</span>
@@ -495,30 +513,30 @@ function SwissBentoPanoramaStage({ chapter, onOpenChapter }: StageProps) {
           </button>
         </div>
 
-        {/* Clean Progressive-Focus 3-Column Bento Canvas */}
-        <div className="grid grid-cols-12 border bg-white/40 backdrop-blur-xs" style={{ borderColor: theme.ruleStrong }}>
-          {/* Col 1..5: Focal Product Inspector (Nib Plate + Selected Product Story + Revenue Anchor) */}
+        {/* Full-Height Progressive-Focus 3-Column Bento Canvas */}
+        <div className="flex-1 grid grid-cols-12 border bg-white/46 backdrop-blur-xs" style={{ borderColor: theme.ruleStrong }}>
+          {/* Col 1..5: Live SDK Signal Bus + Selected Product Story + Revenue Figures */}
           <div className="col-span-5 border-r p-7 lg:p-9 flex flex-col justify-between gap-6" style={{ borderColor: theme.ruleStrong }}>
-            <div className="flex items-center justify-center py-2">
-              <img
-                src={chapter.heroPlate}
-                alt={chapter.heroPlateAlt}
-                draggable={false}
-                className="block w-full max-w-[clamp(175px,16vw,250px)] aspect-square object-contain select-none pointer-events-none"
-              />
-            </div>
+            <SaasBusInstrument
+              activeProductName={activeProd.name}
+              activeDeps={activeProd.deps}
+              accent={theme.accent}
+              text={theme.text}
+              muted={theme.muted}
+              rule={theme.rule}
+            />
 
             <div className="space-y-4 border-t pt-5" style={{ borderColor: theme.rule }}>
               <div className="flex items-baseline justify-between gap-3">
-                <span className="font-serif-cn text-[22px] font-semibold">{activeProd.name}</span>
+                <span className="font-serif-cn text-[24px] font-semibold">{activeProd.name}</span>
                 <span className="font-mono-tech text-[12.5px]" style={{ color: theme.accent }}>
                   {activeProd.domain}
                 </span>
               </div>
-              <p className="text-[15px] leading-[1.8] min-h-[82px]" style={{ color: theme.body }}>
+              <p className="text-[15.5px] leading-[1.8] min-h-[76px]" style={{ color: theme.body }}>
                 {activeProd.story}
               </p>
-              <div className="grid grid-cols-2 gap-4 pt-3 border-t" style={{ borderColor: theme.rule }}>
+              <div className="grid grid-cols-2 gap-4 pt-4 border-t" style={{ borderColor: theme.rule }}>
                 {chapter.heroFigures.slice(0, 2).map((fig) => (
                   <div key={fig.label}>
                     <AnimatedMetricValue metric={fig} roll size="detail" />
@@ -531,77 +549,86 @@ function SwissBentoPanoramaStage({ chapter, onOpenChapter }: StageProps) {
             </div>
           </div>
 
-          {/* Col 6..8: Quiet 5-Product Selector (Zero micro-text clutter at rest!) */}
-          <div className="col-span-3 border-r flex flex-col divide-y" style={{ borderColor: theme.ruleStrong }}>
-            <div className="px-6 py-3.5 text-[13px] font-medium" style={{ backgroundColor: theme.terminalBg, borderColor: theme.rule, color: theme.muted }}>
+          {/* Col 6..8: 5 Clean Product Rows */}
+          <div className="col-span-3 border-r flex flex-col" style={{ borderColor: theme.ruleStrong }}>
+            <div
+              className="px-6 py-3.5 border-b text-[12.5px]"
+              style={{ borderColor: theme.rule, color: theme.muted, backgroundColor: theme.terminalBg }}
+            >
               五款线上产品
             </div>
-            {STAGE_SAAS_PRODUCTS.map((prod, idx) => {
-              const active = prod.id === hoveredProd
-              return (
-                <button
-                  key={prod.id}
-                  type="button"
-                  onMouseEnter={() => {
-                    if (!active) {
-                      hapticSound.tick(580 + idx * 45)
-                      setHoveredProd(prod.id)
-                    }
-                  }}
-                  onClick={() => setHoveredProd(prod.id)}
-                  className="cursor-pointer flex-1 px-6 py-4 text-left flex items-center justify-between transition-colors duration-200"
-                  style={{
-                    borderColor: theme.rule,
-                    backgroundColor: active ? 'rgba(66, 107, 158, 0.14)' : 'transparent',
-                  }}
-                >
-                  <span className="font-serif-cn text-[19px] font-semibold">{prod.name}</span>
-                  <span
-                    className="w-2 h-2 rounded-full transition-opacity"
-                    style={{ backgroundColor: theme.accent, opacity: active ? 1 : 0 }}
-                  />
-                </button>
-              )
-            })}
+            <div className="flex-1 grid grid-rows-5 divide-y" style={{ borderColor: theme.rule }}>
+              {STAGE_SAAS_PRODUCTS.map((p) => {
+                const isSelected = activeProd.id === p.id
+                return (
+                  <button
+                    key={p.id}
+                    type="button"
+                    onMouseEnter={() => {
+                      hapticSound.tick(560)
+                      setHoveredProd(p.id)
+                    }}
+                    onFocus={() => setHoveredProd(p.id)}
+                    onClick={() => setHoveredProd(p.id)}
+                    className="cursor-pointer px-6 text-left flex items-center justify-between transition-colors"
+                    style={{
+                      borderColor: theme.rule,
+                      backgroundColor: isSelected ? 'rgba(66, 107, 158, 0.14)' : 'transparent',
+                    }}
+                  >
+                    <span className={`font-serif-cn text-[19px] ${isSelected ? 'font-semibold' : 'font-medium'}`}>
+                      {p.name}
+                    </span>
+                    <span
+                      className="w-2 h-2 rounded-full transition-opacity"
+                      style={{ backgroundColor: theme.accent, opacity: isSelected ? 1 : 0 }}
+                    />
+                  </button>
+                )
+              })}
+            </div>
           </div>
 
-          {/* Col 9..12: Five Shared Mid-Platforms (Visual bar = Linked; spec reveals only on linked rows!) */}
-          <div className="col-span-4 flex flex-col divide-y" style={{ borderColor: theme.ruleStrong }}>
-            <div className="px-6 py-3.5 text-[13px] font-medium flex items-center justify-between" style={{ backgroundColor: theme.terminalBg, borderColor: theme.rule }}>
-              <span style={{ color: theme.muted }}>五大共享中台</span>
-              <span style={{ color: theme.accent }}>
+          {/* Col 9..12: M1..M5 Shared Mid-Platforms */}
+          <div className="col-span-4 flex flex-col">
+            <div
+              className="px-6 py-3.5 border-b flex items-center justify-between text-[12.5px]"
+              style={{ borderColor: theme.rule, color: theme.muted, backgroundColor: theme.terminalBg }}
+            >
+              <span>五大共享中台</span>
+              <span className="font-mono-tech" style={{ color: theme.accent }}>
                 {activeProd.name} · {activeProd.deps.length}/5
               </span>
             </div>
-            {STAGE_MIDPLATFORMS.map((mp) => {
-              const linked = (activeProd.deps as readonly string[]).includes(mp.code)
-              return (
-                <div
-                  key={mp.code}
-                  className="relative flex-1 px-6 py-4 flex flex-col justify-center transition-all duration-250"
-                  style={{
-                    borderColor: theme.rule,
-                    opacity: linked ? 1 : 0.3,
-                    backgroundColor: linked ? 'rgba(66, 107, 158, 0.08)' : 'transparent',
-                  }}
-                >
-                  {linked ? (
-                    <span className="absolute left-0 inset-y-0 w-[3px]" style={{ backgroundColor: theme.accent }} />
-                  ) : null}
-                  <div className="flex items-baseline gap-3">
-                    <span className="font-mono-tech text-[12px] font-medium" style={{ color: theme.accent }}>
-                      {mp.code}
+            <div className="flex-1 grid grid-rows-5 divide-y" style={{ borderColor: theme.rule }}>
+              {STAGE_MIDPLATFORMS.map((m) => {
+                const linked = (activeProd.deps as readonly string[]).includes(m.code)
+                return (
+                  <div
+                    key={m.code}
+                    className="px-6 flex items-center gap-4 transition-all duration-200 border-l-[3px]"
+                    style={{
+                      borderBottomColor: theme.rule,
+                      borderLeftColor: linked ? theme.accent : 'transparent',
+                      backgroundColor: linked ? 'rgba(66, 107, 158, 0.08)' : 'transparent',
+                      opacity: linked ? 1 : 0.36,
+                    }}
+                  >
+                    <span className="font-mono-tech text-[12px] shrink-0" style={{ color: linked ? theme.accent : theme.muted }}>
+                      {m.code}
                     </span>
-                    <span className="font-serif-cn text-[18px] font-semibold">{mp.name}</span>
-                  </div>
-                  {linked ? (
-                    <div className="text-[13px] mt-1 pl-7" style={{ color: theme.body }}>
-                      {mp.spec}
+                    <div className="min-w-0">
+                      <div className="font-serif-cn text-[18px] font-semibold leading-snug">{m.name}</div>
+                      {linked ? (
+                        <div className="text-[12.5px] mt-0.5 truncate" style={{ color: theme.body }}>
+                          {m.spec}
+                        </div>
+                      ) : null}
                     </div>
-                  ) : null}
-                </div>
-              )
-            })}
+                  </div>
+                )
+              })}
+            </div>
           </div>
         </div>
       </div>
@@ -610,421 +637,470 @@ function SwissBentoPanoramaStage({ chapter, onOpenChapter }: StageProps) {
 }
 
 /* ============================================================================
-   STAGE 04 · RAG 演进与多智能体 (Clay Sand #F6EDE4)
-   Anti-micro-text decision: Replaced 12 tiny labels (`NEXT ──→`, small stack tags)
-   with an interactive V1 / V2 / V3 Focus Track — clicking/hovering expands crisp
-   16px narrative & switches the corresponding hand-inked plate (`rag-01..03`)!
+   STAGE 04 · RAG 演进与多智能体 (Warm Clay Parchment #F3EAE0)
+   COMPLETELY FIXED LAYOUT: Zero giant dead middle void! Full-height 5:7 split
+   pairing vertical V1/V2/V3 decision rail with a live architectural pipeline canvas!
    ============================================================================ */
-const EVOLUTION_NODES = [
+const STAGE04_GENS = [
   {
-    gen: 'V1',
-    label: 'Go + pgvector 自研上线',
-    plate: '/illustrations/rag-01.webp',
-    detail: '独立交付 ai.bailuclub.com，落地查询改写、向量与联网双协程检索、Rerank 门控与 PDF 语义命题切片。',
+    gen: 'V1' as const,
+    title: 'Go + pgvector 自研上线',
+    tag: '独立站 · 双协程检索',
+    body: '从零交付 ai.bailuclub.com，跑通查询改写、向量与联网双协程检索、Rerank 门控与 PDF 命题切片。',
   },
   {
-    gen: 'V2',
-    label: '主动退回零运维生态',
-    plate: '/illustrations/rag-02.webp',
-    detail: '客户无专职 IT，果断停掉自研服务迁至飞书知识空间 + 三轨意图路由，对齐组织真实承载力。',
+    gen: 'V2' as const,
+    title: '主动退回零运维生态',
+    tag: '成本取舍 · 飞书第二大脑',
+    body: '客户缺少专职 IT 运维，果断停掉自研服务器迁回零运维飞书知识空间，并用三轨路由与防注入熔断守住口径。',
   },
   {
-    gen: 'V3',
-    label: '混合桥接与多智能体',
-    plate: '/illustrations/rag-03.webp',
-    detail: '单库复用 + MCP 桥接补齐边界；跨境选品引入硬红线熔断与四角色圆桌盲审，准确率翻倍至 60%。',
+    gen: 'V3' as const,
+    title: '混合桥接与多智能体',
+    tag: 'MCP 桥接 · 四角色圆桌盲审',
+    body: '单库复用 + MCP 桥接补齐边界；跨境选品引入硬红线熔断与四角色圆桌盲审，准确率翻倍至 60%。',
   },
 ] as const
 
 function RagEvolutionAxisStage({ chapter, onOpenChapter }: StageProps) {
   const { theme } = chapter
-  const [activeGen, setActiveGen] = useState(1)
-  const node = EVOLUTION_NODES[activeGen]
-
-  return (
-    <div
-      className="relative w-full h-full flex items-center justify-center overflow-hidden"
-      style={{ backgroundColor: theme.bg, color: theme.text }}
-    >
-      <ContourWaveCanvas />
-
-      <div className="relative z-10 w-full max-w-[1620px] mx-auto pl-10 pr-16 lg:pl-16 lg:pr-24 pt-16 pb-9 flex flex-col justify-between gap-8">
-        {/* Centered Clean Headline */}
-        <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.55, delay: 0.1, ease: EASE_EDITORIAL }}
-          className="text-center max-w-[860px] mx-auto space-y-3"
-        >
-          <div className="font-mono-tech text-[13px] tracking-[0.14em]" style={{ color: theme.accent }}>
-            04
-          </div>
-          <h2 className="font-serif-cn text-[clamp(38px,3.8vw,66px)] font-semibold leading-[1.14] tracking-[-0.02em]">
-            {chapter.title}
-          </h2>
-        </motion.div>
-
-        {/* Interactive 3-Generation Stepper Rail + Focused 16px Detail Panel */}
-        <div className="border bg-[#F6EDE4]/84 backdrop-blur-[2px]" style={{ borderColor: theme.ruleStrong }}>
-          <div className="grid grid-cols-3 border-b divide-x" style={{ borderColor: theme.ruleStrong }}>
-            {EVOLUTION_NODES.map((item, idx) => {
-              const active = idx === activeGen
-              return (
-                <button
-                  key={item.gen}
-                  type="button"
-                  onMouseEnter={() => {
-                    if (!active) {
-                      hapticSound.tick(540 + idx * 70)
-                      setActiveGen(idx)
-                    }
-                  }}
-                  onClick={() => setActiveGen(idx)}
-                  className="relative cursor-pointer px-7 py-5 text-left flex items-baseline gap-4 transition-colors"
-                  style={{
-                    borderColor: theme.rule,
-                    backgroundColor: active ? 'rgba(198, 102, 66, 0.08)' : 'transparent',
-                    opacity: active ? 1 : 0.58,
-                  }}
-                >
-                  <span
-                    className="font-display-serif italic text-[36px] leading-none"
-                    style={{ color: active ? theme.accent : theme.text }}
-                  >
-                    {item.gen}
-                  </span>
-                  <span className="font-serif-cn text-[19px] font-semibold">{item.label}</span>
-                  {active ? (
-                    <motion.span
-                      layoutId="stage04-gen-ridge"
-                      transition={{ type: 'spring', stiffness: 460, damping: 34 }}
-                      className="absolute inset-x-0 bottom-0 h-[2px]"
-                      style={{ backgroundColor: theme.accent }}
-                    />
-                  ) : null}
-                </button>
-              )
-            })}
-          </div>
-
-          <div className="grid grid-cols-12 items-center gap-8 px-8 py-6">
-            <div className="col-span-8 space-y-5">
-              <AnimatePresence mode="wait">
-                <motion.p
-                  key={node.gen}
-                  initial={{ opacity: 0, y: 6 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -6 }}
-                  transition={{ duration: 0.25, ease: EASE_EDITORIAL }}
-                  className="text-[clamp(17px,1.25vw,21px)] leading-[1.82] max-w-[44ch]"
-                  style={{ color: theme.text }}
-                >
-                  {node.detail}
-                </motion.p>
-              </AnimatePresence>
-
-              <div className="flex flex-wrap items-center gap-10 pt-2">
-                {chapter.heroFigures.map((fig) => (
-                  <div key={fig.label}>
-                    <AnimatedMetricValue metric={fig} roll size="stage" />
-                    <div className="text-[13px]" style={{ color: theme.muted }}>
-                      {fig.label}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div className="col-span-4 flex flex-col items-end justify-between gap-4">
-              <AnimatePresence mode="wait">
-                <motion.img
-                  key={node.gen}
-                  src={node.plate}
-                  alt={node.label}
-                  initial={{ opacity: 0, scale: 0.94 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.96 }}
-                  transition={{ duration: 0.3, ease: EASE_EDITORIAL }}
-                  draggable={false}
-                  className="block w-[clamp(165px,15vw,240px)] aspect-square object-contain select-none pointer-events-none"
-                />
-              </AnimatePresence>
-
-              <button
-                type="button"
-                onClick={(e) => onOpenChapter(chapter.id, { x: e.clientX, y: e.clientY })}
-                className="group cursor-pointer inline-flex items-center gap-2.5 px-6 py-3 rounded-[2px] text-[14.5px] font-medium transition-opacity hover:opacity-85"
-                style={{ backgroundColor: theme.text, color: theme.bg }}
-              >
-                <span>展开决策叠卡与演进</span>
-                <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5" />
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  )
-}
-
-/* ============================================================================
-   STAGE 05 · 独立造物与开源工具 (Botanical Sage #EEF2E8)
-   Anti-micro-text decision: Stripped all 16 lines of cramped 11px subtitles from
-   the right 4-row index! Right side is now a pure gallery directory (number + title);
-   hovering any row showcases its full illustration (`chron-01..04`) + 16px story on the left!
-   ============================================================================ */
-const STAGE_SAGE_RAMP = ['transparent', '#D4DFCC', '#B4C8A8', '#8CAA7D', '#56734B', '#354B2D']
-const STAGE_CRAFTS = [
-  {
-    idx: '01',
-    name: '豆桥 · BeanBridge',
-    plate: '/illustrations/chron-01.webp',
-    line: 'Swift 5.10 + whisper.cpp 随身语音键：把安克 AI 录音豆接进 Mac，按一下说话直达 Codex / 豆包（65 项测试 · Apache-2.0）。',
-    grid: [
-      [0, 0, 2, 4, 4, 2, 0, 0],
-      [0, 2, 4, 5, 5, 4, 2, 0],
-      [1, 3, 4, 4, 4, 4, 3, 1],
-      [0, 0, 1, 3, 3, 1, 0, 0],
-    ],
-  },
-  {
-    idx: '02',
-    name: 'Agent Skills & UI Vault',
-    plate: '/illustrations/chron-02.webp',
-    line: '17+ 生产级渐进披露 Skills × 31 套界面范式总库，配套 StillCast 本地多平台视频发布中枢。',
-    grid: [
-      [0, 1, 2, 3, 3, 2, 1, 0],
-      [1, 3, 4, 5, 5, 4, 3, 1],
-      [2, 4, 5, 4, 4, 5, 4, 2],
-      [0, 1, 2, 3, 3, 2, 1, 0],
-    ],
-  },
-  {
-    idx: '03',
-    name: 'SalesUp 与开源手册',
-    plate: '/illustrations/chron-03.webp',
-    line: '开源销售培养系统 github.com/sup-lh/salesup，同步沉淀中国企业双备案与海外投流两部零遗漏实操手册。',
-    grid: [
-      [0, 3, 4, 1, 1, 4, 3, 0],
-      [3, 5, 3, 0, 0, 3, 5, 3],
-      [3, 5, 3, 0, 0, 3, 5, 3],
-      [0, 3, 4, 1, 1, 4, 3, 0],
-    ],
-  },
-  {
-    idx: '04',
-    name: '马冈鹅双模态科研',
-    plate: '/illustrations/chron-04.webp',
-    line: '融合顶部视觉（YOLO + 双色颈环 + ByteTrack）与翼下三轴加速度计，构建 7×24h 活跃度可复现科研仓库。',
-    grid: [
-      [0, 0, 3, 4, 2, 0, 0, 0],
-      [0, 3, 5, 4, 3, 2, 1, 0],
-      [2, 4, 4, 3, 4, 5, 3, 1],
-      [0, 1, 2, 0, 1, 2, 1, 0],
-    ],
-  },
-] as const
-
-function CraftIndexWallStage({ chapter, onOpenChapter }: StageProps) {
-  const { theme } = chapter
-  const [hoveredIdx, setHoveredIdx] = useState(0)
-  const activeCraft = STAGE_CRAFTS[hoveredIdx]
-
-  return (
-    <div
-      className="relative w-full h-full flex items-center justify-center overflow-hidden"
-      style={{
-        backgroundColor: theme.bg,
-        backgroundImage: theme.paperWash,
-        color: theme.text,
-      }}
-    >
-      <div className="relative z-10 w-full max-w-[1660px] mx-auto pl-10 pr-16 lg:pl-16 lg:pr-24 pt-16 pb-6 grid grid-cols-12 gap-12 lg:gap-16 items-center">
-        {/* Left 6 Cols: Live Showcase Pedestal (Title + Pixel Emblem + Switching Plate + 16px Story) */}
-        <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.55, delay: 0.1, ease: EASE_EDITORIAL }}
-          className="col-span-6 space-y-6"
-        >
-          <div className="space-y-3">
-            <div className="flex items-center gap-4">
-              <span className="font-mono-tech text-[13px] tracking-[0.14em]" style={{ color: theme.accent }}>
-                05
-              </span>
-              <div className="inline-grid grid-cols-8 gap-[2.5px]">
-                {activeCraft.grid.flatMap((row, rIdx) =>
-                  row.map((val, cIdx) => (
-                    <motion.span
-                      key={`${rIdx}-${cIdx}`}
-                      animate={{
-                        scale: val === 0 ? 0.3 : 1,
-                        opacity: val === 0 ? 0.08 : 1,
-                        backgroundColor: val === 0 ? '#56734B' : STAGE_SAGE_RAMP[val],
-                      }}
-                      transition={{ type: 'spring', stiffness: 360, damping: 24, delay: (rIdx * 3 + cIdx) * 0.01 }}
-                      className="block w-[7.5px] h-[7.5px] rounded-[1px]"
-                    />
-                  )),
-                )}
-              </div>
-            </div>
-
-            <h2 className="font-serif-cn text-[clamp(36px,3.5vw,60px)] font-semibold leading-[1.14] tracking-[-0.02em]">
-              {chapter.title}
-            </h2>
-          </div>
-
-          <div className="flex items-center gap-7 py-2">
-            <AnimatePresence mode="wait">
-              <motion.img
-                key={activeCraft.idx}
-                src={activeCraft.plate}
-                alt={activeCraft.name}
-                initial={{ opacity: 0, scale: 0.94 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.96 }}
-                transition={{ duration: 0.28, ease: EASE_EDITORIAL }}
-                draggable={false}
-                className="w-[clamp(160px,15vw,230px)] aspect-square object-contain select-none pointer-events-none shrink-0"
-              />
-            </AnimatePresence>
-
-            <AnimatePresence mode="wait">
-              <motion.p
-                key={activeCraft.idx}
-                initial={{ opacity: 0, y: 6 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -6 }}
-                transition={{ duration: 0.25, ease: EASE_EDITORIAL }}
-                className="text-[16px] leading-[1.85]"
-                style={{ color: theme.body }}
-              >
-                {activeCraft.line}
-              </motion.p>
-            </AnimatePresence>
-          </div>
-
-          <div>
-            <button
-              type="button"
-              onClick={(e) => onOpenChapter(chapter.id, { x: e.clientX, y: e.clientY })}
-              className="group cursor-pointer inline-flex items-center gap-2.5 px-6 py-3 rounded-[2px] text-[14.5px] font-medium transition-opacity hover:opacity-85"
-              style={{ backgroundColor: theme.text, color: theme.bg }}
-            >
-              <span>阅读造物与完整履历</span>
-              <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5" />
-            </button>
-          </div>
-        </motion.div>
-
-        {/* Right 6 Cols: Pure Ultra-Clean Gallery Directory (Zero 11px micro-text!) */}
-        <motion.div
-          initial={{ opacity: 0, x: 22 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.56, delay: 0.16, ease: EASE_EDITORIAL }}
-          className="col-span-6 border-y divide-y"
-          style={{ borderColor: theme.ruleStrong }}
-        >
-          {STAGE_CRAFTS.map((item, idx) => {
-            const active = idx === hoveredIdx
-            return (
-              <button
-                key={item.idx}
-                type="button"
-                onMouseEnter={() => {
-                  if (!active) {
-                    hapticSound.tick(560 + idx * 60)
-                    setHoveredIdx(idx)
-                  }
-                }}
-                onClick={(e) => onOpenChapter(chapter.id, { x: e.clientX, y: e.clientY })}
-                className="group cursor-pointer w-full text-left py-7 px-5 transition-colors duration-200 flex items-center justify-between gap-6"
-                style={{
-                  borderColor: theme.rule,
-                  backgroundColor: active ? 'rgba(86, 115, 75, 0.09)' : 'transparent',
-                }}
-              >
-                <div className="flex items-baseline gap-5">
-                  <span className="font-mono-tech text-[13px]" style={{ color: theme.accent }}>
-                    {item.idx}
-                  </span>
-                  <span className="font-serif-cn text-[clamp(22px,1.8vw,30px)] font-semibold">
-                    {item.name}
-                  </span>
-                </div>
-
-                <ArrowRight
-                  className="w-5 h-5 shrink-0 transition-transform duration-300"
-                  style={{
-                    transform: active ? 'translateX(4px)' : 'translateX(0px)',
-                    opacity: active ? 1 : 0.3,
-                    color: theme.accent,
-                  }}
-                />
-              </button>
-            )
-          })}
-        </motion.div>
-      </div>
-    </div>
-  )
-}
-
-/* ============================================================================
-   STAGE 06 · 工程克制与联络 (Obsidian Gold #18181A)
-   Anti-micro-text decision: Replaced the 3 weak filler figures (`04条 / 深圳 / llms`)
-   and bottom scroll hint with an interactive 4-Principle Aphorism Switcher that
-   swaps the brass illustration (`manif-01..04.webp`) right over the WebGL waves!
-   ============================================================================ */
-function DdbCinemaContactStage({ chapter, onOpenChapter }: StageProps) {
-  const { theme } = chapter
-  const [pIdx, setPIdx] = useState(0)
-  const activePrinciple = chapter.records[pIdx]
+  const [genIdx, setGenIdx] = useState(0)
+  const activeGen = STAGE04_GENS[genIdx]
 
   return (
     <div
       className="relative w-full h-full flex flex-col justify-between overflow-hidden"
       style={{ backgroundColor: theme.bg, color: theme.text }}
     >
-      <TopologyWaveCanvas />
+      <ContourWaveCanvas />
 
-      <div className="relative z-10 w-full max-w-[1660px] mx-auto pl-10 pr-16 lg:pl-16 lg:pr-24 pt-22 pb-10 flex-1 flex flex-col justify-between">
-        {/* Top Monumental Display Banner */}
-        <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.56, delay: 0.1, ease: EASE_EDITORIAL }}
-          className="flex items-end justify-between gap-8 border-b pb-5"
-          style={{ borderColor: theme.rule }}
-        >
-          <h2 className="font-display-serif text-[clamp(36px,4.3vw,74px)] leading-[0.98] tracking-[-0.02em]">
-            Less Hype. <span className="italic" style={{ color: theme.accent }}>More Systems That Ship.</span>
-          </h2>
-          <div className="hidden xl:block font-mono-tech text-[13px] tracking-[0.14em]" style={{ color: theme.accent }}>
-            06
+      <div className="relative z-10 w-full max-w-[1680px] mx-auto pl-10 pr-16 lg:pl-16 lg:pr-24 pt-20 pb-8 flex-1 flex flex-col justify-between gap-6">
+        {/* Top Row: Monumental Title Left + CTA Right (No orphaned middle space!) */}
+        <div className="flex items-end justify-between gap-6">
+          <div className="space-y-1.5">
+            <div className="font-mono-tech text-[12.5px] tracking-[0.14em]" style={{ color: theme.accent }}>
+              04 · ARCHITECTURE EVOLUTION
+            </div>
+            <h2 className="font-serif-cn text-[clamp(34px,3.3vw,56px)] font-semibold leading-none tracking-[-0.02em]">
+              {chapter.title}
+            </h2>
           </div>
-        </motion.div>
 
-        {/* Center: Live Switching Brass Emblem + Principle Aphorism + Direct Conversion */}
-        <div className="my-auto grid grid-cols-12 gap-10 items-center py-4">
-          <div className="col-span-5 flex items-center justify-center">
+          <button
+            type="button"
+            onClick={(e) => onOpenChapter(chapter.id, { x: e.clientX, y: e.clientY })}
+            className="group cursor-pointer inline-flex items-center gap-2.5 px-6 py-3 rounded-[2px] text-[14px] font-medium transition-opacity hover:opacity-85 shrink-0"
+            style={{ backgroundColor: theme.text, color: theme.bg }}
+          >
+            <span>展开决策叠卡与演进</span>
+            <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5" />
+          </button>
+        </div>
+
+        {/* Full-Height 12-Col Architectural Stage (Zero Empty Middle Rectangle!) */}
+        <div
+          className="flex-1 grid grid-cols-12 border bg-[#F6EFE6]/88 backdrop-blur-xs"
+          style={{ borderColor: theme.ruleStrong }}
+        >
+          {/* Left 5 Cols: Vertical V1 / V2 / V3 Interactive Decision Stepper + Metrics */}
+          <div className="col-span-5 border-r flex flex-col justify-between" style={{ borderColor: theme.ruleStrong }}>
+            <div className="flex-1 grid grid-rows-3 divide-y" style={{ borderColor: theme.rule }}>
+              {STAGE04_GENS.map((item, idx) => {
+                const active = idx === genIdx
+                return (
+                  <button
+                    key={item.gen}
+                    type="button"
+                    onClick={() => {
+                      hapticSound.tick(520 + idx * 80)
+                      setGenIdx(idx)
+                    }}
+                    className="relative cursor-pointer px-7 py-5 text-left transition-colors flex flex-col justify-center gap-1.5 border-l-[3px]"
+                    style={{
+                      borderBottomColor: theme.rule,
+                      borderLeftColor: active ? theme.accent : 'transparent',
+                      backgroundColor: active ? 'rgba(184, 88, 52, 0.08)' : 'transparent',
+                    }}
+                  >
+                    <div className="flex items-baseline justify-between gap-3">
+                      <span
+                        className="font-display-serif italic text-[28px] leading-none"
+                        style={{ color: active ? theme.accent : theme.muted }}
+                      >
+                        {item.gen}
+                      </span>
+                      <span className="font-mono-tech text-[11px]" style={{ color: active ? theme.accent : theme.muted }}>
+                        {item.tag}
+                      </span>
+                    </div>
+                    <div
+                      className="font-serif-cn text-[19px] font-semibold"
+                      style={{ color: active ? theme.text : theme.body }}
+                    >
+                      {item.title}
+                    </div>
+                  </button>
+                )
+              })}
+            </div>
+
+            <div className="grid grid-cols-3 border-t divide-x" style={{ borderColor: theme.ruleStrong }}>
+              {chapter.heroFigures.map((fig) => (
+                <div key={fig.label} className="p-5" style={{ borderColor: theme.rule }}>
+                  <AnimatedMetricValue metric={fig} roll size="detail" />
+                  <div className="text-[12px] leading-snug" style={{ color: theme.muted }}>
+                    {fig.label}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Right 7 Cols: Live Switching Pipeline Diagram + Active Decision Rationale */}
+          <div className="col-span-7 p-7 lg:p-10 flex flex-col justify-between gap-6">
             <AnimatePresence mode="wait">
-              <motion.img
-                key={activePrinciple.heading}
-                src={activePrinciple.illustration}
-                alt={activePrinciple.illustrationAlt}
-                initial={{ opacity: 0, scale: 0.93 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.96 }}
-                transition={{ duration: 0.34, ease: EASE_EDITORIAL }}
-                draggable={false}
-                className="block w-full max-w-[clamp(240px,24vw,400px)] aspect-square object-contain select-none pointer-events-none"
-              />
+              <motion.p
+                key={`desc-${activeGen.gen}`}
+                initial={{ opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.25, ease: EASE_EDITORIAL }}
+                className="text-[clamp(16px,1.18vw,19px)] leading-[1.8] pb-5 border-b"
+                style={{ color: theme.body, borderColor: theme.rule }}
+              >
+                {activeGen.body}
+              </motion.p>
+            </AnimatePresence>
+
+            <div className="flex-1 flex flex-col justify-center">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={`inst-${activeGen.gen}`}
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -8 }}
+                  transition={{ duration: 0.28, ease: EASE_EDITORIAL }}
+                  className="w-full"
+                >
+                  <RagEvolutionInstrument
+                    gen={activeGen.gen}
+                    accent={theme.accent}
+                    text={theme.text}
+                    muted={theme.muted}
+                    rule={theme.rule}
+                  />
+                </motion.div>
+              </AnimatePresence>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+/* ============================================================================
+   STAGE 05 · 独立造物与开源工具 (Sage Mineral #EBF0E8)
+   COMPLETELY FIXED LAYOUT: Full-height studio specimen wall with zero dead sage ocean!
+   ============================================================================ */
+const STAGE_CRAFT_ITEMS = [
+  {
+    id: 'beanbridge',
+    idx: '01',
+    title: '豆桥 · BeanBridge',
+    tag: 'macOS Swift 5.10',
+    desc: 'macOS 原生硬件语音键，把安克录音豆经本地 whisper.cpp 实时投递给 Codex、豆包或 Paseo。',
+  },
+  {
+    id: 'skills',
+    idx: '02',
+    title: 'Agent Skills & UI Vault',
+    tag: '17+ Skills · 31 UI',
+    desc: '17+ 生产级渐进披露 Skills × 31 套界面范式总库，配套 StillCast 本地多平台视频发布中枢。',
+  },
+  {
+    id: 'oss',
+    idx: '03',
+    title: 'SalesUp 与开源手册',
+    tag: 'Full-Stack OSS',
+    desc: '开源全栈销售管理系统（React + NestJS + PG + MinIO）与企业 ICP/公安双备案、海外投流赛马手册。',
+  },
+  {
+    id: 'goose',
+    idx: '04',
+    title: '马冈鹅双模态科研',
+    tag: 'YOLO × 8Hz IMU',
+    desc: '顶视 YOLO + ByteTrack 视频轨迹融合翅下 8Hz 加速度计，实现 7×24h 群体行为量化监测。',
+  },
+] as const
+
+function CraftIndexWallStage({ chapter, onOpenChapter }: StageProps) {
+  const { theme } = chapter
+  const [activeIdx, setActiveIdx] = useState(0)
+  const activeItem = STAGE_CRAFT_ITEMS[activeIdx]
+
+  return (
+    <div
+      className="relative w-full h-full flex flex-col justify-between overflow-hidden"
+      style={{
+        backgroundColor: theme.bg,
+        backgroundImage:
+          'linear-gradient(to right, rgba(25,35,28,0.032) 1px, transparent 1px), linear-gradient(to bottom, rgba(25,35,28,0.032) 1px, transparent 1px)',
+        backgroundSize: '40px 40px',
+        color: theme.text,
+      }}
+    >
+      <div className="relative z-10 w-full max-w-[1680px] mx-auto pl-10 pr-16 lg:pl-16 lg:pr-24 pt-20 pb-8 flex-1 flex flex-col justify-between gap-6">
+        <div className="flex items-end justify-between gap-6">
+          <div className="space-y-1.5">
+            <div className="font-mono-tech text-[12.5px] tracking-[0.14em]" style={{ color: theme.accent }}>
+              05 · INDEPENDENT CRAFT
+            </div>
+            <h2 className="font-serif-cn text-[clamp(34px,3.3vw,56px)] font-semibold leading-none tracking-[-0.02em]">
+              {chapter.title}
+            </h2>
+          </div>
+
+          <button
+            type="button"
+            onClick={(e) => onOpenChapter(chapter.id, { x: e.clientX, y: e.clientY })}
+            className="group cursor-pointer inline-flex items-center gap-2.5 px-6 py-3 rounded-[2px] text-[14px] font-medium transition-opacity hover:opacity-85 shrink-0"
+            style={{ backgroundColor: theme.text, color: theme.bg }}
+          >
+            <span>阅读造物与完整履历</span>
+            <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5" />
+          </button>
+        </div>
+
+        {/* Full-Height 12-Col Studio Exhibition Frame */}
+        <div
+          className="flex-1 grid grid-cols-12 border bg-[#F3F7F1]/75 backdrop-blur-xs"
+          style={{ borderColor: theme.ruleStrong }}
+        >
+          {/* Left 7 Cols: Live Interactive Studio Specimen + Editorial Caption */}
+          <div
+            className="col-span-7 border-r p-8 lg:p-10 flex flex-col justify-between gap-6"
+            style={{ borderColor: theme.ruleStrong }}
+          >
+            <div className="flex items-center justify-between font-mono-tech text-[11.5px] pb-4 border-b" style={{ borderColor: theme.rule }}>
+              <span style={{ color: theme.accent }}>
+                SPECIMEN {activeItem.idx} / 04 · {activeItem.tag}
+              </span>
+              <span style={{ color: theme.muted }}>INTERACTIVE BUILD PREVIEW</span>
+            </div>
+
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activeItem.id}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -10 }}
+                transition={{ duration: 0.28, ease: EASE_EDITORIAL }}
+                className="flex-1 flex flex-col justify-between gap-6"
+              >
+                <div className="my-auto">
+                  <CraftSpecimenInstrument
+                    activeId={activeItem.id}
+                    accent={theme.accent}
+                    text={theme.text}
+                    muted={theme.muted}
+                    rule={theme.rule}
+                  />
+                </div>
+
+                <div className="pt-5 border-t space-y-2" style={{ borderColor: theme.rule }}>
+                  <div className="flex items-baseline justify-between gap-4">
+                    <div className="font-serif-cn text-[24px] font-semibold">{activeItem.title}</div>
+                    <span className="font-mono-tech text-[12px]" style={{ color: theme.accent }}>
+                      {activeItem.tag}
+                    </span>
+                  </div>
+                  <p className="text-[15.5px] leading-[1.82]" style={{ color: theme.body }}>
+                    {activeItem.desc}
+                  </p>
+                </div>
+              </motion.div>
             </AnimatePresence>
           </div>
 
-          <div className="col-span-7 space-y-7">
+          {/* Right 5 Cols: Full-Height 4-Row Architectural Directory */}
+          <div className="col-span-5 grid grid-rows-4 divide-y" style={{ borderColor: theme.ruleStrong }}>
+            {STAGE_CRAFT_ITEMS.map((item, idx) => {
+              const active = idx === activeIdx
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onMouseEnter={() => {
+                    hapticSound.tick(520 + idx * 55)
+                    setActiveIdx(idx)
+                  }}
+                  onFocus={() => setActiveIdx(idx)}
+                  onClick={(e) => onOpenChapter(chapter.id, { x: e.clientX, y: e.clientY })}
+                  className="group cursor-pointer text-left px-7 lg:px-9 flex items-center justify-between gap-4 transition-colors duration-200 border-l-[3px]"
+                  style={{
+                    borderBottomColor: theme.rule,
+                    borderLeftColor: active ? theme.accent : 'transparent',
+                    backgroundColor: active ? 'rgba(79, 109, 75, 0.11)' : 'transparent',
+                  }}
+                >
+                  <div className="space-y-1">
+                    <div className="flex items-center gap-3">
+                      <span
+                        className="font-mono-tech text-[12px]"
+                        style={{ color: active ? theme.accent : theme.muted }}
+                      >
+                        {item.idx}
+                      </span>
+                      <span className="font-mono-tech text-[11px]" style={{ color: theme.muted }}>
+                        {item.tag}
+                      </span>
+                    </div>
+                    <div className="font-serif-cn text-[clamp(20px,1.7vw,27px)] font-semibold leading-tight">
+                      {item.title}
+                    </div>
+                  </div>
+                  <ArrowRight
+                    className="w-4 h-4 shrink-0 transition-transform duration-200 group-hover:translate-x-1"
+                    style={{ opacity: active ? 0.9 : 0.3 }}
+                  />
+                </button>
+              )
+            })}
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+/* ============================================================================
+   STAGE 06 · 工程克制与联络 (Pure Matte Obsidian #111113 + Surgical Terracotta #D8724E)
+   DELETED ugly murky olive-brown TopologyWaveCanvas rings completely!
+   Replaced with razor-sharp architectural Swiss grid + Interactive 2×2 Principle Matrix!
+   ============================================================================ */
+const PRINCIPLE_CODES = ['OPS == 0', 'BIG.RAT · READ-ONLY', 'SDK 100% · 58 KITS', 'HUMAN + AGENT'] as const
+
+function DdbCinemaContactStage({ chapter, onOpenChapter }: StageProps) {
+  const [pIdx, setPIdx] = useState(0)
+  const activePrinciple = chapter.records[pIdx]
+  const obsidianBg = '#111113'
+  const inkText = '#F4F1EA'
+  const inkBody = 'rgba(244, 241, 234, 0.78)'
+  const inkMuted = 'rgba(244, 241, 234, 0.48)'
+  const terracotta = '#D8724E'
+  const rule = 'rgba(244, 241, 234, 0.11)'
+  const ruleStrong = 'rgba(244, 241, 234, 0.22)'
+
+  return (
+    <div
+      className="relative w-full h-full flex flex-col justify-between overflow-hidden"
+      style={{
+        backgroundColor: obsidianBg,
+        backgroundImage:
+          'linear-gradient(to right, rgba(244, 241, 234, 0.032) 1px, transparent 1px), linear-gradient(to bottom, rgba(244, 241, 234, 0.032) 1px, transparent 1px)',
+        backgroundSize: '48px 48px',
+        color: inkText,
+      }}
+    >
+      {/* Crisp subtle studio architectural wash — ZERO blurry mosquito-coil rings! */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-32 right-[-10%] w-[56vw] h-[56vw] rounded-full"
+        style={{
+          background:
+            'radial-gradient(circle, rgba(216, 114, 78, 0.13) 0%, rgba(216, 114, 78, 0.03) 38%, transparent 68%)',
+        }}
+      />
+
+      <div className="relative z-10 w-full max-w-[1680px] mx-auto pl-10 pr-16 lg:pl-16 lg:pr-24 pt-20 pb-8 flex-1 flex flex-col justify-between gap-6">
+        {/* Top Monumental Editorial Display Headline */}
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.54, delay: 0.08, ease: EASE_EDITORIAL }}
+          className="flex items-end justify-between gap-8 border-b pb-5"
+          style={{ borderColor: rule }}
+        >
+          <h2 className="font-display-serif text-[clamp(36px,4.2vw,72px)] leading-[0.98] tracking-[-0.02em]">
+            Less Hype. <span className="italic" style={{ color: terracotta }}>More Systems That Ship.</span>
+          </h2>
+          <div className="hidden xl:block font-mono-tech text-[12.5px] tracking-[0.14em]" style={{ color: terracotta }}>
+            06 · PRINCIPLES
+          </div>
+        </motion.div>
+
+        {/* Full-Height 12-Col Architectural Split: 2×2 Interactive Principle Matrix + Real Manifesto & Direct Contact */}
+        <div className="flex-1 grid grid-cols-12 gap-8 lg:gap-10 items-stretch">
+          {/* Left 6 Cols: Crisp 2×2 Interactive Obsidian Principle Matrix (Replaces ugly yellow triangle!) */}
+          <div
+            className="col-span-6 grid grid-cols-2 grid-rows-2 border"
+            style={{ borderColor: ruleStrong, backgroundColor: 'rgba(255, 255, 255, 0.015)' }}
+          >
+            {chapter.records.map((rec, idx) => {
+              const active = idx === pIdx
+              return (
+                <button
+                  key={rec.indexTag}
+                  type="button"
+                  onMouseEnter={() => {
+                    hapticSound.tick(520 + idx * 65)
+                    setPIdx(idx)
+                  }}
+                  onClick={() => {
+                    hapticSound.tick(520 + idx * 65)
+                    setPIdx(idx)
+                  }}
+                  className={`relative cursor-pointer p-6 lg:p-7 text-left flex flex-col justify-between transition-colors ${
+                    idx % 2 === 1 ? 'border-l' : ''
+                  } ${idx >= 2 ? 'border-t' : ''}`}
+                  style={{
+                    borderColor: ruleStrong,
+                    backgroundColor: active ? 'rgba(216, 114, 78, 0.10)' : 'transparent',
+                  }}
+                >
+                  {active ? (
+                    <motion.span
+                      layoutId="stage06-matrix-edge"
+                      transition={{ type: 'spring', stiffness: 460, damping: 34 }}
+                      className="absolute inset-x-0 top-0 h-[2px]"
+                      style={{ backgroundColor: terracotta }}
+                    />
+                  ) : null}
+
+                  <div className="flex items-center justify-between gap-2">
+                    <span
+                      className="font-display-serif italic text-[36px] leading-none"
+                      style={{ color: active ? terracotta : 'rgba(244,241,234,0.28)' }}
+                    >
+                      0{idx + 1}
+                    </span>
+                    <span
+                      className="font-mono-tech text-[10.5px] tracking-[0.06em]"
+                      style={{ color: active ? terracotta : inkMuted }}
+                    >
+                      {PRINCIPLE_CODES[idx]}
+                    </span>
+                  </div>
+
+                  <div className="space-y-1.5">
+                    <div className="font-serif-cn text-[clamp(18px,1.4vw,22px)] font-semibold leading-snug">
+                      {rec.indexTag}
+                    </div>
+                    <div className="text-[13px] line-clamp-2 leading-relaxed" style={{ color: active ? inkBody : inkMuted }}>
+                      {rec.heading}
+                    </div>
+                  </div>
+                </button>
+              )
+            })}
+          </div>
+
+          {/* Right 6 Cols: Live Active Principle Manifesto + Real Engineering Evidence + Conversion */}
+          <div
+            className="col-span-6 border p-8 lg:p-10 flex flex-col justify-between"
+            style={{ borderColor: ruleStrong, backgroundColor: 'rgba(255, 255, 255, 0.02)' }}
+          >
             <AnimatePresence mode="wait">
               <motion.div
                 key={activePrinciple.heading}
@@ -1032,47 +1108,37 @@ function DdbCinemaContactStage({ chapter, onOpenChapter }: StageProps) {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -8 }}
                 transition={{ duration: 0.28, ease: EASE_EDITORIAL }}
-                className="space-y-4 min-h-[130px]"
+                className="space-y-5"
               >
-                <div className="font-serif-cn text-[clamp(28px,2.7vw,44px)] font-semibold leading-[1.24]">
+                <div className="font-mono-tech text-[12px] tracking-[0.12em]" style={{ color: terracotta }}>
+                  PRINCIPLE 0{pIdx + 1} · {activePrinciple.indexTag}
+                </div>
+                <div className="font-serif-cn text-[clamp(26px,2.5vw,40px)] font-semibold leading-[1.24] [text-wrap:balance]">
                   {activePrinciple.heading}
                 </div>
-                <p className="text-[clamp(16px,1.15vw,19px)] leading-[1.82] max-w-[46ch]" style={{ color: theme.body }}>
-                  {chapter.oneLiner}
+                <p className="text-[clamp(15.5px,1.12vw,18px)] leading-[1.86]" style={{ color: inkBody }}>
+                  {activePrinciple.body}
                 </p>
+
+                <div className="grid grid-cols-3 gap-4 pt-5 border-t" style={{ borderColor: rule }}>
+                  {activePrinciple.metrics.map((m) => (
+                    <div key={`${activePrinciple.heading}-${m.label}`}>
+                      <AnimatedMetricValue metric={m} size="detail" />
+                      <div className="text-[12px] leading-snug" style={{ color: inkMuted }}>
+                        {m.label}
+                      </div>
+                    </div>
+                  ))}
+                </div>
               </motion.div>
             </AnimatePresence>
 
-            {/* Interactive 4-Principle Selector Tabs (Zero filler numbers!) */}
-            <div className="grid grid-cols-4 border-t pt-4 gap-3" style={{ borderColor: theme.rule }}>
-              {chapter.records.map((rec, idx) => {
-                const active = idx === pIdx
-                return (
-                  <button
-                    key={rec.indexTag}
-                    type="button"
-                    onClick={() => {
-                      hapticSound.tick(520 + idx * 70)
-                      setPIdx(idx)
-                    }}
-                    className="cursor-pointer text-left py-2 transition-opacity"
-                    style={{ opacity: active ? 1 : 0.45 }}
-                  >
-                    <div className="font-mono-tech text-[11px] mb-1" style={{ color: theme.accent }}>
-                      0{idx + 1}
-                    </div>
-                    <div className="text-[14px] font-medium">{rec.indexTag}</div>
-                  </button>
-                )
-              })}
-            </div>
-
-            <div className="pt-1 flex flex-wrap items-center gap-4">
+            <div className="pt-6 border-t flex flex-wrap items-center gap-3.5" style={{ borderColor: rule }}>
               <button
                 type="button"
                 onClick={(e) => onOpenChapter(chapter.id, { x: e.clientX, y: e.clientY })}
-                className="group cursor-pointer inline-flex items-center gap-2.5 px-6 py-3 rounded-[2px] text-[14.5px] font-medium transition-opacity hover:opacity-85"
-                style={{ backgroundColor: theme.text, color: theme.bg }}
+                className="group cursor-pointer inline-flex items-center gap-2.5 px-5 py-3 rounded-[2px] text-[14px] font-medium transition-opacity hover:opacity-85"
+                style={{ backgroundColor: inkText, color: obsidianBg }}
               >
                 <span>打开宣言板与四条判断</span>
                 <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5" />
@@ -1082,10 +1148,21 @@ function DdbCinemaContactStage({ chapter, onOpenChapter }: StageProps) {
                 textToCopy="suplin00001@gmail.com"
                 idleLabel="suplin00001@gmail.com"
                 copiedLabel="已复制邮箱 ✓"
-                accentColor={theme.accent}
-                textColor={theme.text}
-                borderColor={theme.ruleStrong}
+                accentColor={terracotta}
+                textColor={inkText}
+                borderColor={ruleStrong}
               />
+
+              <a
+                href="https://github.com/sup-lh"
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1.5 px-4 py-3 text-[13.5px] transition-opacity hover:opacity-100"
+                style={{ color: inkBody }}
+              >
+                <span>GitHub</span>
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </a>
             </div>
           </div>
         </div>

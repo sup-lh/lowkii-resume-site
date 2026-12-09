@@ -4,6 +4,7 @@ import { ArrowDown, ArrowRight, ArrowUp, ArrowUpRight, Maximize2, Minimize2, Vol
 import { EDITORIAL_CHAPTERS } from '../data/editorialChapters'
 import type { RevealOrigin } from '../App'
 import { ChapterStageDispatcher } from './ChapterStages'
+import { ChapterPosterSpecimen } from './StageInstruments'
 import { LowkiiSignature } from './LowkiiSignature'
 import { DotMatrixNumber } from './vault/DotMatrixNumber'
 import { JedMetaballCanvas } from './vault/JedMetaballCanvas'
@@ -306,11 +307,12 @@ function GalleryWallSlide({
                 </div>
 
                 <div className="my-auto py-3 flex items-center justify-center">
-                  <img
-                    src={chapter.heroPlate}
-                    alt={chapter.heroPlateAlt}
-                    draggable={false}
-                    className="w-[clamp(112px,10.2vw,190px)] aspect-square object-contain select-none pointer-events-none"
+                  <ChapterPosterSpecimen
+                    chapterId={chapter.id}
+                    accent={chapter.theme.accent}
+                    text={chapter.theme.text}
+                    muted={chapter.theme.muted}
+                    rule={chapter.theme.rule}
                   />
                 </div>
 
@@ -932,12 +934,13 @@ export function EditorialScrollExhibition({
               </span>
             </div>
 
-            <div className="flex justify-center py-2">
-              <img
-                src={chapter.heroPlate}
-                alt={chapter.heroPlateAlt}
-                loading="lazy"
-                className="w-[220px] aspect-square object-contain select-none pointer-events-none"
+            <div className="py-1">
+              <ChapterPosterSpecimen
+                chapterId={chapter.id}
+                accent={chapter.theme.accent}
+                text={chapter.theme.text}
+                muted={chapter.theme.muted}
+                rule={chapter.theme.rule}
               />
             </div>
 

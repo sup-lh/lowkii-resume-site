@@ -7,6 +7,11 @@ import { StackedDecisionDeck } from './vault/StackedDecisionDeck'
 import { PixelCraftBanner } from './vault/PixelCraftBanner'
 import { SwissRedactionBoard } from './vault/SwissRedactionBoard'
 import { ParticleCopyButton } from './vault/ParticleCopyButton'
+import {
+  CraftSpecimenInstrument,
+  EnterpriseTopologyInstrument,
+  SaasBusInstrument,
+} from './StageInstruments'
 import { hapticSound } from '../utils/hapticSound'
 
 const EASE_EDITORIAL: [number, number, number, number] = [0.22, 1, 0.36, 1]
@@ -27,7 +32,7 @@ function RecordMetricsRow({
 }) {
   return (
     <div
-      className="flex flex-wrap gap-x-8 gap-y-4 pt-6 border-t"
+      className="grid grid-cols-3 gap-x-5 gap-y-4 pt-6 border-t"
       style={{ borderColor: ruleColor }}
     >
       {item.metrics.map((m) => (
@@ -332,24 +337,58 @@ function StillPrecisionBand({ chapter, registerSectionRef }: ChapterBandProps) {
               </div>
 
               <div
-                className={`md:col-span-5 relative flex items-center justify-center py-4 ${
+                className={`md:col-span-5 ${
                   isReversed ? 'md:order-1' : 'md:order-2'
                 }`}
               >
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none select-none absolute -top-3 right-2 font-display-serif italic text-[clamp(84px,6.5vw,120px)] leading-none opacity-[0.06]"
-                  style={{ color: theme.text }}
+                <div
+                  className="border p-7 sm:p-8 flex flex-col justify-between gap-6"
+                  style={{
+                    borderColor: theme.ruleStrong,
+                    backgroundColor: theme.bgSubtle,
+                  }}
                 >
-                  0{rIdx + 1}
-                </span>
-                <img
-                  src={item.illustration}
-                  alt={item.illustrationAlt}
-                  loading="eager"
-                  draggable={false}
-                  className="relative z-10 block w-full max-w-[clamp(260px,26vw,440px)] aspect-square object-contain select-none pointer-events-none"
-                />
+                  <div className="flex items-baseline justify-between gap-4 border-b pb-4" style={{ borderColor: theme.rule }}>
+                    <span className="font-mono-tech text-[11.5px] tracking-[0.08em]" style={{ color: theme.accent }}>
+                      EVIDENCE 0{rIdx + 1}
+                    </span>
+                    <span className="font-mono-tech text-[11.5px]" style={{ color: theme.muted }}>
+                      {item.indexTag}
+                    </span>
+                  </div>
+
+                  {item.metrics[0] ? (
+                    <div>
+                      <div className="font-display-serif text-[clamp(48px,4.2vw,72px)] leading-none tracking-[-0.02em]">
+                        {item.metrics[0].prefix ?? ''}
+                        {item.metrics[0].value}
+                        {item.metrics[0].unit ? (
+                          <span className="font-sans text-[18px] font-medium ml-1" style={{ color: theme.accent }}>
+                            {item.metrics[0].unit}
+                          </span>
+                        ) : null}
+                      </div>
+                      <div className="mt-2.5 text-[14px]" style={{ color: theme.body }}>
+                        {item.metrics[0].label}
+                      </div>
+                    </div>
+                  ) : null}
+
+                  <div className="grid grid-cols-2 gap-4 pt-4 border-t" style={{ borderColor: theme.rule }}>
+                    {item.metrics.slice(1).map((m) => (
+                      <div key={m.label}>
+                        <div className="font-display-serif text-[26px] leading-tight">
+                          {m.prefix ?? ''}
+                          {m.value}
+                          {m.unit ? <span className="font-sans text-[12px] ml-0.5">{m.unit}</span> : null}
+                        </div>
+                        <div className="text-[12px] mt-0.5 leading-snug" style={{ color: theme.muted }}>
+                          {m.label}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
               </div>
             </motion.article>
           )
@@ -475,16 +514,16 @@ function IsoBlueprintBand({ chapter, registerSectionRef }: ChapterBandProps) {
                 </div>
 
                 <div
-                  className={`md:col-span-5 relative p-8 sm:p-10 flex items-center justify-center ${
+                  className={`md:col-span-5 relative p-6 sm:p-8 flex items-center justify-center ${
                     isReversed ? 'md:order-1' : 'md:order-2'
                   }`}
                 >
-                  <img
-                    src={item.illustration}
-                    alt={item.illustrationAlt}
-                    loading="eager"
-                    draggable={false}
-                    className="block w-full max-w-[clamp(240px,23vw,380px)] aspect-square object-contain select-none pointer-events-none"
+                  <EnterpriseTopologyInstrument
+                    caseId={(['pengni', 'glinet', 'finance', 'workbench'] as const)[rIdx] ?? 'pengni'}
+                    accent={theme.accent}
+                    text={theme.text}
+                    muted={theme.muted}
+                    rule={theme.rule}
                   />
                 </div>
               </div>
@@ -641,14 +680,35 @@ function TwoInkSpineBand({ chapter, registerSectionRef }: ChapterBandProps) {
                     <RecordMetricsRow item={item} ruleColor={theme.rule} mutedColor={theme.muted} />
                   </div>
 
-                  <div className="md:col-span-5 flex items-center justify-center py-2">
-                    <img
-                      src={item.illustration}
-                      alt={item.illustrationAlt}
-                      loading="eager"
-                      draggable={false}
-                      className="block w-full max-w-[clamp(240px,24vw,400px)] aspect-square object-contain select-none pointer-events-none"
-                    />
+                  <div className="md:col-span-5">
+                    <div
+                      className="border p-6 sm:p-7 space-y-5"
+                      style={{ borderColor: theme.ruleStrong, backgroundColor: theme.bgSubtle }}
+                    >
+                      <div className="flex items-center justify-between font-mono-tech text-[11px]" style={{ color: theme.accent }}>
+                        <span>{st.badge}</span>
+                        <span style={{ color: theme.muted }}>0{rIdx + 1} / 04</span>
+                      </div>
+                      {item.metrics[0] ? (
+                        <div>
+                          <div className="font-display-serif text-[clamp(40px,3.6vw,60px)] leading-none">
+                            {item.metrics[0].prefix ?? ''}
+                            {item.metrics[0].value}
+                            {item.metrics[0].unit ? (
+                              <span className="font-sans text-[16px] ml-1" style={{ color: theme.accent }}>
+                                {item.metrics[0].unit}
+                              </span>
+                            ) : null}
+                          </div>
+                          <div className="mt-2 text-[13.5px]" style={{ color: theme.body }}>
+                            {item.metrics[0].label}
+                          </div>
+                        </div>
+                      ) : null}
+                      <div className="pt-4 border-t text-[13px] leading-relaxed" style={{ borderColor: theme.rule, color: theme.muted }}>
+                        {st.note}
+                      </div>
+                    </div>
                   </div>
                 </div>
               </motion.article>
@@ -737,8 +797,8 @@ function SwissBentoBand({ chapter, registerSectionRef }: ChapterBandProps) {
                 selectedProdId === 'aibijian' ? 'rgba(66, 107, 158, 0.055)' : 'transparent',
             }}
           >
-            <div className="grid grid-cols-1 sm:grid-cols-12 gap-6 items-center">
-              <div className="sm:col-span-7 space-y-3">
+            <div className="space-y-6">
+              <div className="space-y-3">
                 <div className="font-mono-tech text-[11.5px] tracking-[0.06em]" style={{ color: theme.accent }}>
                   01 · aibijian.com {selectedProdId === 'aibijian' ? '●' : ''}
                 </div>
@@ -749,12 +809,14 @@ function SwissBentoBand({ chapter, registerSectionRef }: ChapterBandProps) {
                   {flagship.body}
                 </p>
               </div>
-              <div className="sm:col-span-5 flex items-center justify-center">
-                <img
-                  src={flagship.illustration}
-                  alt={flagship.illustrationAlt}
-                  draggable={false}
-                  className="block w-full max-w-[230px] aspect-square object-contain select-none pointer-events-none"
+              <div className="pt-4 border-t" style={{ borderColor: theme.rule }}>
+                <SaasBusInstrument
+                  activeProductName={activeProdName}
+                  activeDeps={activeDeps}
+                  accent={theme.accent}
+                  text={theme.text}
+                  muted={theme.muted}
+                  rule={theme.rule}
                 />
               </div>
             </div>
@@ -872,15 +934,22 @@ function SwissBentoBand({ chapter, registerSectionRef }: ChapterBandProps) {
                   </span>
                 </div>
 
-                <div className="flex items-center justify-center py-4 mb-5 border-y" style={{ borderColor: theme.rule }}>
-                  <img
-                    src={item.illustration}
-                    alt={item.illustrationAlt}
-                    loading="eager"
-                    draggable={false}
-                    className="block w-full max-w-[210px] aspect-square object-contain select-none pointer-events-none"
-                  />
-                </div>
+                {item.metrics[0] ? (
+                  <div className="py-5 mb-5 border-y" style={{ borderColor: theme.rule }}>
+                    <div className="font-display-serif text-[46px] leading-none tracking-[-0.02em]">
+                      {item.metrics[0].prefix ?? ''}
+                      {item.metrics[0].value}
+                      {item.metrics[0].unit ? (
+                        <span className="font-sans text-[16px] font-medium ml-1" style={{ color: theme.accent }}>
+                          {item.metrics[0].unit}
+                        </span>
+                      ) : null}
+                    </div>
+                    <div className="mt-1.5 text-[12.5px]" style={{ color: theme.muted }}>
+                      {item.metrics[0].label}
+                    </div>
+                  </div>
+                ) : null}
 
                 <h3 className="font-serif-cn text-[22px] sm:text-[24px] font-semibold leading-[1.32] mb-3.5 [text-wrap:balance]">
                   {item.heading}
@@ -972,8 +1041,8 @@ function CraftArchiveBand({ chapter, registerSectionRef }: ChapterBandProps) {
                 </div>
               </div>
 
-              {/* Middle Narrative & Metrics (6 cols) */}
-              <div className="lg:col-span-6">
+              {/* Middle Narrative & Metrics (5 cols) */}
+              <div className="lg:col-span-5">
                 <h3 className="font-serif-cn text-[clamp(23px,2vw,33px)] font-semibold leading-[1.3] tracking-[-0.015em] mb-4 [text-wrap:balance]">
                   {item.heading}
                 </h3>
@@ -983,14 +1052,14 @@ function CraftArchiveBand({ chapter, registerSectionRef }: ChapterBandProps) {
                 <RecordMetricsRow item={item} ruleColor={theme.rule} mutedColor={theme.muted} />
               </div>
 
-              {/* Right Quiet Botanical/Stationery Art Plate (3 cols) */}
-              <div className="lg:col-span-3 flex items-center justify-center lg:pt-2">
-                <img
-                  src={item.illustration}
-                  alt={item.illustrationAlt}
-                  loading="eager"
-                  draggable={false}
-                  className="block w-full max-w-[210px] lg:max-w-[240px] aspect-square object-contain select-none pointer-events-none"
+              {/* Right Interactive Studio Specimen (4 cols — zero cartoon bitmaps!) */}
+              <div className="lg:col-span-4 lg:pt-1">
+                <CraftSpecimenInstrument
+                  activeId={(['beanbridge', 'skills', 'oss', 'goose'] as const)[rIdx] ?? 'beanbridge'}
+                  accent={theme.accent}
+                  text={theme.text}
+                  muted={theme.muted}
+                  rule={theme.rule}
                 />
               </div>
             </motion.article>
@@ -1086,7 +1155,7 @@ function ClassicDdbManifestoBand({ chapter, registerSectionRef }: ChapterBandPro
             }}
           >
             <div>
-              <div className="flex items-start justify-between gap-4 mb-6">
+              <div className="flex items-start justify-between gap-4 mb-6 pb-5 border-b" style={{ borderColor: theme.rule }}>
                 <div className="space-y-1">
                   <span
                     className="font-display-serif italic text-[46px] leading-none block"
@@ -1098,13 +1167,12 @@ function ClassicDdbManifestoBand({ chapter, registerSectionRef }: ChapterBandPro
                     {item.indexTag}
                   </span>
                 </div>
-                <img
-                  src={item.illustration}
-                  alt={item.illustrationAlt}
-                  loading="eager"
-                  draggable={false}
-                  className="block w-[138px] sm:w-[164px] aspect-square object-contain select-none pointer-events-none"
-                />
+                <span
+                  className="font-mono-tech text-[11px] px-2.5 py-1 border tracking-[0.06em]"
+                  style={{ borderColor: theme.ruleStrong, color: theme.accent }}
+                >
+                  {(['OPS == 0', 'BIG.RAT · READ-ONLY', 'SDK 100%', 'HUMAN + AGENT'] as const)[rIdx]}
+                </span>
               </div>
 
               <h3 className="font-serif-cn text-[clamp(24px,2.1vw,32px)] font-semibold leading-[1.28] tracking-[-0.015em] mb-4 [text-wrap:balance]">
