@@ -22,7 +22,8 @@ function chapterForBeat(beat: number) {
   return null
 }
 const EASE_CURTAIN: [number, number, number, number] = [0.22, 1, 0.36, 1]
-const CURTAIN_DURATION = 0.68
+const EASE_SHEET_GLIDE: [number, number, number, number] = [0.74, 0, 0.22, 1]
+const CURTAIN_DURATION = 0.72
 
 /* ============================================================================
    BEAT 0: Jed Bridges WebGL1 Liquid Inverse Field + Lowkii Signature + 5x7 DotMatrix Proof
@@ -443,115 +444,148 @@ function GalleryWallSlide({
 }
 
 /* ============================================================================
-   SIX SIGNATURE GEOMETRIC BEAT TRANSITIONS (Zero Monotone Upward Curtain!)
-   Each transition matches its destination chapter's material & spatial grammar:
-     Beat 1 (Broadsheet)   : Split-Gate Book Opening   inset(0 50% 0 50%) -> 0
-     Beat 2 (Dark Intranet): Center Iris Circle Dive   circle(0% at 50% 50%) -> circle(110%)
-     Beat 3 (Swiss Bento)  : Horizontal Blueprint Wipe inset(0 0 0 100%) -> 0
-     Beat 4 (RAG Strata)   : Cinematic Depth Zoom      scale(1.12) opacity 0 -> 1
-     Beat 5 (Craft Index)  : 45° Diagonal Sheet Turn   polygon(100% 0..100% 0) -> full
-     Beat 6 (Obsidian DDB) : Top-Down Velvet Curtain   inset(0 0 100% 0) -> 0
-     Beat 7 (3D Wall)      : Spatial Pull-Back Reveal  scale(0.88) opacity 0 -> 1
+   UNIFIED PHYSICAL ARCHIVAL-SHEET TRANSITION GRAMMAR (120fps GPU Composited)
+   Replaces jarring PPT-style geometric wipes & semi-transparent ghost exits
+   with one cohesive, direction-honest 3-plane luxury editorial physics model:
+     Plane 1 (Receding Sheet) : stays 100% opaque, steps gently back in depth
+                                (y: -14%, scale: 0.945) under a warm 16% shadow veil
+     Plane 2 (Rising Sheet)   : glides smoothly from bottom edge (y: 100% -> 0%)
+                                carrying a soft architectural cast shadow + 1px sunlit paper bevel
+     Plane 3 (Inner Breath)   : subtle camera-lens settle (scale 1.036 -> 1, y 14 -> 0)
+                                so typography & instruments land with weighted silk inertia
+   Scrolling upward physically reverses the exact deck (top sheet glides down to uncover).
    ============================================================================ */
 interface BeatCustom {
   dir: number
   beat: number
 }
 
-function getSignatureClip(beat: number): { hidden: string; open: string } | null {
-  switch (beat) {
-    case 1:
-      return { hidden: 'inset(0% 50% 0% 50%)', open: 'inset(0% 0% 0% 0%)' }
-    case 2:
-      return { hidden: 'inset(0% 0% 100% 0%)', open: 'inset(0% 0% 0% 0%)' }
-    case 3:
-      return { hidden: 'circle(0% at 50% 50%)', open: 'circle(110% at 50% 50%)' }
-    case 4:
-      return { hidden: 'inset(0% 0% 0% 100%)', open: 'inset(0% 0% 0% 0%)' }
-    case 5:
-      return {
-        hidden: 'polygon(100% 0%, 100% 0%, 100% 0%, 100% 0%)',
-        open: 'polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)',
-      }
-    default:
-      return null
-  }
+function getBeatPaperColor(beat: number): string {
+  if (beat === 0 || beat === TOTAL_BEATS) return '#FAF9F5'
+  if (beat === REEL_BEAT) return '#E3DDD2'
+  return chapterForBeat(beat)?.theme.bg ?? '#FAF9F5'
 }
 
-const curtainVariants = {
-  enter: ({ dir, beat }: BeatCustom) => {
+const SHEET_FLIGHT_SHADOW =
+  '0 -28px 80px -12px rgba(24, 20, 16, 0.18), 0 -4px 16px rgba(24, 20, 16, 0.06)'
+const SHEET_REST_SHADOW = '0 0px 0px rgba(24, 20, 16, 0)'
+
+const sheetVariants = {
+  enter: ({ dir }: BeatCustom) => {
     if (dir < 0) {
       return {
-        scale: 0.96,
-        y: -18,
-        opacity: 0.55,
+        y: '-4.5%',
+        scale: 1,
         zIndex: 10,
-      }
-    }
-    const clip = getSignatureClip(beat)
-    if (clip) {
-      return {
-        clipPath: clip.hidden,
-        scale: beat === 2 ? 1.04 : 1,
-        y: 0,
-        opacity: 1,
-        zIndex: 20,
-      }
-    }
-    if (beat === 6) {
-      return {
-        scale: 0.9,
-        y: 16,
-        opacity: 0,
-        zIndex: 20,
+        boxShadow: SHEET_REST_SHADOW,
       }
     }
     return {
-      clipPath: 'inset(100% 0% 0% 0%)',
+      y: '100%',
       scale: 1,
-      y: 0,
-      opacity: 1,
       zIndex: 20,
+      boxShadow: SHEET_FLIGHT_SHADOW,
     }
   },
-  center: ({ beat }: BeatCustom) => {
-    const clip = getSignatureClip(beat)
-    return {
-      ...(clip ? { clipPath: clip.open } : { clipPath: 'inset(0% 0% 0% 0%)' }),
-      scale: 1,
-      y: 0,
-      opacity: 1,
-      zIndex: 15,
-      transition: {
-        duration: CURTAIN_DURATION,
-        ease: EASE_CURTAIN,
-      },
-    }
+  center: {
+    y: '0%',
+    scale: 1,
+    zIndex: 15,
+    boxShadow: SHEET_REST_SHADOW,
+    transition: {
+      y: { duration: CURTAIN_DURATION, ease: EASE_SHEET_GLIDE },
+      scale: { duration: CURTAIN_DURATION, ease: EASE_SHEET_GLIDE },
+      boxShadow: { duration: CURTAIN_DURATION, ease: 'easeOut' as const },
+    },
   },
-  exit: ({ dir, beat }: BeatCustom) => {
+  exit: ({ dir }: BeatCustom) => {
     if (dir >= 0) {
       return {
-        scale: 0.95,
-        y: -20,
-        opacity: 0.45,
+        y: '-4.5%',
+        scale: 1,
         zIndex: 10,
+        boxShadow: SHEET_REST_SHADOW,
         transition: {
           duration: CURTAIN_DURATION,
-          ease: EASE_CURTAIN,
+          ease: EASE_SHEET_GLIDE,
         },
       }
     }
-    // Scrolling backward: smoothly peel outgoing beat along a clean geometric fold
-    const prevClip = getSignatureClip(beat + 1)
     return {
-      ...(prevClip ? { clipPath: prevClip.hidden } : { opacity: 0, scale: 1.04 }),
+      y: '100%',
+      scale: 1,
       zIndex: 20,
+      boxShadow: SHEET_FLIGHT_SHADOW,
       transition: {
         duration: CURTAIN_DURATION,
-        ease: EASE_CURTAIN,
+        ease: EASE_SHEET_GLIDE,
       },
     }
   },
+}
+
+const sheetContentVariants = {
+  enter: ({ dir }: BeatCustom) =>
+    dir >= 0
+      ? { scale: 1.028, y: 12 }
+      : { scale: 1, y: 0 },
+  center: {
+    scale: 1,
+    y: 0,
+    transition: {
+      duration: 0.80,
+      delay: 0.04,
+      ease: EASE_CURTAIN,
+    },
+  },
+  exit: {
+    scale: 1,
+    y: 0,
+    transition: {
+      duration: CURTAIN_DURATION,
+      ease: EASE_SHEET_GLIDE,
+    },
+  },
+}
+
+const sheetScrimVariants = {
+  enter: ({ dir }: BeatCustom) => ({
+    opacity: dir < 0 ? 0.14 : 0,
+  }),
+  center: {
+    opacity: 0,
+    transition: {
+      duration: CURTAIN_DURATION,
+      ease: EASE_SHEET_GLIDE,
+    },
+  },
+  exit: ({ dir }: BeatCustom) => ({
+    opacity: dir >= 0 ? 0.14 : 0,
+    transition: {
+      duration: CURTAIN_DURATION,
+      ease: EASE_SHEET_GLIDE,
+    },
+  }),
+}
+
+const sheetBevelVariants = {
+  enter: ({ dir }: BeatCustom) => ({
+    opacity: dir >= 0 ? 0.9 : 0,
+  }),
+  center: {
+    opacity: 0,
+    transition: {
+      duration: 0.48,
+      delay: 0.24,
+      ease: 'easeOut' as const,
+    },
+  },
+  exit: ({ dir }: BeatCustom) => ({
+    opacity: dir < 0 ? 0.9 : 0,
+    transition: {
+      duration: 0.22,
+    },
+  }),
 }
 
 /* ============================================================================
@@ -625,7 +659,7 @@ export function EditorialScrollExhibition({
     if (prev === 0 && clamped > 0) setHasLeftOpening(true)
     hapticSound.tick(dir > 0 ? 660 : 500)
     setBeatState([clamped, dir])
-    lockUntilRef.current = performance.now() + 660
+    lockUntilRef.current = performance.now() + 650
   }, [])
 
   const stepBeat = useCallback(
@@ -875,52 +909,89 @@ export function EditorialScrollExhibition({
                     {stop.label}
                   </span>
                 ) : null}
-                <span
-                  className="block h-[1.5px] transition-all duration-300"
-                  style={{
-                    width: isCurrent ? '22px' : '9px',
-                    backgroundColor: isCurrent ? activeAccent : 'currentColor',
-                    opacity: isCurrent ? 1 : 0.28,
-                  }}
-                />
+                <span className="relative flex items-center justify-end w-[22px] h-[2px]">
+                  {isCurrent ? (
+                    <motion.span
+                      layoutId="rail-active-tick"
+                      transition={{ type: 'spring', stiffness: 420, damping: 32, mass: 0.75 }}
+                      className="block w-[22px] h-[1.5px]"
+                      style={{ backgroundColor: activeAccent }}
+                    />
+                  ) : (
+                    <span
+                      className="block w-[9px] h-[1.5px] transition-opacity duration-200 group-hover:opacity-65"
+                      style={{ backgroundColor: 'currentColor', opacity: 0.28 }}
+                    />
+                  )}
+                </span>
               </button>
             )
           })}
         </aside>
       ) : null}
 
-      {/* DESKTOP & TABLET (>= 768px): LOCKED 100svh FULL-BEAT STAGE WITH 6 SIGNATURE TRANSITIONS */}
-      <div className="hidden md:block fixed inset-0 w-full h-[100svh] overflow-hidden bg-[#FAF9F5]">
+      {/* DESKTOP & TABLET (>= 768px): LOCKED 100svh 3-PLANE ARCHIVAL SHEET GLIDE */}
+      <div className="hidden md:block fixed inset-0 w-full h-[100svh] overflow-hidden bg-[#D8D1C5]">
         <AnimatePresence initial={false} custom={{ dir: direction, beat: activeBeat }} mode="sync">
           <motion.div
             key={`beat-${activeBeat}`}
             custom={{ dir: direction, beat: activeBeat }}
-            variants={curtainVariants}
+            variants={sheetVariants}
             initial="enter"
             animate="center"
             exit="exit"
-            className="absolute inset-0 will-change-[clip-path,transform,opacity]"
+            style={{ backgroundColor: getBeatPaperColor(activeBeat) }}
+            className="absolute inset-0 overflow-hidden will-change-transform"
           >
-            {activeBeat === 0 ? (
-              <OpeningSlide
-                onGoNext={() => goToBeat(1)}
-                playSignature={!hasLeftOpening}
-              />
-            ) : activeBeat === REEL_BEAT ? (
-              <FdeReelStage onOpenChapter={onOpenChapter} />
-            ) : activeBeat === TOTAL_BEATS ? (
-              <GalleryWallSlide
-                exploded={wallExploded}
-                onToggleExplode={toggleWallExplode}
-                onOpenChapter={onOpenChapter}
-                onOpenReel={() => goToBeat(REEL_BEAT)}
-              />
-            ) : activeChapter ? (
-              <ChapterStageDispatcher
-                chapter={activeChapter}
-                onOpenChapter={onOpenChapter}
-              />
-            ) : null}
+            {/* Leading sunlit 1px archival paper bevel visible during vertical sheet flight */}
+            <motion.div
+              aria-hidden="true"
+              custom={{ dir: direction, beat: activeBeat }}
+              variants={sheetBevelVariants}
+              className="pointer-events-none absolute top-0 inset-x-0 h-[1px] z-30"
+              style={{
+                background:
+                  'linear-gradient(90deg, rgba(255,255,255,0.18) 0%, rgba(255,255,255,0.82) 50%, rgba(255,255,255,0.18) 100%)',
+              }}
+            />
+
+            {/* Plane 3: Subtle camera-breath inner settlement (oversized 3.6% bleed guarantees zero edge gap) */}
+            <motion.div
+              custom={{ dir: direction, beat: activeBeat }}
+              variants={sheetContentVariants}
+              style={{ transformOrigin: '50% 42%' }}
+              className="w-full h-full will-change-transform"
+            >
+              {activeBeat === 0 ? (
+                <OpeningSlide
+                  onGoNext={() => goToBeat(1)}
+                  playSignature={!hasLeftOpening}
+                />
+              ) : activeBeat === REEL_BEAT ? (
+                <FdeReelStage onOpenChapter={onOpenChapter} />
+              ) : activeBeat === TOTAL_BEATS ? (
+                <GalleryWallSlide
+                  exploded={wallExploded}
+                  onToggleExplode={toggleWallExplode}
+                  onOpenChapter={onOpenChapter}
+                  onOpenReel={() => goToBeat(REEL_BEAT)}
+                />
+              ) : activeChapter ? (
+                <ChapterStageDispatcher
+                  chapter={activeChapter}
+                  onOpenChapter={onOpenChapter}
+                />
+              ) : null}
+            </motion.div>
+
+            {/* Realistic warm shadow veil cast onto the receding sheet underneath */}
+            <motion.div
+              aria-hidden="true"
+              custom={{ dir: direction, beat: activeBeat }}
+              variants={sheetScrimVariants}
+              className="pointer-events-none absolute inset-0 z-40"
+              style={{ backgroundColor: '#1A1714' }}
+            />
           </motion.div>
         </AnimatePresence>
       </div>

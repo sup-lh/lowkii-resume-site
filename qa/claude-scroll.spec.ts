@@ -52,9 +52,11 @@ test.describe('Five-Pillar Golden 7-Beat Exhibition QA', () => {
     await expect(page.getByText('106.65').first()).toBeVisible()
     await page.screenshot({ path: resolve(outDir, 'stage-01-leader.png') })
 
-    // Beat 2: 02 FDE Artifacts Video Screening Room (Butter x Framer + DogeCloud CDN)
+    // Beat 2: 02 FDE Artifacts Video Screening Room (capture mid-flight forward sheet glide!)
     await page.mouse.wheel(0, 120)
-    await page.waitForTimeout(850)
+    await page.waitForTimeout(260)
+    await page.screenshot({ path: resolve(outDir, 'transition-forward-01-to-02.png') })
+    await page.waitForTimeout(650)
     expect(await page.evaluate(() => window.__EDITORIAL_DEBUG__?.getBeat())).toBe(2)
     await expect(page.getByText('FDE 产物放映厅').first()).toBeVisible()
     await page.getByRole('button', { name: /海外增长工作台/ }).first().click()
@@ -122,7 +124,9 @@ test.describe('Five-Pillar Golden 7-Beat Exhibition QA', () => {
     await expect(launchDock).toBeVisible()
 
     await page.mouse.wheel(0, -120)
-    await page.waitForTimeout(820)
+    await page.waitForTimeout(260)
+    await page.screenshot({ path: resolve(outDir, 'transition-backward-06-to-05.png') })
+    await page.waitForTimeout(600)
     expect(await page.evaluate(() => window.__EDITORIAL_DEBUG__?.getBeat())).toBe(5)
 
     // 2. Audit ALL 4 Unified Detail Monographs (zero cartoon bitmaps + native scroll)

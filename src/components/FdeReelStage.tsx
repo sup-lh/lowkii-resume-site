@@ -251,7 +251,12 @@ export function FdeReelStage({
 
       <div className="relative z-10 w-full max-w-[1520px] mx-auto pl-10 pr-16 lg:pl-16 lg:pr-24 pt-22 pb-10 flex-1 flex flex-col justify-between gap-6">
         {/* Top Row: Eyebrow + Title + Live Archive Count + Category Filter */}
-        <div className="flex flex-wrap items-end justify-between gap-6">
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.54, delay: 0.08, ease: EASE_EDITORIAL }}
+          className="flex flex-wrap items-end justify-between gap-6"
+        >
           <div className="space-y-1.5">
             <div className="font-mono-tech text-[12.5px] tracking-[0.10em]" style={{ color: terracotta }}>
               02 · 实拍作品
@@ -297,10 +302,15 @@ export function FdeReelStage({
               <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5" />
             </button>
           </div>
-        </div>
+        </motion.div>
 
         {/* Main 12-Col Full-Height Cinema Stage */}
-        <div className="flex-1 min-h-0 grid grid-cols-12 gap-10 lg:gap-12 items-stretch">
+        <motion.div
+          initial={{ opacity: 0, y: 22 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.62, delay: 0.14, ease: EASE_EDITORIAL }}
+          className="flex-1 min-h-0 grid grid-cols-12 gap-10 lg:gap-12 items-stretch"
+        >
           {/* LEFT 5 COLS: Focused Matte Charcoal Cinema Matting Mounted on Oat Stone Wall */}
           <div
             className="col-span-5 relative flex items-center justify-center py-2"
@@ -544,7 +554,7 @@ export function FdeReelStage({
               </div>
             </div>
           </div>
-        </div>
+        </motion.div>
       </div>
     </div>
   )

@@ -239,7 +239,12 @@ function FlagshipClientsStage({ chapter, onOpenChapter }: StageProps) {
       <PaperStageBackdrop variant="sage-03" />
 
       <div className="relative z-10 w-full max-w-[1520px] mx-auto pl-10 pr-16 lg:pl-16 lg:pr-24 pt-22 pb-12 flex-1 flex flex-col justify-between gap-6">
-        <div className="flex items-end justify-between gap-6">
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.54, delay: 0.08, ease: EASE_EDITORIAL }}
+          className="flex items-end justify-between gap-6"
+        >
           <div className="space-y-1.5">
             <div className="font-mono-tech text-[12.5px] tracking-[0.10em]" style={{ color: theme.accent }}>
               03 · 标杆客户
@@ -258,10 +263,13 @@ function FlagshipClientsStage({ chapter, onOpenChapter }: StageProps) {
             <span>查看完整客户图签与决策卡</span>
             <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5" />
           </button>
-        </div>
+        </motion.div>
 
         {/* Centered Breathable Open-Canvas Hairline Stage (Zero stretched hollow middle gap!) */}
-        <div
+        <motion.div
+          initial={{ opacity: 0, y: 22 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.62, delay: 0.14, ease: EASE_EDITORIAL }}
           onMouseMove={(e) => {
             const rect = e.currentTarget.getBoundingClientRect()
             setSpot({ x: e.clientX - rect.left, y: e.clientY - rect.top })
@@ -382,7 +390,7 @@ function FlagshipClientsStage({ chapter, onOpenChapter }: StageProps) {
               ))}
             </div>
           </div>
-        </div>
+        </motion.div>
       </div>
     </div>
   )
@@ -411,7 +419,12 @@ function TwoInkStrataStage({ chapter, onOpenChapter }: StageProps) {
       <PaperStageBackdrop variant="porcelain-04" />
 
       <div className="relative z-10 w-full max-w-[1520px] mx-auto pl-10 pr-16 lg:pl-16 lg:pr-24 pt-22 pb-12 flex-1 flex flex-col justify-between gap-6">
-        <div className="flex items-end justify-between gap-6">
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.54, delay: 0.08, ease: EASE_EDITORIAL }}
+          className="flex items-end justify-between gap-6"
+        >
           <div className="space-y-1.5">
             <div className="font-mono-tech text-[12.5px] tracking-[0.10em]" style={{ color: theme.accent }}>
               04 · 知墨觉醒 AI（2025）
@@ -430,11 +443,16 @@ function TwoInkStrataStage({ chapter, onOpenChapter }: StageProps) {
             <span>查看完整架构</span>
             <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5" />
           </button>
-        </div>
+        </motion.div>
 
-        <div className="flex-1 flex items-center">
+        <motion.div
+          initial={{ opacity: 0, y: 22 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.62, delay: 0.14, ease: EASE_EDITORIAL }}
+          className="flex-1 flex items-center"
+        >
           <SaasStrataArchitecture variant="stage" />
-        </div>
+        </motion.div>
       </div>
     </div>
   )
@@ -495,7 +513,12 @@ function BuilderFoundationStage({ chapter, onOpenChapter }: StageProps) {
         </motion.div>
 
         {/* Centered Breathable 4 / 8 Architectural Split (Full tech stack matrix lives in /note/builder-craft) */}
-        <div className="my-auto grid grid-cols-12 gap-10 lg:gap-14 items-center">
+        <motion.div
+          initial={{ opacity: 0, y: 22 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.62, delay: 0.14, ease: EASE_EDITORIAL }}
+          className="my-auto grid grid-cols-12 gap-10 lg:gap-14 items-center"
+        >
           {/* LEFT 4 COLS: Airy Career Anchor + Core Stack Signature + Contact */}
           <div
             className="col-span-4 flex flex-col justify-between gap-8 lg:border-r lg:pr-10"
@@ -552,7 +575,7 @@ function BuilderFoundationStage({ chapter, onOpenChapter }: StageProps) {
           <div className="col-span-8">
             <BuilderProjectsBench compact />
           </div>
-        </div>
+        </motion.div>
       </div>
     </div>
   )
