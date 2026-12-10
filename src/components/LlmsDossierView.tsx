@@ -128,11 +128,6 @@ export function LlmsDossierView({ onClose, onOpenChapter }: LlmsDossierViewProps
       exit={{ opacity: 0, y: 10 }}
       transition={{ duration: 0.42, ease: EASE_EDITORIAL }}
       className="fixed inset-0 z-50 overflow-y-auto bg-[#FAF9F5] text-[#141413]"
-      style={{
-        backgroundImage:
-          'linear-gradient(to right, rgba(20, 20, 19, 0.032) 1px, transparent 1px), linear-gradient(to bottom, rgba(20, 20, 19, 0.032) 1px, transparent 1px)',
-        backgroundSize: '40px 40px',
-      }}
     >
       {/* Top Minimal Sticky Header */}
       <header className="sticky top-0 z-30 h-16 px-6 sm:px-10 lg:px-16 flex items-center justify-between border-b border-[#141413]/10 bg-[#FAF9F5]/92 backdrop-blur-md">

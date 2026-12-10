@@ -206,7 +206,7 @@ export function EnterpriseTopologyInstrument({
             y="18"
             width="270"
             height="214"
-            fill="rgba(223, 148, 112, 0.04)"
+            fill="rgba(184, 90, 58, 0.045)"
             stroke={accent}
             strokeOpacity="0.48"
             strokeDasharray="5 5"
@@ -216,7 +216,7 @@ export function EnterpriseTopologyInstrument({
           </text>
 
           {/* External Doubao Node */}
-          <rect x="14" y="88" width="118" height="72" fill="#21202A" stroke="rgba(242,239,230,0.28)" />
+          <rect x="14" y="88" width="118" height="72" fill="#FFFFFF" stroke="rgba(20,20,19,0.22)" />
           <text x="28" y="118" fill={text} fontSize="13.5" fontWeight="600">
             豆包工作伙伴
           </text>
@@ -236,7 +236,7 @@ export function EnterpriseTopologyInstrument({
           />
 
           {/* Intranet Docker Dify Core */}
-          <rect x="196" y="74" width="134" height="100" fill="#252330" stroke={accent} strokeWidth="1.5" />
+          <rect x="196" y="74" width="134" height="100" fill="#FFFFFF" stroke={accent} strokeWidth="1.5" />
           <text x="210" y="106" fill={text} fontSize="13.5" fontWeight="600">
             Docker Dify
           </text>
@@ -248,10 +248,10 @@ export function EnterpriseTopologyInstrument({
           </text>
 
           {/* Downstream Intranet Targets */}
-          <path d="M 330 104 L 354 104 L 354 84 L 368 84" fill="none" stroke="rgba(242,239,230,0.35)" />
-          <path d="M 330 144 L 354 144 L 354 168 L 368 168" fill="none" stroke="rgba(242,239,230,0.35)" />
+          <path d="M 330 104 L 354 104 L 354 84 L 368 84" fill="none" stroke="rgba(20,20,19,0.28)" />
+          <path d="M 330 144 L 354 144 L 354 168 L 368 168" fill="none" stroke="rgba(20,20,19,0.28)" />
 
-          <rect x="368" y="58" width="66" height="52" fill="#1E1D27" stroke="rgba(242,239,230,0.22)" />
+          <rect x="368" y="58" width="66" height="52" fill="#FAF9F5" stroke="rgba(20,20,19,0.20)" />
           <text x="378" y="81" fill={text} fontSize="11.5">
             异步 PDF
           </text>
@@ -259,7 +259,7 @@ export function EnterpriseTopologyInstrument({
             规则审批
           </text>
 
-          <rect x="368" y="142" width="66" height="52" fill="#1E1D27" stroke="rgba(242,239,230,0.22)" />
+          <rect x="368" y="142" width="66" height="52" fill="#FAF9F5" stroke="rgba(20,20,19,0.20)" />
           <text x="378" y="165" fill={text} fontSize="11.5">
             报关预制
           </text>
@@ -280,8 +280,20 @@ export function EnterpriseTopologyInstrument({
         </div>
 
         <svg viewBox="0 0 460 250" className="w-full h-auto" aria-hidden="true">
+          {/* Bidirectional Lines & Pulse (rendered behind nodes so signal enters/exits cleanly) */}
+          <line x1="144" y1="78" x2="316" y2="78" stroke={accent} strokeWidth="1.6" />
+          <motion.circle
+            cx="148"
+            cy="78"
+            r="3.2"
+            fill={accent}
+            animate={{ cx: [148, 312, 148] }}
+            transition={{ duration: 3.2, repeat: Infinity, ease: 'easeInOut' }}
+          />
+          <line x1="230" y1="122" x2="230" y2="160" stroke="rgba(20,20,19,0.28)" strokeDasharray="4 4" />
+
           {/* Feishu Left */}
-          <rect x="10" y="42" width="134" height="72" fill="#21202A" stroke="rgba(242,239,230,0.28)" />
+          <rect x="10" y="42" width="134" height="72" fill="#FFFFFF" stroke="rgba(20,20,19,0.22)" />
           <text x="24" y="72" fill={text} fontSize="13.5" fontWeight="600">
             飞书统一入口
           </text>
@@ -290,7 +302,7 @@ export function EnterpriseTopologyInstrument({
           </text>
 
           {/* Python Relay Center */}
-          <rect x="174" y="34" width="112" height="88" fill="#252330" stroke={accent} strokeWidth="1.5" />
+          <rect x="174" y="34" width="112" height="88" fill="#FFFFFF" stroke={accent} strokeWidth="1.5" />
           <text x="188" y="68" fill={text} fontSize="13" fontWeight="600">
             Python 中转
           </text>
@@ -302,7 +314,7 @@ export function EnterpriseTopologyInstrument({
           </text>
 
           {/* DingTalk Right */}
-          <rect x="316" y="42" width="134" height="72" fill="#21202A" stroke="rgba(242,239,230,0.28)" />
+          <rect x="316" y="42" width="134" height="72" fill="#FFFFFF" stroke="rgba(20,20,19,0.22)" />
           <text x="330" y="72" fill={text} fontSize="13.5" fontWeight="600">
             钉钉审批引擎
           </text>
@@ -310,21 +322,8 @@ export function EnterpriseTopologyInstrument({
             历史流程无感回写
           </text>
 
-          {/* Bidirectional Lines */}
-          <line x1="144" y1="78" x2="174" y2="78" stroke={accent} strokeWidth="1.6" />
-          <line x1="286" y1="78" x2="316" y2="78" stroke={accent} strokeWidth="1.6" />
-          <motion.circle
-            cx="148"
-            cy="78"
-            r="3.2"
-            fill={accent}
-            animate={{ cx: [148, 312, 148] }}
-            transition={{ duration: 3.2, repeat: Infinity, ease: 'easeInOut' }}
-          />
-
           {/* Read-Only SAP Reconciliation Branch */}
-          <line x1="230" y1="122" x2="230" y2="160" stroke="rgba(242,239,230,0.32)" strokeDasharray="4 4" />
-          <rect x="94" y="160" width="272" height="68" fill="#1D1B24" stroke={accent} strokeOpacity="0.55" />
+          <rect x="94" y="160" width="272" height="68" fill="#FAF9F5" stroke={accent} strokeOpacity="0.55" />
           <text x="230" y="186" textAnchor="middle" fill={accent} fontSize="11" fontWeight="600">
             只读网关 · 严禁写回 ERP
           </text>
@@ -351,7 +350,7 @@ export function EnterpriseTopologyInstrument({
               className="py-4 px-3 flex items-start justify-between gap-4"
               style={{
                 borderColor: rule,
-                backgroundColor: g.highlight ? 'rgba(223, 148, 112, 0.07)' : 'transparent',
+                backgroundColor: g.highlight ? 'rgba(184, 90, 58, 0.075)' : 'transparent',
               }}
             >
               <div className="space-y-1 min-w-0">
@@ -391,7 +390,7 @@ export function EnterpriseTopologyInstrument({
         <div className="col-span-6 py-2">
           <svg viewBox="0 0 240 168" className="w-full h-[156px]" aria-hidden="true">
             <circle cx="120" cy="84" r="56" fill="none" stroke={accent} strokeOpacity="0.4" strokeDasharray="4 4" />
-            <circle cx="120" cy="84" r="24" fill="#252330" stroke={accent} strokeWidth="1.4" />
+            <circle cx="120" cy="84" r="24" fill="#FFFFFF" stroke={accent} strokeWidth="1.4" />
             <text x="120" y="81" textAnchor="middle" fill={text} fontSize="10" fontWeight="600">
               硬红线
             </text>
@@ -405,7 +404,7 @@ export function EnterpriseTopologyInstrument({
               { x: 38, y: 84, label: '白盒止损阀' },
             ].map((node) => (
               <g key={node.label}>
-                <rect x={node.x - 34} y={node.y - 13} width="68" height="26" fill="#1B1A23" stroke="rgba(242,239,230,0.3)" />
+                <rect x={node.x - 34} y={node.y - 13} width="68" height="26" fill="#FAF9F5" stroke="rgba(20,20,19,0.22)" />
                 <text x={node.x} y={node.y + 4} textAnchor="middle" fill={text} fontSize="10.5" fontWeight="600">
                   {node.label}
                 </text>

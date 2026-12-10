@@ -148,7 +148,7 @@ export function FdeReelStage({
     }
   }
 
-  const obsidianBg = '#0E0E11'
+  const obsidianBg = '#141312'
   const inkText = '#F4F1EA'
   const inkBody = 'rgba(244, 241, 234, 0.78)'
   const inkMuted = 'rgba(244, 241, 234, 0.48)'
@@ -240,9 +240,6 @@ export function FdeReelStage({
       className="relative w-full h-full flex flex-col justify-between overflow-hidden"
       style={{
         backgroundColor: obsidianBg,
-        backgroundImage:
-          'linear-gradient(to right, rgba(244, 241, 234, 0.028) 1px, transparent 1px), linear-gradient(to bottom, rgba(244, 241, 234, 0.028) 1px, transparent 1px)',
-        backgroundSize: '48px 48px',
         color: inkText,
       }}
     >

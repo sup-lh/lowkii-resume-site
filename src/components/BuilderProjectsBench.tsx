@@ -155,19 +155,19 @@ export function BuilderProjectsBench({ compact = false }: BuilderProjectsBenchPr
   const activeProject =
     REAL_BUILT_PROJECTS.find((p) => p.id === activeId) ?? REAL_BUILT_PROJECTS[0]
 
-  const inkText = '#F4F1EA'
-  const inkBody = 'rgba(244, 241, 234, 0.80)'
-  const inkMuted = 'rgba(244, 241, 234, 0.48)'
-  const terracotta = '#D8724E'
-  const rule = 'rgba(244, 241, 234, 0.11)'
-  const ruleStrong = 'rgba(244, 241, 234, 0.20)'
+  const inkText = '#141413'
+  const inkBody = '#484743'
+  const inkMuted = '#75726B'
+  const terracotta = '#B85A3A'
+  const rule = 'rgba(20, 20, 19, 0.10)'
+  const ruleStrong = 'rgba(20, 20, 19, 0.18)'
 
   return (
     <div className="flex flex-col justify-between gap-5 h-full">
       {/* 2×3 Hardcore Engineering Systems Grid */}
       <div
         className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 border"
-        style={{ borderColor: ruleStrong, backgroundColor: 'rgba(255, 255, 255, 0.015)' }}
+        style={{ borderColor: ruleStrong, backgroundColor: 'rgba(255, 255, 255, 0.62)' }}
       >
         {REAL_BUILT_PROJECTS.map((proj, idx) => {
           const isSelected = proj.id === activeProject.id
@@ -194,7 +194,7 @@ export function BuilderProjectsBench({ compact = false }: BuilderProjectsBenchPr
               } ${idx >= 2 ? 'sm:border-t lg:border-t-0' : ''} ${idx >= 1 ? 'border-t sm:border-t-0' : ''}`}
               style={{
                 borderColor: rule,
-                backgroundColor: isSelected ? 'rgba(216, 114, 78, 0.11)' : 'transparent',
+                backgroundColor: isSelected ? 'rgba(184, 90, 58, 0.085)' : 'transparent',
               }}
             >
               {isSelected ? (

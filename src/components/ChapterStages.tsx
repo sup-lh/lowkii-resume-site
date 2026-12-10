@@ -58,9 +58,6 @@ function DeliveryBroadsheetStage({ chapter, onOpenChapter }: StageProps) {
       className="relative w-full h-full flex flex-col justify-between overflow-hidden"
       style={{
         backgroundColor: theme.bg,
-        backgroundImage:
-          'linear-gradient(to right, rgba(20, 20, 19, 0.036) 1px, transparent 1px), linear-gradient(to bottom, rgba(20, 20, 19, 0.036) 1px, transparent 1px)',
-        backgroundSize: '40px 40px',
         color: theme.text,
       }}
     >
@@ -243,9 +240,6 @@ function FlagshipClientsStage({ chapter, onOpenChapter }: StageProps) {
       className="relative w-full h-full flex flex-col justify-between overflow-hidden"
       style={{
         backgroundColor: theme.bg,
-        backgroundImage:
-          'linear-gradient(to right, rgba(242,239,230,0.03) 1px, transparent 1px), linear-gradient(to bottom, rgba(242,239,230,0.03) 1px, transparent 1px)',
-        backgroundSize: '40px 40px',
         color: theme.text,
       }}
     >
@@ -254,7 +248,7 @@ function FlagshipClientsStage({ chapter, onOpenChapter }: StageProps) {
         className="pointer-events-none absolute -top-28 right-[-8%] w-[46vw] h-[46vw] rounded-full"
         style={{
           background:
-            'radial-gradient(circle, rgba(223, 148, 112, 0.10) 0%, rgba(223, 148, 112, 0.02) 44%, transparent 72%)',
+            'radial-gradient(circle, rgba(184, 90, 58, 0.075) 0%, rgba(184, 90, 58, 0.015) 44%, transparent 72%)',
         }}
       />
 
@@ -289,9 +283,9 @@ function FlagshipClientsStage({ chapter, onOpenChapter }: StageProps) {
           className="relative flex-1 grid grid-cols-12 grid-rows-[auto_1fr] border"
           style={{
             borderColor: theme.ruleStrong,
-            backgroundColor: 'rgba(25, 24, 32, 0.84)',
+            backgroundColor: 'rgba(253, 252, 249, 0.78)',
             backgroundImage: spot
-              ? `radial-gradient(340px circle at ${spot.x}px ${spot.y}px, rgba(223, 148, 112, 0.13), transparent 72%)`
+              ? `radial-gradient(340px circle at ${spot.x}px ${spot.y}px, rgba(184, 90, 58, 0.065), transparent 72%)`
               : undefined,
           }}
         >
@@ -313,7 +307,7 @@ function FlagshipClientsStage({ chapter, onOpenChapter }: StageProps) {
                   style={{
                     borderColor: theme.rule,
                     color: active ? theme.text : theme.muted,
-                    backgroundColor: active ? 'rgba(223, 148, 112, 0.08)' : 'transparent',
+                    backgroundColor: active ? 'rgba(184, 90, 58, 0.08)' : 'transparent',
                   }}
                 >
                   <span className={active ? 'font-medium' : ''}>{c.name}</span>
@@ -428,9 +422,6 @@ function TwoInkStrataStage({ chapter, onOpenChapter }: StageProps) {
       className="relative w-full h-full flex flex-col justify-between overflow-hidden"
       style={{
         backgroundColor: theme.bg,
-        backgroundImage:
-          'linear-gradient(to right, rgba(30, 77, 140, 0.04) 1px, transparent 1px), linear-gradient(to bottom, rgba(30, 77, 140, 0.04) 1px, transparent 1px)',
-        backgroundSize: '28px 28px',
         color: theme.text,
       }}
     >
@@ -439,7 +430,7 @@ function TwoInkStrataStage({ chapter, onOpenChapter }: StageProps) {
         className="pointer-events-none absolute -top-28 left-[14%] w-[48vw] h-[48vw] rounded-full"
         style={{
           background:
-            'radial-gradient(circle, rgba(255, 255, 255, 0.78) 0%, rgba(30, 77, 140, 0.05) 48%, transparent 72%)',
+            'radial-gradient(circle, rgba(255, 255, 255, 0.82) 0%, rgba(30, 77, 140, 0.04) 48%, transparent 72%)',
         }}
       />
 
@@ -480,22 +471,20 @@ function TwoInkStrataStage({ chapter, onOpenChapter }: StageProps) {
      Right 7 cols: 6 Real Curated Open-Source & Private Self-Built Projects (`BuilderProjectsBench`)
    ============================================================================ */
 function BuilderFoundationStage({ chapter, onOpenChapter }: StageProps) {
-  const obsidianBg = '#111113'
-  const inkText = '#F4F1EA'
-  const inkBody = 'rgba(244, 241, 234, 0.80)'
-  const inkMuted = 'rgba(244, 241, 234, 0.48)'
-  const terracotta = '#D8724E'
-  const rule = 'rgba(244, 241, 234, 0.11)'
-  const ruleStrong = 'rgba(244, 241, 234, 0.22)'
+  const { theme } = chapter
+  const paperBg = theme.bg
+  const inkText = theme.text
+  const inkBody = theme.body
+  const inkMuted = theme.muted
+  const terracotta = theme.accent
+  const rule = theme.rule
+  const ruleStrong = theme.ruleStrong
 
   return (
     <div
       className="relative w-full h-full flex flex-col justify-between overflow-hidden"
       style={{
-        backgroundColor: obsidianBg,
-        backgroundImage:
-          'linear-gradient(to right, rgba(244, 241, 234, 0.028) 1px, transparent 1px), linear-gradient(to bottom, rgba(244, 241, 234, 0.028) 1px, transparent 1px)',
-        backgroundSize: '48px 48px',
+        backgroundColor: paperBg,
         color: inkText,
       }}
     >
@@ -504,7 +493,7 @@ function BuilderFoundationStage({ chapter, onOpenChapter }: StageProps) {
         className="pointer-events-none absolute -top-32 right-[-10%] w-[54vw] h-[54vw] rounded-full"
         style={{
           background:
-            'radial-gradient(circle, rgba(216, 114, 78, 0.11) 0%, rgba(216, 114, 78, 0.02) 40%, transparent 68%)',
+            'radial-gradient(circle, rgba(184, 90, 58, 0.075) 0%, rgba(255, 227, 130, 0.04) 40%, transparent 68%)',
         }}
       />
 
@@ -530,7 +519,7 @@ function BuilderFoundationStage({ chapter, onOpenChapter }: StageProps) {
             type="button"
             onClick={(e) => onOpenChapter(chapter.id, { x: e.clientX, y: e.clientY })}
             className="group cursor-pointer inline-flex items-center gap-2.5 px-5 py-3 rounded-[2px] text-[14px] font-medium transition-opacity hover:opacity-85 shrink-0"
-            style={{ backgroundColor: inkText, color: obsidianBg }}
+            style={{ backgroundColor: inkText, color: paperBg }}
           >
             <span>查看系统架构拆解</span>
             <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5" />

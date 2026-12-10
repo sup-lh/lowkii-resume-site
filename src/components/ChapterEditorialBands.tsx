@@ -406,14 +406,11 @@ function IsoBlueprintBand({ chapter, registerSectionRef }: ChapterBandProps) {
         </h2>
       </div>
 
-      {/* Open-Canvas 40px Orthogonal Drafting Sheet (Zero outer card shell or corner + crosshairs!) */}
+      {/* Open-Canvas Clean Architectural Sheet (Zero background graph grid!) */}
       <div
         className="relative border-y divide-y"
         style={{
           borderColor: theme.ruleStrong,
-          backgroundImage:
-            'linear-gradient(to right, rgba(242,239,230,0.028) 1px, transparent 1px), linear-gradient(to bottom, rgba(242,239,230,0.028) 1px, transparent 1px)',
-          backgroundSize: '40px 40px',
         }}
       >
         {chapter.records.map((item, rIdx) => {
@@ -440,7 +437,7 @@ function IsoBlueprintBand({ chapter, registerSectionRef }: ChapterBandProps) {
               style={{
                 borderColor: theme.rule,
                 backgroundImage: activeSpot
-                  ? `radial-gradient(240px circle at ${activeSpot.x}px ${activeSpot.y}px, rgba(223, 148, 112, 0.09), transparent 72%)`
+                  ? `radial-gradient(240px circle at ${activeSpot.x}px ${activeSpot.y}px, rgba(184, 90, 58, 0.06), transparent 72%)`
                   : undefined,
               }}
             >
@@ -662,7 +659,7 @@ function BuilderDossierBand({ chapter, registerSectionRef }: ChapterBandProps) {
             } ${rIdx >= 2 ? 'border-t' : ''} ${rIdx === 1 ? 'border-t lg:border-t-0' : ''}`}
             style={{
               borderColor: theme.ruleStrong,
-              backgroundColor: rIdx === 0 || rIdx === 3 ? 'rgba(242, 238, 230, 0.025)' : 'transparent',
+              backgroundColor: rIdx === 0 || rIdx === 3 ? 'rgba(255, 255, 255, 0.56)' : 'transparent',
             }}
           >
             <div>

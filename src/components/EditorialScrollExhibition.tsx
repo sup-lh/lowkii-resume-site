@@ -271,7 +271,7 @@ function GalleryWallSlide({
               id: 'fde-reel',
               index: '02',
               title: 'FDE 产物放映厅',
-              bg: '#0E0E11',
+              bg: '#141312',
               text: '#F4F1EA',
               accent: '#D8724E',
               muted: 'rgba(244, 241, 234, 0.50)',
