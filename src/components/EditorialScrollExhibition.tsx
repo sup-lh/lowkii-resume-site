@@ -7,6 +7,7 @@ import { ChapterStageDispatcher } from './ChapterStages'
 import { ChapterPosterSpecimen } from './StageInstruments'
 import { FdeReelStage } from './FdeReelStage'
 import { LowkiiSignature } from './LowkiiSignature'
+import { PaperGrainOverlay, PaperStageBackdrop } from './PaperStageBackdrop'
 import { DotMatrixNumber } from './vault/DotMatrixNumber'
 import { JedMetaballCanvas } from './vault/JedMetaballCanvas'
 import { ParticleCopyButton } from './vault/ParticleCopyButton'
@@ -40,6 +41,7 @@ function OpeningSlide({
     >
       {/* Real WebGL1 14-Orb Terracotta Metaball Fluid Inverse Field (`jed-bridges-metaball`) */}
       <JedMetaballCanvas />
+      <PaperGrainOverlay opacity={0.028} />
 
       <div
         className="pointer-events-none absolute inset-x-10 top-14 h-[1px] z-10"
@@ -158,6 +160,7 @@ function GalleryWallSlide({
       className="relative w-full h-full flex flex-col justify-between pl-10 pr-16 lg:pl-16 lg:pr-24 2xl:pl-20 2xl:pr-28 pt-18 pb-7 overflow-hidden"
       style={{ backgroundColor: '#FAF9F5', color: '#141413', perspective: '1280px' }}
     >
+      <PaperStageBackdrop variant="gallery-06" />
       {/* Elevated Obsidian-Brass Direct-Offer Pedestal rising out of the exploded 3D constellation */}
       <motion.div
         animate={{
@@ -271,12 +274,12 @@ function GalleryWallSlide({
               id: 'fde-reel',
               index: '02',
               title: 'FDE 产物放映厅',
-              bg: '#141312',
-              text: '#F4F1EA',
-              accent: '#D8724E',
-              muted: 'rgba(244, 241, 234, 0.50)',
-              rule: 'rgba(244, 241, 234, 0.12)',
-              isDark: true,
+              bg: '#E3DDD2',
+              text: '#181615',
+              accent: '#B85332',
+              muted: '#6F6960',
+              rule: 'rgba(24, 22, 21, 0.13)',
+              isDark: false,
               isReel: true,
             },
             ...EDITORIAL_CHAPTERS.slice(1).map((c) => ({
@@ -753,8 +756,8 @@ export function EditorialScrollExhibition({
   }, [detailOpen, stepBeat, goToBeat, toggleWallExplode])
 
   const activeChapter = chapterForBeat(activeBeat)
-  const navIsDark = activeBeat === REEL_BEAT || Boolean(activeChapter?.theme.isDark)
-  const activeAccent = activeBeat === REEL_BEAT ? '#D8724E' : activeChapter?.theme.accent ?? '#C46444'
+  const navIsDark = Boolean(activeChapter?.theme.isDark)
+  const activeAccent = activeBeat === REEL_BEAT ? '#B85332' : activeChapter?.theme.accent ?? '#C46444'
 
   return (
     <>
@@ -788,7 +791,7 @@ export function EditorialScrollExhibition({
                 goToBeat(REEL_BEAT)
               }}
               className="cursor-pointer opacity-75 hover:opacity-100 transition-opacity"
-              style={activeBeat === REEL_BEAT ? { color: '#D8724E', opacity: 1 } : undefined}
+              style={activeBeat === REEL_BEAT ? { color: '#B85332', opacity: 1 } : undefined}
             >
               FDE 作品
             </button>

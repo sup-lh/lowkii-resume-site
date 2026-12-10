@@ -15,6 +15,7 @@ import {
   CAREER_TIMELINE,
   PRODUCTION_STACK,
 } from './BuilderProjectsBench'
+import { PaperStageBackdrop } from './PaperStageBackdrop'
 import { hapticSound } from '../utils/hapticSound'
 
 const EASE_EDITORIAL: [number, number, number, number] = [0.22, 1, 0.36, 1]
@@ -61,14 +62,7 @@ function DeliveryBroadsheetStage({ chapter, onOpenChapter }: StageProps) {
         color: theme.text,
       }}
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-24 right-[-6%] w-[48vw] h-[48vw] rounded-full"
-        style={{
-          background:
-            'radial-gradient(circle, rgba(204, 120, 92, 0.11) 0%, rgba(255, 227, 130, 0.06) 40%, transparent 72%)',
-        }}
-      />
+      <PaperStageBackdrop variant="sand-01" />
 
       <div className="relative z-10 w-full max-w-[1680px] mx-auto pl-10 pr-16 lg:pl-16 lg:pr-24 pt-20 pb-8 flex-1 flex flex-col justify-between gap-6">
         <div className="grid grid-cols-12 gap-8 lg:gap-12 items-center my-auto">
@@ -243,14 +237,7 @@ function FlagshipClientsStage({ chapter, onOpenChapter }: StageProps) {
         color: theme.text,
       }}
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-28 right-[-8%] w-[46vw] h-[46vw] rounded-full"
-        style={{
-          background:
-            'radial-gradient(circle, rgba(184, 90, 58, 0.075) 0%, rgba(184, 90, 58, 0.015) 44%, transparent 72%)',
-        }}
-      />
+      <PaperStageBackdrop variant="sage-03" />
 
       <div className="relative z-10 w-full max-w-[1680px] mx-auto pl-10 pr-16 lg:pl-16 lg:pr-24 pt-20 pb-8 flex-1 flex flex-col justify-between gap-6">
         <div className="flex items-end justify-between gap-6">
@@ -267,31 +254,31 @@ function FlagshipClientsStage({ chapter, onOpenChapter }: StageProps) {
             type="button"
             onClick={(e) => onOpenChapter(chapter.id, { x: e.clientX, y: e.clientY })}
             className="group cursor-pointer inline-flex items-center gap-2.5 px-6 py-3 rounded-[2px] text-[14px] font-medium transition-opacity hover:opacity-85 shrink-0"
-            style={{ backgroundColor: theme.text, color: theme.bg }}
+            style={{ backgroundColor: theme.text, color: '#FAF9F5' }}
           >
             <span>查看完整客户图签与决策卡</span>
             <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5" />
           </button>
         </div>
 
+        {/* Open-Canvas Borderless Hairline Stage (Zero heavy 4-side white box!) */}
         <div
           onMouseMove={(e) => {
             const rect = e.currentTarget.getBoundingClientRect()
             setSpot({ x: e.clientX - rect.left, y: e.clientY - rect.top })
           }}
           onMouseLeave={() => setSpot(null)}
-          className="relative flex-1 grid grid-cols-12 grid-rows-[auto_1fr] border"
+          className="relative flex-1 grid grid-cols-12 grid-rows-[auto_1fr] border-y"
           style={{
             borderColor: theme.ruleStrong,
-            backgroundColor: 'rgba(253, 252, 249, 0.78)',
             backgroundImage: spot
-              ? `radial-gradient(340px circle at ${spot.x}px ${spot.y}px, rgba(184, 90, 58, 0.065), transparent 72%)`
+              ? `radial-gradient(360px circle at ${spot.x}px ${spot.y}px, rgba(255, 255, 255, 0.45), transparent 72%)`
               : undefined,
           }}
         >
           <div
             className="col-span-12 grid grid-cols-4 border-b divide-x"
-            style={{ borderColor: theme.ruleStrong, backgroundColor: theme.terminalBg }}
+            style={{ borderColor: theme.ruleStrong, backgroundColor: 'rgba(255, 255, 255, 0.28)' }}
           >
             {STAGE03_CLIENTS.map((c, idx) => {
               const active = idx === caseIdx
@@ -307,7 +294,7 @@ function FlagshipClientsStage({ chapter, onOpenChapter }: StageProps) {
                   style={{
                     borderColor: theme.rule,
                     color: active ? theme.text : theme.muted,
-                    backgroundColor: active ? 'rgba(184, 90, 58, 0.08)' : 'transparent',
+                    backgroundColor: active ? 'rgba(255, 255, 255, 0.62)' : 'transparent',
                   }}
                 >
                   <span className={active ? 'font-medium' : ''}>{c.name}</span>
@@ -425,14 +412,7 @@ function TwoInkStrataStage({ chapter, onOpenChapter }: StageProps) {
         color: theme.text,
       }}
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-28 left-[14%] w-[48vw] h-[48vw] rounded-full"
-        style={{
-          background:
-            'radial-gradient(circle, rgba(255, 255, 255, 0.82) 0%, rgba(30, 77, 140, 0.04) 48%, transparent 72%)',
-        }}
-      />
+      <PaperStageBackdrop variant="porcelain-04" />
 
       <div className="relative z-10 w-full max-w-[1680px] mx-auto pl-10 pr-16 lg:pl-16 lg:pr-24 pt-20 pb-8 flex-1 flex flex-col justify-between gap-6">
         <div className="flex items-end justify-between gap-6">
@@ -488,14 +468,7 @@ function BuilderFoundationStage({ chapter, onOpenChapter }: StageProps) {
         color: inkText,
       }}
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-32 right-[-10%] w-[54vw] h-[54vw] rounded-full"
-        style={{
-          background:
-            'radial-gradient(circle, rgba(184, 90, 58, 0.075) 0%, rgba(255, 227, 130, 0.04) 40%, transparent 68%)',
-        }}
-      />
+      <PaperStageBackdrop variant="clay-05" />
 
       <div className="relative z-10 w-full max-w-[1680px] mx-auto pl-10 pr-16 lg:pl-16 lg:pr-24 pt-20 pb-8 flex-1 flex flex-col justify-between gap-6">
         {/* Top Row: Grounded Chinese Header + Detail CTA */}

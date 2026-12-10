@@ -9,6 +9,7 @@ import type { RevealOrigin } from '../App'
 import { AnimatedMetricValue } from './AnimatedMetricValue'
 import { ChapterEditorialBand } from './ChapterEditorialBands'
 import { LowkiiSignature } from './LowkiiSignature'
+import { PaperGrainOverlay } from './PaperStageBackdrop'
 import { hapticSound } from '../utils/hapticSound'
 
 const EASE_EDITORIAL: [number, number, number, number] = [0.22, 1, 0.36, 1]
@@ -129,6 +130,10 @@ export function EditorialDetailView({
         color: theme.text,
       }}
     >
+      {/* Fixed Subtle Archival Paper Grain locked across reading viewport */}
+      <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
+        <PaperGrainOverlay opacity={0.036} />
+      </div>
       {/* Expanding Origin Wavefront Halo Ring (`microcraft-six-interactions`) */}
       <motion.div
         aria-hidden="true"
@@ -226,7 +231,7 @@ export function EditorialDetailView({
           MONOPRINT TWO-TRACK SHELL:
           Left Sticky Margin TOC (xl) + Right Generous Editorial Reading Measure
          ======================================================================== */}
-      <div className="max-w-[1640px] mx-auto px-5 sm:px-8 lg:px-12 pb-28 xl:grid xl:grid-cols-12 xl:gap-16 items-start">
+      <div className="relative z-10 max-w-[1640px] mx-auto px-5 sm:px-8 lg:px-12 pb-28 xl:grid xl:grid-cols-12 xl:gap-16 items-start">
         {/* Left Sticky Reading Margin Rail (xl only — clean architectural index) */}
         <aside className="hidden xl:block xl:col-span-2 sticky top-24 pt-2 space-y-8">
           <div>

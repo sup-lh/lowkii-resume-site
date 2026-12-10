@@ -3,6 +3,7 @@ import { motion } from 'motion/react'
 import { ArrowLeft, ArrowUpRight, Check, Copy, Download, FileCode2, Layers, Sparkles } from 'lucide-react'
 import { EDITORIAL_CHAPTERS } from '../data/editorialChapters'
 import { LowkiiSignature } from './LowkiiSignature'
+import { PaperGrainOverlay } from './PaperStageBackdrop'
 import { hapticSound } from '../utils/hapticSound'
 
 const EASE_EDITORIAL: [number, number, number, number] = [0.22, 1, 0.36, 1]
@@ -129,6 +130,9 @@ export function LlmsDossierView({ onClose, onOpenChapter }: LlmsDossierViewProps
       transition={{ duration: 0.42, ease: EASE_EDITORIAL }}
       className="fixed inset-0 z-50 overflow-y-auto bg-[#FAF9F5] text-[#141413]"
     >
+      <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
+        <PaperGrainOverlay opacity={0.032} />
+      </div>
       {/* Top Minimal Sticky Header */}
       <header className="sticky top-0 z-30 h-16 px-6 sm:px-10 lg:px-16 flex items-center justify-between border-b border-[#141413]/10 bg-[#FAF9F5]/92 backdrop-blur-md">
         <button
@@ -155,7 +159,7 @@ export function LlmsDossierView({ onClose, onOpenChapter }: LlmsDossierViewProps
         </a>
       </header>
 
-      <main className="max-w-[1180px] mx-auto px-6 sm:px-10 lg:px-14 py-12 sm:py-16 space-y-10">
+      <main className="relative z-10 max-w-[1180px] mx-auto px-6 sm:px-10 lg:px-14 py-12 sm:py-16 space-y-10">
         {/* Hero Band */}
         <section className="space-y-6 border-b border-[#141413]/14 pb-10">
           <div className="flex flex-wrap items-center justify-between gap-4">
