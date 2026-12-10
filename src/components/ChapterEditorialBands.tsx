@@ -7,7 +7,7 @@ import { StackedDecisionDeck } from './vault/StackedDecisionDeck'
 import { ParticleCopyButton } from './vault/ParticleCopyButton'
 import { EnterpriseTopologyInstrument } from './StageInstruments'
 import { SaasStrataArchitecture } from './SaasStrataArchitecture'
-import { BuilderProjectsBench, CAREER_TIMELINE } from './BuilderProjectsBench'
+import { BuilderProjectsBench, CAREER_TIMELINE, PRODUCTION_STACK } from './BuilderProjectsBench'
 import { hapticSound } from '../utils/hapticSound'
 
 const EASE_EDITORIAL: [number, number, number, number] = [0.22, 1, 0.36, 1]
@@ -627,11 +627,11 @@ function BuilderDossierBand({ chapter, registerSectionRef }: ChapterBandProps) {
 
   return (
     <section data-band="editorial-records" className="pt-14 sm:pt-18" aria-label="关键交付记录">
-      {/* Grounded 6-Project Self-Built Bench (Open-Source + Private Production & Research) */}
+      {/* Grounded 6-System Architectural Bench */}
       <div className="mb-16">
         <div className="mb-6">
           <h2 className="font-serif-cn text-[clamp(21px,1.5vw,26px)] font-semibold tracking-[-0.01em]">
-            工作之外写的真实项目（开源 + 私有）
+            独立架构的 6 套代表系统（在线 + 私有 + 开源）
           </h2>
         </div>
 
@@ -640,7 +640,7 @@ function BuilderDossierBand({ chapter, registerSectionRef }: ChapterBandProps) {
 
       <div className="mb-6">
         <h2 className="font-serif-cn text-[clamp(21px,1.5vw,26px)] font-semibold tracking-[-0.01em]">
-          四条做事习惯
+          核心系统架构拆解
         </h2>
       </div>
 
@@ -701,6 +701,24 @@ function BuilderDossierBand({ chapter, registerSectionRef }: ChapterBandProps) {
               ))}
             </div>
           </motion.article>
+        ))}
+      </div>
+
+      {/* Production Full-Stack Matrix */}
+      <div className="mt-12 border-y divide-y" style={{ borderColor: theme.ruleStrong }}>
+        {PRODUCTION_STACK.map((row) => (
+          <div
+            key={row.group}
+            className="py-4 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6 items-baseline"
+            style={{ borderColor: theme.rule }}
+          >
+            <div className="md:col-span-3 text-[13px] font-medium" style={{ color: theme.accent }}>
+              {row.group}
+            </div>
+            <div className="md:col-span-9 font-mono-tech text-[13.5px] leading-relaxed" style={{ color: theme.body }}>
+              {row.items}
+            </div>
+          </div>
         ))}
       </div>
 

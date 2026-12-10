@@ -8,7 +8,7 @@ const EASE_EDITORIAL: [number, number, number, number] = [0.22, 1, 0.36, 1]
 export interface RealBuiltProject {
   id: string
   name: string
-  visibility: '开源' | '私有'
+  visibility: '在线' | '私有' | '开源'
   stack: string
   tagline: string
   summary: string
@@ -18,108 +18,106 @@ export interface RealBuiltProject {
     { value: string; label: string },
     { value: string; label: string },
   ]
-  repoUrl?: string
-  repoLabel?: string
+  linkUrl?: string
+  linkLabel?: string
 }
 
 export const REAL_BUILT_PROJECTS: readonly RealBuiltProject[] = [
   {
-    id: 'beanbridge',
-    name: '豆桥 BeanBridge',
-    visibility: '开源',
-    stack: 'Swift 5.10 · Whisper',
-    tagline: 'macOS 蓝牙录音豆本地转写工作台',
+    id: 'reeyo',
+    name: 'REEYO 经营决策工作台',
+    visibility: '在线',
+    stack: 'Go 1.27 · React 19',
+    tagline: 'big.Rat 精确验算 × 行级权限',
     summary:
-      '把安克 D3200 蓝牙录音豆原生接入 macOS 14+，纯内存运行本地 Whisper 实时转写，通过轻敲分叉与安全路由直接投递给 Codex、豆包或 Paseo。',
-    proof: 'Apache-2.0 开源 · 49 项 Swift + 16 项 Python 自动化测试 · 纯端侧零录音外泄',
+      '面向跨境多店铺经营的企业级小型 SaaS（M1–M7 七大模块 + 23 项 OKR 自动核算）：采用 OpenAPI 0.33 + sqlc 强契约、飞书 OAuth + permission.Scope 贯穿 SQL 与 Go AST 特权静态测试；所有 AI 归因经 math/big.Rat 逐数验算，不通过即降级确定性 LMDI 拆解。',
+    proof: 'Go 1.27 双进程 (api/worker) · 三态数据诚实隔离 · 云库 + S3 age 加密 + NAS 三副本灾备演练',
     highlights: [
-      { value: '65 项', label: 'Swift / Py 自动化测试' },
-      { value: '纯内存', label: '本地 Whisper 实时转写' },
-      { value: 'BLE', label: '安克 D3200 硬件直连' },
+      { value: 'big.Rat', label: '有理数精确验算防编数' },
+      { value: 'M1–M7', label: '全链路经营与 23 项 OKR' },
+      { value: 'Go AST', label: '静态测试锁死权限边界' },
     ],
-    repoUrl: 'https://github.com/sup-lh/beanbridge',
-    repoLabel: 'github.com/sup-lh/beanbridge',
+    linkUrl: 'https://tkpanel.exonflow.com',
+    linkLabel: 'tkpanel.exonflow.com',
   },
   {
-    id: 'airdrop-win',
-    name: 'AirDrop Win',
-    visibility: '开源',
-    stack: 'Go 单文件 · PWA',
-    tagline: 'Windows × 苹果局域网互传与剪贴板',
+    id: 'miutenn',
+    name: 'Miutenn 海外增长工作台',
+    visibility: '在线',
+    stack: 'Node 22 · PG17 · Meta',
+    tagline: '海外广告赛马 × 韩国机自动双发',
     summary:
-      '编译为单个约 9MB 的 Go 二进制，打通 Windows 与 iPhone / iPad / Mac 局域网文件互传和双向剪贴板；苹果端免装 App，直接走快捷指令与零安装 PWA。',
-    proof: '单文件 ~9MB 零依赖部署 · 跨端双向剪贴板 · 实测高频日常主力工具',
+      '服务端网关直连本地 PostgreSQL 17（<5ms 直读）并调度韩国海外执行节点（7 条 systemd Cron），打通 Meta Graph & Marketing API v25.0 与飞书 6 张多维表格双向互通，覆盖广告组调预算赛马、4 素材并排裁决与 41 条 Drive 视频自动排期双发。',
+    proof: 'Meta API v25.0 10/10 实测探活 · 韩国海外执行节点 · 同步开源 miutenn-social-playbook',
     highlights: [
-      { value: '~9MB', label: '单文件 Go 零依赖部署' },
-      { value: '免装 App', label: '苹果快捷指令 + PWA' },
-      { value: '双向', label: '局域网文件与剪贴板' },
+      { value: '<5ms', label: '本地 PG17 毫秒级直读' },
+      { value: '10/10', label: 'Meta API v25.0 探活' },
+      { value: '7 Cron', label: '韩国节点全自动巡航' },
     ],
-    repoUrl: 'https://github.com/sup-lh/airdrop-win',
-    repoLabel: 'github.com/sup-lh/airdrop-win',
+    linkUrl: 'https://miutenn.exonflow.com',
+    linkLabel: 'miutenn.exonflow.com',
   },
   {
-    id: 'skills-vault',
-    name: 'Agent Skills & UI Vault',
+    id: 'doudouai',
+    name: 'DoudouAI 微服务集群',
     visibility: '私有',
-    stack: '17+ Skills · 31 UI',
-    tagline: '个人 AI 工程流、界面总库与发布中枢',
+    stack: 'Go · gRPC · Consul',
+    tagline: '8 微服务 DDD × gRPC 事件总线',
     summary:
-      '沉淀 17+ 生产级渐进披露 Skills（覆盖全栈开发、飞书方案、自动部署与视频制片）、31 套界面范式总库（含开源 Visual Order Atlas / MicroCraft），配套 StillCast 本地视频发布台。',
-    proof: '17+ 自研生产 Skills · 31 套索引界面体系 · 6 平台自动化归档发布闭环',
+      '基于领域驱动设计（DDD）用 Go 从零构建的 AI 创作微服务集群：独立拆分 Gateway、Auth、User、Entitlement（权益）、Billing（计费）、Creation、Flow 编排与 gRPC Stream EventBus，完整落地 Consul 注册发现、RabbitMQ、Wire 注入与 OpenTelemetry 链路追踪。',
+    proof: 'Go + Gin + gRPC-Gateway + Consul + RabbitMQ + OpenTelemetry · 配套 Next.js 与管理台',
     highlights: [
-      { value: '17+ 套', label: '生产级渐进披露 Skills' },
-      { value: '31 套', label: '索引前端美学与交互库' },
-      { value: '6 平台', label: 'StillCast 本地发布中枢' },
+      { value: '8 服务', label: '完整 DDD 领域边界拆分' },
+      { value: 'gRPC', label: 'Stream 事件总线与网关' },
+      { value: 'OTel', label: '全链路追踪 + Wire 注入' },
     ],
-    repoUrl: 'https://github.com/sup-lh/douyin-visual-order-atlas',
-    repoLabel: 'github.com/sup-lh/douyin-visual-order-atlas',
   },
   {
-    id: 'salesup',
-    name: 'SalesUp 销售培养系统',
+    id: 'video-compiler',
+    name: 'TK AI 视频编排平台',
+    visibility: '私有',
+    stack: 'Go · Asynq · Kling',
+    tagline: 'Shot DSL 编译 × 异步幂等生成',
+    summary:
+      '把不稳定的 AI 视频生成改造成确定性编排管线：资产中心异步创建商品 Element，导演台由 LLM 编译 4–6 Shot DSL 并做强结构化校验，通过 Asynq 异步队列提交 Kling API，完整实现回调幂等、死信定位、审核交付包与单任务成本看板。',
+    proof: 'Go + PostgreSQL + Redis + Asynq + S3 + Kling API · 导演台 DSL 强校验 + 回调幂等',
+    highlights: [
+      { value: 'Shot DSL', label: 'LLM 编译结构化强校验' },
+      { value: 'Asynq', label: '回调幂等与死信精准定位' },
+      { value: '成本板', label: '单任务成功率与耗时追踪' },
+    ],
+  },
+  {
+    id: 'knowledge-officer',
+    name: '飞书 AI 知识官 SaaS',
+    visibility: '私有',
+    stack: 'Go 1.23 · Next.js',
+    tagline: '企业 Wiki 治理 × 可追溯多租户',
+    summary:
+      '直击企业知识库“文档杂乱、过期难查、问答不可追溯”痛点，以 Go 1.23 (Gin) + Next.js 14 + PostgreSQL + Redis 构建多租户治理平台，对飞书 Wiki 做结构化体检、质量分级治理与带来源定位的可追溯问答。',
+    proof: '多租户企业知识治理架构 · 结构化质量分析 · 来源可追溯问答闭环',
+    highlights: [
+      { value: '多租户', label: '面向企业级知识库治理' },
+      { value: '质量检', label: 'Wiki 结构分析与分级' },
+      { value: '可追溯', label: '问答结果精准定位原文' },
+    ],
+  },
+  {
+    id: 'agent-toolchain',
+    name: '原生 Agent 与自动化工具链',
     visibility: '开源',
-    stack: 'React · NestJS · PG',
-    tagline: 'B 端销售新人培养与业务赋能全栈',
+    stack: 'Swift · CDP · Skills',
+    tagline: '蓝牙端侧转写 × CDP 真实浏览器',
     summary:
-      '从数据库建模、NestJS 权限接口、MinIO 对象存储到 React 业务前台独立交付，覆盖销售演练、带教任务闭环与数据追踪，并持续演进 V2 私有版本。',
-    proof: 'React + NestJS + PostgreSQL + MinIO 完整工程规范 · 开源 V1 + 私有 V2 持续演进',
+      '持续把高频工作流工具化：Swift 5.10 + 纯内存 whisper.cpp 打造开源硬件语音键「豆桥」（65 项测试）；用 CDP 驱动本机真实 Chrome 跑通小红书话题采集→清洗→语义聚类 VOC 闭环（xhs-ai-harness）；沉淀 17+ 生产级 Agent Skills 与 StillCast 6 平台发布中枢。',
+    proof: 'Apache-2.0 豆桥 (65 测试) · CDP 无第三方 API 采集聚类 · 17+ 生产 Skills',
     highlights: [
-      { value: '全栈', label: 'React + NestJS + PG' },
-      { value: 'V1→V2', label: '开源基线 + 私有演进' },
-      { value: 'MinIO', label: '完整对象存储与权限闭环' },
+      { value: '65 项', label: 'Swift / Py 端侧自动化测试' },
+      { value: 'CDP', label: '本机真实 Chrome VOC 聚类' },
+      { value: '17+ 套', label: '渐进披露生产级 Skills' },
     ],
-    repoUrl: 'https://github.com/sup-lh/salesup',
-    repoLabel: 'github.com/sup-lh/salesup',
-  },
-  {
-    id: 'spatial-3d',
-    name: '3D 物理与硬件展厅',
-    visibility: '私有',
-    stack: 'Three.js · Blender',
-    tagline: 'WebGL 刚体物理与 Blender 3D 展厅',
-    summary:
-      '覆盖两条高门槛图形链路：基于 Three.js + Rapier WASM 物理引擎打造的斜俯视 3D 驾驶探索世界，以及 Blender Cycles 建模到 WebGL `.glb` 交互式硬件展厅（Viper V3 Pro / 独立站）。',
-    proof: 'Blender → .glb PBR 渲染管线 · Rapier 3D 实时刚体物理与传送门转场',
-    highlights: [
-      { value: 'Rapier', label: 'WASM 实时 3D 刚体物理' },
-      { value: 'Cycles', label: 'Blender 建模到 .glb 官网' },
-      { value: '4 岛屿', label: '斜俯视驾驶传送门探索' },
-    ],
-  },
-  {
-    id: 'goose-research',
-    name: '马冈鹅双模态科研',
-    visibility: '私有',
-    stack: 'YOLO · 8Hz IMU',
-    tagline: 'YOLO 视觉追踪 × 8Hz 惯导行为量化',
-    summary:
-      '面向群养场景的 7×24h 个体活跃度监测框架：融合顶视 YOLO 检测、双色颈环 ByteTrack 轨迹与翅下 8Hz 三轴加速度计特征（ODBA / VeDBA / 熵权 IAS），完成跨模态对齐与实验评估。',
-    proof: '视觉追踪 + 硬件 IMU 跨模态特征融合 · 全流程可复现清洗与评估管线',
-    highlights: [
-      { value: '7×24h', label: '群体个体活跃度监测' },
-      { value: '8Hz', label: '翅下三轴加速度计融合' },
-      { value: '多模态', label: 'YOLO + ByteTrack + IAS' },
-    ],
+    linkUrl: 'https://github.com/sup-lh/beanbridge',
+    linkLabel: 'github.com/sup-lh/beanbridge',
   },
 ] as const
 
@@ -142,10 +140,10 @@ export const CAREER_TIMELINE = [
 ] as const
 
 export const PRODUCTION_STACK = [
-  { group: '后端与数据', items: 'Go (Gin · big.Rat) · Java (SpringBoot) · Node / NestJS · Python · PG / Redis' },
-  { group: 'AI 与交付', items: 'Multi-Agent · RAG / Rerank · Dify 私有化 · 飞书生态 · MCP / Skills · RPA' },
-  { group: '前端与图形', items: 'TypeScript · React 19 · Next.js · Vue 3 · Three.js / WebGL · Motion' },
-  { group: '原生与基建', items: 'Swift 5.10 (macOS · whisper.cpp) · Docker · Nacos · RocketMQ · OpenResty' },
+  { group: '后端与架构', items: 'Go (Gin · gRPC · sqlc · big.Rat) · Java (SpringBoot) · Node 22 · Python' },
+  { group: '数据与分布式', items: 'PostgreSQL / pgvector · Redis · Consul · RabbitMQ · RocketMQ · Asynq · OTel' },
+  { group: 'AI 与交付', items: 'Multi-Agent · RAG / Rerank · Dify 私有化 · 飞书 OpenAPI · Meta API · CDP' },
+  { group: '前端与端侧', items: 'TypeScript · React 19 · Next.js · Vue 3 · TanStack · Swift 5.10 (whisper.cpp)' },
 ] as const
 
 interface BuilderProjectsBenchProps {
@@ -166,14 +164,14 @@ export function BuilderProjectsBench({ compact = false }: BuilderProjectsBenchPr
 
   return (
     <div className="flex flex-col justify-between gap-5 h-full">
-      {/* 2×3 Grounded Project Grid (Public Open-Source + Private Production/Research) */}
+      {/* 2×3 Hardcore Engineering Systems Grid */}
       <div
         className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 border"
         style={{ borderColor: ruleStrong, backgroundColor: 'rgba(255, 255, 255, 0.015)' }}
       >
         {REAL_BUILT_PROJECTS.map((proj, idx) => {
           const isSelected = proj.id === activeProject.id
-          const isPublic = proj.visibility === '开源'
+          const isHighlightTag = proj.visibility === '在线' || proj.visibility === '开源'
           return (
             <button
               key={proj.id}
@@ -190,7 +188,7 @@ export function BuilderProjectsBench({ compact = false }: BuilderProjectsBenchPr
                 setActiveId(proj.id)
               }}
               className={`relative cursor-pointer text-left transition-colors duration-200 flex flex-col justify-between ${
-                compact ? 'p-4 gap-3' : 'p-5 gap-4'
+                compact ? 'p-3.5 gap-2.5' : 'p-5 gap-4'
               } ${idx % 3 !== 0 ? 'lg:border-l' : ''} ${idx >= 3 ? 'lg:border-t' : ''} ${
                 idx % 2 === 1 ? 'sm:border-l lg:border-l-0' : ''
               } ${idx >= 2 ? 'sm:border-t lg:border-t-0' : ''} ${idx >= 1 ? 'border-t sm:border-t-0' : ''}`}
@@ -211,7 +209,7 @@ export function BuilderProjectsBench({ compact = false }: BuilderProjectsBenchPr
               <div className="flex items-center justify-between gap-2 text-[11.5px]">
                 <span
                   className="font-mono-tech shrink-0 whitespace-nowrap"
-                  style={{ color: isPublic ? terracotta : inkMuted }}
+                  style={{ color: isHighlightTag ? terracotta : inkMuted }}
                 >
                   {proj.visibility}
                 </span>
@@ -222,13 +220,17 @@ export function BuilderProjectsBench({ compact = false }: BuilderProjectsBenchPr
 
               <div>
                 <div
-                  className="font-serif-cn text-[17px] font-semibold leading-snug"
+                  className={`font-serif-cn font-semibold leading-snug ${
+                    compact ? 'text-[15.5px] whitespace-nowrap' : 'text-[16.5px]'
+                  }`}
                   style={{ color: inkText }}
                 >
                   {proj.name}
                 </div>
                 <div
-                  className="text-[12.5px] mt-1 leading-snug line-clamp-1"
+                  className={`${
+                    compact ? 'text-[11.5px]' : 'text-[12.5px]'
+                  } mt-1 leading-snug whitespace-nowrap overflow-hidden text-ellipsis`}
                   style={{ color: isSelected ? inkBody : inkMuted }}
                 >
                   {proj.tagline}
@@ -239,7 +241,7 @@ export function BuilderProjectsBench({ compact = false }: BuilderProjectsBenchPr
         })}
       </div>
 
-      {/* Stationary Focal Project Detail Strip (Zero empty void, grounded honest facts!) */}
+      {/* Stationary Focal Project Detail Strip */}
       <div
         className="border-t pt-5 flex-1 flex flex-col justify-between gap-5"
         style={{ borderColor: ruleStrong }}
@@ -264,21 +266,26 @@ export function BuilderProjectsBench({ compact = false }: BuilderProjectsBenchPr
                   </h3>
                   <span
                     className="font-mono-tech text-[12px]"
-                    style={{ color: activeProject.visibility === '开源' ? terracotta : inkMuted }}
+                    style={{
+                      color:
+                        activeProject.visibility === '在线' || activeProject.visibility === '开源'
+                          ? terracotta
+                          : inkMuted,
+                    }}
                   >
                     {activeProject.visibility} · {activeProject.stack}
                   </span>
                 </div>
 
-                {activeProject.repoUrl ? (
+                {activeProject.linkUrl ? (
                   <a
-                    href={activeProject.repoUrl}
+                    href={activeProject.linkUrl}
                     target="_blank"
                     rel="noreferrer"
                     className="inline-flex items-center gap-1 font-mono-tech text-[12px] transition-opacity hover:opacity-100"
                     style={{ color: terracotta }}
                   >
-                    <span>{activeProject.repoLabel}</span>
+                    <span>{activeProject.linkLabel}</span>
                     <ArrowUpRight className="w-3.5 h-3.5" />
                   </a>
                 ) : null}

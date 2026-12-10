@@ -85,17 +85,17 @@ test.describe('Five-Pillar Golden 7-Beat Exhibition QA', () => {
     await expect(page.getByText('统筹作文 · 作图 · 学习中心的租户与后台管理')).toBeVisible()
     await page.screenshot({ path: resolve(outDir, 'stage-04-saas-hub.png') })
 
-    // Beat 5: 05 Builder Foundation, Career Timeline, Production Stack & 6 Real Self-Built Projects
+    // Beat 5: 05 Full-Stack Systems, Career Timeline, Production Stack & 6 Real Hardcore Systems
     await page.mouse.wheel(0, 120)
     await page.waitForTimeout(820)
     expect(await page.evaluate(() => window.__EDITORIAL_DEBUG__?.getBeat())).toBe(5)
-    await expect(page.getByText('履历、技术栈与工作之外写的项目')).toBeVisible()
-    await page.getByRole('button', { name: /豆桥 BeanBridge/ }).first().click()
+    await expect(page.getByText('履历、技术栈与独立架构的系统')).toBeVisible()
+    await page.getByRole('button', { name: /REEYO 经营决策工作台/ }).first().click()
     await page.waitForTimeout(260)
     await page.screenshot({ path: resolve(outDir, 'stage-05-craft-01.png') })
-    await page.getByRole('button', { name: /AirDrop Win/ }).first().click()
+    await page.getByRole('button', { name: /DoudouAI/ }).first().click()
     await page.waitForTimeout(280)
-    await expect(page.getByText(/单文件 ~9MB/).first()).toBeVisible()
+    await expect(page.getByText(/8 服务/).first()).toBeVisible()
     await page.screenshot({ path: resolve(outDir, 'stage-05-craft.png') })
 
     await page.getByRole('button', { name: 'suplin00001@gmail.com' }).click()
@@ -149,6 +149,14 @@ test.describe('Five-Pillar Golden 7-Beat Exhibition QA', () => {
       })
       expect(scrollTopAfterWheel, `${ch.slug} detail view must scroll natively`).toBeGreaterThan(200)
       await page.screenshot({ path: resolve(outDir, `${ch.file}.png`) })
+      if (ch.slug === 'builder-craft') {
+        await page.evaluate(() => {
+          const el = document.querySelector<HTMLElement>('[data-detail-scroller="true"]')
+          if (el) el.scrollTop = 1350
+        })
+        await page.waitForTimeout(350)
+        await page.screenshot({ path: resolve(outDir, 'detail-05-craft-deep.png') })
+      }
     }
 
     await page.keyboard.press('Escape')

@@ -519,10 +519,10 @@ function BuilderFoundationStage({ chapter, onOpenChapter }: StageProps) {
         >
           <div className="space-y-1.5">
             <div className="font-mono-tech text-[12.5px] tracking-[0.10em]" style={{ color: terracotta }}>
-              05 · 个人底盘与自造项目
+              05 · 个人底盘与全栈工程
             </div>
             <h2 className="font-serif-cn text-[clamp(30px,3vw,50px)] font-semibold leading-none tracking-[-0.02em]">
-              履历、技术栈与工作之外写的项目
+              履历、技术栈与独立架构的系统
             </h2>
           </div>
 
@@ -532,7 +532,7 @@ function BuilderFoundationStage({ chapter, onOpenChapter }: StageProps) {
             className="group cursor-pointer inline-flex items-center gap-2.5 px-5 py-3 rounded-[2px] text-[14px] font-medium transition-opacity hover:opacity-85 shrink-0"
             style={{ backgroundColor: inkText, color: obsidianBg }}
           >
-            <span>查看完整履历与工程习惯</span>
+            <span>查看系统架构拆解</span>
             <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5" />
           </button>
         </motion.div>
@@ -620,10 +620,10 @@ function BuilderFoundationStage({ chapter, onOpenChapter }: StageProps) {
             </div>
           </div>
 
-          {/* RIGHT 7 COLS: 6 Real Curated Open-Source & Private Self-Built Projects */}
+          {/* RIGHT 7 COLS: 6 Real Production & Self-Architected Systems */}
           <div className="col-span-7 flex flex-col gap-3 min-h-0">
             <div className="text-[12.5px] font-medium" style={{ color: terracotta }}>
-              开源与私有自研项目（6 项代表）
+              独立架构的系统与工程实证（6 项）
             </div>
 
             <div className="flex-1 min-h-0">
