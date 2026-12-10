@@ -28,34 +28,27 @@ export function FdeEngineInstrument({
   const isGrowth = mode === 'growth'
   const areaGradId = `fde-area-grad-${useId().replace(/:/g, '')}`
 
-  const nodes = [
-    { id: 'frontline', code: '01', label: '一线深耕打样 · 主笔案例', stat: '39 项', active: !isGrowth },
-    { id: 'kits', code: '02', label: '实战复盘沉淀 · 标准套件', stat: '58 套', active: isGrowth },
-    { id: 'dispatch', code: '03', label: '跨角色统筹 · 有效留痕', stat: '91.8%', active: !isGrowth },
-    { id: 'ndrs', code: '04', label: '带队拿结果 · 老客 NDR', stat: '106.65%', active: isGrowth },
-  ]
-
   const curvePath = isGrowth
-    ? 'M 14 114 C 66 110, 108 98, 160 76 C 212 54, 266 36, 336 16'
-    : 'M 14 102 C 74 96, 128 84, 184 68 C 236 54, 286 44, 336 30'
+    ? 'M 14 146 C 66 140, 108 124, 160 94 C 212 64, 266 42, 336 18'
+    : 'M 14 132 C 74 124, 128 108, 184 86 C 236 66, 286 52, 336 34'
 
-  const areaPath = `${curvePath} L 336 126 L 14 126 Z`
+  const areaPath = `${curvePath} L 336 160 L 14 160 Z`
 
   return (
     <div
-      className="w-full border-y bg-[#FCFBF8]/80 backdrop-blur-xs flex flex-col justify-between"
+      className="w-full border-y bg-[#FCFBF8]/78 backdrop-blur-xs flex flex-col justify-between"
       style={{ borderColor: ruleStrong }}
     >
-      {/* Middle: Consumption Trajectory Chart */}
-      <div className="px-2 sm:px-4 pt-5 pb-4 border-b" style={{ borderColor: rule }}>
-        <div className="flex items-baseline justify-between gap-4 mb-3">
+      {/* Sculptural Consumption Trajectory Chart (Zero duplicate 2x2 numbers!) */}
+      <div className="px-4 sm:px-6 pt-6 pb-5 border-b" style={{ borderColor: rule }}>
+        <div className="flex items-baseline justify-between gap-4 mb-5">
           <div>
             <div className="text-[12.5px]" style={{ color: muted }}>
               {isGrowth ? '华南区域 AI 日消耗跃升' : '广深老客盘 142 家 · 866 万 ARR'}
             </div>
-            <div className="font-display-serif text-[32px] leading-tight mt-0.5" style={{ color: text }}>
+            <div className="font-display-serif text-[36px] leading-tight mt-1" style={{ color: text }}>
               {isGrowth ? '8.8万 → 30万' : '142 家 · 866万'}
-              <span className="font-mono-tech text-[13px] ml-2" style={{ color: accent }}>
+              <span className="font-mono-tech text-[13px] ml-2.5" style={{ color: accent }}>
                 {isGrowth ? '+240% / 日' : '45 家 AI 达标'}
               </span>
             </div>
@@ -68,14 +61,14 @@ export function FdeEngineInstrument({
           </div>
         </div>
 
-        <svg viewBox="0 0 350 132" className="w-full h-[126px] overflow-visible" aria-hidden="true">
+        <svg viewBox="0 0 350 168" className="w-full h-[176px] overflow-visible" aria-hidden="true">
           <defs>
             <linearGradient id={areaGradId} x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stopColor={accent} stopOpacity="0.22" />
               <stop offset="100%" stopColor={accent} stopOpacity="0.01" />
             </linearGradient>
           </defs>
-          {[28, 60, 92, 124].map((y) => (
+          {[32, 74, 116, 158].map((y) => (
             <line
               key={y}
               x1="14"
@@ -83,7 +76,7 @@ export function FdeEngineInstrument({
               x2="336"
               y2={y}
               stroke="rgba(20,20,19,0.08)"
-              strokeDasharray={y === 124 ? undefined : '3 4'}
+              strokeDasharray={y === 158 ? undefined : '3 4'}
             />
           ))}
           <motion.path
@@ -105,11 +98,11 @@ export function FdeEngineInstrument({
             animate={{ pathLength: 1 }}
             transition={{ duration: 0.72, ease: EASE_EDITORIAL }}
           />
-          <circle cx="14" cy={isGrowth ? 114 : 102} r="3.5" fill="#FCFBF8" stroke={text} strokeWidth="1.8" />
+          <circle cx="14" cy={isGrowth ? 146 : 132} r="3.5" fill="#FCFBF8" stroke={text} strokeWidth="1.8" />
           <motion.circle
             key={`end-${mode}`}
             cx="336"
-            cy={isGrowth ? 16 : 30}
+            cy={isGrowth ? 18 : 34}
             r="4.5"
             fill={accent}
             initial={{ scale: 0 }}
@@ -118,7 +111,7 @@ export function FdeEngineInstrument({
           />
           <motion.circle
             cx="336"
-            cy={isGrowth ? 16 : 30}
+            cy={isGrowth ? 18 : 34}
             r="10"
             fill="none"
             stroke={accent}
@@ -129,33 +122,10 @@ export function FdeEngineInstrument({
         </svg>
       </div>
 
-      {/* Pipeline 4-Node Closed Loop */}
-      <div className="grid grid-cols-2 border-b" style={{ borderColor: rule }}>
-        {nodes.map((n, idx) => (
-          <div
-            key={n.id}
-            className={`px-4 py-3.5 transition-colors duration-300 ${idx % 2 === 1 ? 'border-l' : ''} ${
-              idx >= 2 ? 'border-t' : ''
-            }`}
-            style={{
-              borderColor: rule,
-              backgroundColor: n.active ? 'rgba(196, 100, 68, 0.06)' : 'transparent',
-            }}
-          >
-            <div className="font-mono-tech font-semibold text-[15px] mb-1" style={{ color: n.active ? accent : text }}>
-              {n.stat}
-            </div>
-            <div className="text-[13px]" style={{ color: n.active ? text : muted }}>
-              {n.label}
-            </div>
-          </div>
-        ))}
-      </div>
-
       {/* Bottom 11/11 Official Certification Matrix */}
-      <div className="px-2 sm:px-4 py-3.5 flex items-center justify-between gap-4">
+      <div className="px-4 sm:px-6 py-4 flex items-center justify-between gap-4">
         <div className="text-[12.5px]" style={{ color: muted }}>
-          广深梯队认证 <strong className="font-mono-tech font-medium" style={{ color: text }}>11/11</strong>
+          广深梯队官方 FDE 认证 <strong className="font-mono-tech font-medium ml-1" style={{ color: text }}>11/11</strong>
         </div>
         <div className="flex items-center gap-1.5" aria-hidden="true">
           {Array.from({ length: 11 }).map((_, idx) => (

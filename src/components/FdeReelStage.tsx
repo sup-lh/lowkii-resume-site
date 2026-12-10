@@ -249,7 +249,7 @@ export function FdeReelStage({
     >
       <PaperStageBackdrop variant="oat-02" />
 
-      <div className="relative z-10 w-full max-w-[1680px] mx-auto pl-10 pr-16 lg:pl-16 lg:pr-24 pt-20 pb-8 flex-1 flex flex-col justify-between gap-5">
+      <div className="relative z-10 w-full max-w-[1520px] mx-auto pl-10 pr-16 lg:pl-16 lg:pr-24 pt-22 pb-10 flex-1 flex flex-col justify-between gap-6">
         {/* Top Row: Eyebrow + Title + Live Archive Count + Category Filter */}
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div className="space-y-1.5">
@@ -312,7 +312,7 @@ export function FdeReelStage({
                 transform: `rotateX(${tilt.rx * 0.45}deg) rotateY(${tilt.ry * 0.45}deg)`,
                 transition: 'transform 220ms ease-out',
               }}
-              className="relative z-10 h-full max-h-[640px] aspect-[9/16] p-2.5 bg-[#1B1918] shadow-[0_34px_76px_-22px_rgba(24,22,21,0.38)] group"
+              className="relative z-10 h-full max-h-[580px] aspect-[9/16] p-2.5 bg-[#1B1918] shadow-[0_34px_76px_-22px_rgba(24,22,21,0.38)] group"
             >
               {/* Whisper-fine Gallery Crop Marks outside bezel (zero full-page grid!) */}
               <span aria-hidden="true" className="pointer-events-none absolute -top-3 -left-3 w-2.5 h-2.5 border-t border-l" style={{ borderColor: ruleStrong }} />
@@ -390,126 +390,121 @@ export function FdeReelStage({
             </div>
           </div>
 
-          {/* RIGHT 7 COLS: Borderless Open-Canvas Editorial Console + Quiet Filmstrip Rail */}
-          <div className="col-span-7 flex flex-col justify-between gap-6 min-h-0 border-t pt-6" style={{ borderColor: ruleStrong }}>
-            {/* Upper: Active Film Narrative & Open Hairline Timeline */}
-            <div className="flex flex-col justify-between gap-6 flex-1">
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={activeFilm.id}
-                  initial={{ opacity: 0, y: 6 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -6 }}
-                  transition={{ duration: 0.25, ease: EASE_EDITORIAL }}
-                  className="space-y-4"
-                >
-                  <div className="text-[12.5px]" style={{ color: terracotta }}>
-                    {activeFilm.category}
-                  </div>
-
-                  <h3 className="font-serif-cn text-[clamp(24px,2.2vw,36px)] font-semibold leading-[1.24]">
-                    {activeFilm.title}
-                  </h3>
-
-                  <p className="text-[15px] leading-[1.85] max-w-[54ch]" style={{ color: inkBody }}>
-                    {activeFilm.summary}
-                  </p>
-
-                  <div
-                    className="flex flex-wrap items-center gap-x-4 gap-y-1.5 pt-3 border-t text-[12.5px]"
-                    style={{ borderColor: rule, color: inkMuted }}
-                  >
-                    {activeFilm.highlights.map((h, i) => (
-                      <span key={h} className="inline-flex items-center gap-4">
-                        {i > 0 ? <span className="opacity-35">·</span> : null}
-                        <span style={{ color: inkText }}>{h}</span>
-                      </span>
-                    ))}
-                  </div>
-                </motion.div>
-              </AnimatePresence>
-
-              {/* Open Hairline Timeline Scrubber & Borderless Chapter Index */}
-              <div className="border-t pt-5 space-y-4" style={{ borderColor: rule }}>
-                <div className="flex items-center justify-between gap-4 font-mono-tech text-[12px]">
-                  <div className="flex items-center gap-3">
-                    <button
-                      type="button"
-                      onClick={togglePlay}
-                      className="cursor-pointer inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-[#181615] text-[#FAF9F5] font-medium hover:opacity-85 transition-opacity"
-                    >
-                      {isPlaying ? <Pause className="w-3 h-3" /> : <Play className="w-3 h-3 fill-current" />}
-                      <span>{isPlaying ? '暂停' : '播放'}</span>
-                    </button>
-                    <span style={{ color: inkText }}>{formatTime(currentTime)}</span>
-                    <span style={{ color: inkMuted }}>/ {formatTime(duration)}</span>
-                  </div>
-                  <span style={{ color: terracotta }}>
-                    0{activeChapterIdx + 1} · {activeFilm.chapters[activeChapterIdx]?.label}
-                  </span>
+          {/* RIGHT 7 COLS: Spacious 3-Zone Editorial Console (Story -> Scrubber -> Filmstrip) */}
+          <div className="col-span-7 flex flex-col justify-center gap-10 min-h-0">
+            {/* Zone 1: Active Film Narrative */}
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activeFilm.id}
+                initial={{ opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.25, ease: EASE_EDITORIAL }}
+                className="space-y-4"
+              >
+                <div className="text-[12.5px]" style={{ color: terracotta }}>
+                  {activeFilm.category}
                 </div>
 
-                {/* Click-to-Seek Scrubber Track */}
+                <h3 className="font-serif-cn text-[clamp(24px,2.2vw,36px)] font-semibold leading-[1.24]">
+                  {activeFilm.title}
+                </h3>
+
+                <p className="text-[15.5px] leading-[1.85] max-w-[56ch] [text-wrap:pretty]" style={{ color: inkBody }}>
+                  {activeFilm.summary}
+                </p>
+
                 <div
-                  role="slider"
-                  tabIndex={0}
-                  aria-label="视频进度时间轴"
-                  aria-valuemin={0}
-                  aria-valuemax={Math.round(duration)}
-                  aria-valuenow={Math.round(currentTime)}
-                  onClick={(e) => {
-                    const rect = e.currentTarget.getBoundingClientRect()
-                    const pct = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width))
-                    seekTo(pct * duration, false)
-                  }}
-                  className="relative h-1.5 w-full cursor-pointer bg-[#181615]/12"
+                  className="flex flex-wrap items-center gap-x-4 gap-y-1.5 pt-2 text-[12.5px]"
+                  style={{ color: inkMuted }}
                 >
-                  <div
-                    className="h-full transition-[width] duration-100"
-                    style={{ width: `${progressPct}%`, backgroundColor: terracotta }}
-                  />
-                  {activeFilm.chapters.slice(1).map((ch) => (
-                    <span
-                      key={ch.timeSec}
-                      aria-hidden="true"
-                      className="pointer-events-none absolute top-0 bottom-0 w-[1px] bg-[#181615]/28"
-                      style={{ left: `${(ch.timeSec / Math.max(1, duration)) * 100}%` }}
-                    />
+                  {activeFilm.highlights.map((h, i) => (
+                    <span key={h} className="inline-flex items-center gap-4">
+                      {i > 0 ? <span className="opacity-35">·</span> : null}
+                      <span style={{ color: inkText }}>{h}</span>
+                    </span>
                   ))}
-                  <span
-                    className="pointer-events-none absolute top-1/2 -translate-x-1/2 -translate-y-1/2 w-1.5 h-3.5 bg-[#181615]"
-                    style={{ left: `${progressPct}%` }}
-                  />
                 </div>
+              </motion.div>
+            </AnimatePresence>
 
-                {/* Borderless Hairline Chapter Jump Index (Zero Box Grid!) */}
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-x-5 gap-y-1">
-                  {activeFilm.chapters.map((ch, idx) => {
-                    const active = idx === activeChapterIdx
-                    return (
-                      <button
-                        key={ch.label}
-                        type="button"
-                        onClick={() => seekTo(ch.timeSec, true)}
-                        className="cursor-pointer py-2 text-left text-[12px] font-mono-tech border-b transition-colors flex items-center justify-between gap-1.5"
-                        style={{
-                          borderColor: active ? terracotta : rule,
-                          color: active ? inkText : inkMuted,
-                        }}
-                      >
-                        <span className={`font-sans truncate ${active ? 'font-medium' : ''}`}>{ch.label}</span>
-                        <span style={{ color: active ? terracotta : inkMuted }} className="shrink-0 text-[10.5px]">
-                          {formatTime(ch.timeSec)}
-                        </span>
-                      </button>
-                    )
-                  })}
+            {/* Zone 2: Minimal Scrubber & Single-Line Quiet Chapter Bar */}
+            <div className="border-t pt-6 space-y-4" style={{ borderColor: rule }}>
+              <div className="flex items-center justify-between gap-4 font-mono-tech text-[12px]">
+                <div className="flex items-center gap-3">
+                  <button
+                    type="button"
+                    onClick={togglePlay}
+                    className="cursor-pointer inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-[#181615] text-[#FAF9F5] font-medium hover:opacity-85 transition-opacity"
+                  >
+                    {isPlaying ? <Pause className="w-3 h-3" /> : <Play className="w-3 h-3 fill-current" />}
+                    <span>{isPlaying ? '暂停' : '播放'}</span>
+                  </button>
+                  <span style={{ color: inkText }}>{formatTime(currentTime)}</span>
+                  <span style={{ color: inkMuted }}>/ {formatTime(duration)}</span>
                 </div>
+                <span style={{ color: terracotta }}>
+                  0{activeChapterIdx + 1} · {activeFilm.chapters[activeChapterIdx]?.label}
+                </span>
+              </div>
+
+              {/* Click-to-Seek Scrubber Track */}
+              <div
+                role="slider"
+                tabIndex={0}
+                aria-label="视频进度时间轴"
+                aria-valuemin={0}
+                aria-valuemax={Math.round(duration)}
+                aria-valuenow={Math.round(currentTime)}
+                onClick={(e) => {
+                  const rect = e.currentTarget.getBoundingClientRect()
+                  const pct = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width))
+                  seekTo(pct * duration, false)
+                }}
+                className="relative h-1.5 w-full cursor-pointer bg-[#181615]/12"
+              >
+                <div
+                  className="h-full transition-[width] duration-100"
+                  style={{ width: `${progressPct}%`, backgroundColor: terracotta }}
+                />
+                {activeFilm.chapters.slice(1).map((ch) => (
+                  <span
+                    key={ch.timeSec}
+                    aria-hidden="true"
+                    className="pointer-events-none absolute top-0 bottom-0 w-[1px] bg-[#181615]/28"
+                    style={{ left: `${(ch.timeSec / Math.max(1, duration)) * 100}%` }}
+                  />
+                ))}
+                <span
+                  className="pointer-events-none absolute top-1/2 -translate-x-1/2 -translate-y-1/2 w-1.5 h-3.5 bg-[#181615]"
+                  style={{ left: `${progressPct}%` }}
+                />
+              </div>
+
+              {/* Quiet Single-Line Inline Chapter Jumps (Zero 2-row spreadsheet clutter!) */}
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-1.5 pt-0.5 text-[12px]">
+                {activeFilm.chapters.map((ch, idx) => {
+                  const active = idx === activeChapterIdx
+                  return (
+                    <button
+                      key={ch.label}
+                      type="button"
+                      onClick={() => seekTo(ch.timeSec, true)}
+                      className="cursor-pointer transition-colors hover:opacity-100"
+                      style={{
+                        color: active ? terracotta : inkMuted,
+                        fontWeight: active ? 500 : 400,
+                      }}
+                    >
+                      {ch.label}
+                    </button>
+                  )
+                })}
               </div>
             </div>
 
-            {/* Lower: Quiet Horizontal Filmstrip Rail */}
-            <div className="pt-2">
+            {/* Zone 3: Quiet Horizontal Filmstrip Rail */}
+            <div className="pt-1">
               <div className="flex gap-5 overflow-x-auto pb-1 snap-x">
                 {filteredFilms.map((film) => {
                   const active = film.id === activeFilm.id

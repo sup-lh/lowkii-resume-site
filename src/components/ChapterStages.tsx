@@ -13,7 +13,6 @@ import { SaasStrataArchitecture } from './SaasStrataArchitecture'
 import {
   BuilderProjectsBench,
   CAREER_TIMELINE,
-  PRODUCTION_STACK,
 } from './BuilderProjectsBench'
 import { PaperStageBackdrop } from './PaperStageBackdrop'
 import { hapticSound } from '../utils/hapticSound'
@@ -64,7 +63,7 @@ function DeliveryBroadsheetStage({ chapter, onOpenChapter }: StageProps) {
     >
       <PaperStageBackdrop variant="sand-01" />
 
-      <div className="relative z-10 w-full max-w-[1680px] mx-auto pl-10 pr-16 lg:pl-16 lg:pr-24 pt-20 pb-8 flex-1 flex flex-col justify-between gap-6">
+      <div className="relative z-10 w-full max-w-[1520px] mx-auto pl-10 pr-16 lg:pl-16 lg:pr-24 pt-22 pb-10 flex-1 flex flex-col justify-between gap-6">
         <div className="grid grid-cols-12 gap-8 lg:gap-12 items-center my-auto">
           <motion.div
             initial={{ opacity: 0, y: 18 }}
@@ -239,13 +238,13 @@ function FlagshipClientsStage({ chapter, onOpenChapter }: StageProps) {
     >
       <PaperStageBackdrop variant="sage-03" />
 
-      <div className="relative z-10 w-full max-w-[1680px] mx-auto pl-10 pr-16 lg:pl-16 lg:pr-24 pt-20 pb-8 flex-1 flex flex-col justify-between gap-6">
+      <div className="relative z-10 w-full max-w-[1520px] mx-auto pl-10 pr-16 lg:pl-16 lg:pr-24 pt-22 pb-12 flex-1 flex flex-col justify-between gap-6">
         <div className="flex items-end justify-between gap-6">
           <div className="space-y-1.5">
             <div className="font-mono-tech text-[12.5px] tracking-[0.10em]" style={{ color: theme.accent }}>
               03 · 标杆客户
             </div>
-            <h2 className="font-serif-cn text-[clamp(34px,3.3vw,56px)] font-semibold leading-none tracking-[-0.02em]">
+            <h2 className="font-serif-cn text-[clamp(34px,3.3vw,54px)] font-semibold leading-none tracking-[-0.02em]">
               {chapter.title}
             </h2>
           </div>
@@ -261,14 +260,14 @@ function FlagshipClientsStage({ chapter, onOpenChapter }: StageProps) {
           </button>
         </div>
 
-        {/* Open-Canvas Borderless Hairline Stage (Zero heavy 4-side white box!) */}
+        {/* Centered Breathable Open-Canvas Hairline Stage (Zero stretched hollow middle gap!) */}
         <div
           onMouseMove={(e) => {
             const rect = e.currentTarget.getBoundingClientRect()
             setSpot({ x: e.clientX - rect.left, y: e.clientY - rect.top })
           }}
           onMouseLeave={() => setSpot(null)}
-          className="relative flex-1 grid grid-cols-12 grid-rows-[auto_1fr] border-y"
+          className="relative my-auto grid grid-cols-12 grid-rows-[auto_1fr] border-y"
           style={{
             borderColor: theme.ruleStrong,
             backgroundImage: spot
@@ -315,7 +314,7 @@ function FlagshipClientsStage({ chapter, onOpenChapter }: StageProps) {
           </div>
 
           <div
-            className="col-span-7 border-r p-7 lg:p-10 flex flex-col justify-between"
+            className="col-span-7 border-r p-8 lg:p-11 min-h-[380px] flex flex-col justify-center"
             style={{ borderColor: theme.ruleStrong }}
           >
             <AnimatePresence mode="wait">
@@ -339,7 +338,7 @@ function FlagshipClientsStage({ chapter, onOpenChapter }: StageProps) {
           </div>
 
           <div className="col-span-5 flex flex-col justify-between">
-            <div className="p-7 lg:p-9 space-y-6 flex-1 flex flex-col justify-between">
+            <div className="p-8 lg:p-10 space-y-6 flex-1 flex flex-col justify-center">
               <AnimatePresence mode="wait">
                 <motion.p
                   key={activeCase.id}
@@ -347,7 +346,7 @@ function FlagshipClientsStage({ chapter, onOpenChapter }: StageProps) {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -6 }}
                   transition={{ duration: 0.26, ease: EASE_EDITORIAL }}
-                  className="text-[clamp(16px,1.18vw,19px)] leading-[1.85]"
+                  className="text-[clamp(16px,1.16vw,18.5px)] leading-[1.85]"
                   style={{ color: theme.body }}
                 >
                   {activeCase.summary}
@@ -361,15 +360,12 @@ function FlagshipClientsStage({ chapter, onOpenChapter }: StageProps) {
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
                   transition={{ duration: 0.24 }}
-                  className="space-y-3.5 pt-5 border-t"
+                  className="pt-5 border-t"
                   style={{ borderColor: theme.rule }}
                 >
-                  <div className="text-[14.5px] leading-relaxed" style={{ color: theme.text }}>
+                  <div className="text-[14px] leading-relaxed" style={{ color: theme.text }}>
                     <span className="inline-block w-1.5 h-1.5 rounded-full mr-2.5 align-middle" style={{ backgroundColor: theme.accent }} />
                     {activeCase.guardrail}
-                  </div>
-                  <div className="font-mono-tech text-[12.5px] leading-relaxed" style={{ color: theme.muted }}>
-                    {activeCase.stack}
                   </div>
                 </motion.div>
               </AnimatePresence>
@@ -414,7 +410,7 @@ function TwoInkStrataStage({ chapter, onOpenChapter }: StageProps) {
     >
       <PaperStageBackdrop variant="porcelain-04" />
 
-      <div className="relative z-10 w-full max-w-[1680px] mx-auto pl-10 pr-16 lg:pl-16 lg:pr-24 pt-20 pb-8 flex-1 flex flex-col justify-between gap-6">
+      <div className="relative z-10 w-full max-w-[1520px] mx-auto pl-10 pr-16 lg:pl-16 lg:pr-24 pt-22 pb-12 flex-1 flex flex-col justify-between gap-6">
         <div className="flex items-end justify-between gap-6">
           <div className="space-y-1.5">
             <div className="font-mono-tech text-[12.5px] tracking-[0.10em]" style={{ color: theme.accent }}>
@@ -470,20 +466,19 @@ function BuilderFoundationStage({ chapter, onOpenChapter }: StageProps) {
     >
       <PaperStageBackdrop variant="clay-05" />
 
-      <div className="relative z-10 w-full max-w-[1680px] mx-auto pl-10 pr-16 lg:pl-16 lg:pr-24 pt-20 pb-8 flex-1 flex flex-col justify-between gap-6">
+      <div className="relative z-10 w-full max-w-[1520px] mx-auto pl-10 pr-16 lg:pl-16 lg:pr-24 pt-22 pb-12 flex-1 flex flex-col justify-between gap-8">
         {/* Top Row: Grounded Chinese Header + Detail CTA */}
         <motion.div
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.06, ease: EASE_EDITORIAL }}
-          className="flex items-end justify-between gap-8 border-b pb-5"
-          style={{ borderColor: rule }}
+          className="flex items-end justify-between gap-8"
         >
           <div className="space-y-1.5">
             <div className="font-mono-tech text-[12.5px] tracking-[0.10em]" style={{ color: terracotta }}>
               05 · 个人底盘与全栈工程
             </div>
-            <h2 className="font-serif-cn text-[clamp(30px,3vw,50px)] font-semibold leading-none tracking-[-0.02em]">
+            <h2 className="font-serif-cn text-[clamp(30px,3vw,48px)] font-semibold leading-none tracking-[-0.02em]">
               履历、技术栈与独立架构的系统
             </h2>
           </div>
@@ -499,65 +494,36 @@ function BuilderFoundationStage({ chapter, onOpenChapter }: StageProps) {
           </button>
         </motion.div>
 
-        {/* Main 5 / 7 Split */}
-        <div className="flex-1 min-h-0 grid grid-cols-12 gap-8 lg:gap-12 items-stretch">
-          {/* LEFT 5 COLS: Career Timeline + Production Stack + Direct Fit & Contact */}
+        {/* Centered Breathable 4 / 8 Architectural Split (Full tech stack matrix lives in /note/builder-craft) */}
+        <div className="my-auto grid grid-cols-12 gap-10 lg:gap-14 items-center">
+          {/* LEFT 4 COLS: Airy Career Anchor + Core Stack Signature + Contact */}
           <div
-            className="col-span-5 flex flex-col justify-between gap-5 lg:border-r lg:pr-10"
+            className="col-span-4 flex flex-col justify-between gap-8 lg:border-r lg:pr-10"
             style={{ borderColor: ruleStrong }}
           >
-            {/* Block 1: Career & Education Timeline */}
-            <div className="space-y-3">
-              <div className="text-[12.5px] font-medium" style={{ color: terracotta }}>
-                履历时间线
-              </div>
-              <div className="border-y divide-y" style={{ borderColor: rule }}>
-                {CAREER_TIMELINE.map((item) => (
-                  <div key={item.org} className="py-3 space-y-0.5" style={{ borderColor: rule }}>
-                    <div className="flex items-baseline justify-between gap-3">
-                      <span className="font-serif-cn text-[16px] font-semibold" style={{ color: inkText }}>
-                        {item.org}
-                      </span>
-                      <span className="font-mono-tech text-[11.5px] shrink-0" style={{ color: inkMuted }}>
-                        {item.period}
-                      </span>
-                    </div>
-                    <div className="text-[13px] leading-snug" style={{ color: inkBody }}>
-                      {item.role}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Block 2: Grounded Production Tech Stack */}
-            <div className="space-y-2.5">
-              <div className="text-[12.5px] font-medium" style={{ color: inkMuted }}>
-                生产级技术盘子
-              </div>
-              <div className="divide-y border-y" style={{ borderColor: rule }}>
-                {PRODUCTION_STACK.map((row) => (
-                  <div
-                    key={row.group}
-                    className="py-2.5 grid grid-cols-12 gap-3 items-baseline text-[12.5px]"
-                    style={{ borderColor: rule }}
-                  >
-                    <span className="col-span-3 shrink-0" style={{ color: inkMuted }}>
-                      {row.group}
+            <div className="border-y divide-y" style={{ borderColor: rule }}>
+              {CAREER_TIMELINE.map((item) => (
+                <div key={item.org} className="py-4 space-y-1" style={{ borderColor: rule }}>
+                  <div className="flex items-baseline justify-between gap-3">
+                    <span className="font-serif-cn text-[16.5px] font-semibold" style={{ color: inkText }}>
+                      {item.org}
                     </span>
-                    <span className="col-span-9 font-mono-tech leading-snug" style={{ color: inkBody }}>
-                      {row.items}
+                    <span className="font-mono-tech text-[11.5px] shrink-0" style={{ color: inkMuted }}>
+                      {item.period}
                     </span>
                   </div>
-                ))}
-              </div>
+                  <div className="text-[13px] leading-snug" style={{ color: inkBody }}>
+                    {item.role}
+                  </div>
+                </div>
+              ))}
             </div>
 
-            {/* Block 3: Honest Role Fit + Contact */}
-            <div className="space-y-3 pt-1">
-              <div className="text-[13px] leading-relaxed" style={{ color: inkBody }}>
-                适合承接：<span style={{ color: inkText }}>AI 应用架构师 · FDE / 交付负责人 · 0→1 技术合伙</span>
+            <div className="space-y-4">
+              <div className="font-mono-tech text-[12.5px] leading-relaxed" style={{ color: inkMuted }}>
+                Go · gRPC · PostgreSQL · React · Multi-Agent
               </div>
+
               <div className="flex flex-wrap items-center gap-3">
                 <ParticleCopyButton
                   compact
@@ -582,15 +548,9 @@ function BuilderFoundationStage({ chapter, onOpenChapter }: StageProps) {
             </div>
           </div>
 
-          {/* RIGHT 7 COLS: 6 Real Production & Self-Architected Systems */}
-          <div className="col-span-7 flex flex-col gap-3 min-h-0">
-            <div className="text-[12.5px] font-medium" style={{ color: terracotta }}>
-              独立架构的系统与工程实证（6 项）
-            </div>
-
-            <div className="flex-1 min-h-0">
-              <BuilderProjectsBench compact />
-            </div>
+          {/* RIGHT 8 COLS: Clean 6-System Architectural Bench */}
+          <div className="col-span-8">
+            <BuilderProjectsBench compact />
           </div>
         </div>
       </div>
