@@ -92,8 +92,9 @@ interface InverseWorkCatalogProps {
 
 /**
  * InverseWorkCatalog (ACT 5B)
- * Fusion of KVART p071 Inverse-Highlight Bold List × Ventra p086 Optical Aperture Dial & Giant WORK Watermark.
- * Zero card walls, zero 2×3 grids!
+ * - Desktop (`lg+`): KVART inverse-highlight list + sticky Ventra rotating optical aperture dial.
+ * - Phone & Tablet (`< lg`): Full untruncated titles + touch-native inline expandable preview
+ *   inside the highlighted row so tapping selects & previews proof + live URL without scrolling down!
  */
 export function InverseWorkCatalog({ onOpenChapter }: InverseWorkCatalogProps) {
   const [activeIdx, setActiveIdx] = useState(0)
@@ -102,87 +103,146 @@ export function InverseWorkCatalog({ onOpenChapter }: InverseWorkCatalogProps) {
   return (
     <section
       id="work"
-      className="relative w-full bg-[#11100F] text-[#F4EFE6] py-28 lg:py-36 px-6 sm:px-10 lg:px-16 overflow-hidden"
+      className="relative w-full scroll-mt-16 bg-[#11100F] text-[#F4EFE6] pt-28 pb-24 lg:py-36 px-5 sm:px-10 lg:px-16 overflow-hidden"
     >
       {/* Ventra-style Giant Low-Contrast WORK Watermark */}
       <div
         aria-hidden="true"
         className="pointer-events-none select-none absolute -top-12 right-[-2vw] font-archivo font-black uppercase leading-none tracking-[-0.05em]"
         style={{
-          fontSize: 'clamp(140px, 23vw, 360px)',
+          fontSize: 'clamp(120px, 23vw, 360px)',
           color: 'rgba(244, 239, 230, 0.026)',
         }}
       >
         WORK
       </div>
 
-      <div className="relative z-10 max-w-[1440px] mx-auto space-y-16">
+      <div className="relative z-10 max-w-[1440px] mx-auto space-y-10 sm:space-y-14 lg:space-y-16">
         {/* Bold Asymmetric Masthead (Zero instructional noise!) */}
         <div>
-          <h2 className="font-archivo text-[clamp(38px,4.8vw,74px)] font-black leading-[1.02] tracking-[-0.035em]">
-            深度实证档案{' '}
+          <h2 className="font-archivo text-[clamp(30px,6.2vw,74px)] font-black leading-[1.04] tracking-[-0.035em] flex flex-wrap items-baseline gap-x-3">
+            <span>深度实证档案</span>
             <span className="font-display-serif italic font-normal text-[#DFB27C]">Archives.</span>
           </h2>
         </div>
 
-        {/* Main 12-Col Layout: Left 7 Cols KVART Inverse List + Right 5 Cols Ventra Optical Aperture Preview */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start">
+        {/* Main 12-Col Layout: Left 7 Cols KVART Inverse List + Right 5 Cols Desktop Optical Aperture */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
           {/* LEFT 7 COLS: KVART-Style Full-Bleed Inverse-Highlight Monumental List */}
           <div className="lg:col-span-7 divide-y divide-[#F4EFE6]/10 border-y border-[#F4EFE6]/10">
             {SELECTED_WORKS.map((item, idx) => {
               const isAct = idx === activeIdx
               return (
-                <button
+                <div
                   key={item.num}
-                  type="button"
-                  data-cursor="OPEN"
-                  onMouseEnter={() => {
-                    if (idx !== activeIdx) {
-                      hapticSound.tick(520 + idx * 45)
-                      setActiveIdx(idx)
-                    }
-                  }}
-                  onFocus={() => setActiveIdx(idx)}
-                  onClick={(e) => onOpenChapter(item.slug, { x: e.clientX, y: e.clientY })}
-                  className="group relative cursor-pointer w-full text-left py-6 sm:py-7 px-4 sm:px-6 transition-colors duration-300 flex items-center justify-between gap-6"
+                  className="transition-colors duration-300"
                   style={{
                     backgroundColor: isAct ? '#EFEAE2' : 'transparent',
                     color: isAct ? '#11100F' : '#F4EFE6',
                   }}
                 >
-                  <div className="flex items-baseline gap-5 sm:gap-7 min-w-0">
-                    <span
-                      className="font-archivo text-[clamp(22px,2vw,30px)] font-black leading-none shrink-0"
-                      style={{ color: isAct ? '#C8552E' : 'rgba(244, 239, 230, 0.28)' }}
-                    >
-                      {item.num}
-                    </span>
-                    <div className="min-w-0 space-y-1">
-                      <div className="font-archivo text-[clamp(20px,2vw,30px)] font-bold leading-tight tracking-[-0.02em] truncate">
-                        {item.title}
-                      </div>
-                      <div
-                        className="font-mono-tech text-[11.5px] truncate"
-                        style={{ color: isAct ? '#5C534B' : 'rgba(244, 239, 230, 0.44)' }}
+                  <button
+                    type="button"
+                    data-cursor="OPEN"
+                    onMouseEnter={() => {
+                      if (idx !== activeIdx) {
+                        hapticSound.tick(520 + idx * 45)
+                        setActiveIdx(idx)
+                      }
+                    }}
+                    onFocus={() => setActiveIdx(idx)}
+                    onClick={(e) => {
+                      const isDesktop = window.matchMedia('(min-width: 1024px)').matches
+                      if (isDesktop || isAct) {
+                        onOpenChapter(item.slug, { x: e.clientX, y: e.clientY })
+                      } else {
+                        hapticSound.tick(520 + idx * 45)
+                        setActiveIdx(idx)
+                      }
+                    }}
+                    className="group relative cursor-pointer w-full text-left py-5 sm:py-6 lg:py-7 px-4 sm:px-6 flex items-start sm:items-center justify-between gap-4 sm:gap-6"
+                  >
+                    <div className="flex items-baseline gap-4 sm:gap-6 min-w-0">
+                      <span
+                        className="font-archivo text-[clamp(18px,2vw,30px)] font-black leading-none shrink-0"
+                        style={{ color: isAct ? '#C8552E' : 'rgba(244, 239, 230, 0.28)' }}
                       >
-                        {item.tag}
+                        {item.num}
+                      </span>
+                      <div className="min-w-0 space-y-1">
+                        <div className="font-archivo text-[clamp(18px,4.4vw,30px)] lg:text-[clamp(20px,2vw,30px)] font-bold leading-snug tracking-[-0.02em]">
+                          {item.title}
+                        </div>
+                        <div
+                          className="font-mono-tech text-[11px] sm:text-[11.5px] leading-snug"
+                          style={{ color: isAct ? '#5C534B' : 'rgba(244, 239, 230, 0.44)' }}
+                        >
+                          {item.tag}
+                        </div>
                       </div>
                     </div>
-                  </div>
 
-                  <ArrowUpRight
-                    className="w-5 h-5 shrink-0 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
-                    style={{ color: isAct ? '#C8552E' : 'rgba(244, 239, 230, 0.32)' }}
-                  />
-                </button>
+                    <ArrowUpRight
+                      className="w-5 h-5 shrink-0 mt-1 sm:mt-0 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
+                      style={{ color: isAct ? '#C8552E' : 'rgba(244, 239, 230, 0.32)' }}
+                    />
+                  </button>
+
+                  {/* Phone & Tablet Inline Preview Drawer inside Active Highlight Row */}
+                  <AnimatePresence initial={false}>
+                    {isAct ? (
+                      <motion.div
+                        key={`mob-detail-${item.num}`}
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: 'auto', opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.26 }}
+                        className="lg:hidden overflow-hidden"
+                      >
+                        <div className="px-4 sm:px-6 pb-6 pt-1 space-y-4">
+                          <div className="flex items-baseline gap-3 pt-2 border-t border-[#11100F]/10">
+                            <span className="font-archivo text-[26px] font-black leading-none text-[#C8552E]">
+                              {item.metricBig}
+                            </span>
+                            <span className="text-[12px] text-[#5C534B]">{item.metricLabel}</span>
+                          </div>
+                          <p className="text-[13.5px] sm:text-[14.5px] leading-[1.78] text-[#3A342E]">
+                            {item.proof}
+                          </p>
+                          <div className="flex flex-wrap items-center gap-3 pt-1">
+                            <button
+                              type="button"
+                              onClick={(e) => onOpenChapter(item.slug, { x: e.clientX, y: e.clientY })}
+                              className="cursor-pointer inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#11100F] text-[#FAF8F4] text-[13px] font-medium"
+                            >
+                              <span>展开完整深读档案</span>
+                              <ArrowUpRight className="w-3.5 h-3.5" />
+                            </button>
+                            {item.liveUrl ? (
+                              <a
+                                href={item.liveUrl}
+                                target="_blank"
+                                rel="noreferrer"
+                                className="inline-flex items-center gap-1 font-mono-tech text-[12px] text-[#C8552E] underline underline-offset-4"
+                              >
+                                <span>{item.liveLabel}</span>
+                                <ArrowUpRight className="w-3.5 h-3.5" />
+                              </a>
+                            ) : null}
+                          </div>
+                        </div>
+                      </motion.div>
+                    ) : null}
+                  </AnimatePresence>
+                </div>
               )
             })}
           </div>
 
-          {/* RIGHT 5 COLS: Ventra-Inspired Rotating Optical Aperture Dial + Clean Spec Spotlight */}
-          <div className="lg:col-span-5 lg:sticky lg:top-28 flex flex-col items-center lg:items-start gap-9 pt-2">
-            {/* Rotating Precision Optical Aperture Ring (Homage to Ventra p086) */}
-            <div className="relative w-[240px] h-[240px] sm:w-[270px] sm:h-[270px] flex items-center justify-center self-center">
+          {/* RIGHT 5 COLS (Desktop lg+): Ventra-Inspired Rotating Optical Aperture Dial + Clean Spec Spotlight */}
+          <div className="hidden lg:flex lg:col-span-5 lg:sticky lg:top-28 flex-col items-start gap-9 pt-2">
+            {/* Rotating Precision Optical Aperture Ring */}
+            <div className="relative w-[270px] h-[270px] flex items-center justify-center self-center">
               <motion.svg
                 viewBox="0 0 260 260"
                 className="w-full h-full"
@@ -207,7 +267,6 @@ export function InverseWorkCatalog({ onOpenChapter }: InverseWorkCatalogProps) {
                   strokeWidth="1"
                   strokeDasharray="3 5"
                 />
-                {/* 36 Precision Optical Ticks */}
                 {Array.from({ length: 36 }).map((_, i) => {
                   const rad = (i * 10 * Math.PI) / 180
                   const isMajor = i % 6 === 0
@@ -225,7 +284,6 @@ export function InverseWorkCatalog({ onOpenChapter }: InverseWorkCatalogProps) {
                     />
                   )
                 })}
-                {/* Inner Sculptural Crosshair Blades */}
                 {[0, 60, 120].map((deg) => {
                   const rad = (deg * Math.PI) / 180
                   return (
@@ -253,7 +311,7 @@ export function InverseWorkCatalog({ onOpenChapter }: InverseWorkCatalogProps) {
                     transition={{ duration: 0.24 }}
                     className="space-y-1"
                   >
-                    <div className="font-archivo text-[34px] sm:text-[40px] font-black leading-none text-[#EFEAE2]">
+                    <div className="font-archivo text-[40px] font-black leading-none text-[#EFEAE2]">
                       {activeWork.metricBig}
                     </div>
                     <div className="text-[11.5px] text-[#DFB27C] leading-snug max-w-[14ch] mx-auto">

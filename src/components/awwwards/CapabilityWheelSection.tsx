@@ -13,14 +13,27 @@ const CAPABILITY_ITEMS = [
 
 /**
  * CapabilityWheelSection (ACT 5A)
- * Direct sculptural homage to ShieldFont p056's scroll-driven tilted radial typographic wheel!
- * As the user scrolls through this 190svh sticky dark obsidian theater, the tilted fan of 8 real
- * engineering capabilities rotates physically past horizontal center, lighting up the active spoke
- * in a molten copper-terracotta gradient.
+ * Responsive ShieldFont-inspired scroll-driven radial typographic wheel.
+ * - Desktop (`lg+`): 12-col split with `-420px` pivot fan on the right.
+ * - Phone & Tablet (`< lg`): Clean vertical stage with soft vertical fade mask (`overflow-hidden`)
+ *   so rotating spokes NEVER collide with the top headline or clip awkwardly.
  */
 export function CapabilityWheelSection() {
   const sectionRef = useRef<HTMLElement | null>(null)
   const [floatIdx, setFloatIdx] = useState(2.2)
+  const [pivotX, setPivotX] = useState(-420)
+
+  useEffect(() => {
+    const updatePivot = () => {
+      const w = window.innerWidth
+      if (w < 640) setPivotX(-260)
+      else if (w < 1024) setPivotX(-340)
+      else setPivotX(-420)
+    }
+    updatePivot()
+    window.addEventListener('resize', updatePivot)
+    return () => window.removeEventListener('resize', updatePivot)
+  }, [])
 
   useEffect(() => {
     let rafId = 0
@@ -39,17 +52,18 @@ export function CapabilityWheelSection() {
   }, [])
 
   const activeRounded = Math.round(floatIdx)
+  const stepDeg = pivotX > -280 ? 13.5 : 11.5
 
   return (
     <section
       ref={sectionRef}
-      className="relative w-full h-[210svh] bg-[#11100F] text-[#F4EFE6]"
+      className="relative w-full h-[180svh] lg:h-[210svh] bg-[#11100F] text-[#F4EFE6]"
     >
-      <div className="sticky top-0 h-[100svh] w-full overflow-hidden flex items-center px-6 sm:px-10 lg:px-20">
-        {/* Subtle left-to-right ambient warmth */}
+      <div className="sticky top-0 h-[100svh] w-full overflow-hidden flex items-center px-6 sm:px-10 lg:px-20 pt-20 pb-8 lg:py-0">
+        {/* Subtle ambient warmth */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute right-[8%] top-1/2 -translate-y-1/2 w-[48vw] h-[48vw] rounded-full"
+          className="pointer-events-none absolute right-[8%] top-[58%] lg:top-1/2 -translate-y-1/2 w-[62vw] h-[62vw] lg:w-[48vw] lg:h-[48vw] rounded-full"
           style={{
             background:
               'radial-gradient(circle, rgba(212, 91, 51, 0.14) 0%, rgba(223, 178, 124, 0.04) 44%, transparent 72%)',
@@ -57,23 +71,31 @@ export function CapabilityWheelSection() {
           }}
         />
 
-        <div className="relative z-10 w-full max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 items-center gap-8">
-          {/* Fixed Left Sculptural Anchor */}
-          <div className="lg:col-span-5 space-y-6">
-            <h2 className="font-archivo text-[clamp(30px,3.2vw,52px)] font-black leading-[1.12] tracking-[-0.025em]">
+        <div className="relative z-10 w-full max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 items-center gap-6 lg:gap-8">
+          {/* Fixed Left / Top Sculptural Anchor */}
+          <div className="lg:col-span-5 space-y-4 lg:space-y-6">
+            <h2 className="font-archivo text-[clamp(28px,5.2vw,52px)] font-black leading-[1.1] tracking-[-0.025em]">
               从架构蓝图到线上生产，
               <span className="block text-[#F4EFE6]/45 mt-1">我亲手交付</span>
             </h2>
-            <div className="pt-1 font-mono-tech text-[13.5px] text-[#DFB27C] min-h-[24px]">
+            <div className="pt-0.5 font-mono-tech text-[12.5px] sm:text-[13.5px] text-[#DFB27C] min-h-[24px] leading-relaxed">
               {CAPABILITY_ITEMS[activeRounded]?.sub}
             </div>
           </div>
 
-          {/* Right Rotating Curved Radial Fan (ShieldFont p056 exact geometry!) */}
-          <div className="lg:col-span-7 relative h-[440px] sm:h-[520px] flex items-center">
+          {/* Rotating Curved Radial Fan with Soft Top/Bottom Atmospheric Mask (Zero Overlap!) */}
+          <div
+            className="lg:col-span-7 relative h-[340px] sm:h-[420px] lg:h-[520px] flex items-center overflow-hidden"
+            style={{
+              WebkitMaskImage:
+                'linear-gradient(to bottom, transparent 0%, black 18%, black 82%, transparent 100%)',
+              maskImage:
+                'linear-gradient(to bottom, transparent 0%, black 18%, black 82%, transparent 100%)',
+            }}
+          >
             {CAPABILITY_ITEMS.map((item, idx) => {
               const delta = idx - floatIdx
-              const deg = delta * 11.5
+              const deg = delta * stepDeg
               const dist = Math.abs(delta)
               const isFocused = dist < 0.45
               const opacity = Math.max(0.08, 1 - dist * 0.34)
@@ -83,9 +105,9 @@ export function CapabilityWheelSection() {
                   key={item.title}
                   style={{
                     position: 'absolute',
-                    left: 0,
+                    left: pivotX > -380 ? 18 : 0,
                     top: '50%',
-                    transformOrigin: '-420px 50%',
+                    transformOrigin: `${pivotX}px 50%`,
                     transform: `translateY(-50%) rotate(${deg}deg)`,
                     opacity,
                     willChange: 'transform, opacity',
@@ -93,7 +115,7 @@ export function CapabilityWheelSection() {
                   className="whitespace-nowrap select-none"
                 >
                   <span
-                    className="font-archivo text-[clamp(26px,3.4vw,54px)] font-extrabold tracking-[-0.03em] leading-none transition-colors duration-200"
+                    className="font-archivo text-[clamp(21px,5vw,54px)] lg:text-[clamp(26px,3.4vw,54px)] font-extrabold tracking-[-0.03em] leading-none transition-colors duration-200"
                     style={
                       isFocused
                         ? {

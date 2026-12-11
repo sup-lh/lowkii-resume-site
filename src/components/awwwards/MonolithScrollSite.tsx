@@ -268,7 +268,7 @@ export function MonolithScrollSite({
       {!detailOpen ? (
         <nav
           aria-label="主导航"
-          className="fixed top-4 sm:top-5 left-1/2 -translate-x-1/2 z-40 px-2 sm:px-3 py-1.5 rounded-full backdrop-blur-xl transition-all duration-500 flex items-center gap-1 sm:gap-2 whitespace-nowrap shadow-[0_14px_40px_-14px_rgba(0,0,0,0.28)]"
+          className="fixed top-[max(1rem,env(safe-area-inset-top))] sm:top-5 left-1/2 -translate-x-1/2 z-40 px-2 sm:px-3 py-1.5 rounded-full backdrop-blur-xl transition-all duration-500 flex items-center gap-1 sm:gap-2 whitespace-nowrap shadow-[0_14px_40px_-14px_rgba(0,0,0,0.28)]"
           style={{
             backgroundColor: navDark ? 'rgba(24, 22, 20, 0.76)' : 'rgba(249, 246, 240, 0.80)',
             border: navDark
@@ -333,7 +333,7 @@ export function MonolithScrollSite({
       <section
         id="hero"
         ref={heroRef}
-        className="relative w-full min-h-[100svh] sm:min-h-[106svh] flex flex-col justify-between overflow-hidden"
+        className="relative w-full min-h-[100svh] lg:min-h-[106svh] flex flex-col justify-between overflow-hidden"
         style={{
           background:
             'linear-gradient(180deg, #EFEAE2 0%, #E7DFD4 28%, #8F8275 56%, #26211D 76%, #11100F 100%)',
@@ -353,13 +353,13 @@ export function MonolithScrollSite({
 
         {/* Center Real Three.js 3D Gyro-Monolith Sculpture Breaking IN FRONT of `LOWKII` */}
         <div className="relative z-10 w-full flex-1 flex items-center justify-center pt-14 sm:pt-16">
-          <div className="w-full h-[46svh] sm:h-[62svh] max-w-[960px]">
+          <div className="w-full h-[46svh] sm:h-[54svh] lg:h-[62svh] max-w-[960px]">
             <HeroPrismCanvas scrollProgressRef={heroScrollRef} />
           </div>
         </div>
 
         {/* Bottom Obsidian Horizon Statement (Edge-to-Edge Monumental Contrast!) */}
-        <div className="relative z-20 w-full px-6 sm:px-10 lg:px-14 pb-7 sm:pb-12 pt-2 sm:pt-4 text-[#F4EFE6]">
+        <div className="relative z-20 w-full px-5 sm:px-10 lg:px-14 pb-7 sm:pb-10 lg:pb-12 pt-2 sm:pt-4 text-[#F4EFE6]">
           <div className="max-w-[1520px] mx-auto space-y-2 sm:space-y-2.5">
             <div className="flex flex-wrap items-center justify-between gap-2 sm:gap-4">
               <span className="font-archivo text-[clamp(14px,1.7vw,28px)] font-extrabold tracking-[-0.02em] text-[#DFB27C]">
@@ -391,7 +391,7 @@ export function MonolithScrollSite({
       <section
         id="monoliths"
         ref={monolithRef}
-        className="relative w-full h-[340svh] bg-[#11100F] text-[#F4EFE6]"
+        className="relative w-full h-[250svh] lg:h-[340svh] bg-[#11100F] text-[#F4EFE6]"
       >
         <div className="sticky top-0 h-[100svh] w-full overflow-hidden">
           {/* Full-Viewport 289-Cube Instanced Obsidian Sea + 3 Rising Lit Pillars */}
@@ -404,38 +404,38 @@ export function MonolithScrollSite({
 
           {/* Phase A Floating Manifesto (Top-Left, fades out smoothly as pillars take over) */}
           <div
-            className="pointer-events-none absolute top-24 left-6 sm:left-12 lg:left-16 z-20 max-w-[600px] transition-all duration-700"
+            className="pointer-events-none absolute top-24 sm:top-28 lg:top-24 left-5 right-5 sm:left-10 sm:right-10 lg:right-auto lg:left-16 z-20 max-w-[600px] transition-all duration-700"
             style={{
               opacity: monolithPhase === 'intro' ? 1 : 0,
               transform: monolithPhase === 'intro' ? 'translateY(0)' : 'translateY(-24px)',
             }}
           >
-            <h2 className="font-archivo text-[clamp(36px,4.5vw,72px)] font-black leading-[1.04] tracking-[-0.03em]">
+            <h2 className="font-archivo text-[clamp(30px,4.5vw,72px)] font-black leading-[1.06] tracking-[-0.03em]">
               人人都在做 AI。
-              <span className="block mt-2 text-[clamp(22px,2.4vw,38px)] font-medium text-[#F4EFE6]/74">
+              <span className="block mt-2 text-[clamp(20px,2.4vw,38px)] font-medium text-[#F4EFE6]/74">
                 我们把系统做到{' '}
-                <span className="font-display-serif italic text-[#EFEAE2] border-b-2 border-[#D45B33] pb-0.5">
+                <span className="font-display-serif italic text-[#EFEAE2] border-b-2 border-[#D45B33] pb-0.5 whitespace-nowrap">
                   真正上线。
                 </span>
               </span>
             </h2>
           </div>
 
-          {/* Phase B Floating Right Anchor (Enters as the 3 architectural pillars rise!) */}
+          {/* Phase B Floating Anchor (Top-Left on Phone/Tablet below nav, Top-Right on Desktop!) */}
           <div
-            className="absolute top-24 right-6 sm:right-12 lg:right-16 z-20 text-right max-w-[440px] transition-all duration-700"
+            className="absolute top-24 sm:top-28 lg:top-24 left-5 right-5 sm:left-10 sm:right-10 lg:left-auto lg:right-16 z-20 text-left lg:text-right max-w-[460px] transition-all duration-700"
             style={{
               opacity: monolithPhase === 'pillars' ? 1 : 0,
               transform: monolithPhase === 'pillars' ? 'translateY(0)' : 'translateY(24px)',
               pointerEvents: monolithPhase === 'pillars' ? 'auto' : 'none',
             }}
           >
-            <h2 className="font-archivo text-[clamp(34px,4vw,64px)] font-black leading-[1.02] tracking-[-0.03em]">
+            <h2 className="font-archivo text-[clamp(28px,4vw,64px)] font-black leading-[1.04] tracking-[-0.03em]">
               三大核心支柱
             </h2>
-            <p className="mt-3 text-[clamp(15px,1.2vw,19px)] text-[#F4EFE6]/70 leading-relaxed">
+            <p className="mt-2.5 text-[clamp(14px,1.2vw,19px)] text-[#F4EFE6]/74 leading-relaxed [text-wrap:balance]">
               不止画架构图，亲手写进生产并带队放大成{' '}
-              <span className="font-display-serif italic text-[#DFB27C] border-b border-[#D45B33]">
+              <span className="font-display-serif italic text-[#DFB27C] border-b border-[#D45B33] whitespace-nowrap">
                 组织级结果。
               </span>
             </p>
@@ -443,14 +443,14 @@ export function MonolithScrollSite({
               type="button"
               data-cursor="OPEN"
               onClick={(e) => onOpenChapter('fde-engine', { x: e.clientX, y: e.clientY })}
-              className="mt-5 cursor-pointer inline-flex items-center gap-2 font-mono-tech text-[12px] text-[#DFB27C] hover:text-[#F4EFE6] transition-colors"
+              className="mt-4 cursor-pointer inline-flex items-center gap-2 font-mono-tech text-[12px] text-[#DFB27C] hover:text-[#F4EFE6] transition-colors"
             >
               <span>查看 1→9 团队管理实录</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
             </button>
           </div>
 
-          {/* 3 Live Screen-Projected Pillar Crown Callouts (Zero Boxes — Pure Floating Air Typography!) */}
+          {/* Desktop (`lg+`) Live Screen-Projected 3D Pillar Crown Callouts */}
           {MONOLITH_PILLARS.map((pillar, idx) => (
             <button
               key={pillar.num}
@@ -461,7 +461,7 @@ export function MonolithScrollSite({
               data-cursor="OPEN"
               onClick={(e) => onOpenChapter(pillar.slug, { x: e.clientX, y: e.clientY })}
               style={{ opacity: 0, pointerEvents: 'none' }}
-              className="group cursor-pointer absolute z-30 text-center max-w-[230px] sm:max-w-[270px] transition-colors"
+              className="hidden lg:block group cursor-pointer absolute z-30 text-center max-w-[270px] transition-colors"
             >
               <div className="font-mono-tech text-[10.5px] tracking-[0.18em] text-[#DFB27C] mb-1">
                 {pillar.num}
@@ -478,6 +478,38 @@ export function MonolithScrollSite({
               />
             </button>
           ))}
+
+          {/* Phone & Tablet (`< lg`) Frosted Obsidian Pillar Tap Dock (Zero Overlap, Full 3D Sea Above!) */}
+          <div
+            className="lg:hidden absolute bottom-5 sm:bottom-8 inset-x-4 sm:inset-x-10 z-30 transition-all duration-700"
+            style={{
+              opacity: monolithPhase === 'pillars' ? 1 : 0,
+              transform: monolithPhase === 'pillars' ? 'translateY(0)' : 'translateY(28px)',
+              pointerEvents: monolithPhase === 'pillars' ? 'auto' : 'none',
+            }}
+          >
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3">
+              {MONOLITH_PILLARS.map((pillar) => (
+                <button
+                  key={`mob-${pillar.num}`}
+                  type="button"
+                  onClick={(e) => onOpenChapter(pillar.slug, { x: e.clientX, y: e.clientY })}
+                  className="cursor-pointer text-left px-4 py-3.5 sm:p-4 rounded-[18px] bg-[#141210]/78 backdrop-blur-md border border-[#F4EFE6]/12 active:scale-[0.98] transition-all flex sm:flex-col items-center sm:items-start justify-between gap-3"
+                >
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-2">
+                      <span className="font-mono-tech text-[10.5px] text-[#DFB27C]">{pillar.num}</span>
+                      <span className="font-archivo text-[15px] sm:text-[16px] font-bold text-[#F4EFE6] truncate">
+                        {pillar.title}
+                      </span>
+                    </div>
+                    <div className="text-[11.5px] text-[#F4EFE6]/60 mt-0.5 truncate">{pillar.sub}</div>
+                  </div>
+                  <ArrowUpRight className="w-4 h-4 text-[#DFB27C] shrink-0 sm:self-end" />
+                </button>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 
@@ -504,9 +536,9 @@ export function MonolithScrollSite({
       <section
         id="architecture"
         ref={archRef}
-        className="relative w-full bg-[#EFEAE2] text-[#141413] py-20 sm:py-28 px-6 sm:px-10 lg:px-16 overflow-hidden"
+        className="relative w-full scroll-mt-16 bg-[#EFEAE2] text-[#141413] pt-24 pb-20 sm:py-28 px-5 sm:px-10 lg:px-16 overflow-hidden"
       >
-        <div className="max-w-[1440px] mx-auto space-y-28 sm:space-y-36">
+        <div className="max-w-[1440px] mx-auto space-y-20 sm:space-y-28 lg:space-y-36">
           {/* 4A · Ventra-Inspired Bold Asymmetric Manifesto (Zero Boxes!) */}
           <div className="space-y-10 pt-4">
             <h2 className="font-archivo font-black text-[clamp(30px,4.2vw,68px)] leading-[1.08] tracking-[-0.03em]">
@@ -578,7 +610,7 @@ export function MonolithScrollSite({
             </div>
 
             {/* Center 4 Cols: Real Three.js Translucent Hexagonal 3D Floating Stack! */}
-            <div className="lg:col-span-4 h-[380px] sm:h-[460px] w-full">
+            <div className="lg:col-span-4 h-[300px] sm:h-[380px] lg:h-[460px] w-full">
               <ArchStrataCanvas activeLayer={activeLayer} scrollProgressRef={archScrollRef} />
             </div>
 
@@ -703,8 +735,9 @@ export function MonolithScrollSite({
             </span>
           </h2>
 
-          <p className="text-[15.5px] sm:text-[17px] text-[#4E4840] mx-auto leading-relaxed">
-            欢迎交流 AI 架构、FDE 负责人与 0→1 技术合伙。
+          <p className="text-[15px] sm:text-[17px] text-[#4E4840] mx-auto leading-relaxed [text-wrap:balance] px-2">
+            欢迎交流 AI 架构、FDE 负责人与{' '}
+            <span className="whitespace-nowrap">0→1 技术合伙。</span>
           </p>
 
           {/* ShieldFont-Inspired Oversized Tactile Pill CTAs */}

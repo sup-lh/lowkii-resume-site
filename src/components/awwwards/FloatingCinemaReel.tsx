@@ -148,13 +148,14 @@ export function FloatingCinemaReel({ onOpenChapter }: FloatingCinemaReelProps) {
     <section
       id="reel"
       onPointerMove={(e) => {
+        if (e.pointerType !== 'mouse') return
         const rect = e.currentTarget.getBoundingClientRect()
         const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2
         const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2
         setTilt({ rx: -ny * 4.5, ry: nx * 6.0 })
       }}
       onPointerLeave={() => setTilt({ rx: 0, ry: 0 })}
-      className="relative w-full min-h-[106svh] bg-[#11100F] text-[#F4EFE6] py-24 lg:py-28 px-6 sm:px-10 lg:px-16 overflow-hidden flex items-center"
+      className="relative w-full scroll-mt-16 min-h-[106svh] bg-[#11100F] text-[#F4EFE6] pt-28 pb-20 lg:py-28 px-5 sm:px-10 lg:px-16 overflow-hidden flex items-center"
     >
       {/* Monumental Edge-to-Edge Low-Contrast Backdrop Typography */}
       <div
@@ -179,10 +180,51 @@ export function FloatingCinemaReel({ onOpenChapter }: FloatingCinemaReelProps) {
         }}
       />
 
-      <div className="relative z-10 w-full max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
-        {/* LEFT 4 COLS: Title + Category Filter + Scrollable 10+ Film Library Queue */}
-        <div className="lg:col-span-4 space-y-6 order-2 lg:order-1">
-          <div className="space-y-2">
+      <div className="relative z-10 w-full max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 items-center">
+        {/* Mobile & Tablet (`< lg`) Clean Top Section Masthead + Category Filter ABOVE Video */}
+        <div className="lg:hidden space-y-4">
+          <h2 className="font-archivo text-[clamp(30px,7vw,48px)] font-black leading-[1.06] tracking-[-0.03em] flex flex-wrap items-baseline gap-x-3">
+            <span>FDE 案例演示</span>
+            <span className="font-display-serif italic font-normal text-[#DFB27C]">
+              Demo Reel.
+            </span>
+            <span className="font-mono-tech text-[13px] text-[#F4EFE6]/42">
+              ({FDE_REEL_FILMS.length})
+            </span>
+          </h2>
+
+          <div className="flex flex-wrap items-center gap-1.5">
+            {FDE_REEL_CATEGORIES.map((cat) => {
+              const active = cat === activeCategory
+              const count =
+                cat === '全部'
+                  ? FDE_REEL_FILMS.length
+                  : FDE_REEL_FILMS.filter((f) => f.category === cat).length
+              return (
+                <button
+                  key={`mob-cat-${cat}`}
+                  type="button"
+                  onClick={() => {
+                    hapticSound.tick(580)
+                    setActiveCategory(cat)
+                  }}
+                  className="cursor-pointer px-3.5 py-1.5 rounded-full text-[12px] font-medium transition-all duration-200 whitespace-nowrap"
+                  style={{
+                    backgroundColor: active ? '#C8552E' : 'rgba(244, 239, 230, 0.06)',
+                    color: active ? '#FAF8F4' : 'rgba(244, 239, 230, 0.65)',
+                  }}
+                >
+                  {cat}
+                  <span className="font-mono-tech text-[10.5px] ml-1 opacity-70">{count}</span>
+                </button>
+              )
+            })}
+          </div>
+        </div>
+
+        {/* LEFT 4 COLS: Desktop Title + Filter + Scrollable 10+ Film Library Queue */}
+        <div className="lg:col-span-4 space-y-6 order-3 lg:order-1">
+          <div className="hidden lg:block space-y-2">
             <h2 className="font-archivo text-[clamp(34px,3.6vw,56px)] font-black leading-[1.04] tracking-[-0.03em]">
               FDE 案例演示
               <span className="font-display-serif italic font-normal text-[#DFB27C] block mt-0.5">
@@ -194,8 +236,8 @@ export function FloatingCinemaReel({ onOpenChapter }: FloatingCinemaReelProps) {
             </h2>
           </div>
 
-          {/* Clean Borderless Category Filter Pills */}
-          <div className="flex flex-wrap items-center gap-1.5">
+          {/* Desktop Borderless Category Filter Pills */}
+          <div className="hidden lg:flex flex-wrap items-center gap-1.5">
             {FDE_REEL_CATEGORIES.map((cat) => {
               const active = cat === activeCategory
               const count =
@@ -272,7 +314,7 @@ export function FloatingCinemaReel({ onOpenChapter }: FloatingCinemaReelProps) {
 
         {/* CENTER 4 COLS: Unframed Floating 9:16 Glass Monolith Screen + Quick Prev/Next Stepper */}
         <div
-          className="lg:col-span-4 flex flex-col items-center justify-center gap-5 order-1 lg:order-2"
+          className="lg:col-span-4 flex flex-col items-center justify-center gap-4 sm:gap-5 order-1 lg:order-2"
           style={{ perspective: '1000px' }}
         >
           <div
@@ -281,7 +323,7 @@ export function FloatingCinemaReel({ onOpenChapter }: FloatingCinemaReelProps) {
               transform: `rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`,
               transition: 'transform 220ms ease-out',
             }}
-            className="relative w-full max-w-[332px] aspect-[9/16] rounded-[28px] p-[9px] bg-gradient-to-b from-[#332E2A] via-[#1C1A18] to-[#151311] shadow-[0_48px_120px_-24px_rgba(0,0,0,0.85),0_0_0_1px_rgba(244,239,230,0.12)] group"
+            className="relative w-full max-w-[272px] sm:max-w-[318px] lg:max-w-[332px] aspect-[9/16] rounded-[28px] p-[9px] bg-gradient-to-b from-[#332E2A] via-[#1C1A18] to-[#151311] shadow-[0_48px_120px_-24px_rgba(0,0,0,0.85),0_0_0_1px_rgba(244,239,230,0.12)] group"
           >
             <div className="relative w-full h-full rounded-[20px] overflow-hidden bg-black">
               <video
@@ -415,7 +457,7 @@ export function FloatingCinemaReel({ onOpenChapter }: FloatingCinemaReelProps) {
         </div>
 
         {/* RIGHT 4 COLS: Active Film Narrative + Open-Air Chapter Markers + Deep Links */}
-        <div className="lg:col-span-4 space-y-7 lg:pl-6 order-3">
+        <div className="lg:col-span-4 space-y-7 lg:pl-6 order-2 lg:order-3">
           <AnimatePresence mode="wait">
             <motion.div
               key={activeFilm.id}

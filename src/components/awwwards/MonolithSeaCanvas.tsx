@@ -63,9 +63,10 @@ export function MonolithSeaCanvas({ progressRef, onCrownsUpdate }: MonolithSeaCa
     scene.background = new THREE.Color('#11100F')
     scene.fog = new THREE.FogExp2('#11100F', 0.044)
 
+    const initialAspect = Math.max(1, container.clientWidth) / Math.max(1, container.clientHeight)
     const camera = new THREE.PerspectiveCamera(
-      34,
-      Math.max(1, container.clientWidth) / Math.max(1, container.clientHeight),
+      initialAspect < 0.78 ? 44 : initialAspect < 1.1 ? 39 : 34,
+      initialAspect,
       0.1,
       80,
     )
@@ -209,7 +210,9 @@ export function MonolithSeaCanvas({ progressRef, onCrownsUpdate }: MonolithSeaCa
       if (!container) return
       const w = Math.max(1, container.clientWidth)
       const h = Math.max(1, container.clientHeight)
-      camera.aspect = w / h
+      const aspect = w / h
+      camera.aspect = aspect
+      camera.fov = aspect < 0.78 ? 44 : aspect < 1.1 ? 39 : 34
       camera.updateProjectionMatrix()
       renderer.setSize(w, h)
     }

@@ -183,7 +183,7 @@ export function EditorialDetailView({
          ======================================================================== */}
       <nav
         aria-label="详情页导航"
-        className="fixed top-4 sm:top-5 left-1/2 -translate-x-1/2 z-[56] px-2 sm:px-3 py-1.5 rounded-full backdrop-blur-xl transition-all duration-500 flex items-center gap-1 sm:gap-2 whitespace-nowrap shadow-[0_14px_40px_-14px_rgba(0,0,0,0.32)]"
+        className="fixed top-[max(1rem,env(safe-area-inset-top))] sm:top-5 left-1/2 -translate-x-1/2 z-[56] px-2 sm:px-3 py-1.5 rounded-full backdrop-blur-xl transition-all duration-500 flex items-center gap-1 sm:gap-2 whitespace-nowrap shadow-[0_14px_40px_-14px_rgba(0,0,0,0.32)] max-w-[calc(100vw-1.5rem)]"
         style={{
           backgroundColor: navDark ? 'rgba(24, 22, 20, 0.78)' : 'rgba(249, 246, 240, 0.84)',
           border: navDark
@@ -195,15 +195,16 @@ export function EditorialDetailView({
         <button
           type="button"
           onClick={onClose}
-          className="cursor-pointer shrink-0 inline-flex items-center gap-1.5 pl-3 pr-2.5 py-1.5 rounded-full text-[12.5px] font-medium hover:opacity-75 transition-opacity"
+          className="cursor-pointer shrink-0 inline-flex items-center gap-1 sm:gap-1.5 pl-2.5 sm:pl-3 pr-2 py-1.5 rounded-full text-[12px] sm:text-[12.5px] font-medium hover:opacity-75 transition-opacity"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
-          <span>返回展厅</span>
+          <span className="hidden sm:inline">返回展厅</span>
+          <span className="sm:hidden">返回</span>
         </button>
 
-        <span className="hidden sm:block w-[1px] h-4 opacity-15 bg-current" />
+        <span className="w-[1px] h-4 opacity-15 bg-current shrink-0" />
 
-        <div className="hidden sm:flex items-center gap-0.5 text-[12px]">
+        <div className="flex items-center gap-0.5 text-[11.5px] sm:text-[12px]">
           {EDITORIAL_CHAPTERS.map((c) => {
             const active = c.id === chapter.id
             return (
@@ -212,7 +213,7 @@ export function EditorialDetailView({
                 type="button"
                 onClick={(e) => onSelectChapter(c.id, { x: e.clientX, y: e.clientY })}
                 aria-label={`切换到 ${c.index} ${c.title}`}
-                className="cursor-pointer px-3 py-1.5 rounded-full transition-all duration-200 font-medium"
+                className="cursor-pointer px-2 sm:px-3 py-1.5 rounded-full transition-all duration-200 font-medium"
                 style={{
                   backgroundColor: active
                     ? navDark
@@ -223,8 +224,8 @@ export function EditorialDetailView({
                   opacity: active ? 1 : 0.64,
                 }}
               >
-                <span className="font-mono-tech text-[10.5px] mr-1 opacity-75">{c.index}</span>
-                <span>{CHAPTER_SHORT_LABELS[c.id] ?? c.title}</span>
+                <span className="font-mono-tech text-[10.5px] sm:mr-1 opacity-85">{c.index}</span>
+                <span className="hidden sm:inline">{CHAPTER_SHORT_LABELS[c.id] ?? c.title}</span>
               </button>
             )
           })}
@@ -234,7 +235,7 @@ export function EditorialDetailView({
           <button
             type="button"
             onClick={onOpenReel}
-            className="cursor-pointer shrink-0 inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full text-[12px] font-medium transition-colors"
+            className="cursor-pointer shrink-0 inline-flex items-center gap-1 px-3 sm:px-3.5 py-1.5 rounded-full text-[11.5px] sm:text-[12px] font-medium transition-colors"
             style={{
               backgroundColor: navDark ? '#EFEAE2' : '#141413',
               color: navDark ? '#11100F' : '#FAF8F4',
@@ -290,21 +291,21 @@ export function EditorialDetailView({
           </div>
 
           {/* Open-Air Monumental Proof Figures (Zero Wireframe Boxes!) */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 sm:gap-12 pt-4">
+          <div className="grid grid-cols-3 gap-4 sm:gap-10 lg:gap-12 pt-4">
             {chapter.heroFigures.map((fig) => (
-              <div key={fig.label} className="space-y-2">
-                <div className="flex items-baseline gap-1.5">
-                  <span className="font-archivo font-black text-[clamp(38px,4.2vw,60px)] leading-none tracking-[-0.035em] text-[#F4EFE6]">
+              <div key={fig.label} className="space-y-1.5 sm:space-y-2">
+                <div className="flex items-baseline gap-1 sm:gap-1.5 flex-wrap">
+                  <span className="font-archivo font-black text-[clamp(26px,4.2vw,60px)] leading-none tracking-[-0.035em] text-[#F4EFE6]">
                     {fig.prefix ?? ''}
                     {fig.value}
                   </span>
                   {fig.unit ? (
-                    <span className="font-display-serif italic text-[clamp(18px,1.6vw,24px)] text-[#DFB27C]">
+                    <span className="font-display-serif italic text-[clamp(14px,1.6vw,24px)] text-[#DFB27C]">
                       {fig.unit}
                     </span>
                   ) : null}
                 </div>
-                <div className="text-[13.5px] text-[#F4EFE6]/58 leading-snug">{fig.label}</div>
+                <div className="text-[11.5px] sm:text-[13.5px] text-[#F4EFE6]/58 leading-snug">{fig.label}</div>
               </div>
             ))}
           </div>

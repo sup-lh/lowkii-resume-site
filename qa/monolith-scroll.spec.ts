@@ -56,7 +56,7 @@ test.describe('Awwwards Monolith Continuous Scroll QA', () => {
     // 4. Act 3: Floating Cinema Reel (10 StillCast FDE Demo Films!)
     await scrollToEl('#reel', 0.0)
     await page.waitForTimeout(450)
-    await expect(page.getByText('FDE 案例演示')).toBeVisible()
+    await expect(page.locator('#reel').getByRole('heading', { name: /FDE 案例演示/ })).toBeVisible()
     await expect(page.getByText('01 / 10')).toBeVisible()
     await page.screenshot({ path: resolve(outDir, '04-cinema-reel.png') })
 

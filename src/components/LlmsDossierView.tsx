@@ -217,7 +217,7 @@ export function LlmsDossierView({ onClose, onOpenChapter }: LlmsDossierViewProps
             </button>
 
             {/* View Switcher */}
-            <div className="ml-auto inline-flex items-center rounded-full bg-[#141413]/[0.06] p-1">
+            <div className="sm:ml-auto inline-flex items-center rounded-full bg-[#141413]/[0.06] p-1">
               <button
                 type="button"
                 onClick={() => {

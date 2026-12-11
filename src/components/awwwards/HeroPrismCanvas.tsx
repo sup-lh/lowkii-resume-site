@@ -78,13 +78,15 @@ export function HeroPrismCanvas({ scrollProgressRef }: HeroPrismCanvasProps) {
     const envTex = createStudioEnvTexture(renderer)
     scene.environment = envTex
 
-    const camera = new THREE.PerspectiveCamera(
-      34,
-      Math.max(1, container.clientWidth) / Math.max(1, container.clientHeight),
-      0.1,
-      50,
-    )
+    const initialAspect = Math.max(1, container.clientWidth) / Math.max(1, container.clientHeight)
+    const camera = new THREE.PerspectiveCamera(34, initialAspect, 0.1, 50)
+    const syncCameraFraming = (aspect: number) => {
+      camera.aspect = aspect
+      camera.position.z = aspect < 0.78 ? 9.8 : aspect < 1.12 ? 8.7 : 7.6
+      camera.updateProjectionMatrix()
+    }
     camera.position.set(0, 0.15, 7.6)
+    syncCameraFraming(initialAspect)
 
     // Studio three-point lighting
     const keyLight = new THREE.DirectionalLight('#FFF3E0', 2.6)
@@ -220,8 +222,7 @@ export function HeroPrismCanvas({ scrollProgressRef }: HeroPrismCanvasProps) {
       if (!container) return
       const w = Math.max(1, container.clientWidth)
       const h = Math.max(1, container.clientHeight)
-      camera.aspect = w / h
-      camera.updateProjectionMatrix()
+      syncCameraFraming(w / h)
       renderer.setSize(w, h)
     }
     window.addEventListener('resize', onResize)
