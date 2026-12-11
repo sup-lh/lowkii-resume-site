@@ -288,7 +288,7 @@ export const RESUME_PROJECTS: ResumeProject[] = [
     kindTag: '商业化 AI SaaS',
     shortTitle: '智能笔尖 AI SaaS 矩阵',
     title: '智能笔尖 aibijian.com｜3 人 0→1 商业化 AI SaaS 与五大复用中台',
-    roleTag: '产品与分布式全栈负责人｜5 款线上产品 · 商业化闭环',
+    roleTag: '架构部 · AI 应用工程师｜5 款线上产品 · 商业化闭环',
     oneLiner:
       '3 人核心团队从 0→1 交付 5 款商业化 AI SaaS 与五大 100% 复用中台，单篇图文生产压进 1 分钟。',
     heroMetric: '20W+/月',
@@ -459,7 +459,7 @@ export const RESUME_EXPERIENCES: ResumeExperience[] = [
     badge: '曾在',
     company: '深圳市知墨觉醒人工智能科技有限公司',
     shortCompany: '知墨觉醒 AI',
-    position: 'AI 应用工程师（产品与全栈负责人）',
+    position: '架构部 · AI 应用工程师',
     period: '2025.01 – 2026.01',
     meta: '深圳 · 向 CTO 汇报 · 3 人核心团队',
     summary:

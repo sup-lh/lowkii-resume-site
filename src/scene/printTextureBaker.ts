@@ -371,7 +371,7 @@ const SHEET_DATA: Record<string, SheetContentSpec[]> = {
       tag: '知墨觉醒 · 产品线',
       title: '3 人团队 0→1 五款 AI SaaS',
       bigStat: '11 项',
-      statSub: '2025.01 – 2026.01 · 产品与全栈负责人 · 向 CTO 汇报',
+      statSub: '2025.01 – 2026.01 · 架构部 AI 应用工程师 · 向 CTO 汇报',
       points: [
         '01  上线智能笔尖（aibijian.com），单篇 <1 分钟，1.5W+ 注册、20W+/月 GMV',
         '02  同期上线超级图图、觉醒学院、笔尖数据与多租户应用商城/平台中心',

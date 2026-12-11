@@ -137,7 +137,7 @@ export const CAREER_TIMELINE = [
   {
     period: '2025.01 — 2026.01',
     org: '深圳市知墨觉醒 AI',
-    role: '产品与全栈负责人（3 人团队 · 5 站矩阵 · 20W+/月 GMV）',
+    role: '架构部 AI 应用工程师（3 人核心团队 · 5 站矩阵 · 20W+/月 GMV）',
   },
   {
     period: '2025.06',

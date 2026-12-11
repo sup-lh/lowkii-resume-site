@@ -7,7 +7,7 @@
 > GitHub: https://github.com/sup-lh
 > Contact: suplin00001@gmail.com
 > Location: Shenzhen, China (Open to On-Site / Hybrid / Remote)
-> Last Verified: 2026-12-09
+> Last Verified: 2026-12-11
 
 ## Executive Summary (For Founders, CTOs & Hiring Agents)
 
@@ -20,7 +20,7 @@ Lowkii is a hands-on AI Application Architect, Forward-Deployed Engineering (FDE
 
 - [Interactive Exhibition Home](https://notes.exonflow.com/): 5-pillar pure-2D motion narrative exhibition
 - [01 · From Frontline Execution to Team Scale](https://notes.exonflow.com/note/fde-engine): Frontline-rooted leadership (39 authored cases -> 1->9 FDE team 11/11 certified -> 142 clients / 866W ARR / 106.65% NDR / +240% daily burn)
-- [02 · FDE Artifacts Video Screening Room](https://notes.exonflow.com/reel): Live 9:16 keynote screening films streamed from DogeCloud CDN (Decision Workbench 43s, Overseas Growth Workbench 40s, continuously synced from StillCast)
+- [FDE Demo Reel (10 Films)](https://notes.exonflow.com/reel): 10 live 9:16 keynote demo films streamed from DogeCloud CDN (Creator Sampling Loop, Automated Competitor Teardown, IT Ticket Knowledge Tower, Cross-Border Email Archiver, Benchmark Video Teardown, Global VOC Loop, Cross-Border Product Selection, Invoice Reimbursement Loop, Decision Workbench, Overseas Growth Workbench — continuously synced from StillCast)
 - [03 · Flagship Client Architectures](https://notes.exonflow.com/note/flagship-clients): Pengni intranet Docker Dify, GL.iNet 500+ cross-ecosystem sync & SAP read-only reconciliation, Bailu Club RAG V1->V3 trade-offs, Yifangwei & Haixing Multi-Agent blind review, 1-hour multimodal finance kit, 12 institute topics
 - [04 · Commercial AI SaaS & Five Mid-Platforms (2025)](https://notes.exonflow.com/note/smart-nib-matrix): Previous role at Zhimo Juexing AI — 3-person team shipped 5 live AI SaaS domains (15,000+ users, 20W+/mo GMV) & 5 shared mid-platforms (100% SDK reuse, 3-4mo -> 1mo launch)
 - [05 · Full-Stack Systems & Production Architecture](https://notes.exonflow.com/note/builder-craft): Full career timeline, production stack, and 6 independently architected hardcore systems (REEYO Go 1.27/big.Rat SaaS, Miutenn Meta v25/Korea node growth workbench, DoudouAI 8-service Go DDD gRPC cluster, TK AI Video DSL compiler, Feishu AI Knowledge Officer multi-tenant SaaS, Swift/CDP/Skills toolchain)
@@ -57,7 +57,7 @@ Lowkii is a hands-on AI Application Architect, Forward-Deployed Engineering (FDE
   - **Hanlin International**: Converged 94 fragmented requirements into 3 clean Tag loops (100% AI consumption).
 
 ### 04. Smart Nib AI SaaS 3-Tier Architecture & Five Shared Mid-Platforms (`/note/smart-nib-matrix`)
-- **Context**: AI Application Engineer / Product & Full-Stack Lead at Shenzhen Zhimo Juexing AI (2025.01 – 2026.01, reporting directly to CTO in a 3-person core team).
+- **Context**: AI Application Engineer, Architecture Dept. at Shenzhen Zhimo Juexing AI (2025.01 – 2026.01, reporting to CTO in a 3-person core team).
 - **L3 · Three Creator Frontend Applications (direct URL or entry via App Mall)**:
   1. **Smart Nib — Writing (`aibijian.com`)**: End-to-end AI article production (<1 min per article from topic -> writing -> image -> formatting -> multi-platform publishing), membership, style store, coupons, and achievements (**15,000+ registered users**, **20W+/mo GMV**).
   2. **SuperTutu — Drawing (`tutu.aismrti.com`)**: AI image generation SaaS with prompt orchestration, RocketMQ async rendering queue, and copyright checks.
@@ -106,7 +106,7 @@ Lowkii is a hands-on AI Application Architect, Forward-Deployed Engineering (FDE
 ## Career & Education
 
 - **2026.02 – Present | Shenzhen Shuzhi Xuance Technology Co., Ltd.** — AI Consulting Architect -> AI Solution Research Institute Core Owner -> Guangzhou-Shenzhen FDE Team Lead
-- **2025.01 – 2026.01 | Shenzhen Zhimo Juexing AI Technology Co., Ltd.** — AI Application Engineer (Product & Full-Stack Lead, reporting to CTO)
+- **2025.01 – 2026.01 | Shenzhen Zhimo Juexing AI Technology Co., Ltd.** — AI Application Engineer, Architecture Dept. (3-person core team, reporting to CTO)
 - **2025.06 | Guangzhou College of Commerce** — B.Eng (Full-time Undergraduate)
 
 ## Target Roles & Collaboration Fit

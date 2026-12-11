@@ -767,7 +767,7 @@ export function MonolithScrollSite({
             </div>
 
             <div className="text-[12px] text-[#7A7267]">
-              数智玄策 广深 FDE 负责人（2026–至今） · 知墨觉醒 AI 全栈负责人（2025） · 广州商学院（2025）
+              数智玄策 广深 FDE 负责人（2026–至今） · 知墨觉醒 架构部 AI 应用工程师（2025） · 广州商学院（2025）
             </div>
           </div>
         </div>
