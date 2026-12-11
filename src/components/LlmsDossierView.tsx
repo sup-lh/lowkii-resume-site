@@ -18,7 +18,7 @@ const VERIFIED_OUTCOMES = [
   { metric: '+240%', label: '区域 AI 日消耗 8.8 万 → 30 万（累计 1,448 万+ 点）' },
   { metric: '1 → 9 人', label: '广深 FDE 在岗梯队（11/11 飞书官方认证）' },
   { metric: '5 款 · 20W+/月', label: '3 人团队 0→1 上线 5 款 AI SaaS · 1.5 万+ 注册' },
-  { metric: '100% SDK', label: '五大共享中台跨站复用 · 新平台上新 3–4 月 → 1 月' },
+  { metric: '统一 SDK', label: '五大共享中台跨 5 站接入 · 新站上新 3–4 月 → 1 月' },
   { metric: '91.8%', label: '售前智能派单官方有效留痕（168 / 183 闭环）' },
 ] as const
 
@@ -175,8 +175,11 @@ export function LlmsDossierView({ onClose, onOpenChapter }: LlmsDossierViewProps
             <h1 className="font-archivo text-[clamp(30px,3.4vw,50px)] font-black leading-[1.12] tracking-[-0.025em]">
               面向 AI Agent 与决策者的结构化事实档案
             </h1>
-            <p className="text-[15.5px] leading-[1.82] text-[#48423B] max-w-[78ch]">
-              汇总 Lowkii 全部已核实的量化结果、架构取舍、代码仓库与深度档案路由，既支持 Claude / ChatGPT / Cursor 直接抓取纯文本端点，也可一键复制评估提示词快速审阅。
+            <p className="text-[15.5px] leading-[1.82] text-[#141413] font-medium max-w-[76ch]">
+              一句话定位：AI 应用架构师与 FDE 团队负责人，专注企业级 AI 系统落地与商业化架构——既能写进生产，也能将单客解法沉淀为团队可复用的交付标准。
+            </p>
+            <p className="text-[14.5px] leading-[1.8] text-[#5C544B] max-w-[78ch]">
+              本页汇总全部已核实的量化结果、问题—决策—结果档案与代码仓库，支持 AI 工具直接抓取 `/llms.txt` 或一键复制评估提示词快速审阅。
             </p>
           </div>
 

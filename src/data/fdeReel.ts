@@ -191,7 +191,7 @@ const CURATED_FILMS: Record<string, CuratedFilmMeta> = {
     category: '业务工作台',
     summary:
       '多店铺经营防幻觉 AI 工作台：三态数据严格隔离，行级权限锁死，AI 嵌在现场逐数精确验算。',
-    highlights: ['数据三态诚实隔离', 'AI 原位嵌在业务现场', '确定性精确验算防编数'],
+    highlights: ['数据三态诚实隔离', 'AI 原位嵌在业务现场', '确定性精确验算防幻觉'],
     linkedChapterSlug: 'builder-craft',
     liveUrl: 'https://tkpanel.exonflow.com',
     liveLabel: 'tkpanel.exonflow.com',

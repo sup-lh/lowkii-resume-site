@@ -57,6 +57,7 @@ export function EditorialDetailView({
   }, [revealOrigin])
 
   const { theme } = chapter
+  const showColophon = chapter.id !== 'builder-craft'
   const currentIdx = EDITORIAL_CHAPTERS.findIndex((c) => c.id === chapter.id)
   const prevChapter = currentIdx > 0 ? EDITORIAL_CHAPTERS[currentIdx - 1] : null
   const nextChapter =
@@ -99,10 +100,17 @@ export function EditorialDetailView({
     setNavDark(el.scrollTop < coverH - 60)
 
     const probeY = el.scrollTop + 220
-    const orderedIds = ['overview', 'rec-0', 'rec-1', 'rec-2', 'rec-3', 'colophon']
+    const orderedIds = [
+      'overview',
+      'rec-0',
+      'rec-1',
+      'rec-2',
+      'rec-3',
+      ...(showColophon ? ['colophon'] : []),
+    ]
     let current = 'overview'
     if (el.scrollTop + el.clientHeight >= el.scrollHeight - 24) {
-      current = 'colophon'
+      current = showColophon ? 'colophon' : 'rec-3'
     } else {
       for (const id of orderedIds) {
         const target = sectionRefs.current[id]
@@ -338,7 +346,7 @@ export function EditorialDetailView({
                 num: `0${i + 1}`,
                 label: r.indexTag,
               })),
-              { id: 'colophon', num: '—', label: '机制与沉淀' },
+              ...(showColophon ? [{ id: 'colophon', num: '—', label: '技术与交付' }] : []),
             ].map((navItem) => {
               const isAct = activeAnchor === navItem.id
               return (
@@ -404,32 +412,33 @@ export function EditorialDetailView({
           />
 
           {/* ====================================================================
-              BAND 3: Open-Air Architectural Summary (Zero Box Walls!)
+              BAND 3: Concise Tech Stack & Deliverables Index (Omitted on builder-craft which has dedicated Stack/Career/Contact cards, Zero Repetition!)
              ==================================================================== */}
-          <section
-            ref={(el) => {
-              sectionRefs.current['colophon'] = el
-            }}
-            className="mt-16 pt-14 border-t grid grid-cols-1 md:grid-cols-3 gap-10 lg:gap-14"
-            style={{ borderColor: theme.ruleStrong }}
-          >
-            {[
-              { label: '架构机制', rows: chapter.specs.architecture },
-              { label: '关键实绩', rows: chapter.specs.metrics },
-              { label: '交付沉淀', rows: chapter.specs.deliverables },
-            ].map((col) => (
-              <div key={col.label} className="space-y-4">
-                <div className="text-[12.5px] font-semibold tracking-[0.04em] text-[#C8552E]">
-                  {col.label}
+          {showColophon ? (
+            <section
+              ref={(el) => {
+                sectionRefs.current['colophon'] = el
+              }}
+              className="mt-16 pt-12 border-t grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-16"
+              style={{ borderColor: theme.ruleStrong }}
+            >
+              {[
+                { label: '技术与架构要点', rows: chapter.specs.architecture },
+                { label: '交付物索引', rows: chapter.specs.deliverables },
+              ].map((col) => (
+                <div key={col.label} className="space-y-4">
+                  <div className="text-[12.5px] font-semibold tracking-[0.04em] text-[#C8552E]">
+                    {col.label}
+                  </div>
+                  <ul className="space-y-2.5 text-[14px] leading-[1.78] text-[#48423B]">
+                    {col.rows.map((r) => (
+                      <li key={r}>{r}</li>
+                    ))}
+                  </ul>
                 </div>
-                <ul className="space-y-3 text-[14.5px] leading-[1.78] text-[#48423B]">
-                  {col.rows.map((r) => (
-                    <li key={r}>{r}</li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </section>
+              ))}
+            </section>
+          ) : null}
 
           {/* Sculpted Obsidian Next-Chapter Architectural Slab */}
           {nextChapter ? (

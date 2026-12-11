@@ -127,6 +127,17 @@ test.describe('Awwwards Monolith Continuous Scroll QA', () => {
     await expect(detailScroller.getByText('核心系统架构拆解')).toBeVisible()
     await page.screenshot({ path: resolve(outDir, '13-detail-scrolled.png') })
 
+    // Verify smart-nib-matrix (03) opens cleanly with 5-site clarity & zero duplicate KPI block
+    await page.evaluate(() => window.__EDITORIAL_DEBUG__?.openChapter('smart-nib-matrix'))
+    await page.waitForTimeout(700)
+    await page.mouse.move(720, 480)
+    await page.mouse.wheel(0, 680)
+    await page.waitForTimeout(450)
+    await expect(
+      detailScroller.getByRole('heading', { name: '图文创作、AI 作图与学习中心三端应用' }),
+    ).toBeVisible()
+    await page.screenshot({ path: resolve(outDir, '15-detail-smart-nib.png') })
+
     await page.keyboard.press('Escape')
     await page.waitForTimeout(600)
 

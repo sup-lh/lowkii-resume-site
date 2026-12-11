@@ -11,8 +11,9 @@ export interface RealBuiltProject {
   visibility: '在线' | '私有' | '开源'
   stack: string
   tagline: string
-  brief: string
-  summary: string
+  problem: string
+  decision: string
+  outcome: string
   proof: string
   highlights: readonly [
     { value: string; label: string },
@@ -30,12 +31,12 @@ export const REAL_BUILT_PROJECTS: readonly RealBuiltProject[] = [
     visibility: '在线',
     stack: 'Go 1.27 · React 19',
     tagline: 'big.Rat 精确验算 × 行级权限',
-    brief: '面向跨境多店铺的防幻觉经营 SaaS（M1–M7 + 23 项 OKR）：Go AST 锁死行级权限，AI 归因经 math/big.Rat 逐数验算，不通过即降级确定性 LMDI。',
-    summary:
-      '面向跨境多店铺经营的企业级小型 SaaS（M1–M7 七大模块 + 23 项 OKR 自动核算）：采用 OpenAPI 0.33 + sqlc 强契约、飞书 OAuth + permission.Scope 贯穿 SQL 与 Go AST 特权静态测试；所有 AI 归因经 math/big.Rat 逐数验算，不通过即降级确定性 LMDI 拆解。',
-    proof: 'Go 1.27 双进程 (api/worker) · 三态数据诚实隔离 · 云库 + S3 age 加密 + NAS 三副本灾备演练',
+    problem: '多店铺经营数据分散，外挂聊天式 AI 易编造数字且存在行级越权风险。',
+    decision: 'Go 1.27 双进程 + OpenAPI 3.0 契约优先（oapi-codegen）与 sqlc，Go AST 锁死 SQL 权限，AI 归因经 math/big.Rat 逐数验算并支持 LMDI 降级。',
+    outcome: '在线覆盖 M1–M7 七大模块与 23 项 OKR，实现三态数据诚实隔离与三副本灾备恢复演练。',
+    proof: 'Go 1.27 双进程 (api/worker) · 三态数据诚实隔离 · 云库 + S3 age 加密 + NAS 三副本灾备',
     highlights: [
-      { value: 'big.Rat', label: '有理数精确验算防编数' },
+      { value: 'big.Rat', label: '有理数精确验算防幻觉' },
       { value: 'M1–M7', label: '全链路经营与 23 项 OKR' },
       { value: 'Go AST', label: '静态测试锁死权限边界' },
     ],
@@ -48,10 +49,10 @@ export const REAL_BUILT_PROJECTS: readonly RealBuiltProject[] = [
     visibility: '在线',
     stack: 'Node 22 · PG17 · Meta',
     tagline: '海外广告赛马 × 韩国机自动双发',
-    brief: '本地 PG17 毫秒直读联动韩国执行节点（7 条 Cron），打通 Meta API v25.0 与飞书 6 表互通，覆盖广告赛马与 41 条视频自动双发。',
-    summary:
-      '服务端网关直连本地 PostgreSQL 17（<5ms 直读）并调度韩国海外执行节点（7 条 systemd Cron），打通 Meta Graph & Marketing API v25.0 与飞书 6 张多维表格双向互通，覆盖广告组调预算赛马、4 素材并排裁决与 41 条 Drive 视频自动排期双发。',
-    proof: 'Meta API v25.0 10/10 实测探活 · 韩国海外执行节点 · 同步开源 miutenn-social-playbook',
+    problem: '海外排期、广告调预算与飞书表台账割裂，跨区接口与发布链路维护成本高。',
+    decision: '本地 PG17 毫秒直读联动韩国执行节点（7 条 Cron），打通 Meta API v25.0 与飞书 6 表双向互通。',
+    outcome: '读库延迟 <5ms，Meta 10/10 端点探活稳定，支撑 41 条视频 14 天排期与 07:00 FB/IG 双发。',
+    proof: 'Meta API v25.0 10/10 实测探活 · 韩国海外执行节点 · 开源 miutenn-social-playbook',
     highlights: [
       { value: '<5ms', label: '本地 PG17 毫秒级直读' },
       { value: '10/10', label: 'Meta API v25.0 探活' },
@@ -66,10 +67,10 @@ export const REAL_BUILT_PROJECTS: readonly RealBuiltProject[] = [
     visibility: '私有',
     stack: 'Go · gRPC · Consul',
     tagline: '8 微服务 DDD × gRPC 事件总线',
-    brief: '按 DDD 用 Go 从零拆分 Gateway、Auth、Billing、Creation、Flow 与 EventBus 等 8 大微服务，落地 Consul、RabbitMQ 与 OTel。',
-    summary:
-      '基于领域驱动设计（DDD）用 Go 从零构建的 AI 创作微服务集群：独立拆分 Gateway、Auth、User、Entitlement（权益）、Billing（计费）、Creation、Flow 编排与 gRPC Stream EventBus，完整落地 Consul 注册发现、RabbitMQ、Wire 注入与 OpenTelemetry 链路追踪。',
-    proof: 'Go + Gin + gRPC-Gateway + Consul + RabbitMQ + OpenTelemetry · 配套 Next.js 与管理台',
+    problem: '多模态创作平台横跨鉴权、权益、计费与流程编排，单体服务耦合过重。',
+    decision: '按 DDD 用 Go 拆分 Gateway、Auth、User、Entitlement、Billing、Creation、Flow 与 gRPC Stream EventBus 8 大服务。',
+    outcome: '完整落地 Consul、RabbitMQ、Wire 与 OpenTelemetry 链路追踪，配套 Next.js 与管理台。',
+    proof: 'Go + Gin + gRPC-Gateway + Consul + RabbitMQ + OpenTelemetry',
     highlights: [
       { value: '8 服务', label: '完整 DDD 领域边界拆分' },
       { value: 'gRPC', label: 'Stream 事件总线与网关' },
@@ -82,10 +83,10 @@ export const REAL_BUILT_PROJECTS: readonly RealBuiltProject[] = [
     visibility: '私有',
     stack: 'Go · Asynq · Kling',
     tagline: 'Shot DSL 编译 × 异步幂等生成',
-    brief: '由 LLM 编译 4–6 Shot DSL 做强结构化校验，通过 Asynq 异步队列调度 Kling API，落盘回调幂等、死信定位与单任务成本看板。',
-    summary:
-      '把不稳定的 AI 视频生成改造成确定性编排管线：资产中心异步创建商品 Element，导演台由 LLM 编译 4–6 Shot DSL 并做强结构化校验，通过 Asynq 异步队列提交 Kling API，完整实现回调幂等、死信定位、审核交付包与单任务成本看板。',
-    proof: 'Go + PostgreSQL + Redis + Asynq + S3 + Kling API · 导演台 DSL 强校验 + 回调幂等',
+    problem: 'AI 视频生成任务耗时长、结构输出不稳定且异步回调容易重复记账或丢单。',
+    decision: '由 LLM 编译 4–6 Shot DSL 做强结构化校验，经 Asynq 异步调度 Kling API 并落盘回调幂等与死信队列。',
+    outcome: '沉淀资产中心、审核交付包与单任务成功率/成本看板，故障可精确定位重试。',
+    proof: 'Go + PostgreSQL + Redis + Asynq + S3 + Kling API',
     highlights: [
       { value: 'Shot DSL', label: 'LLM 编译结构化强校验' },
       { value: 'Asynq', label: '回调幂等与死信精准定位' },
@@ -98,10 +99,10 @@ export const REAL_BUILT_PROJECTS: readonly RealBuiltProject[] = [
     visibility: '私有',
     stack: 'Go 1.23 · Next.js',
     tagline: '企业 Wiki 治理 × 可追溯多租户',
-    brief: 'Go 1.23 + Next.js 构建的企业级多租户治理 SaaS，对飞书 Wiki 做结构化质量体检、分级治理与精准定位原文的可追溯问答。',
-    summary:
-      '直击企业知识库“文档杂乱、过期难查、问答不可追溯”痛点，以 Go 1.23 (Gin) + Next.js 14 + PostgreSQL + Redis 构建多租户治理平台，对飞书 Wiki 做结构化体检、质量分级治理与带来源定位的可追溯问答。',
-    proof: '多租户企业知识治理架构 · 结构化质量分析 · 来源可追溯问答闭环',
+    problem: '企业知识库文档分散、过期内容难排查，传统问答缺乏原文溯源难以信任。',
+    decision: '以 Go 1.23 (Gin) + Next.js 14 + PostgreSQL + Redis 构建多租户治理平台，前置 Wiki 结构体检与质量分级。',
+    outcome: '支持跨租户知识质量盘点与精准定位原文段落的可追溯问答闭环。',
+    proof: '多租户企业知识治理架构 · 结构化质量分析 · 原文可追溯问答',
     highlights: [
       { value: '多租户', label: '面向企业级知识库治理' },
       { value: '质量检', label: 'Wiki 结构分析与分级' },
@@ -114,13 +115,13 @@ export const REAL_BUILT_PROJECTS: readonly RealBuiltProject[] = [
     visibility: '开源',
     stack: 'Swift · CDP · Skills',
     tagline: '蓝牙端侧转写 × CDP 真实浏览器',
-    brief: '开源 Swift 蓝牙端侧转写硬件键「豆桥」（65 项测试）、CDP 真实浏览器小红书 VOC 聚类，以及 17+ 生产级 Agent Skills 与 6 平台发布中枢。',
-    summary:
-      '持续把高频工作流工具化：Swift 5.10 + 纯内存 whisper.cpp 打造开源硬件语音键「豆桥」（65 项测试）；用 CDP 驱动本机真实 Chrome 跑通小红书话题采集→清洗→语义聚类 VOC 闭环（xhs-ai-harness）；沉淀 17+ 生产级 Agent Skills 与 StillCast 6 平台发布中枢。',
-    proof: 'Apache-2.0 豆桥 (65 测试) · CDP 无第三方 API 采集聚类 · 17+ 生产 Skills',
+    problem: '高频开发协作中的语音输入延迟、采集接口不稳定与多平台视频分发步骤冗长。',
+    decision: 'Swift 5.10 + 纯内存 whisper.cpp 打造开源语音键「豆桥」；基于 CDP 驱动本机浏览器做社媒公开话题 VOC 聚类；沉淀 17+ Skills 与 StillCast 发布台。',
+    outcome: '豆桥开源（Apache-2.0，65 项自动化测试），CDP 插件零第三方 API 依赖，StillCast 支撑 10 部作品集短片。',
+    proof: 'Apache-2.0 豆桥 (65 测试) · CDP 公开话题聚类 · 17+ 生产 Skills',
     highlights: [
       { value: '65 项', label: 'Swift / Py 端侧自动化测试' },
-      { value: 'CDP', label: '本机真实 Chrome VOC 聚类' },
+      { value: 'CDP', label: '本机浏览器公开话题聚类' },
       { value: '17+ 套', label: '渐进披露生产级 Skills' },
     ],
     linkUrl: 'https://github.com/sup-lh/beanbridge',
@@ -132,7 +133,7 @@ export const CAREER_TIMELINE = [
   {
     period: '2026.02 — 至今',
     org: '深圳市数智玄策科技',
-    role: 'AI 咨询架构师 → 研究院主 R → 广深 9 人 FDE 负责人',
+    role: 'AI 咨询架构师 → AI 方案研究院核心负责人 → 广深 9 人 FDE 负责人',
   },
   {
     period: '2025.01 — 2026.01',
@@ -287,9 +288,20 @@ export function BuilderProjectsBench({ compact = false }: BuilderProjectsBenchPr
                 ) : null}
               </div>
 
-              <p className="text-[15px] leading-[1.82] max-w-[64ch]" style={{ color: inkBody }}>
-                {compact ? activeProject.brief : activeProject.summary}
-              </p>
+              <div className="space-y-2.5 text-[14px] sm:text-[14.5px] leading-[1.76] max-w-[68ch] pt-1">
+                <div className="grid grid-cols-[36px_1fr] gap-3 items-baseline">
+                  <span className="font-mono-tech text-[11px]" style={{ color: inkMuted }}>问题</span>
+                  <span style={{ color: inkBody }}>{activeProject.problem}</span>
+                </div>
+                <div className="grid grid-cols-[36px_1fr] gap-3 items-baseline">
+                  <span className="font-mono-tech text-[11px] font-medium" style={{ color: terracotta }}>决策</span>
+                  <span style={{ color: inkText }}>{activeProject.decision}</span>
+                </div>
+                <div className="grid grid-cols-[36px_1fr] gap-3 items-baseline">
+                  <span className="font-mono-tech text-[11px]" style={{ color: inkMuted }}>结果</span>
+                  <span style={{ color: inkBody }}>{activeProject.outcome}</span>
+                </div>
+              </div>
             </div>
 
             <div className="space-y-4">

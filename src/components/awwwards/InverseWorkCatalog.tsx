@@ -8,7 +8,9 @@ interface CatalogWorkItem {
   num: string
   title: string
   tag: string
-  proof: string
+  problem: string
+  decision: string
+  outcome: string
   metricBig: string
   metricLabel: string
   slug: string
@@ -22,7 +24,9 @@ const SELECTED_WORKS: readonly CatalogWorkItem[] = [
     num: '01',
     title: 'REEYO 经营决策工作台',
     tag: '在线 · Go 1.27 · big.Rat',
-    proof: '单仓双进程架构 + OpenAPI/sqlc 强契约，Go AST 静态测试锁死 SQL 行级权限，AI 归因经 math/big.Rat 逐数验算并支持 LMDI 确定性降级。',
+    problem: '多店铺经营数据口径分散，外挂式 AI 易编造数字且存在越权风险。',
+    decision: 'Go 1.27 双进程 + OpenAPI 3.0 契约优先（oapi-codegen）与 sqlc，Go AST 锁死行级权限，AI 归因经 math/big.Rat 逐数验算并支持 LMDI 降级。',
+    outcome: '在线覆盖 M1–M7 七大模块与 23 项 OKR，数据三态诚实隔离并完成三副本灾备演练。',
     metricBig: 'big.Rat',
     metricLabel: '有理数逐数验算防幻觉',
     slug: 'builder-craft',
@@ -34,7 +38,9 @@ const SELECTED_WORKS: readonly CatalogWorkItem[] = [
     num: '02',
     title: 'Miutenn 海外增长工作台',
     tag: '在线 · Node 22 · PG17 · Meta API',
-    proof: '本地 PG17 毫秒直读联动韩国执行节点（7 条 systemd Cron），打通 Meta API v25.0（10/10 探活）与飞书 6 表双向互通。',
+    problem: '海外内容排期、广告调预算与飞书表台账割裂，跨区同步链路长。',
+    decision: '本地 PG17 毫秒直读联动韩国执行节点（7 条 Cron），打通 Meta API v25.0 与飞书 6 表双向同步。',
+    outcome: '读库延迟 <5ms，Meta 10/10 端点探活稳定，支撑 41 条视频自动双发与广告赛马裁决。',
     metricBig: '<5ms',
     metricLabel: '本地 PG17 读库延迟',
     slug: 'builder-craft',
@@ -46,27 +52,33 @@ const SELECTED_WORKS: readonly CatalogWorkItem[] = [
     num: '03',
     title: 'DoudouAI · 8 微服务 DDD 集群',
     tag: '私有 · Go · gRPC Stream · OTel',
-    proof: '按 DDD 从零拆分 Gateway、Auth、User、Entitlement、Billing、Creation、Flow 与 gRPC Stream EventBus 8 大微服务，配 AI 视频 DSL 编排与知识官 SaaS。',
+    problem: '多模态创作涉及鉴权、权益、计费与长任务编排，单体架构难以解耦维护。',
+    decision: '按 DDD 拆分 Gateway、Auth、Billing、Creation、Flow 与 gRPC Stream EventBus 等 8 服务，配套 Asynq 视频编译与知识官 SaaS。',
+    outcome: '完整落地 Consul、RabbitMQ、Wire 与 OTel 链路追踪，形成可复用的后端微服务骨架。',
     metricBig: '8 服务',
-    metricLabel: '完整 Go DDD 微服务集群',
+    metricLabel: 'Go DDD 微服务集群',
     slug: 'builder-craft',
     angle: 120,
   },
   {
     num: '04',
-    title: '标杆客户攻坚与架构取舍',
+    title: '标杆客户架构交付',
     tag: '内网 Dify · RAG V1→V3 · Multi-Agent',
-    proof: '澎尼内网隔离、广联智通 500+ 人跨端审批与 SAP 只读红线、白鹿会主动弃自研转零运维 + MCP 桥接、一方蔚与氦星硬红线圆桌盲审。',
+    problem: '企业落地常受限于内网隔离、异构协同、无专职运维与选品幻觉。',
+    decision: '按约束选型：澎尼沉回内网 Docker Dify；广联智通走 Python 中转与 SAP 只读红线；白鹿会弃自研转零运维 + MCP；一方蔚/氦星引入硬红线与盲审。',
+    outcome: '广联智通套件月活 616，一方蔚准确率 30%→60%，氦星选品由 2–3 小时压缩至 10–15 分钟。',
     metricBig: '616',
-    metricLabel: '广联智通跨生态套件月活',
+    metricLabel: '广联智通跨端套件月活',
     slug: 'flagship-clients',
     angle: 180,
   },
   {
     num: '05',
     title: '知墨觉醒 AI · 五大共享底座',
-    tag: '2025 · 3 人全栈 · 5 站商业矩阵',
-    proof: '底层五大共享底座 100% SDK 化，中层应用商城统管多租户与分销，上层承载智能笔尖、超级图图与觉醒学院，新站周期 3–4 月压至 1 月。',
+    tag: '2025 · 3 人核心团队 · 5 站商业矩阵',
+    problem: '3 人核心团队需一年内连续上线 5 个独立域名站点，重复建设底层能力难以承接。',
+    decision: '底层将用户、支付、笔尖数据（独立数据站兼数据中台）、SSO 与创作网关沉淀为统一 SDK，中层由应用商城统管多租户与分销。',
+    outcome: '支撑图文创作、AI 作图、学习中心、商城与数据站 5 站矩阵（1.5 万+ 注册、20W+/月 GMV），新站周期压缩至 1 个月。',
     metricBig: '20W+',
     metricLabel: '智能笔尖月主营收 GMV',
     slug: 'smart-nib-matrix',
@@ -74,9 +86,11 @@ const SELECTED_WORKS: readonly CatalogWorkItem[] = [
   },
   {
     num: '06',
-    title: '1→9 FDE 梯队与开源工具链',
+    title: '1→9 FDE 梯队与工程工具链',
     tag: '数智玄策 2026 · 豆桥 Apache-2.0',
-    proof: '主笔 39 项一线案例沉淀 58 套标准弹药，带出广深 9 人梯队统筹 142 家老客；并开源 Swift 端侧蓝牙语音键「豆桥」（65 项自动化测试）。',
+    problem: '142 家老客盘下交付易陷入 1v1 救火，新人上手慢且方法难以沉淀。',
+    decision: '亲自主笔 39 项案例抽离 58 套标准套件，落地智能派单、主副带教与双轨考核，并开源端侧语音键「豆桥」。',
+    outcome: '团队 1→9 人在岗（11/11 持证），统筹 866 万 ARR、Q4 NDR 106.65%，区域日耗提升 240%。',
     metricBig: '142 家',
     metricLabel: '866万 ARR · NDR 106.65%',
     slug: 'fde-engine',
@@ -206,9 +220,20 @@ export function InverseWorkCatalog({ onOpenChapter }: InverseWorkCatalogProps) {
                             </span>
                             <span className="text-[12px] text-[#5C534B]">{item.metricLabel}</span>
                           </div>
-                          <p className="text-[13.5px] sm:text-[14.5px] leading-[1.78] text-[#3A342E]">
-                            {item.proof}
-                          </p>
+                          <div className="space-y-2 text-[13px] sm:text-[14px] leading-[1.7] text-[#3A342E]">
+                            <div className="flex gap-2.5">
+                              <span className="shrink-0 font-mono-tech text-[11px] text-[#7A7066] pt-0.5">问题</span>
+                              <span>{item.problem}</span>
+                            </div>
+                            <div className="flex gap-2.5">
+                              <span className="shrink-0 font-mono-tech text-[11px] text-[#C8552E] font-medium pt-0.5">决策</span>
+                              <span className="text-[#141413]">{item.decision}</span>
+                            </div>
+                            <div className="flex gap-2.5">
+                              <span className="shrink-0 font-mono-tech text-[11px] text-[#7A7066] pt-0.5">结果</span>
+                              <span>{item.outcome}</span>
+                            </div>
+                          </div>
                           <div className="flex flex-wrap items-center gap-3 pt-1">
                             <button
                               type="button"
@@ -332,9 +357,20 @@ export function InverseWorkCatalog({ onOpenChapter }: InverseWorkCatalogProps) {
                 transition={{ duration: 0.24 }}
                 className="space-y-5 w-full"
               >
-                <p className="text-[15px] leading-[1.85] text-[#F4EFE6]/72">
-                  {activeWork.proof}
-                </p>
+                <div className="space-y-3 text-[14px] leading-[1.78]">
+                  <div className="grid grid-cols-[36px_1fr] gap-3 items-baseline">
+                    <span className="font-mono-tech text-[11px] text-[#F4EFE6]/42">问题</span>
+                    <span className="text-[#F4EFE6]/68">{activeWork.problem}</span>
+                  </div>
+                  <div className="grid grid-cols-[36px_1fr] gap-3 items-baseline">
+                    <span className="font-mono-tech text-[11px] text-[#DFB27C]">决策</span>
+                    <span className="text-[#F4EFE6]/92">{activeWork.decision}</span>
+                  </div>
+                  <div className="grid grid-cols-[36px_1fr] gap-3 items-baseline">
+                    <span className="font-mono-tech text-[11px] text-[#F4EFE6]/42">结果</span>
+                    <span className="text-[#F4EFE6]/74">{activeWork.outcome}</span>
+                  </div>
+                </div>
 
                 <div className="flex flex-wrap items-center gap-5 pt-1">
                   <button

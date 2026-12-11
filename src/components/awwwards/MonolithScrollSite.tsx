@@ -19,22 +19,22 @@ const ARCH_LAYERS = [
     id: 'l3',
     code: 'L3 · 前台三端',
     title: '智能笔尖 · 超级图图 · 觉醒学院',
-    stat: '20W+/月 GMV',
-    desc: '单篇成稿压进 1 分钟，独立域名直达或由商城一键进入。',
+    stat: '3 个独立应用站',
+    desc: '覆盖图文创作、AI 作图与学习中心，支持域名直达或由商城一键进入。',
   },
   {
     id: 'l2',
     code: 'L2 · 租户平台',
     title: '应用商城 · 多租户中心',
     stat: 'aiawaken.com',
-    desc: '以 businessId 统管租户隔离、入口分发与三级分销结算。',
+    desc: '第 4 站；以 businessId 统管多店铺隔离、入口分发与三级分销结算。',
   },
   {
     id: 'l1',
-    code: 'L1 · 五大底座',
-    title: '用户 · 支付 · 笔尖数据 · SSO · 创作网关',
-    stat: '上新 3–4月 → 1月',
-    desc: '100% SDK 化复用，3 人全栈撑起 5 站与 1.5 万+ 注册用户。',
+    code: 'L1 · 五大共享底座',
+    title: '用户 · 支付 · 笔尖数据(独立站) · SSO · 创作网关',
+    stat: '统一 SDK 复用',
+    desc: '第 5 站「笔尖数据」兼具独立数据站与全站数据中台；五大底座封装为统一 SDK。',
   },
 ] as const
 
@@ -47,13 +47,13 @@ const MONOLITH_PILLARS = [
   },
   {
     num: '02',
-    title: '4 大标杆客户攻坚',
+    title: '标杆客户架构交付',
     sub: '澎尼 · 广联智通 · 白鹿会',
     slug: 'flagship-clients',
   },
   {
     num: '03',
-    title: '6 套独立架构系统',
+    title: '独立架构系统与工具链',
     sub: 'REEYO · Miutenn · 8 服务 DDD',
     slug: 'builder-craft',
   },
@@ -333,7 +333,7 @@ export function MonolithScrollSite({
       <section
         id="hero"
         ref={heroRef}
-        className="relative w-full min-h-[100svh] lg:min-h-[106svh] flex flex-col justify-between overflow-hidden"
+        className="relative w-full min-h-[100svh] flex flex-col justify-between overflow-hidden"
         style={{
           background:
             'linear-gradient(180deg, #EFEAE2 0%, #E7DFD4 28%, #8F8275 56%, #26211D 76%, #11100F 100%)',
@@ -353,17 +353,17 @@ export function MonolithScrollSite({
 
         {/* Center Real Three.js 3D Gyro-Monolith Sculpture Breaking IN FRONT of `LOWKII` */}
         <div className="relative z-10 w-full flex-1 flex items-center justify-center pt-14 sm:pt-16">
-          <div className="w-full h-[46svh] sm:h-[54svh] lg:h-[62svh] max-w-[960px]">
+          <div className="w-full h-[44svh] sm:h-[52svh] lg:h-[56svh] max-w-[960px]">
             <HeroPrismCanvas scrollProgressRef={heroScrollRef} />
           </div>
         </div>
 
-        {/* Bottom Obsidian Horizon Statement (Edge-to-Edge Monumental Contrast!) */}
-        <div className="relative z-20 w-full px-5 sm:px-10 lg:px-14 pb-7 sm:pb-10 lg:pb-12 pt-2 sm:pt-4 text-[#F4EFE6]">
+        {/* Bottom Obsidian Horizon Statement (Edge-to-Edge Monumental Contrast + Clear 1-Line Positioning!) */}
+        <div className="relative z-20 w-full px-5 sm:px-10 lg:px-14 pb-7 sm:pb-9 lg:pb-10 pt-2 sm:pt-3 text-[#F4EFE6]">
           <div className="max-w-[1520px] mx-auto space-y-2 sm:space-y-2.5">
             <div className="flex flex-wrap items-center justify-between gap-2 sm:gap-4">
-              <span className="font-archivo text-[clamp(14px,1.7vw,28px)] font-extrabold tracking-[-0.02em] text-[#DFB27C]">
-                AI 应用架构师 · FDE 负责人 · 独立构建者
+              <span className="font-archivo text-[clamp(13.5px,1.45vw,22px)] font-bold tracking-[-0.015em] text-[#DFB27C]">
+                AI 应用架构师 · FDE 团队负责人
               </span>
               <button
                 type="button"
@@ -375,12 +375,16 @@ export function MonolithScrollSite({
               </button>
             </div>
 
-            <h1 className="font-archivo font-black uppercase leading-[0.95] tracking-[-0.04em] text-[clamp(32px,6.9vw,116px)] flex flex-wrap items-baseline gap-x-3 sm:gap-x-6">
+            <h1 className="font-archivo font-black uppercase leading-[0.95] tracking-[-0.04em] text-[clamp(32px,6.3vw,104px)] flex flex-wrap items-baseline gap-x-3 sm:gap-x-6">
               <span>SYSTEMS BUILT TO</span>
               <span className="font-display-serif italic font-normal normal-case tracking-[-0.015em] text-[#F4EFE6]">
                 Ship.
               </span>
             </h1>
+
+            <p className="text-[13.5px] sm:text-[15px] lg:text-[16px] leading-[1.66] text-[#F4EFE6]/72 max-w-[72ch] pt-0.5 [text-wrap:balance]">
+              专注企业级 AI 系统落地与商业化架构，既能写进生产，也能将单客解法沉淀为团队可复用的交付标准。
+            </p>
           </div>
         </div>
       </section>
@@ -402,20 +406,20 @@ export function MonolithScrollSite({
             />
           </div>
 
-          {/* Phase A Floating Manifesto (Top-Left, fades out smoothly as pillars take over) */}
+          {/* Phase A Floating Statement (Top-Left, calm architect voice) */}
           <div
-            className="pointer-events-none absolute top-24 sm:top-28 lg:top-24 left-5 right-5 sm:left-10 sm:right-10 lg:right-auto lg:left-16 z-20 max-w-[600px] transition-all duration-700"
+            className="pointer-events-none absolute top-24 sm:top-28 lg:top-24 left-5 right-5 sm:left-10 sm:right-10 lg:right-auto lg:left-16 z-20 max-w-[640px] transition-all duration-700"
             style={{
               opacity: monolithPhase === 'intro' ? 1 : 0,
               transform: monolithPhase === 'intro' ? 'translateY(0)' : 'translateY(-24px)',
             }}
           >
-            <h2 className="font-archivo text-[clamp(30px,4.5vw,72px)] font-black leading-[1.06] tracking-[-0.03em]">
-              人人都在做 AI。
-              <span className="block mt-2 text-[clamp(20px,2.4vw,38px)] font-medium text-[#F4EFE6]/74">
-                我们把系统做到{' '}
+            <h2 className="font-archivo text-[clamp(30px,4.2vw,68px)] font-black leading-[1.08] tracking-[-0.03em]">
+              从原型到生产。
+              <span className="block mt-2.5 text-[clamp(18px,2.1vw,34px)] font-medium text-[#F4EFE6]/74 leading-[1.35]">
+                在权限、成本与运维边界内，把 AI 做成{' '}
                 <span className="font-display-serif italic text-[#EFEAE2] border-b-2 border-[#D45B33] pb-0.5 whitespace-nowrap">
-                  真正上线。
+                  长期在线的系统。
                 </span>
               </span>
             </h2>
@@ -430,13 +434,13 @@ export function MonolithScrollSite({
               pointerEvents: monolithPhase === 'pillars' ? 'auto' : 'none',
             }}
           >
-            <h2 className="font-archivo text-[clamp(28px,4vw,64px)] font-black leading-[1.04] tracking-[-0.03em]">
-              三大核心支柱
+            <h2 className="font-archivo text-[clamp(28px,3.8vw,60px)] font-black leading-[1.06] tracking-[-0.03em]">
+              三块核心实绩
             </h2>
-            <p className="mt-2.5 text-[clamp(14px,1.2vw,19px)] text-[#F4EFE6]/74 leading-relaxed [text-wrap:balance]">
-              不止画架构图，亲手写进生产并带队放大成{' '}
+            <p className="mt-2.5 text-[clamp(14px,1.15vw,18px)] text-[#F4EFE6]/74 leading-relaxed [text-wrap:balance]">
+              以一线工程实践打底，把已验证的方案沉淀为{' '}
               <span className="font-display-serif italic text-[#DFB27C] border-b border-[#D45B33] whitespace-nowrap">
-                组织级结果。
+                团队级产能。
               </span>
             </p>
             <button
@@ -539,19 +543,19 @@ export function MonolithScrollSite({
         className="relative w-full scroll-mt-16 bg-[#EFEAE2] text-[#141413] pt-24 pb-20 sm:py-28 px-5 sm:px-10 lg:px-16 overflow-hidden"
       >
         <div className="max-w-[1440px] mx-auto space-y-20 sm:space-y-28 lg:space-y-36">
-          {/* 4A · Ventra-Inspired Bold Asymmetric Manifesto (Zero Boxes!) */}
-          <div className="space-y-10 pt-4">
+          {/* 4A · Calm Architect Engineering Principle (Zero Sloganeering!) */}
+          <div className="space-y-9 pt-4">
             <h2 className="font-archivo font-black text-[clamp(30px,4.2vw,68px)] leading-[1.08] tracking-[-0.03em]">
-              不为炫技堆概念。
+              先算清业务约束，
               <span className="block mt-1.5">
-                只交付扛得住真实流量的{' '}
+                再把系统写进{' '}
                 <span className="font-display-serif italic font-normal text-[#C8552E] whitespace-nowrap">
-                  生产级架构。
+                  真实生产。
                 </span>
               </span>
             </h2>
-            <p className="font-serif-cn italic text-[clamp(18px,1.7vw,26px)] text-[#4A443D] text-center max-w-[36ch] mx-auto pt-4 leading-relaxed">
-              “一线把最硬的骨头写透，再把验证过的系统沉淀成底座，让一个人打透的解法变成整个团队的产能。”
+            <p className="font-serif-cn text-[clamp(17px,1.5vw,22px)] text-[#4A443D] text-center max-w-[46ch] mx-auto pt-3 leading-[1.82] [text-wrap:balance]">
+              先在一线验证边界条件与运维成本，再将有效方案抽离为共享底座与标准套件，让团队能够稳定复用。
             </p>
           </div>
 
@@ -568,7 +572,7 @@ export function MonolithScrollSite({
                   <span className="block text-[#141413]/42">共用五大底座。</span>
                 </h3>
                 <p className="text-[14.5px] leading-[1.78] text-[#4E4840]">
-                  3 人全栈 0→1 落地 5 站商业矩阵：应用商城统一承接多租户治理，五大底座 100% SDK 化，新站上新压至 1 个月。
+                  5 站矩阵由前台三端、应用商城与笔尖数据（独立站兼数据中台）构成；五大公共能力沉淀为统一 SDK，3 人核心团队将新站周期由 3–4 个月压缩至 1 个月。
                 </p>
               </div>
 
@@ -776,7 +780,7 @@ export function MonolithScrollSite({
                 onClick={(e) => onOpenChapter('builder-craft', { x: e.clientX, y: e.clientY })}
                 className="cursor-pointer hover:text-[#C8552E] transition-colors"
               >
-                全部 6 套系统架构档案 ↗
+                独立系统架构与工具链档案 ↗
               </button>
               <span className="opacity-30">·</span>
               {onOpenLlms ? (

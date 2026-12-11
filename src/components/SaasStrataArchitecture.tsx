@@ -32,60 +32,60 @@ const STRATA_NODES: Record<StrataNodeId, StrataNode> = {
   aibijian: {
     id: 'aibijian',
     tier: 'app',
-    tierLabel: '前台应用 · 作文',
-    role: '作文',
+    tierLabel: '前台应用 · 图文创作（第 1 站）',
+    role: '图文创作',
     name: '智能笔尖',
     domain: 'aibijian.com',
-    shortSpec: 'AI 爆款图文主站 · 20W+/月',
-    story: '打通选题、写作、配图、排版到多平台分发，单篇图文压进 1 分钟；既可直达域名使用，也可从应用商城一键进入，沉淀 1.5 万+ 注册与 20W+/月主营收。',
-    relationLabel: '直达网址或由应用商城进入 · 共用五大基建底座',
+    shortSpec: 'AI 图文创作主站 · 单篇 <1 分钟',
+    story: '串联选题、AI 写作、配图、排版到多平台分发全链路，单篇图文成稿压进 1 分钟；支持域名直达或由应用商城一键进入。',
+    relationLabel: 'L3 前台应用 · 依赖五大共享底座 SDK',
   },
   tutu: {
     id: 'tutu',
     tier: 'app',
-    tierLabel: '前台应用 · 作图',
-    role: '作图',
+    tierLabel: '前台应用 · AI 作图（第 2 站）',
+    role: 'AI 作图',
     name: '超级图图',
     domain: 'tutu.aismrti.com',
-    shortSpec: 'AI 视觉作图 · 异步排程',
-    story: '面向创作者的 AI 图像生成端，由创作网关统一调度绘图模型，结合 RocketMQ 异步排程与版权校验形成稳定出图闭环。',
-    relationLabel: '直达网址或由应用商城进入 · 共用五大基建底座',
+    shortSpec: '异步队列出图 · 版权校验',
+    story: '面向创作者的 AI 视觉生成端，通过 AI 创作网关调度多生图模型，并以 RocketMQ 异步队列解耦长耗时任务与版权校验。',
+    relationLabel: 'L3 前台应用 · 依赖五大共享底座 SDK',
   },
   jxxy: {
     id: 'jxxy',
     tier: 'app',
-    tierLabel: '前台应用 · 学习中心',
+    tierLabel: '前台应用 · 学习中心（第 3 站）',
     role: '学习中心',
     name: '觉醒学院',
     domain: 'jxxy.aismrti.com',
-    shortSpec: '体系化课程 · 学员留存',
-    story: '承接自媒体创作者的课程交付与社群成长，直接复用账号、支付与笔尖数据追踪学员完课与长期留存。',
-    relationLabel: '直达网址或由应用商城进入 · 共用五大基建底座',
+    shortSpec: '课程交付 · 留存追踪',
+    story: '承接创作者课程交付与社群留存，直接复用用户中心、支付中心与笔尖数据底座，无需单独维护账号和订单体系。',
+    relationLabel: 'L3 前台应用 · 依赖五大共享底座 SDK',
   },
 
-  // L2 · 统一租户与管理平台（通栏控制面）
+  // L2 · 统一租户与管理平台（通栏控制面 · 第 4 站）
   mall: {
     id: 'mall',
     tier: 'tenant',
-    tierLabel: '租户与管理平台',
+    tierLabel: '租户与管理平台（第 4 站）',
     role: '多租户中心',
     name: '应用商城',
     domain: 'aiawaken.com',
-    shortSpec: '所有用户的租户中心 · 统一入口、多店铺隔离与分销管理',
-    story: '面向所有用户的多租户应用平台：以 businessId 实现单账号多店铺隔离，承担三大前台应用的统一入口、租户开通、权限配置与三级分销管理。',
-    relationLabel: '统筹作文 · 作图 · 学习中心的租户与后台管理',
+    shortSpec: '多店铺隔离 · 统一入口与三级分销控制面',
+    story: '面向全矩阵用户的多租户控制面：以 businessId 实现单账号多店铺行级隔离，集中承载前台三端入口分发、租户开通、权限配置与三级分销管理。',
+    relationLabel: 'L2 控制面 · 统管图文创作、AI 作图与学习中心租户治理',
   },
 
-  // L1 · 五大共享基建底座（全站共用 · 100% SDK 复用）
+  // L1 · 五大共享基建底座（统一 SDK 接入 · 含第 5 站「笔尖数据」）
   m1: {
     id: 'm1',
     tier: 'infra',
     tierLabel: '共享底座 · 01',
     role: '用户中心',
     name: '用户中心',
-    shortSpec: '多租户账号隔离',
-    story: '沉淀跨站统一账号体系与 businessId 租户隔离模型，支持单用户无缝切换多店铺与多应用，无需重复建设用户体系。',
-    relationLabel: '全站共享基建 · 核心 SDK 100% 复用',
+    shortSpec: 'businessId 多租户隔离',
+    story: '沉淀跨站统一账号与 businessId 租户隔离模型，支持单账号无缝切换多店铺与多应用，新站点引入 SDK 即可复用。',
+    relationLabel: 'L1 共享底座 · 统一 SDK 跨站接入',
   },
   m2: {
     id: 'm2',
@@ -93,20 +93,20 @@ const STRATA_NODES: Record<StrataNodeId, StrataNode> = {
     tierLabel: '共享底座 · 02',
     role: '支付中心',
     name: '支付中心',
-    shortSpec: '三级计费状态机',
-    story: '设计「平台币 + 会员 + 应用积分」三级计费体系与严格支付状态机，统一处理订单回调、退款与租户分销对账，保障账务一致。',
-    relationLabel: '全站共享基建 · 核心 SDK 100% 复用',
+    shortSpec: '幂等回调 · 防并发超扣',
+    story: '设计「平台币 + 会员 + 积分」三级计费模型与单向支付状态机，通过回调幂等校验与原子扣减防并发超扣，保障订单退款与分销对账一致。',
+    relationLabel: 'L1 共享底座 · 统一 SDK 跨站接入',
   },
   data: {
     id: 'data',
     tier: 'infra',
-    tierLabel: '共享底座 · 03 · 数据中台',
+    tierLabel: '共享底座 · 03 · 独立数据站（第 5 站）',
     role: '笔尖数据',
     name: '笔尖数据',
     domain: 'bijiandata.com',
-    shortSpec: '爆款与财务流水',
-    story: '既是独立运行的跨平台媒体数据站，也是全矩阵的数据底座：统一沉淀跨站文章、爆款选题与财务流水，反哺智能笔尖创作与觉醒学院运营。',
-    relationLabel: '全站共享数据中台 · 反哺前台业务决策',
+    shortSpec: '独立站点兼数据中台',
+    story: '兼具双重身份：对外是独立域名运行的爆款与媒体数据站点（第 5 站），对内作为全矩阵共享数据底座，沉淀爆款选题与财务流水反哺前台业务。',
+    relationLabel: '第 5 站（独立数据站）+ L1 全站共享数据中台',
   },
   m4: {
     id: 'm4',
@@ -114,9 +114,9 @@ const STRATA_NODES: Record<StrataNodeId, StrataNode> = {
     tierLabel: '共享底座 · 04',
     role: 'SSO 单点',
     name: 'SSO 单点登录',
-    shortSpec: 'JWE 跨站令牌',
-    story: '基于 JWE 签发跨五站统一身份令牌，用户在应用商城、三大创作端与笔尖数据之间一键免密跳转，无感打通全域转化链路。',
-    relationLabel: '全站共享基建 · 贯通 5 个独立域名',
+    shortSpec: 'JWE 跨 5 站令牌',
+    story: '基于 JWE 签发跨五站统一身份令牌，用户在应用商城、三大前台应用与笔尖数据之间免密跳转，保持登录态与权限上下文一致。',
+    relationLabel: 'L1 共享底座 · 贯通全部 5 个独立域名',
   },
   m5: {
     id: 'm5',
@@ -124,9 +124,9 @@ const STRATA_NODES: Record<StrataNodeId, StrataNode> = {
     tierLabel: '共享底座 · 05',
     role: '创作网关',
     name: 'AI 创作网关',
-    shortSpec: '多模型与 API',
-    story: '中心化管控多模型密钥、路由降级与调用成本监控，既支撑作文/作图高频并发，又通过租户体系对外开放 B 端 APIKey 接入。',
-    relationLabel: '全站共享基建 · 支撑创作与 B 端开放 API',
+    shortSpec: '多模型路由 · B 端 APIKey',
+    story: '中心化管控多模型密钥、路由降级与调用成本监控，既承接图文创作与作图高频并发，也通过租户体系对外开放 B 端 APIKey 接入。',
+    relationLabel: 'L1 共享底座 · 支撑前台并发与 B 端开放接入',
   },
 }
 
@@ -316,7 +316,7 @@ export function SaasStrataArchitecture({
               共享底座
             </span>
             <span className="hidden md:block text-[11.5px]" style={{ color: muted }}>
-              100% SDK
+              统一 SDK
             </span>
           </div>
 
@@ -358,7 +358,7 @@ export function SaasStrataArchitecture({
                     </span>
                     {isDataHub ? (
                       <span className="text-[10.5px]" style={{ color: isSelected ? '#F29A7D' : '#8DB4E8' }}>
-                        数据中台
+                        独立站
                       </span>
                     ) : null}
                   </div>
@@ -418,35 +418,17 @@ export function SaasStrataArchitecture({
           </motion.div>
         </AnimatePresence>
 
-        {/* Stationary Global Proof Footer */}
+        {/* Concise Matrix Topology & Runtime Footer (Zero Duplicate Cover KPIs!) */}
         <div
-          className="pt-5 border-t grid grid-cols-2 gap-x-5 gap-y-4"
+          className="pt-5 border-t space-y-2.5 text-[12px]"
           style={{ borderColor: ruleStrong }}
         >
-          <div>
-            <div className="font-display-serif text-[32px] leading-none" style={{ color: vermilion }}>
-              20W+<span className="font-sans text-[13px] font-medium ml-0.5">/月</span>
-            </div>
-            <div className="text-[12.5px] mt-1.5" style={{ color: muted }}>
-              主营收 GMV
-            </div>
+          <div style={{ color: body }}>
+            <span className="font-medium" style={{ color: ink }}>5 站构成：</span>
+            L3 三端应用 + L2 应用商城 + L1 笔尖数据（独立数据站）
           </div>
-          <div>
-            <div className="font-display-serif text-[32px] leading-none" style={{ color: ink }}>
-              1.5<span className="font-sans text-[13px] font-medium ml-0.5">万+</span>
-            </div>
-            <div className="text-[12.5px] mt-1.5" style={{ color: muted }}>
-              注册用户与千级日活
-            </div>
-          </div>
-          <div className="col-span-2 pt-3 border-t space-y-1 text-[12px]" style={{ borderColor: rule }}>
-            <div className="flex items-center justify-between" style={{ color: muted }}>
-              <span>上新周期 3–4 个月 → 1 个月</span>
-              <span style={{ color: ink }}>3 人全栈运维</span>
-            </div>
-            <div className="font-mono-tech text-[11.5px]" style={{ color: muted }}>
-              SpringBoot · Nacos · RocketMQ · OpenResty
-            </div>
+          <div className="font-mono-tech text-[11.5px]" style={{ color: muted }}>
+            SpringBoot · Nacos · RocketMQ · OpenResty · Docker · Vue3
           </div>
         </div>
       </div>

@@ -17,6 +17,45 @@ interface ChapterBandProps {
   registerSectionRef: (id: string, el: HTMLElement | null) => void
 }
 
+function RecordNarrativeBlock({
+  item,
+  bodyColor,
+  textColor,
+  accentColor,
+  mutedColor,
+  compact = false,
+}: {
+  item: EditorialRecord
+  bodyColor: string
+  textColor: string
+  accentColor: string
+  mutedColor: string
+  compact?: boolean
+}) {
+  return (
+    <div className={`space-y-3 ${compact ? 'text-[14px] leading-[1.76]' : 'text-[14.5px] sm:text-[15.5px] leading-[1.8]'}`}>
+      <div className="grid grid-cols-[36px_1fr] gap-3 items-baseline">
+        <span className="font-mono-tech text-[11px]" style={{ color: mutedColor }}>
+          问题
+        </span>
+        <p style={{ color: bodyColor }}>{item.problem}</p>
+      </div>
+      <div className="grid grid-cols-[36px_1fr] gap-3 items-baseline">
+        <span className="font-mono-tech text-[11px] font-medium" style={{ color: accentColor }}>
+          决策
+        </span>
+        <p style={{ color: textColor }}>{item.decision}</p>
+      </div>
+      <div className="grid grid-cols-[36px_1fr] gap-3 items-baseline">
+        <span className="font-mono-tech text-[11px]" style={{ color: mutedColor }}>
+          结果
+        </span>
+        <p style={{ color: bodyColor }}>{item.outcome}</p>
+      </div>
+    </div>
+  )
+}
+
 function RecordMetricsRow({
   item,
   ruleColor,
@@ -57,50 +96,50 @@ const STILL_LOOP_STEPS = [
   {
     id: 'frontline',
     code: '01',
-    label: '一线深耕打样',
+    label: '一线打样',
     matrix: '39',
     unit: '项',
-    metricTitle: '亲手啃下 P0 标杆 · 署名实战案例',
+    metricTitle: '一线主笔 P0 标杆 · 署名实战案例',
     metricSub: '澎尼内网 Dify · 广联智通跨端审批 · 什方/柯达尔财税 · 1 小时复刻套件源头',
-    input: '不回避一线执行：先亲手解决内网隔离、跨生态审批与多模态财税硬骨头，摸清真实边界',
-    mechanism: '把单客踩坑复盘抽离成「1 小时财税套件」（落地 5+ 企业），牵头沉淀 137 项 FFCC 案例与 58 套弹药',
-    output: '因为自己打透过一线，定下的架构红线与交付标准才能让团队真正信服并直接复用',
+    input: '先在一线解决内网隔离、跨生态审批与多模态财税交付，摸清真实工程边界。',
+    mechanism: '将单客经验抽离为「1 小时财税套件」（复用 5+ 企业），牵头沉淀 137 项 FFCC 案例与 58 套标准套件。',
+    output: '架构红线与交付标准建立在一线实测之上，团队成员可直接拿来复用。',
   },
   {
     id: 'dispatch',
     code: '02',
-    label: '跨角色统筹协调',
+    label: '跨角色协同',
     matrix: '91.8%',
     unit: '',
     metricTitle: '跨部门协同与智能派单官方留痕',
     metricSub: '168 / 183 线上闭环 · 覆盖广联智通 / 莎诺 199 表 / 目心智能等复杂项目',
-    input: '142 家老客盘下销售、售前与 FDE 跨群口头喊人，需求缺项、责任不清、难追进度',
-    mechanism: '建立两阶段质量审核 + 案例精排 + 三维画像 ≥50 分自动拉群 + 四级技术升级兜底机制',
-    output: '把跨角色协同收敛到可追踪闭环，官方有效服务留痕达 91.8%（168/183）',
+    input: '142 家老客盘下销售、售前与 FDE 跨群口头派单，需求缺项且责任边界不清。',
+    mechanism: '落地两阶段质量审核、案例精排、三维画像 ≥50 分自动拉群与四级技术升级兜底。',
+    output: '跨角色协同收口至线上可追踪闭环，官方有效服务留痕达 91.8%（168/183）。',
   },
   {
     id: 'mentoring',
     code: '03',
-    label: '一线带教成长',
+    label: '梯队带教',
     matrix: '1→9',
     unit: '人',
     metricTitle: '广深在岗 FDE 梯队（11/11 持证）',
     metricSub: '1.2 万字《Tag 实战手册》+ 主副带教 + 双周工作坊 + Lowkii / Lulon 数字同事',
-    input: '新人上手慢、依赖老兵救火；管理层若被日常催办吞没，反而挤占架构评审时间',
-    mechanism: '亲写 1.2 万字必修手册，用主副带教与双周工作坊带进项目实战，重复巡检交给数字同事',
-    output: '团队从 1 人成长至 9 人在岗，累计带教 11 人 100% 通过飞书官方 FDE 认证',
+    input: '新人直接进复杂项目上手慢，日常督办与巡检持续挤占架构评审时间。',
+    mechanism: '编写 1.2 万字必修手册，配合主副带教与双周工作坊进实战，重复督办交给数字同事。',
+    output: '团队从 1 人成长至 9 人在岗，累计带教 11 人全部通过飞书官方 FDE 认证。',
   },
   {
     id: 'scale',
     code: '04',
-    label: '放大价值拿结果',
+    label: '机制复利',
     matrix: '142',
     unit: '家',
-    metricTitle: '带队放大交付价值 · 866 万 ARR 老客盘',
+    metricTitle: '标准复刻放大交付价值 · 866 万 ARR',
     metricSub: 'Q4 NDR 106.65% · 45 家 AI 达标 · 日耗 8.8 万 → 30 万（+240%）',
-    input: '职业动机明确：带团队不是为了逃避执行，而是把个人打透的解法复制成组织产能',
-    mechanism: '落地「一线交付实绩 + 案例反哺沉淀」双轨量化考核 SOP，引导全队从救火转向复刻',
-    output: '带团队共同拿下 866 万 ARR、106.65% 实际 NDR 与区域 AI 日消耗 +240% 业务结果',
+    input: '仅靠个人救火存在带宽上限，需要用组织机制将单客解法转化为团队产出。',
+    mechanism: '推行「一线交付实绩 + 案例反哺沉淀」双轨量化考核 SOP，引导全队转向标准复刻。',
+    output: '统筹 142 家老客 / 866 万 ARR，达成 Q4 实际 NDR 106.65% 与区域日耗 +240%。',
   },
 ] as const
 
@@ -222,7 +261,7 @@ function StillPrecisionBand({ chapter, registerSectionRef }: ChapterBandProps) {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div className="rounded-[20px] bg-[#E6DFD5]/55 p-6 min-h-[126px]">
             <div className="text-[11.5px] mb-2" style={{ color: theme.muted }}>
-              一线起点与动机
+              问题与约束
             </div>
             <p className="text-[14px] leading-[1.76]" style={{ color: theme.body }}>
               {activeStep.input}
@@ -230,7 +269,7 @@ function StillPrecisionBand({ chapter, registerSectionRef }: ChapterBandProps) {
           </div>
           <div className="rounded-[20px] bg-[#141413] text-[#F4EFE6] p-6 min-h-[126px]">
             <div className="text-[11.5px] font-medium mb-2 text-[#DFB27C]">
-              统筹带教与复盘
+              机制与决策
             </div>
             <p className="text-[14px] leading-[1.76] text-[#F4EFE6]/88">
               {activeStep.mechanism}
@@ -238,7 +277,7 @@ function StillPrecisionBand({ chapter, registerSectionRef }: ChapterBandProps) {
           </div>
           <div className="rounded-[20px] bg-[#E6DFD5]/55 p-6 min-h-[126px]">
             <div className="text-[11.5px] mb-2" style={{ color: theme.muted }}>
-              团队放大结果
+              落地结果
             </div>
             <p className="text-[14px] leading-[1.76]" style={{ color: theme.body }}>
               {activeStep.output}
@@ -281,12 +320,16 @@ function StillPrecisionBand({ chapter, registerSectionRef }: ChapterBandProps) {
                   </span>
                   <span style={{ color: theme.muted }}>{item.indexTag}</span>
                 </div>
-                <h3 className="font-serif-cn text-[clamp(25px,2.2vw,38px)] font-semibold leading-[1.26] tracking-[-0.015em] mb-5 [text-wrap:balance]">
+                <h3 className="font-archivo text-[clamp(22px,2vw,32px)] font-extrabold leading-[1.24] tracking-[-0.02em] mb-5 [text-wrap:balance]">
                   {item.heading}
                 </h3>
-                <p className="text-[clamp(15.5px,1.12vw,18.5px)] leading-[1.88]" style={{ color: theme.body }}>
-                  {item.body}
-                </p>
+                <RecordNarrativeBlock
+                  item={item}
+                  bodyColor={theme.body}
+                  textColor={theme.text}
+                  accentColor={theme.accent}
+                  mutedColor={theme.muted}
+                />
               </div>
 
               <div
@@ -411,13 +454,19 @@ function IsoBlueprintBand({ chapter, registerSectionRef }: ChapterBandProps) {
                     <span style={{ color: theme.muted }}>{item.indexTag}</span>
                   </div>
 
-                  <h3 className="font-archivo text-[clamp(22px,2vw,32px)] font-extrabold leading-[1.22] tracking-[-0.02em] mb-4 [text-wrap:balance]">
+                  <h3 className="font-archivo text-[clamp(22px,2vw,32px)] font-extrabold leading-[1.22] tracking-[-0.02em] mb-5 [text-wrap:balance]">
                     {item.heading}
                   </h3>
 
-                  <p className="text-[15px] sm:text-[16px] leading-[1.86] mb-7" style={{ color: theme.body }}>
-                    {item.body}
-                  </p>
+                  <div className="mb-7">
+                    <RecordNarrativeBlock
+                      item={item}
+                      bodyColor={theme.body}
+                      textColor={theme.text}
+                      accentColor={theme.accent}
+                      mutedColor={theme.muted}
+                    />
+                  </div>
 
                   <RecordMetricsRow item={item} ruleColor={theme.rule} mutedColor={theme.muted} />
                 </div>
@@ -537,12 +586,17 @@ function TwoInkStrataBand({ chapter, registerSectionRef }: ChapterBandProps) {
                 ) : null}
               </div>
 
-              <h3 className="font-archivo text-[22px] sm:text-[25px] font-extrabold leading-[1.26] mb-3.5 [text-wrap:balance]">
+              <h3 className="font-archivo text-[22px] sm:text-[25px] font-extrabold leading-[1.26] mb-4 [text-wrap:balance]">
                 {item.heading}
               </h3>
-              <p className="text-[15px] leading-[1.84]" style={{ color: theme.body }}>
-                {item.body}
-              </p>
+              <RecordNarrativeBlock
+                item={item}
+                bodyColor={theme.body}
+                textColor={theme.text}
+                accentColor={theme.accent}
+                mutedColor={theme.muted}
+                compact
+              />
             </div>
 
             <div className="grid grid-cols-2 gap-5 pt-5 border-t" style={{ borderColor: theme.rule }}>
@@ -574,7 +628,7 @@ function BuilderDossierBand({ chapter, registerSectionRef }: ChapterBandProps) {
       <div className="mb-16">
         <div className="mb-6">
           <h2 className="font-archivo text-[clamp(22px,1.8vw,30px)] font-extrabold tracking-[-0.02em]">
-            独立架构的 6 套代表系统（在线 + 私有 + 开源）
+            5 套独立架构系统与 1 套工程工具链（在线 + 私有 + 开源）
           </h2>
         </div>
 
@@ -612,13 +666,18 @@ function BuilderDossierBand({ chapter, registerSectionRef }: ChapterBandProps) {
                 </span>
               </div>
 
-              <h3 className="font-archivo text-[clamp(22px,2vw,28px)] font-extrabold leading-[1.24] tracking-[-0.02em] mb-4 [text-wrap:balance]">
+              <h3 className="font-archivo text-[clamp(21px,1.9vw,26px)] font-extrabold leading-[1.26] tracking-[-0.02em] mb-5 [text-wrap:balance]">
                 {item.heading}
               </h3>
 
-              <p className="text-[15px] leading-[1.86]" style={{ color: theme.body }}>
-                {item.body}
-              </p>
+              <RecordNarrativeBlock
+                item={item}
+                bodyColor={theme.body}
+                textColor={theme.text}
+                accentColor={theme.accent}
+                mutedColor={theme.muted}
+                compact
+              />
             </div>
 
             <div
