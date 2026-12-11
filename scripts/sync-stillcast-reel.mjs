@@ -206,6 +206,14 @@ function probeVideo(filePath) {
 }
 
 const SLUG_MAP = {
+  '2026-12-11_达人寄样履约与爆款拆解闭环': 'creator-sampling-loop',
+  '2026-12-11_自动竞品分析流水线': 'competitor-analysis-pipeline',
+  '2026-12-11_IT工单自助闭环与知识塔': 'it-ticket-knowledge-tower',
+  '2026-12-11_跨境电商邮箱自动归档成册': 'crossborder-email-archiver',
+  '2026-12-11_对标视频防串品拆解流水线': 'benchmark-video-teardown',
+  '2026-12-10_全球用户反馈闭环': 'global-feedback-loop',
+  '2026-12-10_跨境选品决策流水线': 'product-selection-pipeline',
+  '2026-12-10_发票报销自动闭环': 'invoice-reimbursement-loop',
   '2026-12-08_经营决策工作台_作品集短片': 'decision-workbench',
   '2026-12-07_海外增长工作台_作品集短片': 'overseas-growth-workbench',
 }

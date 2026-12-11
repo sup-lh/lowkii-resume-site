@@ -53,11 +53,22 @@ test.describe('Awwwards Monolith Continuous Scroll QA', () => {
     await page.waitForTimeout(450)
     await page.screenshot({ path: resolve(outDir, '03-monolith-pillars.png') })
 
-    // 4. Act 3: Floating Cinema Reel (FDE 案例演示)
+    // 4. Act 3: Floating Cinema Reel (10 StillCast FDE Demo Films!)
     await scrollToEl('#reel', 0.0)
-    await page.waitForTimeout(400)
+    await page.waitForTimeout(450)
     await expect(page.getByText('FDE 案例演示')).toBeVisible()
+    await expect(page.getByText('01 / 10')).toBeVisible()
     await page.screenshot({ path: resolve(outDir, '04-cinema-reel.png') })
+
+    // Verify category filtering & stepper works cleanly across all 10 films
+    await page.getByRole('button', { name: '下一部演示片' }).click()
+    await page.waitForTimeout(300)
+    await expect(page.getByText('02 / 10')).toBeVisible()
+    await page.getByRole('button', { name: /业务工作台/ }).click()
+    await page.waitForTimeout(300)
+    await expect(page.getByText('01 / 02')).toBeVisible()
+    await page.locator('#reel').getByRole('button', { name: /全部/ }).click()
+    await page.waitForTimeout(250)
 
     // 5. Ventra Gradient Mist Bridge #1 + Act 4A Manifesto
     await scrollToEl('#architecture', -0.16)

@@ -1,7 +1,17 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
-import { ArrowUpRight, Maximize2, Pause, Play, RotateCcw, Volume2, VolumeX } from 'lucide-react'
-import { FDE_REEL_FILMS, type FdeReelFilm } from '../../data/fdeReel'
+import {
+  ArrowUpRight,
+  ChevronLeft,
+  ChevronRight,
+  Maximize2,
+  Pause,
+  Play,
+  RotateCcw,
+  Volume2,
+  VolumeX,
+} from 'lucide-react'
+import { FDE_REEL_CATEGORIES, FDE_REEL_FILMS, type FdeReelFilm } from '../../data/fdeReel'
 import type { RevealOrigin } from '../../App'
 import { hapticSound } from '../../utils/hapticSound'
 
@@ -20,10 +30,11 @@ interface FloatingCinemaReelProps {
 
 /**
  * FloatingCinemaReel (ACT 3)
- * Unframed, zero-box sculptural screening theater on deep warm obsidian (#11100F).
- * Inspired by ShieldFont's floating angled device stage + Geode's seamless floating screen.
+ * Scalable 10+ film unframed sculptural screening theater on deep warm obsidian (#11100F).
+ * Left: Category filter + native-scrollable film queue | Center: 3D tilt 9:16 cinema screen + stepper | Right: Summary + chapter markers + deep links
  */
 export function FloatingCinemaReel({ onOpenChapter }: FloatingCinemaReelProps) {
+  const [activeCategory, setActiveCategory] = useState<string>('全部')
   const [selectedId, setSelectedId] = useState<string>(FDE_REEL_FILMS[0]?.id ?? '')
   const [isPlaying, setIsPlaying] = useState(false)
   const [isMuted, setIsMuted] = useState(false)
@@ -32,8 +43,22 @@ export function FloatingCinemaReel({ onOpenChapter }: FloatingCinemaReelProps) {
   const [tilt, setTilt] = useState({ rx: 0, ry: 0 })
   const videoRef = useRef<HTMLVideoElement | null>(null)
 
-  const activeFilm: FdeReelFilm =
-    FDE_REEL_FILMS.find((f) => f.id === selectedId) ?? FDE_REEL_FILMS[0]
+  const visibleFilms = useMemo(() => {
+    if (activeCategory === '全部') return FDE_REEL_FILMS
+    return FDE_REEL_FILMS.filter((f) => f.category === activeCategory)
+  }, [activeCategory])
+
+  const activeIndexInView = Math.max(
+    0,
+    visibleFilms.findIndex((f) => f.id === selectedId),
+  )
+  const activeFilm: FdeReelFilm = visibleFilms[activeIndexInView] ?? FDE_REEL_FILMS[0]
+
+  useEffect(() => {
+    if (visibleFilms.length > 0 && !visibleFilms.some((f) => f.id === selectedId)) {
+      setSelectedId(visibleFilms[0].id)
+    }
+  }, [visibleFilms, selectedId])
 
   useEffect(() => {
     setIsPlaying(false)
@@ -54,6 +79,13 @@ export function FloatingCinemaReel({ onOpenChapter }: FloatingCinemaReelProps) {
   }, [activeFilm.chapters, currentTime])
 
   const progressPct = duration > 0 ? Math.min(100, (currentTime / duration) * 100) : 0
+
+  const stepFilm = (dir: -1 | 1) => {
+    if (visibleFilms.length <= 1) return
+    const nextIdx = (activeIndexInView + dir + visibleFilms.length) % visibleFilms.length
+    hapticSound.tick(dir > 0 ? 640 : 520)
+    setSelectedId(visibleFilms[nextIdx].id)
+  }
 
   const togglePlay = async () => {
     const v = videoRef.current
@@ -122,7 +154,7 @@ export function FloatingCinemaReel({ onOpenChapter }: FloatingCinemaReelProps) {
         setTilt({ rx: -ny * 4.5, ry: nx * 6.0 })
       }}
       onPointerLeave={() => setTilt({ rx: 0, ry: 0 })}
-      className="relative w-full min-h-[108svh] bg-[#11100F] text-[#F4EFE6] py-24 lg:py-32 px-6 sm:px-10 lg:px-16 overflow-hidden flex items-center"
+      className="relative w-full min-h-[106svh] bg-[#11100F] text-[#F4EFE6] py-24 lg:py-28 px-6 sm:px-10 lg:px-16 overflow-hidden flex items-center"
     >
       {/* Monumental Edge-to-Edge Low-Contrast Backdrop Typography */}
       <div
@@ -147,39 +179,60 @@ export function FloatingCinemaReel({ onOpenChapter }: FloatingCinemaReelProps) {
         }}
       />
 
-      <div className="relative z-10 w-full max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-        {/* LEFT 4 COLS: Sculptural Title + Tactile Pill Film Switcher (ZERO Boxes!) */}
-        <div className="lg:col-span-4 space-y-8 order-2 lg:order-1">
+      <div className="relative z-10 w-full max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+        {/* LEFT 4 COLS: Title + Category Filter + Scrollable 10+ Film Library Queue */}
+        <div className="lg:col-span-4 space-y-6 order-2 lg:order-1">
           <div className="space-y-2">
-            <h2 className="font-archivo text-[clamp(36px,3.8vw,60px)] font-black leading-[1.06] tracking-[-0.03em]">
+            <h2 className="font-archivo text-[clamp(34px,3.6vw,56px)] font-black leading-[1.04] tracking-[-0.03em]">
               FDE 案例演示
               <span className="font-display-serif italic font-normal text-[#DFB27C] block mt-0.5">
-                Demo Reel.
+                Demo Reel.{' '}
+                <span className="font-mono-tech not-italic text-[14px] text-[#F4EFE6]/42 align-middle ml-1">
+                  ({FDE_REEL_FILMS.length})
+                </span>
               </span>
             </h2>
           </div>
 
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={activeFilm.id}
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.3, ease: EASE_LUX }}
-              className="space-y-4"
-            >
-              <div className="font-serif-cn text-[20px] sm:text-[22px] font-semibold leading-snug text-[#F4EFE6]">
-                {activeFilm.title}
-              </div>
-              <p className="text-[14.5px] leading-[1.82] text-[#F4EFE6]/62 max-w-[36ch]">
-                {activeFilm.summary}
-              </p>
-            </motion.div>
-          </AnimatePresence>
+          {/* Clean Borderless Category Filter Pills */}
+          <div className="flex flex-wrap items-center gap-1.5">
+            {FDE_REEL_CATEGORIES.map((cat) => {
+              const active = cat === activeCategory
+              const count =
+                cat === '全部'
+                  ? FDE_REEL_FILMS.length
+                  : FDE_REEL_FILMS.filter((f) => f.category === cat).length
+              return (
+                <button
+                  key={cat}
+                  type="button"
+                  onClick={() => {
+                    hapticSound.tick(580)
+                    setActiveCategory(cat)
+                  }}
+                  className="cursor-pointer px-3.5 py-1.5 rounded-full text-[12px] font-medium transition-all duration-200 whitespace-nowrap"
+                  style={{
+                    backgroundColor: active ? '#C8552E' : 'rgba(244, 239, 230, 0.06)',
+                    color: active ? '#FAF8F4' : 'rgba(244, 239, 230, 0.62)',
+                  }}
+                >
+                  {cat}
+                  <span className="font-mono-tech text-[10.5px] ml-1 opacity-70">{count}</span>
+                </button>
+              )
+            })}
+          </div>
 
-          {/* Clean Borderless Pill Switcher */}
-          <div className="flex flex-col gap-2.5 pt-2">
-            {FDE_REEL_FILMS.map((film) => {
+          {/* Scalable Native-Scrollable Film Queue (`data-lenis-prevent` allows independent wheel scroll!) */}
+          <div
+            data-lenis-prevent
+            className="max-h-[340px] overflow-y-auto overscroll-y-contain pr-1.5 space-y-1.5"
+            style={{
+              scrollbarWidth: 'thin',
+              scrollbarColor: 'rgba(223, 178, 124, 0.28) transparent',
+            }}
+          >
+            {visibleFilms.map((film) => {
               const active = film.id === activeFilm.id
               return (
                 <button
@@ -190,24 +243,24 @@ export function FloatingCinemaReel({ onOpenChapter }: FloatingCinemaReelProps) {
                     hapticSound.tick(620)
                     setSelectedId(film.id)
                   }}
-                  className="group cursor-pointer text-left px-5 py-3.5 rounded-full transition-all duration-300 flex items-center justify-between gap-4"
+                  className="group cursor-pointer w-full text-left px-4 py-3 rounded-full transition-all duration-200 flex items-center justify-between gap-3"
                   style={{
-                    backgroundColor: active ? '#EFEAE2' : 'rgba(244, 239, 230, 0.05)',
+                    backgroundColor: active ? '#EFEAE2' : 'rgba(244, 239, 230, 0.045)',
                     color: active ? '#11100F' : 'rgba(244, 239, 230, 0.72)',
                   }}
                 >
                   <div className="flex items-center gap-3 min-w-0">
                     <span
                       className="font-mono-tech text-[11px] shrink-0"
-                      style={{ color: active ? '#C8552E' : 'rgba(244, 239, 230, 0.42)' }}
+                      style={{ color: active ? '#C8552E' : 'rgba(244, 239, 230, 0.40)' }}
                     >
                       {film.index}
                     </span>
-                    <span className="text-[13.5px] font-medium truncate">{film.title.split(' · ')[0]}</span>
+                    <span className="text-[13.5px] font-medium truncate">{film.shortTitle}</span>
                   </div>
                   <span
                     className="font-mono-tech text-[11px] shrink-0"
-                    style={{ color: active ? '#4A433D' : 'rgba(244, 239, 230, 0.36)' }}
+                    style={{ color: active ? '#4A433D' : 'rgba(244, 239, 230, 0.34)' }}
                   >
                     {formatTime(film.durationSec)}
                   </span>
@@ -217,9 +270,9 @@ export function FloatingCinemaReel({ onOpenChapter }: FloatingCinemaReelProps) {
           </div>
         </div>
 
-        {/* CENTER 4 COLS: Unframed Floating 9:16 Glass Monolith Screen */}
+        {/* CENTER 4 COLS: Unframed Floating 9:16 Glass Monolith Screen + Quick Prev/Next Stepper */}
         <div
-          className="lg:col-span-4 flex flex-col items-center justify-center order-1 lg:order-2"
+          className="lg:col-span-4 flex flex-col items-center justify-center gap-5 order-1 lg:order-2"
           style={{ perspective: '1000px' }}
         >
           <div
@@ -228,7 +281,7 @@ export function FloatingCinemaReel({ onOpenChapter }: FloatingCinemaReelProps) {
               transform: `rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`,
               transition: 'transform 220ms ease-out',
             }}
-            className="relative w-full max-w-[336px] aspect-[9/16] rounded-[28px] p-[9px] bg-gradient-to-b from-[#332E2A] via-[#1C1A18] to-[#151311] shadow-[0_48px_120px_-24px_rgba(0,0,0,0.85),0_0_0_1px_rgba(244,239,230,0.12)] group"
+            className="relative w-full max-w-[332px] aspect-[9/16] rounded-[28px] p-[9px] bg-gradient-to-b from-[#332E2A] via-[#1C1A18] to-[#151311] shadow-[0_48px_120px_-24px_rgba(0,0,0,0.85),0_0_0_1px_rgba(244,239,230,0.12)] group"
           >
             <div className="relative w-full h-full rounded-[20px] overflow-hidden bg-black">
               <video
@@ -336,52 +389,96 @@ export function FloatingCinemaReel({ onOpenChapter }: FloatingCinemaReelProps) {
               </div>
             </div>
           </div>
+
+          {/* Quiet Floating Reel Stepper Below Cinema Screen */}
+          <div className="inline-flex items-center gap-3 px-2.5 py-1.5 rounded-full bg-[#F4EFE6]/[0.05]">
+            <button
+              type="button"
+              onClick={() => stepFilm(-1)}
+              aria-label="上一部演示片"
+              className="cursor-pointer w-7 h-7 rounded-full flex items-center justify-center text-[#F4EFE6]/70 hover:bg-[#EFEAE2] hover:text-[#11100F] transition-colors"
+            >
+              <ChevronLeft className="w-4 h-4" />
+            </button>
+            <span className="font-mono-tech text-[11.5px] tracking-[0.14em] text-[#DFB27C] min-w-[54px] text-center">
+              {String(activeIndexInView + 1).padStart(2, '0')} / {String(visibleFilms.length).padStart(2, '0')}
+            </span>
+            <button
+              type="button"
+              onClick={() => stepFilm(1)}
+              aria-label="下一部演示片"
+              className="cursor-pointer w-7 h-7 rounded-full flex items-center justify-center text-[#F4EFE6]/70 hover:bg-[#EFEAE2] hover:text-[#11100F] transition-colors"
+            >
+              <ChevronRight className="w-4 h-4" />
+            </button>
+          </div>
         </div>
 
-        {/* RIGHT 4 COLS: Quiet Open-Air Chapter Jump Markers + Deep Dossier CTA */}
-        <div className="lg:col-span-4 space-y-8 lg:pl-8 order-3">
-          <div className="space-y-2">
-            <div className="text-[12px] tracking-[0.06em] text-[#F4EFE6]/38">
+        {/* RIGHT 4 COLS: Active Film Narrative + Open-Air Chapter Markers + Deep Links */}
+        <div className="lg:col-span-4 space-y-7 lg:pl-6 order-3">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={activeFilm.id}
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.28, ease: EASE_LUX }}
+              className="space-y-3"
+            >
+              <div className="inline-flex items-center gap-2 font-mono-tech text-[11px] text-[#DFB27C]">
+                <span>{activeFilm.category}</span>
+                <span className="opacity-35">·</span>
+                <span className="text-[#F4EFE6]/45">{activeFilm.date}</span>
+              </div>
+              <div className="font-serif-cn text-[21px] sm:text-[23px] font-semibold leading-snug text-[#F4EFE6]">
+                {activeFilm.title}
+              </div>
+              <p className="text-[14px] leading-[1.8] text-[#F4EFE6]/62 max-w-[36ch]">
+                {activeFilm.summary}
+              </p>
+            </motion.div>
+          </AnimatePresence>
+
+          <div className="space-y-1.5">
+            <div className="text-[12px] tracking-[0.06em] text-[#F4EFE6]/38 pb-1">
               章节节点
             </div>
-            <div className="space-y-1 pt-2">
-              {activeFilm.chapters.map((ch, idx) => {
-                const active = idx === activeChapterIdx
-                return (
-                  <button
-                    key={ch.label}
-                    type="button"
-                    onClick={() => seekTo(ch.timeSec, true)}
-                    className="cursor-pointer w-full py-2 text-left flex items-center justify-between gap-4 transition-all duration-200 group"
-                    style={{
-                      color: active ? '#F4EFE6' : 'rgba(244, 239, 230, 0.40)',
-                    }}
-                  >
-                    <span className="inline-flex items-center gap-3">
-                      <span
-                        className="w-1.5 h-1.5 rounded-full transition-transform duration-200"
-                        style={{
-                          backgroundColor: active ? '#D45B33' : 'rgba(244, 239, 230, 0.22)',
-                          transform: active ? 'scale(1.4)' : 'scale(1)',
-                        }}
-                      />
-                      <span className="text-[14.5px] group-hover:text-[#F4EFE6] transition-colors">
-                        {ch.label}
-                      </span>
-                    </span>
+            {activeFilm.chapters.map((ch, idx) => {
+              const active = idx === activeChapterIdx
+              return (
+                <button
+                  key={ch.label}
+                  type="button"
+                  onClick={() => seekTo(ch.timeSec, true)}
+                  className="cursor-pointer w-full py-1.5 text-left flex items-center justify-between gap-4 transition-all duration-200 group"
+                  style={{
+                    color: active ? '#F4EFE6' : 'rgba(244, 239, 230, 0.42)',
+                  }}
+                >
+                  <span className="inline-flex items-center gap-3">
                     <span
-                      className="font-mono-tech text-[11px]"
-                      style={{ color: active ? '#DFB27C' : 'rgba(244, 239, 230, 0.26)' }}
-                    >
-                      {formatTime(ch.timeSec)}
+                      className="w-1.5 h-1.5 rounded-full transition-transform duration-200"
+                      style={{
+                        backgroundColor: active ? '#D45B33' : 'rgba(244, 239, 230, 0.22)',
+                        transform: active ? 'scale(1.4)' : 'scale(1)',
+                      }}
+                    />
+                    <span className="text-[14px] group-hover:text-[#F4EFE6] transition-colors">
+                      {ch.label}
                     </span>
-                  </button>
-                )
-              })}
-            </div>
+                  </span>
+                  <span
+                    className="font-mono-tech text-[11px]"
+                    style={{ color: active ? '#DFB27C' : 'rgba(244, 239, 230, 0.26)' }}
+                  >
+                    {formatTime(ch.timeSec)}
+                  </span>
+                </button>
+              )
+            })}
           </div>
 
-          <div className="pt-2 flex flex-wrap items-center gap-6">
+          <div className="pt-1 flex flex-wrap items-center gap-6">
             <button
               type="button"
               data-cursor="OPEN"
