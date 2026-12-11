@@ -1,0 +1,815 @@
+import { useCallback, useEffect, useRef, useState } from 'react'
+import Lenis from 'lenis'
+import { motion } from 'motion/react'
+import { ArrowDown, ArrowUp, ArrowUpRight, Volume2, VolumeX } from 'lucide-react'
+import type { RevealOrigin } from '../../App'
+import { LowkiiSignature } from '../LowkiiSignature'
+import { PaperGrainOverlay } from '../PaperStageBackdrop'
+import { ParticleCopyButton } from '../vault/ParticleCopyButton'
+import { hapticSound } from '../../utils/hapticSound'
+import { HeroPrismCanvas } from './HeroPrismCanvas'
+import { MonolithSeaCanvas, type PillarCrownPos } from './MonolithSeaCanvas'
+import { ArchStrataCanvas } from './ArchStrataCanvas'
+import { FloatingCinemaReel } from './FloatingCinemaReel'
+import { CapabilityWheelSection } from './CapabilityWheelSection'
+import { InverseWorkCatalog } from './InverseWorkCatalog'
+import { MagneticCursor } from './MagneticCursor'
+
+const ARCH_LAYERS = [
+  {
+    id: 'l3',
+    code: 'L3 · 前台三端',
+    title: '智能笔尖 · 超级图图 · 觉醒学院',
+    stat: '20W+/月 GMV',
+    desc: '作文主站单篇压进 1 分钟，作图与学习中心独立域名直达或由商城一键进入。',
+  },
+  {
+    id: 'l2',
+    code: 'L2 · 租户平台',
+    title: '应用商城 · 多租户统一中心',
+    stat: 'aiawaken.com',
+    desc: '以 businessId 承接全矩阵租户隔离、统一入口分发、会员权益与三级分销结算。',
+  },
+  {
+    id: 'l1',
+    code: 'L1 · 五大共享底座',
+    title: '用户 · 支付 · 笔尖数据 · SSO · 创作网关',
+    stat: '上新 3–4月 → 1月',
+    desc: '100% SDK 化复用底座，3 人全栈支撑 5 站矩阵与 1.5 万+ 注册用户。',
+  },
+] as const
+
+const MONOLITH_PILLARS = [
+  {
+    num: '01',
+    title: '1→9 人 FDE 梯队',
+    sub: '142 家老客盘 · 866 万 ARR · 日消耗 +240%',
+    slug: 'fde-engine',
+  },
+  {
+    num: '02',
+    title: '4 大标杆客户攻坚',
+    sub: '澎尼内网 Dify · 广联智通 616 MAU · 白鹿会 RAG',
+    slug: 'flagship-clients',
+  },
+  {
+    num: '03',
+    title: '6 套独立架构系统',
+    sub: 'REEYO big.Rat · Miutenn 跨境 · 8 服务 DDD',
+    slug: 'builder-craft',
+  },
+] as const
+
+interface MonolithScrollSiteProps {
+  detailOpen: boolean
+  initialBeat?: number
+  onOpenChapter: (slug: string, origin?: RevealOrigin) => void
+  onOpenLlms?: () => void
+  onControllerRef?: (ctrl: {
+    jumpToBeat: (beat: number) => void
+    getBeat: () => number
+  }) => void
+}
+
+export function MonolithScrollSite({
+  detailOpen,
+  initialBeat = 0,
+  onOpenChapter,
+  onOpenLlms,
+  onControllerRef,
+}: MonolithScrollSiteProps) {
+  const [soundOn, setSoundOn] = useState(true)
+  const [navDark, setNavDark] = useState(false)
+  const [activeLayer, setActiveLayer] = useState(0)
+  const [monolithPhase, setMonolithPhase] = useState<'intro' | 'pillars'>('intro')
+
+  const lenisRef = useRef<Lenis | null>(null)
+  const heroRef = useRef<HTMLElement | null>(null)
+  const monolithRef = useRef<HTMLElement | null>(null)
+  const archRef = useRef<HTMLElement | null>(null)
+
+  const heroScrollRef = useRef(0)
+  const monolithScrollRef = useRef(0)
+  const archScrollRef = useRef(0)
+  const crownElsRef = useRef<(HTMLButtonElement | null)[]>([null, null, null])
+
+  const scrollToId = useCallback((id: string) => {
+    hapticSound.tick(580)
+    const target = document.getElementById(id)
+    if (!target) return
+    if (lenisRef.current) {
+      lenisRef.current.scrollTo(target, { duration: 1.35 })
+    } else {
+      target.scrollIntoView({ behavior: 'smooth' })
+    }
+  }, [])
+
+  // Initialize Lenis silky inertial smooth scrolling
+  useEffect(() => {
+    const lenis = new Lenis({
+      lerp: 0.085,
+      wheelMultiplier: 0.95,
+      smoothWheel: true,
+    })
+    lenisRef.current = lenis
+
+    let rafId = 0
+    const raf = (time: number) => {
+      lenis.raf(time)
+      rafId = requestAnimationFrame(raf)
+    }
+    rafId = requestAnimationFrame(raf)
+
+    return () => {
+      cancelAnimationFrame(rafId)
+      lenis.destroy()
+      lenisRef.current = null
+    }
+  }, [])
+
+  // Pause background smooth scroll whenever a detail monograph or /llms overlay is open
+  useEffect(() => {
+    const lenis = lenisRef.current
+    if (!lenis) return
+    if (detailOpen) lenis.stop()
+    else lenis.start()
+  }, [detailOpen])
+
+  // Initial deep-link scroll for `/reel`
+  useEffect(() => {
+    if (initialBeat === 2) {
+      const timer = window.setTimeout(() => scrollToId('reel'), 180)
+      return () => window.clearTimeout(timer)
+    }
+  }, [initialBeat, scrollToId])
+
+  // Expose debug/controller compatibility bridge
+  useEffect(() => {
+    const beatToId = ['hero', 'monoliths', 'reel', 'monoliths', 'architecture', 'work', 'contact']
+    onControllerRef?.({
+      jumpToBeat: (beat: number) => {
+        const clamped = Math.max(0, Math.min(beatToId.length - 1, beat))
+        scrollToId(beatToId[clamped])
+      },
+      getBeat: () => {
+        const y = window.scrollY
+        const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight)
+        return Math.min(6, Math.round((y / max) * 6))
+      },
+    })
+  }, [onControllerRef, scrollToId])
+
+  // Continuous zero-jank scroll progress tracker for all 3 WebGL scenes + floating nav polarity
+  useEffect(() => {
+    let rafId = 0
+    let lastDark = false
+    let lastPhase: 'intro' | 'pillars' = 'intro'
+
+    const tick = () => {
+      rafId = requestAnimationFrame(tick)
+      const vh = window.innerHeight || 900
+
+      // 1. Hero scroll progress (0..1)
+      if (heroRef.current) {
+        const r = heroRef.current.getBoundingClientRect()
+        heroScrollRef.current = Math.max(0, Math.min(1, -r.top / Math.max(1, r.height * 0.72)))
+      }
+
+      // 2. Monolith Sea sticky progress (0..1)
+      if (monolithRef.current) {
+        const r = monolithRef.current.getBoundingClientRect()
+        const span = Math.max(1, r.height - vh)
+        const p = Math.max(0, Math.min(1, -r.top / span))
+        monolithScrollRef.current = p
+        const nextPhase: 'intro' | 'pillars' = p > 0.28 ? 'pillars' : 'intro'
+        if (nextPhase !== lastPhase) {
+          lastPhase = nextPhase
+          setMonolithPhase(nextPhase)
+        }
+      }
+
+      // 3. Architecture strata progress (0..1)
+      if (archRef.current) {
+        const r = archRef.current.getBoundingClientRect()
+        archScrollRef.current = Math.max(0, Math.min(1, (vh - r.top) / Math.max(1, r.height + vh * 0.3)))
+      }
+
+      // 4. Adaptive floating glass nav dark/light detection based on viewport top probe
+      const archEl = archRef.current
+      const contactEl = document.getElementById('contact')
+      let isDarkNow = false
+      if (heroRef.current && heroRef.current.getBoundingClientRect().bottom < vh * 0.35) {
+        isDarkNow = true
+      }
+      if (archEl) {
+        const ar = archEl.getBoundingClientRect()
+        if (ar.top <= 80 && ar.bottom >= 80) isDarkNow = false
+      }
+      if (contactEl) {
+        const cr = contactEl.getBoundingClientRect()
+        if (cr.top <= 120) isDarkNow = false
+      }
+      if (isDarkNow !== lastDark) {
+        lastDark = isDarkNow
+        setNavDark(isDarkNow)
+      }
+    }
+
+    rafId = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(rafId)
+  }, [])
+
+  // Directly position the 3 floating pillar crown labels in 60/120fps without triggering React renders
+  const handleCrownsUpdate = useCallback((crowns: [PillarCrownPos, PillarCrownPos, PillarCrownPos]) => {
+    for (let i = 0; i < 3; i++) {
+      const el = crownElsRef.current[i]
+      if (!el) continue
+      const c = crowns[i]
+      const vis = Math.max(0, Math.min(1, (c.elev - 0.32) / 0.42))
+      // Clamp cleanly inside safe viewport band so labels stay well clear of floating nav
+      const clampedX = Math.max(15, Math.min(82, c.x))
+      const clampedY = Math.max(30, Math.min(84, c.y - 1.5))
+      el.style.left = `${clampedX}%`
+      el.style.top = `${clampedY}%`
+      el.style.opacity = vis.toFixed(3)
+      el.style.transform = `translate(-50%, -100%) translateY(${((1 - vis) * 18).toFixed(1)}px)`
+      el.style.pointerEvents = vis > 0.35 ? 'auto' : 'none'
+    }
+  }, [])
+
+  const toggleSound = () => {
+    setSoundOn((prev) => {
+      const next = !prev
+      hapticSound.enabled = next
+      if (next) hapticSound.tick(700)
+      return next
+    })
+  }
+
+  return (
+    <div className="relative w-full bg-[#EFEAE2] text-[#141413] overflow-x-clip">
+      {/* Subtle Universal Film Grain Texture */}
+      <div className="pointer-events-none fixed inset-0 z-[60] overflow-hidden">
+        <PaperGrainOverlay opacity={0.032} />
+      </div>
+
+      {/* Desktop Precision Cursor */}
+      {!detailOpen ? <MagneticCursor /> : null}
+
+      {/* ========================================================================
+          GEODE-INSPIRED FLOATING GLASS ISLAND NAVIGATION
+         ======================================================================== */}
+      {!detailOpen ? (
+        <nav
+          aria-label="主导航"
+          className="fixed top-4 sm:top-5 left-1/2 -translate-x-1/2 z-40 px-2 sm:px-3 py-1.5 rounded-full backdrop-blur-xl transition-all duration-500 flex items-center gap-1 sm:gap-2 whitespace-nowrap shadow-[0_14px_40px_-14px_rgba(0,0,0,0.28)]"
+          style={{
+            backgroundColor: navDark ? 'rgba(24, 22, 20, 0.76)' : 'rgba(249, 246, 240, 0.80)',
+            border: navDark
+              ? '1px solid rgba(244, 239, 230, 0.14)'
+              : '1px solid rgba(20, 20, 19, 0.10)',
+            color: navDark ? '#F4EFE6' : '#141413',
+          }}
+        >
+          <button
+            type="button"
+            onClick={() => scrollToId('hero')}
+            aria-label="回到顶部"
+            className="cursor-pointer pl-3 pr-2 py-1 hover:opacity-75 transition-opacity flex items-center"
+          >
+            <LowkiiSignature className="w-[60px] sm:w-[68px] h-auto" />
+          </button>
+
+          <div className="hidden md:flex items-center gap-1 text-[12.5px] font-medium">
+            {[
+              { id: 'monoliths', label: '支柱' },
+              { id: 'reel', label: '实拍' },
+              { id: 'architecture', label: '架构' },
+              { id: 'work', label: '作品' },
+            ].map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => scrollToId(item.id)}
+                className="cursor-pointer px-3 py-1.5 rounded-full opacity-72 hover:opacity-100 transition-opacity"
+              >
+                {item.label}
+              </button>
+            ))}
+          </div>
+
+          <button
+            type="button"
+            onClick={toggleSound}
+            aria-label={soundOn ? '关闭音效' : '开启音效'}
+            className="cursor-pointer w-8 h-8 rounded-full flex items-center justify-center opacity-60 hover:opacity-100 transition-opacity"
+          >
+            {soundOn ? <Volume2 className="w-3.5 h-3.5" /> : <VolumeX className="w-3.5 h-3.5" />}
+          </button>
+
+          <button
+            type="button"
+            onClick={() => scrollToId('contact')}
+            className="cursor-pointer shrink-0 whitespace-nowrap px-3.5 sm:px-4 py-1.5 rounded-full text-[12px] sm:text-[12.5px] font-medium transition-colors"
+            style={{
+              backgroundColor: navDark ? '#EFEAE2' : '#141413',
+              color: navDark ? '#11100F' : '#FAF8F4',
+            }}
+          >
+            联系我
+          </button>
+        </nav>
+      ) : null}
+
+      {/* ========================================================================
+          ACT 1 · HERO MONOLITH OPENING (Ventra Warm-to-Obsidian Horizon + 3D Prism Core)
+         ======================================================================== */}
+      <section
+        id="hero"
+        ref={heroRef}
+        className="relative w-full min-h-[100svh] sm:min-h-[106svh] flex flex-col justify-between overflow-hidden"
+        style={{
+          background:
+            'linear-gradient(180deg, #EFEAE2 0%, #E7DFD4 28%, #8F8275 56%, #26211D 76%, #11100F 100%)',
+        }}
+      >
+        {/* Edge-to-Edge Monumental `LOWKII` Sculptural Backdrop Typography */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none select-none absolute inset-x-0 top-[44%] -translate-y-1/2 text-center font-archivo font-black uppercase leading-none tracking-[-0.055em] whitespace-nowrap"
+          style={{
+            fontSize: 'clamp(112px, 21.5vw, 340px)',
+            color: 'rgba(24, 21, 18, 0.14)',
+          }}
+        >
+          LOWKII
+        </div>
+
+        {/* Floating Ventra-Style Tilted Architectural Pointer Flags (Desktop) */}
+        <div className="hidden lg:block pointer-events-none absolute inset-0 z-20 max-w-[1440px] mx-auto">
+          <motion.div
+            initial={{ opacity: 0, x: -18 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.7, delay: 0.25 }}
+            className="absolute top-[25%] left-[21%] -rotate-2 px-3.5 py-1.5 bg-[#FAF8F4]/92 text-[#141413] font-mono-tech text-[10.5px] tracking-[0.14em] shadow-[0_12px_30px_rgba(0,0,0,0.12)]"
+          >
+            AI ARCHITECT · FDE LEAD
+          </motion.div>
+          <motion.div
+            initial={{ opacity: 0, x: 18 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.7, delay: 0.35 }}
+            className="absolute top-[39%] right-[19%] rotate-3 px-3.5 py-1.5 bg-[#C8552E] text-[#FAF8F4] font-mono-tech text-[10.5px] tracking-[0.14em] shadow-[0_12px_30px_rgba(0,0,0,0.28)]"
+          >
+            SHENZHEN → 142 ENTERPRISES
+          </motion.div>
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.45 }}
+            className="absolute bottom-[30%] right-[26%] -rotate-1 px-3 py-1 bg-[#FAF8F4]/92 text-[#141413] font-mono-tech text-[10.5px] tracking-[0.14em] shadow-[0_12px_30px_rgba(0,0,0,0.22)]"
+          >
+            2025 — 2026
+          </motion.div>
+        </div>
+
+        {/* Center Real Three.js 3D Gyro-Monolith Sculpture Breaking IN FRONT of `LOWKII` */}
+        <div className="relative z-10 w-full flex-1 flex items-center justify-center pt-14 sm:pt-16">
+          <div className="w-full h-[46svh] sm:h-[62svh] max-w-[960px]">
+            <HeroPrismCanvas scrollProgressRef={heroScrollRef} />
+          </div>
+        </div>
+
+        {/* Bottom Obsidian Horizon Statement (Edge-to-Edge Monumental Contrast!) */}
+        <div className="relative z-20 w-full px-6 sm:px-10 lg:px-14 pb-7 sm:pb-12 pt-2 sm:pt-4 text-[#F4EFE6]">
+          <div className="max-w-[1520px] mx-auto space-y-2 sm:space-y-2.5">
+            <div className="flex flex-wrap items-center justify-between gap-2 sm:gap-4">
+              <span className="font-archivo text-[clamp(14px,1.7vw,28px)] font-extrabold tracking-[-0.02em] text-[#DFB27C]">
+                AI 应用架构师 · FDE 负责人 · 独立构建者
+              </span>
+              <button
+                type="button"
+                onClick={() => scrollToId('monoliths')}
+                className="cursor-pointer inline-flex items-center gap-2 font-mono-tech text-[11px] sm:text-[11.5px] uppercase tracking-[0.18em] text-[#F4EFE6]/62 hover:text-[#DFB27C] transition-colors"
+              >
+                <span>Scroll to explore</span>
+                <ArrowDown className="w-3.5 h-3.5 animate-bounce" />
+              </button>
+            </div>
+
+            <h1 className="font-archivo font-black uppercase leading-[0.95] tracking-[-0.04em] text-[clamp(32px,6.9vw,116px)] flex flex-wrap items-baseline gap-x-3 sm:gap-x-6">
+              <span>SYSTEMS BUILT TO</span>
+              <span className="font-display-serif italic font-normal normal-case tracking-[-0.015em] text-[#F4EFE6]">
+                Ship.
+              </span>
+            </h1>
+          </div>
+        </div>
+      </section>
+
+      {/* ========================================================================
+          ACT 2 · THE LIVING 3D MONOLITH SEA (Ventra Homage — 340svh Sticky WebGL Stage!)
+         ======================================================================== */}
+      <section
+        id="monoliths"
+        ref={monolithRef}
+        className="relative w-full h-[340svh] bg-[#11100F] text-[#F4EFE6]"
+      >
+        <div className="sticky top-0 h-[100svh] w-full overflow-hidden">
+          {/* Full-Viewport 289-Cube Instanced Obsidian Sea + 3 Rising Lit Pillars */}
+          <div className="absolute inset-0">
+            <MonolithSeaCanvas
+              progressRef={monolithScrollRef}
+              onCrownsUpdate={handleCrownsUpdate}
+            />
+          </div>
+
+          {/* Phase A Floating Manifesto (Top-Left, fades out smoothly as pillars take over) */}
+          <div
+            className="pointer-events-none absolute top-24 left-6 sm:left-12 lg:left-16 z-20 max-w-[600px] transition-all duration-700"
+            style={{
+              opacity: monolithPhase === 'intro' ? 1 : 0,
+              transform: monolithPhase === 'intro' ? 'translateY(0)' : 'translateY(-24px)',
+            }}
+          >
+            <h2 className="font-archivo text-[clamp(36px,4.5vw,72px)] font-black leading-[1.04] tracking-[-0.03em]">
+              人人都在做 AI。
+              <span className="block mt-2 text-[clamp(22px,2.4vw,38px)] font-medium text-[#F4EFE6]/74">
+                我们把系统做到{' '}
+                <span className="font-display-serif italic text-[#EFEAE2] border-b-2 border-[#D45B33] pb-0.5">
+                  真正上线。
+                </span>
+              </span>
+            </h2>
+          </div>
+
+          {/* Phase B Floating Right Anchor (Enters as the 3 architectural pillars rise!) */}
+          <div
+            className="absolute top-24 right-6 sm:right-12 lg:right-16 z-20 text-right max-w-[440px] transition-all duration-700"
+            style={{
+              opacity: monolithPhase === 'pillars' ? 1 : 0,
+              transform: monolithPhase === 'pillars' ? 'translateY(0)' : 'translateY(24px)',
+              pointerEvents: monolithPhase === 'pillars' ? 'auto' : 'none',
+            }}
+          >
+            <h2 className="font-archivo text-[clamp(34px,4vw,64px)] font-black leading-[1.02] tracking-[-0.03em]">
+              三大核心支柱
+            </h2>
+            <p className="mt-3 text-[clamp(15px,1.2vw,19px)] text-[#F4EFE6]/70 leading-relaxed">
+              不止画架构图，亲手写进生产并带队放大成{' '}
+              <span className="font-display-serif italic text-[#DFB27C] border-b border-[#D45B33]">
+                组织级结果。
+              </span>
+            </p>
+            <button
+              type="button"
+              data-cursor="OPEN"
+              onClick={(e) => onOpenChapter('fde-engine', { x: e.clientX, y: e.clientY })}
+              className="mt-5 cursor-pointer inline-flex items-center gap-2 font-mono-tech text-[12px] text-[#DFB27C] hover:text-[#F4EFE6] transition-colors"
+            >
+              <span>查看 1→9 团队管理实录</span>
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </button>
+          </div>
+
+          {/* 3 Live Screen-Projected Pillar Crown Callouts (Zero Boxes — Pure Floating Air Typography!) */}
+          {MONOLITH_PILLARS.map((pillar, idx) => (
+            <button
+              key={pillar.num}
+              ref={(el) => {
+                crownElsRef.current[idx] = el
+              }}
+              type="button"
+              data-cursor="OPEN"
+              onClick={(e) => onOpenChapter(pillar.slug, { x: e.clientX, y: e.clientY })}
+              style={{ opacity: 0, pointerEvents: 'none' }}
+              className="group cursor-pointer absolute z-30 text-center max-w-[230px] sm:max-w-[270px] transition-colors"
+            >
+              <div className="font-mono-tech text-[10.5px] tracking-[0.18em] text-[#DFB27C] mb-1">
+                {pillar.num}
+              </div>
+              <div className="font-archivo text-[clamp(16px,1.5vw,23px)] font-extrabold text-[#F4EFE6] group-hover:text-[#DFB27C] transition-colors drop-shadow-[0_4px_18px_rgba(0,0,0,0.9)]">
+                {pillar.title}
+              </div>
+              <div className="mt-1 text-[12px] leading-snug text-[#F4EFE6]/68 drop-shadow-[0_2px_12px_rgba(0,0,0,0.95)]">
+                {pillar.sub}
+              </div>
+              <span
+                aria-hidden="true"
+                className="block mx-auto mt-2.5 w-[1px] h-5 bg-gradient-to-b from-[#DFB27C]/80 to-transparent"
+              />
+            </button>
+          ))}
+
+          {/* Bottom-left Whisper Caption */}
+          <div className="pointer-events-none absolute bottom-7 left-6 sm:left-12 lg:left-16 z-20 font-mono-tech text-[11px] tracking-[0.2em] uppercase text-[#F4EFE6]/36">
+            WHAT WE BUILD · 01 — 03
+          </div>
+        </div>
+      </section>
+
+      {/* ========================================================================
+          ACT 3 · FLOATING CINEMA REEL (Unframed 9:16 Glass Monolith Screen)
+         ======================================================================== */}
+      <FloatingCinemaReel onOpenChapter={onOpenChapter} />
+
+      {/* ========================================================================
+          VENTRA ATMOSPHERIC GRADIENT MIST BRIDGE #1 (#11100F -> #EFEAE2, Zero Hard Flash!)
+         ======================================================================== */}
+      <div
+        aria-hidden="true"
+        className="w-full h-[320px] sm:h-[380px]"
+        style={{
+          background:
+            'linear-gradient(180deg, #11100F 0%, #1F1C19 26%, #746A5F 58%, #CFC7BB 82%, #EFEAE2 100%)',
+        }}
+      />
+
+      {/* ========================================================================
+          ACT 4 · MANIFESTO + GEODE FLOATING 3D ARCHITECTURE STRATA + MONUMENTAL NUMBERS
+         ======================================================================== */}
+      <section
+        id="architecture"
+        ref={archRef}
+        className="relative w-full bg-[#EFEAE2] text-[#141413] py-20 sm:py-28 px-6 sm:px-10 lg:px-16 overflow-hidden"
+      >
+        <div className="max-w-[1440px] mx-auto space-y-28 sm:space-y-36">
+          {/* 4A · Ventra-Inspired Bold Asymmetric Manifesto (Zero Boxes!) */}
+          <div className="space-y-10 pt-4">
+            <h2 className="font-archivo font-black text-[clamp(30px,4.2vw,68px)] leading-[1.08] tracking-[-0.03em]">
+              不为炫技堆概念。
+              <span className="block mt-1.5">
+                只交付扛得住真实流量的{' '}
+                <span className="font-display-serif italic font-normal text-[#C8552E] whitespace-nowrap">
+                  生产级架构。
+                </span>
+              </span>
+            </h2>
+            <p className="font-serif-cn italic text-[clamp(18px,1.7vw,26px)] text-[#4A443D] text-center max-w-[36ch] mx-auto pt-4 leading-relaxed">
+              “一线把最硬的骨头写透，再把验证过的系统沉淀成底座，让一个人打透的解法变成整个团队的产能。”
+            </p>
+          </div>
+
+          {/* 4B · Geode-Inspired 3D Floating Crystal-Glass Architectural Stack (知墨觉醒 AI · 2025) */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+            {/* Left 4 Cols: Bold Title & Interactive Layer Selector */}
+            <div className="lg:col-span-4 space-y-7">
+              <div className="space-y-3">
+                <div className="font-mono-tech text-[11px] uppercase tracking-[0.2em] text-[#C8552E]">
+                  Architecture · 知墨觉醒 AI（2025）
+                </div>
+                <h3 className="font-archivo text-[clamp(32px,3.6vw,56px)] font-black leading-[1.06] tracking-[-0.03em]">
+                  三层承重，
+                  <span className="block text-[#141413]/42">共用五大底座。</span>
+                </h3>
+                <p className="text-[14.5px] leading-[1.82] text-[#4E4840]">
+                  3 人核心团队 0→1 跑出 5 站商业矩阵：应用商城统一承接所有用户租户治理，五大共享底座 100% SDK 化，新站上新从 3–4 个月压至 1 个月。
+                </p>
+              </div>
+
+              {/* Geode-Style Minimal Pills */}
+              <div className="flex flex-wrap gap-2">
+                {ARCH_LAYERS.map((layer, idx) => {
+                  const active = idx === activeLayer
+                  return (
+                    <button
+                      key={layer.id}
+                      type="button"
+                      onClick={() => {
+                        hapticSound.tick(540 + idx * 80)
+                        setActiveLayer(idx)
+                      }}
+                      className="cursor-pointer px-4 py-2 rounded-full text-[12.5px] font-medium transition-all duration-200"
+                      style={{
+                        backgroundColor: active ? '#141413' : 'rgba(20, 20, 19, 0.06)',
+                        color: active ? '#FAF8F4' : '#4E4840',
+                      }}
+                    >
+                      {layer.code.split(' · ')[1]}
+                    </button>
+                  )
+                })}
+              </div>
+
+              <button
+                type="button"
+                data-cursor="OPEN"
+                onClick={(e) => onOpenChapter('smart-nib-matrix', { x: e.clientX, y: e.clientY })}
+                className="group cursor-pointer inline-flex items-center gap-2 text-[14px] font-semibold text-[#141413] hover:text-[#C8552E] transition-colors"
+              >
+                <span className="border-b border-[#141413]/35 pb-0.5 group-hover:border-[#C8552E]">
+                  进入三层架构完整剖面
+                </span>
+                <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </button>
+            </div>
+
+            {/* Center 4 Cols: Real Three.js Translucent Hexagonal 3D Floating Stack! */}
+            <div className="lg:col-span-4 h-[380px] sm:h-[460px] w-full">
+              <ArchStrataCanvas activeLayer={activeLayer} scrollProgressRef={archScrollRef} />
+            </div>
+
+            {/* Right 4 Cols: Geode p072-Style Single-Line Quiet Leader Annotations (Zero Boxes!) */}
+            <div className="lg:col-span-4 space-y-6 lg:pl-4">
+              {ARCH_LAYERS.map((layer, idx) => {
+                const active = idx === activeLayer
+                return (
+                  <button
+                    key={layer.id}
+                    type="button"
+                    onMouseEnter={() => setActiveLayer(idx)}
+                    onClick={() => {
+                      hapticSound.tick(540 + idx * 80)
+                      setActiveLayer(idx)
+                    }}
+                    className="cursor-pointer w-full text-left py-2 transition-all duration-300 group"
+                    style={{ opacity: active ? 1 : 0.44 }}
+                  >
+                    <div className="flex items-center gap-3 mb-1.5">
+                      <span
+                        className="block h-[1.5px] transition-all duration-300"
+                        style={{
+                          width: active ? 28 : 14,
+                          backgroundColor: active ? '#C8552E' : '#141413',
+                        }}
+                      />
+                      <span
+                        className="font-mono-tech text-[11px] tracking-[0.12em]"
+                        style={{ color: active ? '#C8552E' : '#5E574E' }}
+                      >
+                        {layer.code}
+                      </span>
+                      <span className="ml-auto font-mono-tech text-[11.5px] font-medium text-[#141413]">
+                        {layer.stat}
+                      </span>
+                    </div>
+                    <div className="pl-10 space-y-1">
+                      <div className="font-serif-cn text-[18px] font-semibold text-[#141413]">
+                        {layer.title}
+                      </div>
+                      <p className="text-[13px] leading-relaxed text-[#524C44]">
+                        {layer.desc}
+                      </p>
+                    </div>
+                  </button>
+                )
+              })}
+            </div>
+          </div>
+
+          {/* 4C · ShieldFont-Style Monumental Numbers Floating Freely in Open Air (Zero Boxes!) */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-12 lg:gap-16 pt-8">
+            {[
+              { big: '142', unit: '家', title: '华南老客盘统筹', sub: '866 万 ARR · Q4 NDR 106.65% · 广深 9 人 FDE 梯队' },
+              { big: '20W+', unit: '/月', title: '智能笔尖主营收 GMV', sub: '3 人全栈 0→1 打造 5 站商业矩阵 · 1.5 万+ 注册' },
+              { big: '8', unit: '服务', title: 'Go DDD 自研微服务集群', sub: '叠加 REEYO big.Rat 防幻觉 SaaS 与 Miutenn 跨境闭环' },
+            ].map((m) => (
+              <div key={m.title} className="space-y-3">
+                <div className="flex items-baseline gap-2">
+                  <span className="font-archivo font-black text-[clamp(64px,7.2vw,110px)] leading-none tracking-[-0.045em] text-[#141413]">
+                    {m.big}
+                  </span>
+                  <span className="font-display-serif italic text-[clamp(24px,2.2vw,34px)] text-[#C8552E]">
+                    {m.unit}
+                  </span>
+                </div>
+                <div className="font-serif-cn text-[18px] font-semibold text-[#141413]">{m.title}</div>
+                <div className="text-[13.5px] leading-relaxed text-[#5C554C] max-w-[30ch]">{m.sub}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ========================================================================
+          VENTRA ATMOSPHERIC GRADIENT MIST BRIDGE #2 (#EFEAE2 -> #11100F)
+         ======================================================================== */}
+      <div
+        aria-hidden="true"
+        className="w-full h-[320px] sm:h-[380px]"
+        style={{
+          background:
+            'linear-gradient(180deg, #EFEAE2 0%, #CFC7BB 22%, #746A5F 48%, #1F1C19 76%, #11100F 100%)',
+        }}
+      />
+
+      {/* ========================================================================
+          ACT 5A · SHIELDFONT-INSPIRED SCROLL-ROTATING CAPABILITY WHEEL (#11100F)
+         ======================================================================== */}
+      <CapabilityWheelSection />
+
+      {/* ========================================================================
+          ACT 5B · KVART × VENTRA INVERSE WORK CATALOG & OPTICAL APERTURE (#11100F)
+         ======================================================================== */}
+      <InverseWorkCatalog onOpenChapter={onOpenChapter} />
+
+      {/* ========================================================================
+          VENTRA ATMOSPHERIC GRADIENT MIST BRIDGE #3 (#11100F -> #EFEAE2)
+         ======================================================================== */}
+      <div
+        aria-hidden="true"
+        className="w-full h-[280px] sm:h-[340px]"
+        style={{
+          background:
+            'linear-gradient(180deg, #11100F 0%, #231F1B 28%, #857A6E 62%, #EFEAE2 100%)',
+        }}
+      />
+
+      {/* ========================================================================
+          ACT 6 · MONUMENTAL FINALE & DIRECT CONTACT (ShieldFont Giant Pills × KVART Bottom Bleed)
+         ======================================================================== */}
+      <footer
+        id="contact"
+        className="relative w-full min-h-[86svh] bg-[#EFEAE2] text-[#141413] pt-16 sm:pt-24 pb-0 px-6 sm:px-10 lg:px-16 flex flex-col justify-between overflow-hidden"
+      >
+        <div className="relative z-10 max-w-[1200px] mx-auto w-full text-center space-y-10 my-auto py-12">
+          {/* Concise Career Signature Line (Full timeline inside /note/builder-craft) */}
+          <div className="font-mono-tech text-[11.5px] sm:text-[12.5px] tracking-[0.1em] text-[#665E54]">
+            数智玄策 · 广深 9 人 FDE 负责人（2026–至今） · 知墨觉醒 AI · 全栈负责人（2025） · 广州商学院本科（2025）
+          </div>
+
+          <h2 className="font-archivo font-black text-[clamp(44px,6.8vw,108px)] leading-[0.98] tracking-[-0.04em]">
+            Let&apos;s build something
+            <span className="font-display-serif italic font-normal text-[#C8552E] block mt-1">
+              that actually ships.
+            </span>
+          </h2>
+
+          <p className="text-[15.5px] sm:text-[17px] text-[#4E4840] max-w-[44ch] mx-auto leading-relaxed">
+            欢迎交流 AI 应用架构师、FDE / 交付负责人与 0→1 技术合伙机会。
+          </p>
+
+          {/* ShieldFont-Inspired Oversized Tactile Pill CTAs */}
+          <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
+            <ParticleCopyButton
+              pill
+              textToCopy="suplin00001@gmail.com"
+              idleLabel="一键复制邮箱 · suplin00001@gmail.com"
+              copiedLabel="已复制邮箱 ✓"
+              accentColor="#E57A4F"
+              textColor="#FAF8F4"
+              doneTextColor="#FAF8F4"
+              borderColor="#C8552E"
+              bgColor="#C8552E"
+              doneBgColor="#141413"
+              buttonClassName="shadow-[0_18px_44px_-14px_rgba(200,85,46,0.55)]"
+            />
+
+            <a
+              href="https://github.com/sup-lh"
+              target="_blank"
+              rel="noreferrer"
+              data-cursor="OPEN"
+              className="inline-flex items-center gap-2.5 px-8 py-4 rounded-full bg-[#141413] text-[#FAF8F4] text-[15px] font-medium hover:bg-[#2B2724] transition-colors shadow-[0_18px_44px_-16px_rgba(20,20,19,0.4)]"
+            >
+              <span>GitHub</span>
+              <ArrowUpRight className="w-4 h-4" />
+            </a>
+          </div>
+
+          {/* Quiet Secondary Links */}
+          <div className="flex flex-wrap items-center justify-center gap-6 pt-6 font-mono-tech text-[12px] text-[#665E54]">
+            <button
+              type="button"
+              onClick={(e) => onOpenChapter('builder-craft', { x: e.clientX, y: e.clientY })}
+              className="cursor-pointer hover:text-[#C8552E] transition-colors"
+            >
+              全部 6 套系统架构档案 ↗
+            </button>
+            <span className="opacity-30">·</span>
+            {onOpenLlms ? (
+              <button
+                type="button"
+                onClick={onOpenLlms}
+                className="cursor-pointer hover:text-[#C8552E] transition-colors"
+              >
+                Agent 结构化事实档案
+              </button>
+            ) : null}
+            <span className="opacity-30">·</span>
+            <button
+              type="button"
+              onClick={() => scrollToId('hero')}
+              className="cursor-pointer inline-flex items-center gap-1 hover:text-[#141413] transition-colors"
+            >
+              <span>回到顶部</span>
+              <ArrowUp className="w-3.5 h-3.5" />
+            </button>
+          </div>
+        </div>
+
+        {/* KVART-Inspired Giant Bottom-Bleed Architectural Wordmark */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none select-none w-full text-center font-archivo font-black uppercase leading-[0.74] tracking-[-0.055em] translate-y-[14%] whitespace-nowrap"
+          style={{
+            fontSize: 'clamp(96px, 21vw, 330px)',
+            color: 'rgba(20, 20, 19, 0.085)',
+          }}
+        >
+          LOWKII
+        </div>
+      </footer>
+    </div>
+  )
+}

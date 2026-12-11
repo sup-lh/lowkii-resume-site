@@ -53,10 +53,21 @@
 
   .font-display-sans {
     font-family:
+      "Archivo",
       "Space Grotesk",
+      "Noto Sans SC",
       "Helvetica Neue",
       -apple-system,
       BlinkMacSystemFont,
+      sans-serif;
+  }
+
+  .font-archivo {
+    font-family:
+      "Archivo",
+      "Noto Sans SC",
+      "PingFang SC",
+      "Helvetica Neue",
       sans-serif;
   }
 

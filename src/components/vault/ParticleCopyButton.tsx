@@ -36,10 +36,14 @@ interface ParticleCopyButtonProps {
   copiedLabel?: string
   accentColor?: string
   textColor?: string
+  doneTextColor?: string
   borderColor?: string
   bgColor?: string
+  doneBgColor?: string
   compact?: boolean
+  pill?: boolean
   className?: string
+  buttonClassName?: string
 }
 
 export function ParticleCopyButton({
@@ -48,10 +52,14 @@ export function ParticleCopyButton({
   copiedLabel = '已复制邮箱 ✓',
   accentColor = '#DFBF80',
   textColor = '#F2EEE6',
+  doneTextColor,
   borderColor = 'rgba(242, 238, 230, 0.24)',
   bgColor = 'transparent',
+  doneBgColor,
   compact = false,
+  pill = false,
   className = '',
+  buttonClassName = '',
 }: ParticleCopyButtonProps) {
   const [phase, setPhase] = useState<'idle' | 'burst' | 'done'>('idle')
   const [burstKey, setBurstKey] = useState(0)
@@ -153,16 +161,24 @@ export function ParticleCopyButton({
         onClick={handleClick}
         whileTap={{ scale: 0.95 }}
         animate={{
-          borderColor: phase !== 'idle' ? accentColor : borderColor,
-          backgroundColor: phase === 'burst' ? accentColor : bgColor,
-          color: phase === 'burst' ? '#141413' : phase === 'done' ? accentColor : textColor,
+          borderColor: phase !== 'idle' ? (doneBgColor ?? accentColor) : borderColor,
+          backgroundColor:
+            phase === 'burst' ? accentColor : phase === 'done' ? (doneBgColor ?? bgColor) : bgColor,
+          color:
+            phase === 'burst'
+              ? '#141413'
+              : phase === 'done'
+                ? (doneTextColor ?? accentColor)
+                : textColor,
         }}
         transition={{ type: 'spring', stiffness: 420, damping: 28 }}
-        className={`relative z-10 cursor-pointer inline-flex items-center justify-center gap-2 border font-mono-tech transition-opacity hover:opacity-90 ${
-          compact
-            ? 'px-3.5 py-1.5 rounded-[4px] text-[12px]'
-            : 'px-5 py-3 2xl:px-6 2xl:py-3.5 rounded-[4px] text-[clamp(12.5px,0.9vw,14.5px)]'
-        }`}
+        className={`relative z-10 cursor-pointer inline-flex items-center justify-center gap-2 border transition-opacity hover:opacity-92 whitespace-nowrap ${
+          pill
+            ? 'px-7 sm:px-8 py-3.5 sm:py-4 rounded-full text-[14.5px] sm:text-[15px] font-medium'
+            : compact
+              ? 'font-mono-tech px-3.5 py-1.5 rounded-[4px] text-[12px]'
+              : 'font-mono-tech px-5 py-3 2xl:px-6 2xl:py-3.5 rounded-[4px] text-[clamp(12.5px,0.9vw,14.5px)]'
+        } ${buttonClassName}`}
       >
         <AnimatePresence mode="wait" initial={false}>
           {phase === 'burst' ? (

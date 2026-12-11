@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { AnimatePresence, MotionConfig } from 'motion/react'
 import { EDITORIAL_CHAPTERS } from './data/editorialChapters'
-import { EditorialScrollExhibition, REEL_BEAT } from './components/EditorialScrollExhibition'
+import { MonolithScrollSite } from './components/awwwards/MonolithScrollSite'
 import { EditorialDetailView } from './components/EditorialDetailView'
 import { LlmsDossierView } from './components/LlmsDossierView'
 import { hapticSound } from './utils/hapticSound'
@@ -56,7 +56,7 @@ function isReelRoute(): boolean {
 export function App() {
   const [activeSlug, setActiveSlug] = useState<string | null>(() => readSlugFromUrl())
   const [llmsOpen, setLlmsOpen] = useState<boolean>(() => isLlmsRoute())
-  const [initialBeat] = useState<number>(() => (isReelRoute() ? REEL_BEAT : 0))
+  const [initialBeat] = useState<number>(() => (isReelRoute() ? 2 : 0))
   const [revealOrigin, setRevealOrigin] = useState<RevealOrigin | null>(null)
   const ctrlRef = useRef<{ jumpToBeat: (beat: number) => void; getBeat: () => number } | null>(null)
 
@@ -125,13 +125,23 @@ export function App() {
     }
   }, [openChapter, closeDetail])
 
+  const openLlms = useCallback(() => {
+    hapticSound.tick(520)
+    setActiveSlug(null)
+    setLlmsOpen(true)
+    if (window.location.pathname !== '/llms') {
+      window.history.pushState({}, '', `/llms${window.location.search}`)
+    }
+  }, [])
+
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen overflow-x-clip bg-[#FAF9F5] text-[#141413] selection:bg-[#E8D5C4] selection:text-[#141413]">
-        <EditorialScrollExhibition
+      <div className="min-h-screen overflow-x-clip bg-[#EFEAE2] text-[#141413] selection:bg-[#D45B33]/25 selection:text-[#141413]">
+        <MonolithScrollSite
           detailOpen={Boolean(activeChapter) || llmsOpen}
           initialBeat={initialBeat}
           onOpenChapter={openChapter}
+          onOpenLlms={openLlms}
           onControllerRef={(ctrl) => {
             ctrlRef.current = ctrl
           }}
