@@ -124,57 +124,59 @@ export function LlmsDossierView({ onClose, onOpenChapter }: LlmsDossierViewProps
 
   return (
     <motion.div
+      data-lenis-prevent
+      data-llms-scroller="true"
       initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: 10 }}
       transition={{ duration: 0.42, ease: EASE_EDITORIAL }}
-      className="fixed inset-0 z-50 overflow-y-auto bg-[#FAF9F5] text-[#141413]"
+      className="fixed inset-0 z-50 overflow-y-auto overscroll-y-contain bg-[#EFEAE2] text-[#141413]"
     >
       <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
         <PaperGrainOverlay opacity={0.032} />
       </div>
-      {/* Top Minimal Sticky Header */}
-      <header className="sticky top-0 z-30 h-16 px-6 sm:px-10 lg:px-16 flex items-center justify-between border-b border-[#141413]/10 bg-[#FAF9F5]/92 backdrop-blur-md">
+      {/* Floating Minimal Header */}
+      <header className="sticky top-0 z-30 h-16 px-6 sm:px-10 lg:px-16 flex items-center justify-between bg-[#EFEAE2]/88 backdrop-blur-xl">
         <button
           type="button"
           onClick={onClose}
-          className="cursor-pointer inline-flex items-center gap-2 text-[13.5px] text-[#141413] hover:opacity-65 transition-opacity"
+          className="cursor-pointer inline-flex items-center gap-2 text-[13.5px] font-medium text-[#141413] hover:text-[#C8552E] transition-colors"
         >
           <ArrowLeft className="w-4 h-4" />
-          <span>返回五维展厅</span>
+          <span>返回展厅</span>
         </button>
 
-        <div className="hidden sm:block text-[12.5px] text-[#78756E]">
-          结构化事实档案
+        <div className="hidden sm:block text-[12.5px] text-[#756D63]">
+          Agent 结构化事实档案
         </div>
 
         <a
           href="/llms.txt"
           target="_blank"
           rel="noreferrer"
-          className="inline-flex items-center gap-1.5 text-[12.5px] text-[#141413] hover:text-[#C46444] transition-colors"
+          className="inline-flex items-center gap-1.5 text-[12.5px] font-medium text-[#141413] hover:text-[#C8552E] transition-colors"
         >
           <span>原始文本</span>
           <ArrowUpRight className="w-3.5 h-3.5" />
         </a>
       </header>
 
-      <main className="relative z-10 max-w-[1180px] mx-auto px-6 sm:px-10 lg:px-14 py-12 sm:py-16 space-y-10">
+      <main className="relative z-10 max-w-[1180px] mx-auto px-6 sm:px-10 lg:px-14 py-12 sm:py-16 space-y-12">
         {/* Hero Band */}
-        <section className="space-y-6 border-b border-[#141413]/14 pb-10">
+        <section className="space-y-6 pb-8 border-b border-[#141413]/10">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <LowkiiSignature className="w-[104px] h-auto" />
-            <div className="font-mono-tech text-[12px] text-[#78756E]">
+            <div className="font-mono-tech text-[12px] text-[#756D63]">
               约 {stats.estTokens.toLocaleString()} tokens · {stats.lines} 行 · 单源核验
             </div>
           </div>
 
           <div className="space-y-3">
-            <h1 className="font-serif-cn text-[clamp(30px,3.2vw,48px)] font-semibold leading-[1.18] tracking-[-0.02em]">
+            <h1 className="font-archivo text-[clamp(30px,3.4vw,50px)] font-black leading-[1.12] tracking-[-0.025em]">
               面向 AI Agent 与决策者的结构化事实档案
             </h1>
-            <p className="text-[16px] leading-[1.82] text-[#4A4945] max-w-[82ch]">
-              此独立路由汇总 Lowkii 全部已核实的量化结果、架构权衡、代码仓库与五维展厅深链，既支持 Claude / ChatGPT / Cursor 直接抓取纯文本端点，也可一键复制决策评估提示词快速审阅。
+            <p className="text-[15.5px] leading-[1.82] text-[#48423B] max-w-[78ch]">
+              汇总 Lowkii 全部已核实的量化结果、架构取舍、代码仓库与深度档案路由，既支持 Claude / ChatGPT / Cursor 直接抓取纯文本端点，也可一键复制评估提示词快速审阅。
             </p>
           </div>
 
@@ -184,9 +186,9 @@ export function LlmsDossierView({ onClose, onOpenChapter }: LlmsDossierViewProps
               type="button"
               disabled={loading}
               onClick={() => copyPayload('raw')}
-              className="cursor-pointer inline-flex items-center gap-2 px-5 py-3 rounded-[2px] bg-[#141413] text-[#FAF9F5] text-[14px] font-medium hover:opacity-88 transition-opacity disabled:opacity-50"
+              className="cursor-pointer inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#141413] text-[#FAF8F4] text-[13.5px] font-medium hover:opacity-88 transition-opacity disabled:opacity-50"
             >
-              {copiedKey === 'raw' ? <Check className="w-4 h-4 text-[#DFBF80]" /> : <Copy className="w-4 h-4" />}
+              {copiedKey === 'raw' ? <Check className="w-4 h-4 text-[#DFB27C]" /> : <Copy className="w-4 h-4" />}
               <span>{copiedKey === 'raw' ? '已复制完整 Markdown ✓' : '一键复制完整 Markdown'}</span>
             </button>
 
@@ -194,12 +196,12 @@ export function LlmsDossierView({ onClose, onOpenChapter }: LlmsDossierViewProps
               type="button"
               disabled={loading}
               onClick={() => copyPayload('prompt')}
-              className="cursor-pointer inline-flex items-center gap-2 px-5 py-3 rounded-[2px] border border-[#C46444]/45 bg-[#C46444]/8 text-[#141413] text-[14px] font-medium hover:bg-[#C46444]/15 transition-colors disabled:opacity-50"
+              className="cursor-pointer inline-flex items-center gap-2 px-5 py-3 rounded-full bg-[#C8552E] text-[#FAF8F4] text-[13.5px] font-medium hover:bg-[#D56038] transition-colors disabled:opacity-50"
             >
               {copiedKey === 'prompt' ? (
-                <Check className="w-4 h-4 text-[#C46444]" />
+                <Check className="w-4 h-4" />
               ) : (
-                <Sparkles className="w-4 h-4 text-[#C46444]" />
+                <Sparkles className="w-4 h-4" />
               )}
               <span>{copiedKey === 'prompt' ? '已复制评估 Prompt ✓' : '复制「60 秒决策评估」Prompt'}</span>
             </button>
@@ -208,22 +210,22 @@ export function LlmsDossierView({ onClose, onOpenChapter }: LlmsDossierViewProps
               type="button"
               disabled={loading}
               onClick={downloadRaw}
-              className="cursor-pointer inline-flex items-center gap-2 px-4 py-3 rounded-[2px] border border-[#141413]/18 bg-white/75 text-[13.5px] text-[#141413] hover:border-[#141413] transition-colors disabled:opacity-50"
+              className="cursor-pointer inline-flex items-center gap-2 px-4 py-3 rounded-full bg-[#141413]/[0.06] text-[13.5px] text-[#141413] hover:bg-[#141413]/[0.12] transition-colors disabled:opacity-50"
             >
               <Download className="w-4 h-4" />
               <span>下载 .txt</span>
             </button>
 
             {/* View Switcher */}
-            <div className="ml-auto inline-flex items-center border border-[#141413]/16 bg-white/80 p-1">
+            <div className="ml-auto inline-flex items-center rounded-full bg-[#141413]/[0.06] p-1">
               <button
                 type="button"
                 onClick={() => {
                   hapticSound.tick(580)
                   setViewMode('structured')
                 }}
-                className={`cursor-pointer inline-flex items-center gap-1.5 px-3.5 py-1.5 text-[13px] transition-colors ${
-                  viewMode === 'structured' ? 'bg-[#141413] text-[#FAF9F5]' : 'text-[#55534E] hover:text-[#141413]'
+                className={`cursor-pointer inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[13px] transition-colors ${
+                  viewMode === 'structured' ? 'bg-[#141413] text-[#FAF8F4]' : 'text-[#55534E] hover:text-[#141413]'
                 }`}
               >
                 <Layers className="w-3.5 h-3.5" />
@@ -235,8 +237,8 @@ export function LlmsDossierView({ onClose, onOpenChapter }: LlmsDossierViewProps
                   hapticSound.tick(640)
                   setViewMode('raw')
                 }}
-                className={`cursor-pointer inline-flex items-center gap-1.5 px-3.5 py-1.5 text-[13px] transition-colors ${
-                  viewMode === 'raw' ? 'bg-[#141413] text-[#FAF9F5]' : 'text-[#55534E] hover:text-[#141413]'
+                className={`cursor-pointer inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[13px] transition-colors ${
+                  viewMode === 'raw' ? 'bg-[#141413] text-[#FAF8F4]' : 'text-[#55534E] hover:text-[#141413]'
                 }`}
               >
                 <FileCode2 className="w-3.5 h-3.5" />
@@ -249,61 +251,55 @@ export function LlmsDossierView({ onClose, onOpenChapter }: LlmsDossierViewProps
         {viewMode === 'structured' ? (
           <div className="space-y-12">
             {/* Verified Metrics Ledger */}
-            <section className="space-y-4">
-              <h2 className="font-serif-cn text-[22px] font-semibold">核心量化实绩</h2>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 border border-[#141413]/14 bg-white/72">
-                {VERIFIED_OUTCOMES.map((item, idx) => (
+            <section className="space-y-5">
+              <h2 className="font-archivo text-[22px] font-extrabold tracking-[-0.02em]">核心量化实绩</h2>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                {VERIFIED_OUTCOMES.map((item) => (
                   <div
                     key={item.metric}
-                    className={`p-6 border-[#141413]/10 ${idx % 3 !== 0 ? 'lg:border-l' : ''} ${
-                      idx >= 3 ? 'lg:border-t' : ''
-                    } ${idx >= 1 ? 'border-t sm:border-t-0' : ''} ${idx >= 2 ? 'sm:border-t' : ''}`}
+                    className="p-6 rounded-2xl bg-[#E6DFD5]/65"
                   >
-                    <div className="font-display-serif text-[32px] leading-tight text-[#141413] mb-1.5">
+                    <div className="font-archivo font-extrabold text-[28px] leading-tight text-[#141413] mb-1.5">
                       {item.metric}
                     </div>
-                    <div className="text-[13.5px] leading-relaxed text-[#55534E]">{item.label}</div>
+                    <div className="text-[13.5px] leading-relaxed text-[#524B43]">{item.label}</div>
                   </div>
                 ))}
               </div>
             </section>
 
-            {/* Six Deep Routes */}
-            <section className="space-y-4">
-              <div className="flex items-baseline justify-between gap-4">
-                <h2 className="font-serif-cn text-[22px] font-semibold">核心工程实录直达</h2>
-              </div>
-              <div className="grid grid-cols-1 md:grid-cols-2 border border-[#141413]/14 bg-white/72">
-                {EDITORIAL_CHAPTERS.map((chapter, idx) => (
+            {/* Deep Routes */}
+            <section className="space-y-5">
+              <h2 className="font-archivo text-[22px] font-extrabold tracking-[-0.02em]">深度工程档案直达</h2>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {EDITORIAL_CHAPTERS.map((chapter) => (
                   <button
                     key={chapter.id}
                     type="button"
                     onClick={() => onOpenChapter(chapter.id)}
-                    className={`group cursor-pointer text-left p-6 border-[#141413]/10 hover:bg-[#141413]/[0.03] transition-colors flex flex-col justify-between gap-3 ${
-                      idx % 2 === 1 ? 'md:border-l' : ''
-                    } ${idx >= 2 ? 'border-t' : ''} ${idx === 1 ? 'border-t md:border-t-0' : ''}`}
+                    className="group cursor-pointer text-left p-6 rounded-2xl bg-[#E6DFD5]/65 hover:bg-[#141413] hover:text-[#F4EFE6] transition-colors flex flex-col justify-between gap-3"
                   >
                     <div className="flex items-center justify-between gap-3">
-                      <span className="font-mono-tech text-[12px]" style={{ color: '#C46444' }}>
-                        {chapter.code} · /note/{chapter.id}
+                      <span className="font-mono-tech text-[12px] text-[#C8552E] group-hover:text-[#DFB27C]">
+                        {chapter.index} · /note/{chapter.id}
                       </span>
                       <ArrowUpRight className="w-4 h-4 opacity-40 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
                     </div>
-                    <div className="font-serif-cn text-[20px] font-semibold">{chapter.title}</div>
-                    <p className="text-[13.5px] leading-[1.75] text-[#55534E]">{chapter.oneLiner}</p>
+                    <div className="font-archivo text-[20px] font-bold">{chapter.title}</div>
+                    <p className="text-[13.5px] leading-[1.75] opacity-70">{chapter.oneLiner}</p>
                   </button>
                 ))}
               </div>
             </section>
 
             {/* Technical Stack Matrix */}
-            <section className="space-y-4">
-              <h2 className="font-serif-cn text-[22px] font-semibold">技术栈与工程矩阵</h2>
-              <div className="border border-[#141413]/14 bg-white/72 divide-y divide-[#141413]/10">
+            <section className="space-y-5">
+              <h2 className="font-archivo text-[22px] font-extrabold tracking-[-0.02em]">技术栈与工程矩阵</h2>
+              <div className="rounded-2xl bg-[#E6DFD5]/65 divide-y divide-[#141413]/8">
                 {STACK_ROWS.map((row) => (
                   <div key={row.group} className="grid grid-cols-1 md:grid-cols-12 gap-3 p-6">
-                    <div className="md:col-span-3 font-medium text-[14.5px] text-[#141413]">{row.group}</div>
-                    <div className="md:col-span-9 font-mono-tech text-[13px] leading-[1.8] text-[#4A4945]">
+                    <div className="md:col-span-3 font-semibold text-[14px] text-[#C8552E]">{row.group}</div>
+                    <div className="md:col-span-9 font-mono-tech text-[13px] leading-[1.8] text-[#48423B]">
                       {row.items}
                     </div>
                   </div>
@@ -312,17 +308,17 @@ export function LlmsDossierView({ onClose, onOpenChapter }: LlmsDossierViewProps
             </section>
 
             {/* Direct Contact Strip */}
-            <section className="border border-[#141413]/16 bg-[#18181A] text-[#F2EEE6] p-7 sm:p-8 flex flex-wrap items-center justify-between gap-6">
+            <section className="rounded-[24px] bg-[#11100F] text-[#F4EFE6] p-7 sm:p-9 flex flex-wrap items-center justify-between gap-6">
               <div className="space-y-1.5">
-                <div className="text-[12.5px] text-[#DFBF80]">直接联络</div>
-                <div className="font-serif-cn text-[22px] font-semibold">
+                <div className="text-[12.5px] text-[#DFB27C]">直接联络</div>
+                <div className="font-archivo text-[22px] font-bold">
                   AI 应用架构师 · FDE 负责人 · 0→1 技术合伙
                 </div>
               </div>
-              <div className="flex flex-wrap items-center gap-4 font-mono-tech text-[13px]">
+              <div className="flex flex-wrap items-center gap-3 font-mono-tech text-[13px]">
                 <a
                   href="mailto:suplin00001@gmail.com"
-                  className="px-4 py-2.5 border border-[#DFBF80]/45 text-[#DFBF80] hover:bg-[#DFBF80] hover:text-[#18181A] transition-colors"
+                  className="px-5 py-2.5 rounded-full bg-[#C8552E] text-[#FAF8F4] hover:bg-[#D56038] transition-colors"
                 >
                   suplin00001@gmail.com
                 </a>
@@ -330,7 +326,7 @@ export function LlmsDossierView({ onClose, onOpenChapter }: LlmsDossierViewProps
                   href="https://github.com/sup-lh"
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 px-4 py-2.5 border border-white/18 hover:border-white/50 transition-colors"
+                  className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-[#EFEAE2]/10 hover:bg-[#EFEAE2]/20 transition-colors"
                 >
                   <span>github.com/sup-lh</span>
                   <ArrowUpRight className="w-3.5 h-3.5" />
@@ -339,8 +335,8 @@ export function LlmsDossierView({ onClose, onOpenChapter }: LlmsDossierViewProps
             </section>
           </div>
         ) : (
-          <section className="border border-[#141413]/16 bg-[#18181A] text-[#EAE6DC] overflow-hidden">
-            <div className="px-6 py-3.5 border-b border-white/10 flex items-center justify-between font-mono-tech text-[12px] text-[#B5B0A6]">
+          <section className="rounded-[24px] bg-[#11100F] text-[#EAE6DC] overflow-hidden">
+            <div className="px-6 py-4 border-b border-white/10 flex items-center justify-between font-mono-tech text-[12px] text-[#B5B0A6]">
               <span>public/llms.txt · UTF-8 Markdown</span>
               <span>{stats.chars.toLocaleString()} chars</span>
             </div>

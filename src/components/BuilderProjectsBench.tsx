@@ -162,20 +162,16 @@ export function BuilderProjectsBench({ compact = false }: BuilderProjectsBenchPr
   const activeProject =
     REAL_BUILT_PROJECTS.find((p) => p.id === activeId) ?? REAL_BUILT_PROJECTS[0]
 
-  const inkText = '#171412'
-  const inkBody = '#4A433D'
-  const inkMuted = '#766D65'
-  const terracotta = '#B85332'
-  const rule = 'rgba(23, 20, 18, 0.11)'
-  const ruleStrong = 'rgba(23, 20, 18, 0.21)'
+  const inkText = '#141413'
+  const inkBody = '#48423B'
+  const inkMuted = '#756D63'
+  const terracotta = '#C8552E'
+  const rule = 'rgba(20, 20, 19, 0.09)'
 
   return (
-    <div className={`flex flex-col ${compact ? 'gap-7' : 'justify-between gap-6 h-full'}`}>
-      {/* 2×3 Hardcore Engineering Systems Grid */}
-      <div
-        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 border"
-        style={{ borderColor: ruleStrong, backgroundColor: 'rgba(255, 253, 250, 0.56)' }}
-      >
+    <div className={`flex flex-col ${compact ? 'gap-7' : 'justify-between gap-8 h-full'}`}>
+      {/* 2×3 Borderless Tonal Architectural System Tiles (KVART Inverse Highlight!) */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
         {REAL_BUILT_PROJECTS.map((proj, idx) => {
           const isSelected = proj.id === activeProject.id
           const isHighlightTag = proj.visibility === '在线' || proj.visibility === '开源'
@@ -194,50 +190,47 @@ export function BuilderProjectsBench({ compact = false }: BuilderProjectsBenchPr
                 hapticSound.tick(520 + idx * 45)
                 setActiveId(proj.id)
               }}
-              className={`relative cursor-pointer text-left transition-colors duration-200 flex flex-col justify-between ${
-                compact ? 'px-4 py-4 gap-2.5' : 'p-5 gap-4'
-              } ${idx % 3 !== 0 ? 'lg:border-l' : ''} ${idx >= 3 ? 'lg:border-t' : ''} ${
-                idx % 2 === 1 ? 'sm:border-l lg:border-l-0' : ''
-              } ${idx >= 2 ? 'sm:border-t lg:border-t-0' : ''} ${idx >= 1 ? 'border-t sm:border-t-0' : ''}`}
+              className={`relative cursor-pointer text-left rounded-[20px] transition-all duration-300 flex flex-col justify-between ${
+                compact ? 'px-5 py-4 gap-3' : 'p-5 sm:p-6 gap-4'
+              }`}
               style={{
-                borderColor: rule,
-                backgroundColor: isSelected ? 'rgba(184, 83, 50, 0.10)' : 'transparent',
+                backgroundColor: isSelected ? '#141413' : 'rgba(230, 223, 213, 0.62)',
+                color: isSelected ? '#F4EFE6' : inkText,
               }}
             >
-              {isSelected ? (
-                <motion.span
-                  layoutId={compact ? 'stage05-proj-edge' : 'detail05-proj-edge'}
-                  transition={{ type: 'spring', stiffness: 460, damping: 34 }}
-                  className="absolute inset-x-0 top-0 h-[2px]"
-                  style={{ backgroundColor: terracotta }}
-                />
-              ) : null}
-
               <div className="flex items-center justify-between gap-2 text-[11px]">
                 <span
                   className="font-mono-tech shrink-0 whitespace-nowrap"
-                  style={{ color: isHighlightTag ? terracotta : inkMuted }}
+                  style={{
+                    color: isSelected
+                      ? '#DFB27C'
+                      : isHighlightTag
+                        ? terracotta
+                        : inkMuted,
+                  }}
                 >
                   {proj.visibility}
                 </span>
-                <span className="font-mono-tech truncate" style={{ color: inkMuted }}>
+                <span
+                  className="font-mono-tech truncate"
+                  style={{ color: isSelected ? 'rgba(244, 239, 230, 0.58)' : inkMuted }}
+                >
                   {proj.stack}
                 </span>
               </div>
 
               <div>
                 <div
-                  className={`font-serif-cn font-semibold leading-snug ${
-                    compact ? 'text-[16px] whitespace-nowrap' : 'text-[16.5px]'
+                  className={`font-archivo font-bold leading-snug ${
+                    compact ? 'text-[16px] whitespace-nowrap' : 'text-[17px]'
                   }`}
-                  style={{ color: inkText }}
                 >
                   {proj.name}
                 </div>
                 {!compact ? (
                   <div
                     className="text-[12.5px] mt-1 leading-snug whitespace-nowrap overflow-hidden text-ellipsis"
-                    style={{ color: isSelected ? inkBody : inkMuted }}
+                    style={{ color: isSelected ? 'rgba(244, 239, 230, 0.68)' : inkMuted }}
                   >
                     {proj.tagline}
                   </div>
@@ -248,11 +241,8 @@ export function BuilderProjectsBench({ compact = false }: BuilderProjectsBenchPr
         })}
       </div>
 
-      {/* Stationary Focal Project Detail Strip */}
-      <div
-        className={`border-t pt-6 flex flex-col justify-between ${compact ? 'gap-6' : 'flex-1 gap-5'}`}
-        style={{ borderColor: ruleStrong }}
-      >
+      {/* Stationary Focal Project Detail Vessel (Open-Air Tonal Plinth, Zero Borders!) */}
+      <div className="rounded-[24px] bg-[#E6DFD5]/58 p-6 sm:p-8 flex flex-col justify-between gap-6">
         <AnimatePresence mode="wait">
           <motion.div
             key={activeProject.id}
@@ -260,13 +250,13 @@ export function BuilderProjectsBench({ compact = false }: BuilderProjectsBenchPr
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -6 }}
             transition={{ duration: 0.22, ease: EASE_EDITORIAL }}
-            className={`flex flex-col justify-between ${compact ? 'gap-6' : 'flex-1 gap-5'}`}
+            className="flex flex-col justify-between gap-6"
           >
             <div className="space-y-3">
               <div className="flex flex-wrap items-baseline justify-between gap-4">
-                <div className="flex items-baseline gap-3">
+                <div className="flex flex-wrap items-baseline gap-3">
                   <h3
-                    className="font-serif-cn text-[clamp(22px,1.9vw,28px)] font-semibold leading-tight"
+                    className="font-archivo text-[clamp(22px,2vw,30px)] font-extrabold leading-tight tracking-[-0.02em]"
                     style={{ color: inkText }}
                   >
                     {activeProject.name}
@@ -289,8 +279,7 @@ export function BuilderProjectsBench({ compact = false }: BuilderProjectsBenchPr
                     href={activeProject.linkUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1 font-mono-tech text-[12px] transition-opacity hover:opacity-100"
-                    style={{ color: terracotta }}
+                    className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-[#141413] text-[#FAF8F4] font-mono-tech text-[12px] hover:bg-[#C8552E] transition-colors"
                   >
                     <span>{activeProject.linkLabel}</span>
                     <ArrowUpRight className="w-3.5 h-3.5" />
@@ -298,19 +287,25 @@ export function BuilderProjectsBench({ compact = false }: BuilderProjectsBenchPr
                 ) : null}
               </div>
 
-              <p className="text-[15px] leading-[1.82] max-w-[60ch]" style={{ color: inkBody }}>
+              <p className="text-[15px] leading-[1.82] max-w-[64ch]" style={{ color: inkBody }}>
                 {compact ? activeProject.brief : activeProject.summary}
               </p>
             </div>
 
             <div className="space-y-4">
-              <div className="grid grid-cols-3 border-y divide-x" style={{ borderColor: rule }}>
+              <div
+                className="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-5 border-t"
+                style={{ borderColor: rule }}
+              >
                 {activeProject.highlights.map((h) => (
-                  <div key={h.label} className="py-3.5 px-4 first:pl-0 last:pr-0" style={{ borderColor: rule }}>
-                    <div className="font-display-serif text-[25px] leading-none" style={{ color: inkText }}>
+                  <div key={h.label}>
+                    <div
+                      className="font-archivo font-black text-[26px] leading-none tracking-[-0.02em]"
+                      style={{ color: inkText }}
+                    >
                       {h.value}
                     </div>
-                    <div className="text-[12px] mt-1.5 leading-snug" style={{ color: inkMuted }}>
+                    <div className="text-[12.5px] mt-1.5 leading-snug" style={{ color: inkMuted }}>
                       {h.label}
                     </div>
                   </div>

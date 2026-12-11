@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import Lenis from 'lenis'
-import { motion } from 'motion/react'
 import { ArrowDown, ArrowUp, ArrowUpRight, Volume2, VolumeX } from 'lucide-react'
 import type { RevealOrigin } from '../../App'
 import { LowkiiSignature } from '../LowkiiSignature'
@@ -21,21 +20,21 @@ const ARCH_LAYERS = [
     code: 'L3 · 前台三端',
     title: '智能笔尖 · 超级图图 · 觉醒学院',
     stat: '20W+/月 GMV',
-    desc: '作文主站单篇压进 1 分钟，作图与学习中心独立域名直达或由商城一键进入。',
+    desc: '单篇成稿压进 1 分钟，独立域名直达或由商城一键进入。',
   },
   {
     id: 'l2',
     code: 'L2 · 租户平台',
-    title: '应用商城 · 多租户统一中心',
+    title: '应用商城 · 多租户中心',
     stat: 'aiawaken.com',
-    desc: '以 businessId 承接全矩阵租户隔离、统一入口分发、会员权益与三级分销结算。',
+    desc: '以 businessId 统管租户隔离、入口分发与三级分销结算。',
   },
   {
     id: 'l1',
-    code: 'L1 · 五大共享底座',
+    code: 'L1 · 五大底座',
     title: '用户 · 支付 · 笔尖数据 · SSO · 创作网关',
     stat: '上新 3–4月 → 1月',
-    desc: '100% SDK 化复用底座，3 人全栈支撑 5 站矩阵与 1.5 万+ 注册用户。',
+    desc: '100% SDK 化复用，3 人全栈撑起 5 站与 1.5 万+ 注册用户。',
   },
 ] as const
 
@@ -43,19 +42,19 @@ const MONOLITH_PILLARS = [
   {
     num: '01',
     title: '1→9 人 FDE 梯队',
-    sub: '142 家老客盘 · 866 万 ARR · 日消耗 +240%',
+    sub: '142 家老客 · 866 万 ARR',
     slug: 'fde-engine',
   },
   {
     num: '02',
     title: '4 大标杆客户攻坚',
-    sub: '澎尼内网 Dify · 广联智通 616 MAU · 白鹿会 RAG',
+    sub: '澎尼 · 广联智通 · 白鹿会',
     slug: 'flagship-clients',
   },
   {
     num: '03',
     title: '6 套独立架构系统',
-    sub: 'REEYO big.Rat · Miutenn 跨境 · 8 服务 DDD',
+    sub: 'REEYO · Miutenn · 8 服务 DDD',
     slug: 'builder-craft',
   },
 ] as const
@@ -127,12 +126,19 @@ export function MonolithScrollSite({
     }
   }, [])
 
-  // Pause background smooth scroll whenever a detail monograph or /llms overlay is open
+  // Pause background smooth scroll & lock body cleanly whenever a detail monograph or /llms overlay is open
   useEffect(() => {
     const lenis = lenisRef.current
-    if (!lenis) return
-    if (detailOpen) lenis.stop()
-    else lenis.start()
+    if (detailOpen) {
+      lenis?.stop()
+      document.documentElement.style.overflow = 'hidden'
+    } else {
+      document.documentElement.style.overflow = ''
+      lenis?.start()
+    }
+    return () => {
+      document.documentElement.style.overflow = ''
+    }
   }, [detailOpen])
 
   // Initial deep-link scroll for `/reel`
@@ -283,9 +289,9 @@ export function MonolithScrollSite({
           <div className="hidden md:flex items-center gap-1 text-[12.5px] font-medium">
             {[
               { id: 'monoliths', label: '支柱' },
-              { id: 'reel', label: '实拍' },
+              { id: 'reel', label: '演示' },
               { id: 'architecture', label: '架构' },
-              { id: 'work', label: '作品' },
+              { id: 'work', label: '档案' },
             ].map((item) => (
               <button
                 key={item.id}
@@ -343,34 +349,6 @@ export function MonolithScrollSite({
           }}
         >
           LOWKII
-        </div>
-
-        {/* Floating Ventra-Style Tilted Architectural Pointer Flags (Desktop) */}
-        <div className="hidden lg:block pointer-events-none absolute inset-0 z-20 max-w-[1440px] mx-auto">
-          <motion.div
-            initial={{ opacity: 0, x: -18 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.7, delay: 0.25 }}
-            className="absolute top-[25%] left-[21%] -rotate-2 px-3.5 py-1.5 bg-[#FAF8F4]/92 text-[#141413] font-mono-tech text-[10.5px] tracking-[0.14em] shadow-[0_12px_30px_rgba(0,0,0,0.12)]"
-          >
-            AI ARCHITECT · FDE LEAD
-          </motion.div>
-          <motion.div
-            initial={{ opacity: 0, x: 18 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.7, delay: 0.35 }}
-            className="absolute top-[39%] right-[19%] rotate-3 px-3.5 py-1.5 bg-[#C8552E] text-[#FAF8F4] font-mono-tech text-[10.5px] tracking-[0.14em] shadow-[0_12px_30px_rgba(0,0,0,0.28)]"
-          >
-            SHENZHEN → 142 ENTERPRISES
-          </motion.div>
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.45 }}
-            className="absolute bottom-[30%] right-[26%] -rotate-1 px-3 py-1 bg-[#FAF8F4]/92 text-[#141413] font-mono-tech text-[10.5px] tracking-[0.14em] shadow-[0_12px_30px_rgba(0,0,0,0.22)]"
-          >
-            2025 — 2026
-          </motion.div>
         </div>
 
         {/* Center Real Three.js 3D Gyro-Monolith Sculpture Breaking IN FRONT of `LOWKII` */}
@@ -500,11 +478,6 @@ export function MonolithScrollSite({
               />
             </button>
           ))}
-
-          {/* Bottom-left Whisper Caption */}
-          <div className="pointer-events-none absolute bottom-7 left-6 sm:left-12 lg:left-16 z-20 font-mono-tech text-[11px] tracking-[0.2em] uppercase text-[#F4EFE6]/36">
-            WHAT WE BUILD · 01 — 03
-          </div>
         </div>
       </section>
 
@@ -555,15 +528,15 @@ export function MonolithScrollSite({
             {/* Left 4 Cols: Bold Title & Interactive Layer Selector */}
             <div className="lg:col-span-4 space-y-7">
               <div className="space-y-3">
-                <div className="font-mono-tech text-[11px] uppercase tracking-[0.2em] text-[#C8552E]">
-                  Architecture · 知墨觉醒 AI（2025）
+                <div className="font-mono-tech text-[11.5px] tracking-[0.1em] text-[#C8552E]">
+                  知墨觉醒 AI · 2025
                 </div>
                 <h3 className="font-archivo text-[clamp(32px,3.6vw,56px)] font-black leading-[1.06] tracking-[-0.03em]">
                   三层承重，
                   <span className="block text-[#141413]/42">共用五大底座。</span>
                 </h3>
-                <p className="text-[14.5px] leading-[1.82] text-[#4E4840]">
-                  3 人核心团队 0→1 跑出 5 站商业矩阵：应用商城统一承接所有用户租户治理，五大共享底座 100% SDK 化，新站上新从 3–4 个月压至 1 个月。
+                <p className="text-[14.5px] leading-[1.78] text-[#4E4840]">
+                  3 人全栈 0→1 落地 5 站商业矩阵：应用商城统一承接多租户治理，五大底座 100% SDK 化，新站上新压至 1 个月。
                 </p>
               </div>
 
@@ -660,9 +633,9 @@ export function MonolithScrollSite({
           {/* 4C · ShieldFont-Style Monumental Numbers Floating Freely in Open Air (Zero Boxes!) */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-12 lg:gap-16 pt-8">
             {[
-              { big: '142', unit: '家', title: '华南老客盘统筹', sub: '866 万 ARR · Q4 NDR 106.65% · 广深 9 人 FDE 梯队' },
-              { big: '20W+', unit: '/月', title: '智能笔尖主营收 GMV', sub: '3 人全栈 0→1 打造 5 站商业矩阵 · 1.5 万+ 注册' },
-              { big: '8', unit: '服务', title: 'Go DDD 自研微服务集群', sub: '叠加 REEYO big.Rat 防幻觉 SaaS 与 Miutenn 跨境闭环' },
+              { big: '142', unit: '家', title: '华南老客盘统筹', sub: '866 万 ARR · Q4 NDR 106.65%' },
+              { big: '20W+', unit: '/月', title: '智能笔尖主营收 GMV', sub: '5 站商业矩阵 · 1.5 万+ 注册' },
+              { big: '8', unit: '服务', title: 'Go DDD 自研微服务集群', sub: '叠加 REEYO 与 Miutenn 线上闭环' },
             ].map((m) => (
               <div key={m.title} className="space-y-3">
                 <div className="flex items-baseline gap-2">
@@ -722,12 +695,7 @@ export function MonolithScrollSite({
         id="contact"
         className="relative w-full min-h-[86svh] bg-[#EFEAE2] text-[#141413] pt-16 sm:pt-24 pb-0 px-6 sm:px-10 lg:px-16 flex flex-col justify-between overflow-hidden"
       >
-        <div className="relative z-10 max-w-[1200px] mx-auto w-full text-center space-y-10 my-auto py-12">
-          {/* Concise Career Signature Line (Full timeline inside /note/builder-craft) */}
-          <div className="font-mono-tech text-[11.5px] sm:text-[12.5px] tracking-[0.1em] text-[#665E54]">
-            数智玄策 · 广深 9 人 FDE 负责人（2026–至今） · 知墨觉醒 AI · 全栈负责人（2025） · 广州商学院本科（2025）
-          </div>
-
+        <div className="relative z-10 max-w-[1200px] mx-auto w-full text-center space-y-9 my-auto py-12">
           <h2 className="font-archivo font-black text-[clamp(44px,6.8vw,108px)] leading-[0.98] tracking-[-0.04em]">
             Let&apos;s build something
             <span className="font-display-serif italic font-normal text-[#C8552E] block mt-1">
@@ -735,8 +703,8 @@ export function MonolithScrollSite({
             </span>
           </h2>
 
-          <p className="text-[15.5px] sm:text-[17px] text-[#4E4840] max-w-[44ch] mx-auto leading-relaxed">
-            欢迎交流 AI 应用架构师、FDE / 交付负责人与 0→1 技术合伙机会。
+          <p className="text-[15.5px] sm:text-[17px] text-[#4E4840] mx-auto leading-relaxed">
+            欢迎交流 AI 架构、FDE 负责人与 0→1 技术合伙。
           </p>
 
           {/* ShieldFont-Inspired Oversized Tactile Pill CTAs */}
@@ -767,34 +735,40 @@ export function MonolithScrollSite({
             </a>
           </div>
 
-          {/* Quiet Secondary Links */}
-          <div className="flex flex-wrap items-center justify-center gap-6 pt-6 font-mono-tech text-[12px] text-[#665E54]">
-            <button
-              type="button"
-              onClick={(e) => onOpenChapter('builder-craft', { x: e.clientX, y: e.clientY })}
-              className="cursor-pointer hover:text-[#C8552E] transition-colors"
-            >
-              全部 6 套系统架构档案 ↗
-            </button>
-            <span className="opacity-30">·</span>
-            {onOpenLlms ? (
+          {/* Quiet Secondary Links + Anchored Career Signature */}
+          <div className="space-y-4 pt-6">
+            <div className="flex flex-wrap items-center justify-center gap-6 font-mono-tech text-[12px] text-[#665E54]">
               <button
                 type="button"
-                onClick={onOpenLlms}
+                onClick={(e) => onOpenChapter('builder-craft', { x: e.clientX, y: e.clientY })}
                 className="cursor-pointer hover:text-[#C8552E] transition-colors"
               >
-                Agent 结构化事实档案
+                全部 6 套系统架构档案 ↗
               </button>
-            ) : null}
-            <span className="opacity-30">·</span>
-            <button
-              type="button"
-              onClick={() => scrollToId('hero')}
-              className="cursor-pointer inline-flex items-center gap-1 hover:text-[#141413] transition-colors"
-            >
-              <span>回到顶部</span>
-              <ArrowUp className="w-3.5 h-3.5" />
-            </button>
+              <span className="opacity-30">·</span>
+              {onOpenLlms ? (
+                <button
+                  type="button"
+                  onClick={onOpenLlms}
+                  className="cursor-pointer hover:text-[#C8552E] transition-colors"
+                >
+                  Agent 结构化事实档案
+                </button>
+              ) : null}
+              <span className="opacity-30">·</span>
+              <button
+                type="button"
+                onClick={() => scrollToId('hero')}
+                className="cursor-pointer inline-flex items-center gap-1 hover:text-[#141413] transition-colors"
+              >
+                <span>回到顶部</span>
+                <ArrowUp className="w-3.5 h-3.5" />
+              </button>
+            </div>
+
+            <div className="text-[12px] text-[#7A7267]">
+              数智玄策 广深 FDE 负责人（2026–至今） · 知墨觉醒 AI 全栈负责人（2025） · 广州商学院（2025）
+            </div>
           </div>
         </div>
 

@@ -53,10 +53,10 @@ test.describe('Awwwards Monolith Continuous Scroll QA', () => {
     await page.waitForTimeout(450)
     await page.screenshot({ path: resolve(outDir, '03-monolith-pillars.png') })
 
-    // 4. Act 3: Floating Cinema Reel
+    // 4. Act 3: Floating Cinema Reel (FDE 案例演示)
     await scrollToEl('#reel', 0.0)
     await page.waitForTimeout(400)
-    await expect(page.getByText('FDE 产物')).toBeVisible()
+    await expect(page.getByText('FDE 案例演示')).toBeVisible()
     await page.screenshot({ path: resolve(outDir, '04-cinema-reel.png') })
 
     // 5. Ventra Gradient Mist Bridge #1 + Act 4A Manifesto
@@ -98,19 +98,40 @@ test.describe('Awwwards Monolith Continuous Scroll QA', () => {
     await expect(page.getByRole('button', { name: '已复制邮箱 ✓' })).toBeVisible()
     await page.screenshot({ path: resolve(outDir, '10-finale.png') })
 
-    // 11. Verify Detail Monograph opens & scrolls natively
+    // 11. Verify Detail Monograph opens & scrolls natively via REAL mouse.wheel!
     await page.evaluate(() => window.__EDITORIAL_DEBUG__?.openChapter('builder-craft'))
-    await page.waitForTimeout(700)
-    await expect(page.locator('[data-detail-scroller="true"]').getByText('核心系统架构拆解')).toBeVisible()
+    await page.waitForTimeout(750)
+    const detailScroller = page.locator('[data-detail-scroller="true"]')
+    await expect(detailScroller.getByText('全栈工程与自研系统')).toBeVisible()
+    await page.screenshot({ path: resolve(outDir, '12-detail-cover.png') })
+
+    // Move pointer into detail overlay and dispatch genuine mouse wheel scroll
+    await page.mouse.move(720, 480)
+    await page.mouse.wheel(0, 720)
+    await page.waitForTimeout(450)
+    await page.mouse.wheel(0, 520)
+    await page.waitForTimeout(450)
+    const detailScrollTop = await detailScroller.evaluate((el) => el.scrollTop)
+    expect(detailScrollTop).toBeGreaterThan(300)
+    await expect(detailScroller.getByText('核心系统架构拆解')).toBeVisible()
+    await page.screenshot({ path: resolve(outDir, '13-detail-scrolled.png') })
+
     await page.keyboard.press('Escape')
     await page.waitForTimeout(600)
 
-    // 12. Verify /llms & /llms.txt
+    // 12. Verify /llms & /llms.txt + REAL mouse.wheel scroll inside /llms
     const rawResp = await page.request.get('/llms.txt')
     expect(rawResp.status()).toBe(200)
     await page.goto('/llms', { waitUntil: 'networkidle' })
     await page.waitForTimeout(450)
-    await expect(page.getByText('面向 AI Agent 与决策者的结构化事实档案')).toBeVisible()
+    const llmsScroller = page.locator('[data-llms-scroller="true"]')
+    await expect(llmsScroller.getByText('面向 AI Agent 与决策者的结构化事实档案')).toBeVisible()
+    await page.mouse.move(720, 480)
+    await page.mouse.wheel(0, 620)
+    await page.waitForTimeout(400)
+    const llmsScrollTop = await llmsScroller.evaluate((el) => el.scrollTop)
+    expect(llmsScrollTop).toBeGreaterThan(180)
+    await page.screenshot({ path: resolve(outDir, '14-llms-scrolled.png') })
 
     // 13. Mobile 390x844 Zero Horizontal Overflow
     await page.setViewportSize({ width: 390, height: 844 })

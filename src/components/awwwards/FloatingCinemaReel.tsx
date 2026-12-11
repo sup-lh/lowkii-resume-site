@@ -150,14 +150,11 @@ export function FloatingCinemaReel({ onOpenChapter }: FloatingCinemaReelProps) {
       <div className="relative z-10 w-full max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
         {/* LEFT 4 COLS: Sculptural Title + Tactile Pill Film Switcher (ZERO Boxes!) */}
         <div className="lg:col-span-4 space-y-8 order-2 lg:order-1">
-          <div className="space-y-3">
-            <div className="font-mono-tech text-[11px] uppercase tracking-[0.22em] text-[#D98A5C]">
-              Live Screening · 实拍产物
-            </div>
+          <div className="space-y-2">
             <h2 className="font-archivo text-[clamp(36px,3.8vw,60px)] font-black leading-[1.06] tracking-[-0.03em]">
-              FDE 产物
+              FDE 案例演示
               <span className="font-display-serif italic font-normal text-[#DFB27C] block mt-0.5">
-                In Motion.
+                Demo Reel.
               </span>
             </h2>
           </div>
@@ -344,8 +341,8 @@ export function FloatingCinemaReel({ onOpenChapter }: FloatingCinemaReelProps) {
         {/* RIGHT 4 COLS: Quiet Open-Air Chapter Jump Markers + Deep Dossier CTA */}
         <div className="lg:col-span-4 space-y-8 lg:pl-8 order-3">
           <div className="space-y-2">
-            <div className="font-mono-tech text-[11px] uppercase tracking-[0.2em] text-[#F4EFE6]/38">
-              Chapters · 画面切片
+            <div className="text-[12px] tracking-[0.06em] text-[#F4EFE6]/38">
+              章节节点
             </div>
             <div className="space-y-1 pt-2">
               {activeFilm.chapters.map((ch, idx) => {
@@ -384,18 +381,31 @@ export function FloatingCinemaReel({ onOpenChapter }: FloatingCinemaReelProps) {
             </div>
           </div>
 
-          <div className="pt-2">
+          <div className="pt-2 flex flex-wrap items-center gap-6">
             <button
               type="button"
               data-cursor="OPEN"
               onClick={(e) => onOpenChapter(activeFilm.linkedChapterSlug, { x: e.clientX, y: e.clientY })}
-              className="group cursor-pointer inline-flex items-center gap-2.5 text-[14px] font-medium text-[#DFB27C] hover:text-[#F4EFE6] transition-colors"
+              className="group cursor-pointer inline-flex items-center gap-2 text-[14px] font-medium text-[#DFB27C] hover:text-[#F4EFE6] transition-colors"
             >
               <span className="border-b border-[#DFB27C]/45 pb-0.5 group-hover:border-[#F4EFE6]">
-                阅读对应架构实录
+                阅读底层架构
               </span>
               <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </button>
+
+            {activeFilm.liveUrl ? (
+              <a
+                href={activeFilm.liveUrl}
+                target="_blank"
+                rel="noreferrer"
+                data-cursor="OPEN"
+                className="inline-flex items-center gap-1.5 font-mono-tech text-[12px] text-[#F4EFE6]/55 hover:text-[#F4EFE6] transition-colors"
+              >
+                <span>{activeFilm.liveLabel}</span>
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </a>
+            ) : null}
           </div>
         </div>
       </div>

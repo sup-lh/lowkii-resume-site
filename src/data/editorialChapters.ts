@@ -64,12 +64,28 @@ export interface EditorialChapter {
      04 · smart-nib-matrix  (Beat 4 · 上一份工作 · 智能笔尖与五大中台)
      05 · builder-craft     (Beat 5 · 做事风格与构建底色 · 工程克制 × 独立造物)
    ============================================================================ */
+const MONOLITH_PAPER_THEME: EditorialTheme = {
+  isDark: false,
+  bg: '#EFEAE2',
+  bgSubtle: '#E6DFD5',
+  paperWash:
+    'radial-gradient(circle at 76% 24%, rgba(200, 85, 46, 0.06) 0%, rgba(255, 252, 246, 0.35) 48%, transparent 74%)',
+  text: '#141413',
+  body: '#48423B',
+  muted: '#756D63',
+  rule: 'rgba(20, 20, 19, 0.09)',
+  ruleStrong: 'rgba(20, 20, 19, 0.16)',
+  accent: '#C8552E',
+  terminalBg: 'rgba(20, 20, 19, 0.045)',
+  terminalBorder: 'rgba(20, 20, 19, 0.11)',
+}
+
 export const EDITORIAL_CHAPTERS: readonly EditorialChapter[] = [
   {
     id: 'fde-engine',
     index: '01',
     roman: 'I',
-    code: 'NOTE.01',
+    code: 'ARCHIVE.01',
     englishTitle: 'From Frontline to Scale',
     title: '从一线攻坚到带队放大',
     subtitle: 'Execution-Rooted Leadership & Delivery Scale',
@@ -90,21 +106,7 @@ export const EDITORIAL_CHAPTERS: readonly EditorialChapter[] = [
       { value: '142', unit: '家', label: '统筹老客盘（866 万 ARR）' },
       { value: '+240', unit: '%', label: '区域 AI 日消耗 8.8万→30万' },
     ],
-    theme: {
-      isDark: false,
-      bg: '#EFE9DD',
-      bgSubtle: '#E6DEC9',
-      paperWash:
-        'radial-gradient(circle at 76% 42%, rgba(214, 134, 96, 0.12) 0%, rgba(255, 252, 245, 0.42) 48%, transparent 74%)',
-      text: '#161513',
-      body: '#48453E',
-      muted: '#746F66',
-      rule: 'rgba(22, 21, 19, 0.11)',
-      ruleStrong: 'rgba(22, 21, 19, 0.21)',
-      accent: '#C05C3B',
-      terminalBg: 'rgba(22, 21, 19, 0.04)',
-      terminalBorder: 'rgba(22, 21, 19, 0.12)',
-    },
+    theme: MONOLITH_PAPER_THEME,
     records: [
       {
         indexTag: '一线深耕 · 复盘沉淀',
@@ -175,9 +177,9 @@ export const EDITORIAL_CHAPTERS: readonly EditorialChapter[] = [
   },
   {
     id: 'flagship-clients',
-    index: '03',
-    roman: 'III',
-    code: 'NOTE.03',
+    index: '02',
+    roman: 'II',
+    code: 'ARCHIVE.02',
     englishTitle: 'Flagship Clients',
     title: '标杆客户攻坚与架构取舍',
     subtitle: 'Intranet Deployment · RAG V1→V3 · Multi-Agent',
@@ -198,21 +200,7 @@ export const EDITORIAL_CHAPTERS: readonly EditorialChapter[] = [
       { value: 'V1→V3', label: '白鹿会 RAG 三代架构取舍' },
       { value: '30→60', unit: '%', label: '一方蔚离线盲测准确率翻倍' },
     ],
-    theme: {
-      isDark: false,
-      bg: '#E6EBE6',
-      bgSubtle: '#F4F7F4',
-      paperWash:
-        'radial-gradient(circle at 24% 28%, rgba(255, 255, 252, 0.65) 0%, rgba(188, 204, 190, 0.18) 46%, transparent 74%)',
-      text: '#151A17',
-      body: '#414944',
-      muted: '#69736C',
-      rule: 'rgba(21, 26, 23, 0.11)',
-      ruleStrong: 'rgba(21, 26, 23, 0.21)',
-      accent: '#B85332',
-      terminalBg: 'rgba(21, 26, 23, 0.04)',
-      terminalBorder: 'rgba(21, 26, 23, 0.12)',
-    },
+    theme: MONOLITH_PAPER_THEME,
     records: [
       {
         indexTag: 'P0 · 内网隔离与审批',
@@ -283,9 +271,9 @@ export const EDITORIAL_CHAPTERS: readonly EditorialChapter[] = [
   },
   {
     id: 'smart-nib-matrix',
-    index: '04',
-    roman: 'IV',
-    code: 'NOTE.04',
+    index: '03',
+    roman: 'III',
+    code: 'ARCHIVE.03',
     englishTitle: 'Commercial SaaS',
     title: '智能笔尖与五大中台',
     subtitle: '2025 Previous Role · 5 Live SaaS × 5 Mid-Platforms',
@@ -306,21 +294,7 @@ export const EDITORIAL_CHAPTERS: readonly EditorialChapter[] = [
       { value: '20W+', unit: '/月', label: '智能笔尖主营收 GMV' },
       { value: '3–4月→1月', label: '五大中台上新周期压缩' },
     ],
-    theme: {
-      isDark: false,
-      bg: '#E7EEF6',
-      bgSubtle: '#DCE6F2',
-      paperWash:
-        'radial-gradient(circle at 28% 26%, rgba(255, 255, 255, 0.72) 0%, rgba(176, 200, 232, 0.22) 48%, transparent 74%)',
-      text: '#142238',
-      body: '#3C4F6A',
-      muted: '#667994',
-      rule: 'rgba(20, 34, 56, 0.12)',
-      ruleStrong: 'rgba(20, 34, 56, 0.22)',
-      accent: '#1E4D8C',
-      terminalBg: 'rgba(30, 77, 140, 0.05)',
-      terminalBorder: 'rgba(20, 34, 56, 0.13)',
-    },
+    theme: MONOLITH_PAPER_THEME,
     records: [
       {
         indexTag: '前台三端',
@@ -391,9 +365,9 @@ export const EDITORIAL_CHAPTERS: readonly EditorialChapter[] = [
   },
   {
     id: 'builder-craft',
-    index: '05',
-    roman: 'V',
-    code: 'NOTE.05',
+    index: '04',
+    roman: 'IV',
+    code: 'ARCHIVE.04',
     englishTitle: 'Full-Stack Systems',
     title: '全栈工程与自研系统',
     subtitle: 'REEYO · Miutenn · Go DDD · Video Compiler · Toolchain',
@@ -414,21 +388,7 @@ export const EDITORIAL_CHAPTERS: readonly EditorialChapter[] = [
       { value: '8', unit: '服务', label: 'Go DDD gRPC 微服务集群' },
       { value: '2', unit: '套在线', label: 'tkpanel / miutenn 实时可验' },
     ],
-    theme: {
-      isDark: false,
-      bg: '#F1E8DF',
-      bgSubtle: '#E7DACD',
-      paperWash:
-        'radial-gradient(circle at 78% 36%, rgba(214, 122, 82, 0.13) 0%, rgba(255, 251, 246, 0.44) 48%, transparent 74%)',
-      text: '#171412',
-      body: '#4A433D',
-      muted: '#766D65',
-      rule: 'rgba(23, 20, 18, 0.11)',
-      ruleStrong: 'rgba(23, 20, 18, 0.21)',
-      accent: '#B85332',
-      terminalBg: 'rgba(23, 20, 18, 0.04)',
-      terminalBorder: 'rgba(23, 20, 18, 0.12)',
-    },
+    theme: MONOLITH_PAPER_THEME,
     records: [
       {
         indexTag: 'REEYO · 防幻觉 SaaS',

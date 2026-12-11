@@ -110,114 +110,90 @@ function StillPrecisionBand({ chapter, registerSectionRef }: ChapterBandProps) {
   const activeStep = STILL_LOOP_STEPS[activeVesselIdx]
 
   return (
-    <section data-band="editorial-records" className="pt-14 sm:pt-18" aria-label="关键交付记录">
-      {/* Still Tier 1 + Diffused-Dot 5×7 Interactive Diagonal Ripple North-Star Ledger */}
-      <div className="mb-12">
-        <div className="mb-5">
-          <div className="text-[13.5px] font-medium tracking-[0.02em]" style={{ color: theme.accent }}>
-            交付体征
+    <section data-band="editorial-records" className="pt-8 sm:pt-12" aria-label="关键交付记录">
+      {/* Tonal North-Star Interactive 5×7 DotMatrix Metric Vessel (Zero Spreadsheet Boxes!) */}
+      <div className="mb-14 rounded-[28px] bg-[#E6DFD5]/60 p-6 sm:p-9 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
+        {/* Left North-Star Interactive 5×7 DotMatrix Metric */}
+        <div className="lg:col-span-5 flex flex-col justify-between gap-6">
+          <div>
+            <div className="text-[12.5px] font-medium mb-3 text-[#C8552E]">
+              {activeStep.metricTitle}
+            </div>
+            <div className="inline-flex items-end gap-2 my-1">
+              <DotMatrixNumber
+                value={activeStep.matrix}
+                size="xl"
+                activeColor={activeVesselIdx === 1 ? theme.accent : theme.text}
+                inactiveColor="rgba(20, 20, 19, 0.075)"
+              />
+              {activeStep.unit ? (
+                <span className="font-sans text-[15px] font-medium opacity-75 mb-0.5">
+                  {activeStep.unit}
+                </span>
+              ) : null}
+            </div>
+            <div className="text-[13.5px] mt-3 leading-relaxed" style={{ color: theme.body }}>
+              {activeStep.metricSub}
+            </div>
+          </div>
+
+          {/* Quiet CSS BulletBar for Q4 NDR 106.65% vs 100% baseline */}
+          <div className="space-y-1.5">
+            <div className="flex items-center justify-between font-mono-tech text-[11px]" style={{ color: theme.muted }}>
+              <span>Q4 实际净留存率 NDR</span>
+              <span style={{ color: theme.text }} className="font-medium">
+                106.65%
+              </span>
+            </div>
+            <div className="relative h-[4px] w-full rounded-full overflow-hidden" style={{ backgroundColor: theme.rule }}>
+              <div
+                className="h-full rounded-full"
+                style={{ width: '92%', backgroundColor: theme.accent }}
+              />
+            </div>
           </div>
         </div>
 
-        <div
-          className="grid grid-cols-1 lg:grid-cols-12 border-y"
-          style={{ borderColor: theme.ruleStrong }}
-        >
-          {/* Left North-Star Interactive 5×7 DotMatrix Metric */}
-          <div
-            className="lg:col-span-5 py-7 lg:pr-8 lg:border-r flex flex-col justify-between gap-5"
-            style={{ borderColor: theme.rule }}
-          >
-            <div>
-              <div className="text-[12px] mb-3" style={{ color: theme.muted }}>
-                {activeStep.metricTitle}
-              </div>
-              <div className="inline-flex items-end gap-2 my-1">
-                <DotMatrixNumber
-                  value={activeStep.matrix}
-                  size="xl"
-                  activeColor={activeVesselIdx === 1 ? theme.accent : theme.text}
-                  inactiveColor="rgba(20, 20, 19, 0.075)"
+        {/* Right 2×2 Open-Air Proof Tiles */}
+        <div className="lg:col-span-7 grid grid-cols-2 gap-3.5">
+          {[
+            { value: '1→9', unit: '人', label: '广深在岗梯队（11/11 认证）', fill: 100 },
+            { value: '137', unit: '项', label: 'FFCC 案例 · 58 套标准弹药', fill: 84 },
+            { value: '91.8', unit: '%', label: '售前派单留痕（168/183）', fill: 91.8 },
+            { value: '+240', unit: '%', label: '区域日消耗 8.8 万 → 30 万', fill: 88 },
+          ].map((cell, idx) => (
+            <div
+              key={cell.label}
+              className="rounded-[20px] bg-[#EFEAE2]/85 p-5 sm:p-6 flex flex-col justify-between gap-4"
+            >
+              <div>
+                <AnimatedMetricValue
+                  metric={{ value: cell.value, unit: cell.unit, label: cell.label }}
+                  roll
+                  size="detail"
                 />
-                {activeStep.unit ? (
-                  <span className="font-sans text-[15px] font-medium opacity-75 mb-0.5">
-                    {activeStep.unit}
-                  </span>
-                ) : null}
+                <div className="text-[12.5px] leading-snug mt-1" style={{ color: theme.muted }}>
+                  {cell.label}
+                </div>
               </div>
-              <div className="text-[13.5px] mt-3 leading-relaxed" style={{ color: theme.body }}>
-                {activeStep.metricSub}
-              </div>
-            </div>
-
-            {/* Quiet CSS BulletBar for Q4 NDR 106.65% vs 100% baseline */}
-            <div className="space-y-1.5">
-              <div className="flex items-center justify-between font-mono-tech text-[11px]" style={{ color: theme.muted }}>
-                <span>Q4 实际净留存率 NDR</span>
-                <span style={{ color: theme.text }} className="font-medium">
-                  106.65%
-                </span>
-              </div>
-              <div className="relative h-[4px] w-full" style={{ backgroundColor: theme.rule }}>
+              <div className="h-[2px] w-full rounded-full" style={{ backgroundColor: theme.rule }}>
                 <div
-                  className="h-full"
-                  style={{ width: '92%', backgroundColor: theme.accent }}
-                />
-                <div
-                  className="absolute top-[-3px] bottom-[-3px] w-[1.5px]"
-                  style={{ left: '84%', backgroundColor: theme.text }}
+                  className="h-full rounded-full"
+                  style={{
+                    width: `${cell.fill}%`,
+                    backgroundColor: idx === 2 ? theme.accent : theme.text,
+                    opacity: idx === 2 ? 0.95 : 0.38,
+                  }}
                 />
               </div>
             </div>
-          </div>
-
-          {/* Right 2×2 Crosshair Grid (1.65fr -> 7 cols) */}
-          <div className="lg:col-span-7 grid grid-cols-2">
-            {[
-              { value: '1→9', unit: '人', label: '广深在岗梯队（11/11 认证）', fill: 100 },
-              { value: '137', unit: '项', label: 'FFCC 案例 · 58 套标准弹药', fill: 84 },
-              { value: '91.8', unit: '%', label: '售前派单留痕（168/183）', fill: 91.8 },
-              { value: '+240', unit: '%', label: '区域日消耗 8.8 万 → 30 万', fill: 88 },
-            ].map((cell, idx) => (
-              <div
-                key={cell.label}
-                className={`py-6 px-5 sm:px-7 flex flex-col justify-between gap-3 ${
-                  idx % 2 === 1 ? 'border-l' : ''
-                } ${idx >= 2 ? 'border-t' : ''}`}
-                style={{ borderColor: theme.rule }}
-              >
-                <div>
-                  <AnimatedMetricValue
-                    metric={{ value: cell.value, unit: cell.unit, label: cell.label }}
-                    roll
-                    size="detail"
-                  />
-                  <div className="text-[12.5px] leading-snug" style={{ color: theme.muted }}>
-                    {cell.label}
-                  </div>
-                </div>
-                <div className="h-[2px] w-full" style={{ backgroundColor: theme.rule }}>
-                  <div
-                    className="h-full"
-                    style={{
-                      width: `${cell.fill}%`,
-                      backgroundColor: idx === 2 ? theme.accent : theme.text,
-                      opacity: idx === 2 ? 0.95 : 0.45,
-                    }}
-                  />
-                </div>
-              </div>
-            ))}
-          </div>
+          ))}
         </div>
       </div>
 
-      {/* Still Tier 2: Single Stationary Focal Vessel (Constant height, 2px top ridge, sliding underline) */}
-      <div className="mb-16">
-        <div
-          className="flex flex-wrap items-center gap-x-7 gap-y-2 border-b"
-          style={{ borderColor: theme.rule }}
-        >
+      {/* Geode-Style Pill Loop Switcher + Soft Tonal Focal Vessel */}
+      <div className="mb-16 space-y-5">
+        <div className="flex flex-wrap items-center gap-2">
           {STILL_LOOP_STEPS.map((st, idx) => {
             const isSel = idx === activeVesselIdx
             return (
@@ -228,58 +204,43 @@ function StillPrecisionBand({ chapter, registerSectionRef }: ChapterBandProps) {
                   hapticSound.tick(560 + idx * 65)
                   setActiveVesselIdx(idx)
                 }}
-                className="relative cursor-pointer py-3 text-[13.5px] transition-opacity hover:opacity-100"
+                className="cursor-pointer px-4 py-2 rounded-full text-[13px] font-medium transition-all duration-200"
                 style={{
-                  color: isSel ? theme.text : theme.muted,
-                  opacity: isSel ? 1 : 0.72,
+                  backgroundColor: isSel ? '#141413' : 'rgba(20, 20, 19, 0.06)',
+                  color: isSel ? '#FAF8F4' : '#524B43',
                 }}
               >
-                <span className="font-mono-tech text-[11px] mr-2" style={{ color: theme.accent }}>
+                <span className="font-mono-tech text-[11px] mr-1.5" style={{ color: isSel ? '#DFB27C' : '#C8552E' }}>
                   {st.code}
                 </span>
-                <span className={isSel ? 'font-medium' : ''}>{st.label}</span>
-                {isSel ? (
-                  <motion.span
-                    layoutId="still-focal-ridge"
-                    transition={{ type: 'spring', stiffness: 460, damping: 36, mass: 0.7 }}
-                    className="absolute left-0 right-0 bottom-[-1px] h-[2px]"
-                    style={{ backgroundColor: theme.accent }}
-                  />
-                ) : null}
+                <span>{st.label}</span>
               </button>
             )
           })}
         </div>
 
-        {/* Stationary Focal Vessel Body — constant height, 1px hairline columns, zero nested cards */}
-        <div
-          className="border-x border-b grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x"
-          style={{
-            backgroundColor: theme.bgSubtle,
-            borderColor: theme.ruleStrong,
-          }}
-        >
-          <div className="p-5 sm:p-6 min-h-[118px]" style={{ borderColor: theme.rule }}>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div className="rounded-[20px] bg-[#E6DFD5]/55 p-6 min-h-[126px]">
             <div className="text-[11.5px] mb-2" style={{ color: theme.muted }}>
               一线起点与动机
             </div>
-            <p className="text-[14px] leading-[1.72]" style={{ color: theme.body }}>
+            <p className="text-[14px] leading-[1.76]" style={{ color: theme.body }}>
               {activeStep.input}
             </p>
           </div>
-          <div className="p-5 sm:p-6 min-h-[118px]" style={{ borderColor: theme.rule }}>
-            <div className="text-[11.5px] font-medium mb-2" style={{ color: theme.accent }}>
+          <div className="rounded-[20px] bg-[#141413] text-[#F4EFE6] p-6 min-h-[126px]">
+            <div className="text-[11.5px] font-medium mb-2 text-[#DFB27C]">
               统筹带教与复盘
             </div>
-            <p className="text-[14px] leading-[1.72]" style={{ color: theme.text }}>
+            <p className="text-[14px] leading-[1.76] text-[#F4EFE6]/88">
               {activeStep.mechanism}
             </p>
           </div>
-          <div className="p-5 sm:p-6 min-h-[118px]" style={{ borderColor: theme.rule }}>
+          <div className="rounded-[20px] bg-[#E6DFD5]/55 p-6 min-h-[126px]">
             <div className="text-[11.5px] mb-2" style={{ color: theme.muted }}>
               团队放大结果
             </div>
-            <p className="text-[14px] leading-[1.72]" style={{ color: theme.body }}>
+            <p className="text-[14px] leading-[1.76]" style={{ color: theme.body }}>
               {activeStep.output}
             </p>
           </div>
@@ -288,7 +249,7 @@ function StillPrecisionBand({ chapter, registerSectionRef }: ChapterBandProps) {
 
       {/* 4 Alternating Editorial Plates */}
       <div className="mb-2">
-        <h2 className="font-serif-cn text-[clamp(21px,1.5vw,26px)] font-semibold tracking-[-0.01em]">
+        <h2 className="font-archivo text-[clamp(22px,1.8vw,30px)] font-extrabold tracking-[-0.02em]">
           关键交付记录
         </h2>
       </div>
@@ -397,22 +358,17 @@ function IsoBlueprintBand({ chapter, registerSectionRef }: ChapterBandProps) {
   return (
     <section
       data-band="editorial-records"
-      className="relative pt-14 sm:pt-18"
+      className="relative pt-8 sm:pt-12"
       aria-label="关键交付记录"
     >
       <div className="mb-8">
-        <h2 className="font-serif-cn text-[clamp(21px,1.5vw,26px)] font-semibold tracking-[-0.01em]">
-          关键交付工程图签
+        <h2 className="font-archivo text-[clamp(22px,1.8vw,30px)] font-extrabold tracking-[-0.02em]">
+          标杆客户拓扑实录
         </h2>
       </div>
 
-      {/* Open-Canvas Clean Architectural Sheet (Zero background graph grid!) */}
-      <div
-        className="relative border-y divide-y"
-        style={{
-          borderColor: theme.ruleStrong,
-        }}
-      >
+      {/* Open-Air Architectural Case Studies (Zero Spreadsheet Borders!) */}
+      <div className="space-y-8">
         {chapter.records.map((item, rIdx) => {
           const tag = BLUEPRINT_TAGS[rIdx]
           const isReversed = rIdx % 2 === 1
@@ -434,19 +390,18 @@ function IsoBlueprintBand({ chapter, registerSectionRef }: ChapterBandProps) {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.15 }}
               transition={{ duration: 0.52, ease: EASE_EDITORIAL }}
+              className="rounded-[28px] bg-[#E6DFD5]/55 p-7 sm:p-10 transition-colors"
               style={{
-                borderColor: theme.rule,
                 backgroundImage: activeSpot
-                  ? `radial-gradient(240px circle at ${activeSpot.x}px ${activeSpot.y}px, rgba(184, 90, 58, 0.06), transparent 72%)`
+                  ? `radial-gradient(260px circle at ${activeSpot.x}px ${activeSpot.y}px, rgba(200, 85, 46, 0.07), transparent 72%)`
                   : undefined,
               }}
             >
-              <div className="grid grid-cols-1 md:grid-cols-12 items-center">
+              <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12 items-center">
                 <div
-                  className={`md:col-span-7 py-10 sm:py-12 ${
-                    isReversed ? 'md:order-2 md:border-l md:pl-10 lg:pl-12' : 'md:order-1 md:border-r md:pr-10 lg:pr-12'
+                  className={`md:col-span-7 ${
+                    isReversed ? 'md:order-2' : 'md:order-1'
                   }`}
-                  style={{ borderColor: theme.rule }}
                 >
                   <div className="inline-flex items-center gap-2.5 text-[12.5px] mb-3.5">
                     <span className="font-mono-tech font-medium" style={{ color: theme.accent }}>
@@ -456,11 +411,11 @@ function IsoBlueprintBand({ chapter, registerSectionRef }: ChapterBandProps) {
                     <span style={{ color: theme.muted }}>{item.indexTag}</span>
                   </div>
 
-                  <h3 className="font-serif-cn text-[clamp(24px,2.1vw,35px)] font-semibold leading-[1.28] tracking-[-0.015em] mb-4 [text-wrap:balance]">
+                  <h3 className="font-archivo text-[clamp(22px,2vw,32px)] font-extrabold leading-[1.22] tracking-[-0.02em] mb-4 [text-wrap:balance]">
                     {item.heading}
                   </h3>
 
-                  <p className="text-[clamp(15px,1.08vw,18px)] leading-[1.88] mb-8" style={{ color: theme.body }}>
+                  <p className="text-[15px] sm:text-[16px] leading-[1.86] mb-7" style={{ color: theme.body }}>
                     {item.body}
                   </p>
 
@@ -468,8 +423,8 @@ function IsoBlueprintBand({ chapter, registerSectionRef }: ChapterBandProps) {
                 </div>
 
                 <div
-                  className={`md:col-span-5 relative py-8 sm:py-10 flex items-center justify-center ${
-                    isReversed ? 'md:order-1 md:pr-8 lg:pr-10' : 'md:order-2 md:pl-8 lg:pl-10'
+                  className={`md:col-span-5 relative flex items-center justify-center rounded-[20px] bg-[#EFEAE2]/85 p-5 ${
+                    isReversed ? 'md:order-1' : 'md:order-2'
                   }`}
                 >
                   <EnterpriseTopologyInstrument
@@ -499,33 +454,30 @@ function IsoBlueprintBand({ chapter, registerSectionRef }: ChapterBandProps) {
         />
       </div>
 
-      <div
-        className="mt-8 grid grid-cols-1 md:grid-cols-3 border-y divide-y md:divide-y-0 md:divide-x"
-        style={{ borderColor: theme.ruleStrong }}
-      >
-        <div className="p-6" style={{ borderColor: theme.rule }}>
+      <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div className="rounded-[20px] bg-[#E6DFD5]/55 p-6">
           <div className="font-mono-tech text-[11px] mb-1.5" style={{ color: theme.accent }}>
             1 小时多模态财税复刻套件
           </div>
-          <div className="font-serif-cn text-[19px] font-semibold mb-1">柯达尔 99.5% · 什方 97.97%</div>
+          <div className="font-archivo text-[19px] font-bold mb-1.5">柯达尔 99.5% · 什方 97.97%</div>
           <div className="text-[13px] leading-relaxed" style={{ color: theme.body }}>
             原生多模态 + 发票查重池替代外采 OCR，1 小时级复刻落地 5+ 企业。
           </div>
         </div>
-        <div className="p-6" style={{ borderColor: theme.rule }}>
+        <div className="rounded-[20px] bg-[#E6DFD5]/55 p-6">
           <div className="font-mono-tech text-[11px] mb-1.5" style={{ color: theme.accent }}>
             大规模迁移与自动化 Skill
           </div>
-          <div className="font-serif-cn text-[19px] font-semibold mb-1">莎诺 199 表 · A888 2m49s</div>
+          <div className="font-archivo text-[19px] font-bold mb-1.5">莎诺 199 表 · A888 2m49s</div>
           <div className="text-[13px] leading-relaxed" style={{ color: theme.body }}>
             零损迁移 199 张 WPS 业务表，A888 审图返图 Skill 端到端 2 分 49 秒。
           </div>
         </div>
-        <div className="p-6" style={{ borderColor: theme.rule }}>
+        <div className="rounded-[20px] bg-[#E6DFD5]/55 p-6">
           <div className="font-mono-tech text-[11px] mb-1.5" style={{ color: theme.accent }}>
             内部 AI 方案研究院
           </div>
-          <div className="font-serif-cn text-[19px] font-semibold mb-1">12 项双审上架课题</div>
+          <div className="font-archivo text-[19px] font-bold mb-1.5">12 项双审上架课题</div>
           <div className="text-[13px] leading-relaxed" style={{ color: theme.body }}>
             覆盖 Browser Harness、Hook 调用溯源与 Codex Multi-Agent 工程底座。
           </div>
@@ -543,23 +495,20 @@ function TwoInkStrataBand({ chapter, registerSectionRef }: ChapterBandProps) {
   const { theme } = chapter
 
   return (
-    <section data-band="editorial-records" className="pt-14 sm:pt-18" aria-label="关键交付记录">
+    <section data-band="editorial-records" className="pt-8 sm:pt-12" aria-label="关键交付记录">
       <div className="mb-8">
-        <h2 className="font-serif-cn text-[clamp(21px,1.5vw,26px)] font-semibold tracking-[-0.01em]">
+        <h2 className="font-archivo text-[clamp(22px,1.8vw,30px)] font-extrabold tracking-[-0.02em]">
           三层架构叠层：前台三端 · 租户平台 · 五大共享底座
         </h2>
       </div>
 
-      {/* Full-Width Interactive 3-Tier Architectural Cross-Section */}
-      <div className="mb-16 py-6 border-y" style={{ borderColor: theme.ruleStrong }}>
+      {/* Full-Width Interactive 3-Tier Architectural Cross-Section on Soft Tonal Plinth */}
+      <div className="mb-14 rounded-[28px] bg-[#F7F3EC] p-6 sm:p-9">
         <SaasStrataArchitecture variant="detail" />
       </div>
 
-      {/* 4 Architectural Records in Clean 2×2 Borderless Hairline Grid */}
-      <div
-        className="grid grid-cols-1 lg:grid-cols-2 border-y"
-        style={{ borderColor: theme.ruleStrong }}
-      >
+      {/* 4 Architectural Records in Clean Open-Air 2-Col Plinths */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {chapter.records.map((item, rIdx) => (
           <motion.article
             key={item.heading}
@@ -568,22 +517,19 @@ function TwoInkStrataBand({ chapter, registerSectionRef }: ChapterBandProps) {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.15 }}
             transition={{ duration: 0.5, delay: (rIdx % 2) * 0.06, ease: EASE_EDITORIAL }}
-            className={`py-9 sm:py-11 flex flex-col justify-between gap-7 ${
-              rIdx % 2 === 1 ? 'lg:border-l lg:pl-10' : 'lg:pr-10'
-            } ${rIdx >= 2 ? 'border-t' : ''} ${rIdx === 1 ? 'border-t lg:border-t-0' : ''}`}
-            style={{ borderColor: theme.rule }}
+            className="rounded-[24px] bg-[#E6DFD5]/55 p-7 sm:p-9 flex flex-col justify-between gap-7"
           >
             <div>
               <div className="flex items-baseline justify-between gap-4 mb-5">
-                <span className="font-mono-tech text-[12.5px] font-medium" style={{ color: theme.accent }}>
+                <span className="font-mono-tech text-[12px] font-medium" style={{ color: theme.accent }}>
                   0{rIdx + 1} · {item.indexTag}
                 </span>
                 {item.metrics[0] ? (
-                  <span className="font-display-serif text-[32px] leading-none" style={{ color: theme.text }}>
+                  <span className="font-archivo font-black text-[30px] leading-none" style={{ color: theme.text }}>
                     {item.metrics[0].prefix ?? ''}
                     {item.metrics[0].value}
                     {item.metrics[0].unit ? (
-                      <span className="font-sans text-[13px] font-medium ml-0.5" style={{ color: '#C45537' }}>
+                      <span className="font-display-serif italic text-[16px] font-normal ml-0.5 text-[#C8552E]">
                         {item.metrics[0].unit}
                       </span>
                     ) : null}
@@ -591,7 +537,7 @@ function TwoInkStrataBand({ chapter, registerSectionRef }: ChapterBandProps) {
                 ) : null}
               </div>
 
-              <h3 className="font-serif-cn text-[23px] sm:text-[26px] font-semibold leading-[1.3] mb-3.5 [text-wrap:balance]">
+              <h3 className="font-archivo text-[22px] sm:text-[25px] font-extrabold leading-[1.26] mb-3.5 [text-wrap:balance]">
                 {item.heading}
               </h3>
               <p className="text-[15px] leading-[1.84]" style={{ color: theme.body }}>
@@ -623,11 +569,11 @@ function BuilderDossierBand({ chapter, registerSectionRef }: ChapterBandProps) {
   const { theme } = chapter
 
   return (
-    <section data-band="editorial-records" className="pt-14 sm:pt-18" aria-label="关键交付记录">
+    <section data-band="editorial-records" className="pt-8 sm:pt-12" aria-label="关键交付记录">
       {/* Grounded 6-System Architectural Bench */}
       <div className="mb-16">
         <div className="mb-6">
-          <h2 className="font-serif-cn text-[clamp(21px,1.5vw,26px)] font-semibold tracking-[-0.01em]">
+          <h2 className="font-archivo text-[clamp(22px,1.8vw,30px)] font-extrabold tracking-[-0.02em]">
             独立架构的 6 套代表系统（在线 + 私有 + 开源）
           </h2>
         </div>
@@ -636,16 +582,13 @@ function BuilderDossierBand({ chapter, registerSectionRef }: ChapterBandProps) {
       </div>
 
       <div className="mb-6">
-        <h2 className="font-serif-cn text-[clamp(21px,1.5vw,26px)] font-semibold tracking-[-0.01em]">
+        <h2 className="font-archivo text-[clamp(22px,1.8vw,30px)] font-extrabold tracking-[-0.02em]">
           核心系统架构拆解
         </h2>
       </div>
 
-      {/* 2×2 Clean Grounded Habits Grid */}
-      <div
-        className="grid grid-cols-1 lg:grid-cols-2 border"
-        style={{ borderColor: theme.ruleStrong }}
-      >
+      {/* 2×2 Open-Air Architectural Breakdown Plinths (Zero Box Cages!) */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {chapter.records.map((item, rIdx) => (
           <motion.article
             key={item.heading}
@@ -654,32 +597,26 @@ function BuilderDossierBand({ chapter, registerSectionRef }: ChapterBandProps) {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.15 }}
             transition={{ duration: 0.54, delay: (rIdx % 2) * 0.08, ease: EASE_EDITORIAL }}
-            className={`p-7 sm:p-10 flex flex-col justify-between gap-8 ${
-              rIdx % 2 === 1 ? 'lg:border-l' : ''
-            } ${rIdx >= 2 ? 'border-t' : ''} ${rIdx === 1 ? 'border-t lg:border-t-0' : ''}`}
-            style={{
-              borderColor: theme.ruleStrong,
-              backgroundColor: rIdx === 0 || rIdx === 3 ? 'rgba(255, 255, 255, 0.56)' : 'transparent',
-            }}
+            className="rounded-[24px] bg-[#E6DFD5]/55 p-7 sm:p-9 flex flex-col justify-between gap-8"
           >
             <div>
-              <div className="flex items-baseline gap-3.5 mb-6 pb-4 border-b" style={{ borderColor: theme.rule }}>
+              <div className="flex items-baseline gap-3.5 mb-5">
                 <span
-                  className="font-display-serif italic text-[42px] leading-none"
+                  className="font-display-serif italic text-[38px] leading-none"
                   style={{ color: theme.accent }}
                 >
                   0{rIdx + 1}
                 </span>
-                <span className="text-[13px]" style={{ color: theme.muted }}>
+                <span className="text-[12.5px]" style={{ color: theme.muted }}>
                   {item.indexTag}
                 </span>
               </div>
 
-              <h3 className="font-serif-cn text-[clamp(24px,2.1vw,32px)] font-semibold leading-[1.28] tracking-[-0.015em] mb-4 [text-wrap:balance]">
+              <h3 className="font-archivo text-[clamp(22px,2vw,28px)] font-extrabold leading-[1.24] tracking-[-0.02em] mb-4 [text-wrap:balance]">
                 {item.heading}
               </h3>
 
-              <p className="text-[15px] leading-[1.88]" style={{ color: theme.body }}>
+              <p className="text-[15px] leading-[1.86]" style={{ color: theme.body }}>
                 {item.body}
               </p>
             </div>
@@ -702,17 +639,16 @@ function BuilderDossierBand({ chapter, registerSectionRef }: ChapterBandProps) {
       </div>
 
       {/* Production Full-Stack Matrix */}
-      <div className="mt-12 border-y divide-y" style={{ borderColor: theme.ruleStrong }}>
+      <div className="mt-12 rounded-[24px] bg-[#E6DFD5]/55 p-6 sm:p-8 divide-y divide-[#141413]/8">
         {PRODUCTION_STACK.map((row) => (
           <div
             key={row.group}
-            className="py-4 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6 items-baseline"
-            style={{ borderColor: theme.rule }}
+            className="py-4 first:pt-0 last:pb-0 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6 items-baseline"
           >
-            <div className="md:col-span-3 text-[13px] font-medium" style={{ color: theme.accent }}>
+            <div className="md:col-span-3 text-[13px] font-semibold text-[#C8552E]">
               {row.group}
             </div>
-            <div className="md:col-span-9 font-mono-tech text-[13.5px] leading-relaxed" style={{ color: theme.body }}>
+            <div className="md:col-span-9 font-mono-tech text-[13px] leading-relaxed" style={{ color: theme.body }}>
               {row.items}
             </div>
           </div>
@@ -720,19 +656,16 @@ function BuilderDossierBand({ chapter, registerSectionRef }: ChapterBandProps) {
       </div>
 
       {/* Compact Career & Education Timeline Anchor */}
-      <div
-        className="mt-12 grid grid-cols-1 md:grid-cols-3 border-y divide-y md:divide-y-0 md:divide-x"
-        style={{ borderColor: theme.ruleStrong }}
-      >
+      <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-4">
         {CAREER_TIMELINE.map((c, idx) => (
-          <div key={c.org} className="p-6" style={{ borderColor: theme.rule }}>
+          <div key={c.org} className="rounded-[20px] bg-[#E6DFD5]/55 p-6">
             <div
               className="font-mono-tech text-[12px] mb-1.5"
               style={{ color: idx < 2 ? theme.accent : theme.muted }}
             >
               {c.period}
             </div>
-            <div className="font-serif-cn text-[19px] font-semibold mb-1">{c.org}</div>
+            <div className="font-archivo text-[18px] font-bold mb-1">{c.org}</div>
             <div className="text-[13px] leading-relaxed" style={{ color: theme.body }}>
               {c.role}
             </div>
@@ -740,47 +673,35 @@ function BuilderDossierBand({ chapter, registerSectionRef }: ChapterBandProps) {
         ))}
       </div>
 
-      {/* Swiss Open-Canvas Contact & Public Verification Ledger */}
-      <div className="mt-8 border-b" style={{ borderColor: theme.ruleStrong }}>
-        <div
-          className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x"
-          style={{ borderColor: theme.rule }}
-        >
-          <div className="py-6 sm:pr-6 flex flex-col justify-between gap-3" style={{ borderColor: theme.rule }}>
-            <div className="text-[12px]" style={{ color: theme.muted }}>
-              邮箱
-            </div>
-            <ParticleCopyButton
-              compact
-              textToCopy="suplin00001@gmail.com"
-              idleLabel="suplin00001@gmail.com"
-              copiedLabel="已复制邮箱 ✓"
-              accentColor={theme.accent}
-              textColor={theme.accent}
-              borderColor={theme.ruleStrong}
-              className="self-start"
-            />
+      {/* Tactile Obsidian Direct Contact Strip */}
+      <div className="mt-8 rounded-[24px] bg-[#11100F] text-[#F4EFE6] p-7 sm:p-9 flex flex-wrap items-center justify-between gap-6">
+        <div className="space-y-1.5">
+          <div className="text-[12px] text-[#DFB27C]">当前关注</div>
+          <div className="font-archivo text-[20px] sm:text-[22px] font-bold">
+            AI 应用架构师 · FDE 负责人 · 0→1 技术合伙
           </div>
-
+        </div>
+        <div className="flex flex-wrap items-center gap-3">
+          <ParticleCopyButton
+            pill
+            textToCopy="suplin00001@gmail.com"
+            idleLabel="suplin00001@gmail.com"
+            copiedLabel="已复制邮箱 ✓"
+            accentColor="#E57A4F"
+            textColor="#FAF8F4"
+            doneTextColor="#141413"
+            borderColor="#C8552E"
+            bgColor="#C8552E"
+            doneBgColor="#EFEAE2"
+          />
           <a
             href="https://github.com/sup-lh"
             target="_blank"
             rel="noreferrer"
-            className="block p-6 transition-opacity hover:opacity-80"
-            style={{ borderColor: theme.rule }}
+            className="inline-flex items-center gap-1.5 px-6 py-3.5 rounded-full bg-[#EFEAE2]/10 hover:bg-[#EFEAE2]/20 text-[14px] font-medium transition-colors"
           >
-            <div className="text-[11.5px] mb-2" style={{ color: theme.muted }}>
-              GitHub ↗
-            </div>
-            <div className="font-mono-tech text-[13.5px]">github.com/sup-lh</div>
+            <span>github.com/sup-lh ↗</span>
           </a>
-
-          <div className="p-6" style={{ borderColor: theme.rule }}>
-            <div className="text-[11.5px] mb-2" style={{ color: theme.muted }}>
-              当前关注
-            </div>
-            <div className="text-[13.5px] leading-relaxed">AI 架构 · FDE 负责人 · 0→1 技术合伙</div>
-          </div>
         </div>
       </div>
     </section>

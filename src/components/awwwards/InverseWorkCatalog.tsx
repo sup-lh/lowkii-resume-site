@@ -21,8 +21,8 @@ const SELECTED_WORKS: readonly CatalogWorkItem[] = [
   {
     num: '01',
     title: 'REEYO 经营决策工作台',
-    tag: '在线 · Go 1.27 · React 19 · big.Rat',
-    proof: 'M1–M7 七大模块 + 23 项 OKR，Go AST 锁死行级权限，所有 AI 归因经 math/big.Rat 逐数验算并支持 LMDI 确定性降级。',
+    tag: '在线 · Go 1.27 · big.Rat',
+    proof: '单仓双进程架构 + OpenAPI/sqlc 强契约，Go AST 静态测试锁死 SQL 行级权限，AI 归因经 math/big.Rat 逐数验算并支持 LMDI 确定性降级。',
     metricBig: 'big.Rat',
     metricLabel: '有理数逐数验算防幻觉',
     slug: 'builder-craft',
@@ -33,8 +33,8 @@ const SELECTED_WORKS: readonly CatalogWorkItem[] = [
   {
     num: '02',
     title: 'Miutenn 海外增长工作台',
-    tag: '在线 · Node 22 · PG17 · Meta API v25',
-    proof: '本地 PG17 毫秒直读联动韩国执行节点（7 条 Cron），打通 Meta API v25.0 与飞书 6 表互通，覆盖广告赛马与 41 条视频双发。',
+    tag: '在线 · Node 22 · PG17 · Meta API',
+    proof: '本地 PG17 毫秒直读联动韩国执行节点（7 条 systemd Cron），打通 Meta API v25.0（10/10 探活）与飞书 6 表双向互通。',
     metricBig: '<5ms',
     metricLabel: '本地 PG17 读库延迟',
     slug: 'builder-craft',
@@ -45,8 +45,8 @@ const SELECTED_WORKS: readonly CatalogWorkItem[] = [
   {
     num: '03',
     title: 'DoudouAI · 8 微服务 DDD 集群',
-    tag: '私有 · Go · gRPC Stream · Consul · OTel',
-    proof: '按 DDD 从零拆分 Gateway、Auth、User、Entitlement、Billing、Creation、Flow 与 gRPC Stream EventBus 8 大服务，配 TK AI 视频 DSL 编排与飞书知识官。',
+    tag: '私有 · Go · gRPC Stream · OTel',
+    proof: '按 DDD 从零拆分 Gateway、Auth、User、Entitlement、Billing、Creation、Flow 与 gRPC Stream EventBus 8 大微服务，配 AI 视频 DSL 编排与知识官 SaaS。',
     metricBig: '8 服务',
     metricLabel: '完整 Go DDD 微服务集群',
     slug: 'builder-craft',
@@ -55,8 +55,8 @@ const SELECTED_WORKS: readonly CatalogWorkItem[] = [
   {
     num: '04',
     title: '标杆客户攻坚与架构取舍',
-    tag: '澎尼科技 · 广联智通 · 白鹿会 · 一方蔚 & 氦星',
-    proof: '横跨内网 Docker Dify、500+ 人钉钉-飞书跨端审批与 SAP 只读红线、白鹿会 RAG 三代演进与多智能体硬红线圆桌盲审。',
+    tag: '内网 Dify · RAG V1→V3 · Multi-Agent',
+    proof: '澎尼内网隔离、广联智通 500+ 人跨端审批与 SAP 只读红线、白鹿会主动弃自研转零运维 + MCP 桥接、一方蔚与氦星硬红线圆桌盲审。',
     metricBig: '616',
     metricLabel: '广联智通跨生态套件月活',
     slug: 'flagship-clients',
@@ -64,9 +64,9 @@ const SELECTED_WORKS: readonly CatalogWorkItem[] = [
   },
   {
     num: '05',
-    title: '知墨觉醒 AI · 五大共享中台',
+    title: '知墨觉醒 AI · 五大共享底座',
     tag: '2025 · 3 人全栈 · 5 站商业矩阵',
-    proof: '作文（智能笔尖）/ 作图（超级图图）/ 学习中心（觉醒学院）三端 + 应用商城租户中心 + 五大共享底座，新站周期 3–4 月压至 1 月。',
+    proof: '底层五大共享底座 100% SDK 化，中层应用商城统管多租户与分销，上层承载智能笔尖、超级图图与觉醒学院，新站周期 3–4 月压至 1 月。',
     metricBig: '20W+',
     metricLabel: '智能笔尖月主营收 GMV',
     slug: 'smart-nib-matrix',
@@ -74,9 +74,9 @@ const SELECTED_WORKS: readonly CatalogWorkItem[] = [
   },
   {
     num: '06',
-    title: '1→9 FDE 梯队与 17+ Agent 工具链',
-    tag: '数智玄策 2026 · 豆桥 Apache-2.0 · CDP VOC',
-    proof: '一线主笔 39 项案例沉淀 58 套标准弹药，亲手带出 9 人在岗（11/11 持证）统筹 142 家老客；并开源 Swift 蓝牙语音键「豆桥」（65 项测试）。',
+    title: '1→9 FDE 梯队与开源工具链',
+    tag: '数智玄策 2026 · 豆桥 Apache-2.0',
+    proof: '主笔 39 项一线案例沉淀 58 套标准弹药，带出广深 9 人梯队统筹 142 家老客；并开源 Swift 端侧蓝牙语音键「豆桥」（65 项自动化测试）。',
     metricBig: '142 家',
     metricLabel: '866万 ARR · NDR 106.65%',
     slug: 'fde-engine',
@@ -117,20 +117,12 @@ export function InverseWorkCatalog({ onOpenChapter }: InverseWorkCatalogProps) {
       </div>
 
       <div className="relative z-10 max-w-[1440px] mx-auto space-y-16">
-        {/* Bold Asymmetric Masthead */}
-        <div className="flex flex-wrap items-end justify-between gap-6">
-          <div className="space-y-3">
-            <div className="font-mono-tech text-[11px] uppercase tracking-[0.22em] text-[#D98A5C]">
-              Selected Systems & Case Archives · 精选实证
-            </div>
-            <h2 className="font-archivo text-[clamp(38px,4.8vw,74px)] font-black leading-[1.02] tracking-[-0.035em]">
-              Time to show{' '}
-              <span className="font-display-serif italic font-normal text-[#DFB27C]">the work.</span>
-            </h2>
-          </div>
-          <p className="text-[14px] text-[#F4EFE6]/48 max-w-[34ch] leading-relaxed">
-            悬停切换右侧光学读数，点击任意一行即刻展开完整架构图签、履历与源码细节。
-          </p>
+        {/* Bold Asymmetric Masthead (Zero instructional noise!) */}
+        <div>
+          <h2 className="font-archivo text-[clamp(38px,4.8vw,74px)] font-black leading-[1.02] tracking-[-0.035em]">
+            深度实证档案{' '}
+            <span className="font-display-serif italic font-normal text-[#DFB27C]">Archives.</span>
+          </h2>
         </div>
 
         {/* Main 12-Col Layout: Left 7 Cols KVART Inverse List + Right 5 Cols Ventra Optical Aperture Preview */}

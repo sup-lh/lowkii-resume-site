@@ -17,6 +17,8 @@ export interface FdeReelFilm {
   summary: string
   highlights: readonly string[]
   linkedChapterSlug: string
+  liveUrl?: string
+  liveLabel?: string
   videoUrl: string
   coverUrl: string
   landscapeCoverUrl: string
@@ -30,6 +32,8 @@ interface CuratedFilmMeta {
   summary: string
   highlights: readonly string[]
   linkedChapterSlug: string
+  liveUrl?: string
+  liveLabel?: string
   chapters: readonly ReelChapterMark[]
 }
 
@@ -39,9 +43,11 @@ const CURATED_FILMS: Record<string, CuratedFilmMeta> = {
     subtitle: 'Decision Workbench · Embedded Anti-Hallucination AI',
     category: '业务工作台',
     summary:
-      '把多店铺日常经营收拢成一套防幻觉 AI 决策工作台：真实零、数据缺失与暂未接入严格分开，行级权限一路锁死，拒绝外挂聊天框，让 AI 原位嵌在趋势与列表里就地拆解并逐数精确验算。',
+      '多店铺经营防幻觉 AI 工作台：三态数据严格隔离，行级权限锁死，AI 嵌在现场逐数精确验算。',
     highlights: ['数据三态诚实隔离', 'AI 原位嵌在业务现场', '确定性精确验算防编数'],
-    linkedChapterSlug: 'flagship-clients',
+    linkedChapterSlug: 'builder-craft',
+    liveUrl: 'https://tkpanel.exonflow.com',
+    liveLabel: 'tkpanel.exonflow.com',
     chapters: [
       { timeSec: 0, label: '账本校准台' },
       { timeSec: 5.05, label: '数据三态' },
@@ -57,9 +63,11 @@ const CURATED_FILMS: Record<string, CuratedFilmMeta> = {
     subtitle: 'Overseas Growth Workbench · Dual-Track Publishing & Ads',
     category: '业务工作台',
     summary:
-      '把海外内容发布与付费投放做成安静自动运转的工作台：日常内容与付费投流分轨隔离，审核通过即自动顺延排期，潜力素材编组测试且默认保持暂停，把预算开关与判断权留给团队。',
+      '日常发布与付费投流双轨隔离，过审自动顺延排期，测试组默认暂停把预算开关留给人。',
     highlights: ['日常与投流分轨运转', '测试组默认暂停护栏', '全链路漏斗与素材复用'],
-    linkedChapterSlug: 'flagship-clients',
+    linkedChapterSlug: 'builder-craft',
+    liveUrl: 'https://miutenn.exonflow.com',
+    liveLabel: 'miutenn.exonflow.com',
     chapters: [
       { timeSec: 0, label: '秩序转化机' },
       { timeSec: 4.5, label: '分轨运转' },
@@ -95,7 +103,9 @@ export const FDE_REEL_FILMS: readonly FdeReelFilm[] = manifest.items.map((item, 
       curated?.summary ??
       '一线 FDE 真实交付抽象沉淀的产品短片，聚焦真实业务架构、工程边界与可复刻工作流。',
     highlights: curated?.highlights ?? ['一线真实交付沉淀', '脱敏架构实录', 'StillCast 同步归档'],
-    linkedChapterSlug: curated?.linkedChapterSlug ?? 'enterprise-private-ai',
+    linkedChapterSlug: curated?.linkedChapterSlug ?? 'builder-craft',
+    liveUrl: curated?.liveUrl,
+    liveLabel: curated?.liveLabel,
     videoUrl: item.videoUrl,
     coverUrl: item.coverUrl,
     landscapeCoverUrl: item.landscapeCoverUrl,

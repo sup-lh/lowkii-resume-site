@@ -59,15 +59,12 @@ export function CapabilityWheelSection() {
 
         <div className="relative z-10 w-full max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 items-center gap-8">
           {/* Fixed Left Sculptural Anchor */}
-          <div className="lg:col-span-5 space-y-5">
-            <div className="font-mono-tech text-[11px] uppercase tracking-[0.22em] text-[#D98A5C]">
-              Engineering Spectrum · 核心交付疆域
-            </div>
+          <div className="lg:col-span-5 space-y-6">
             <h2 className="font-archivo text-[clamp(30px,3.2vw,52px)] font-black leading-[1.12] tracking-[-0.025em]">
               从架构蓝图到线上生产，
               <span className="block text-[#F4EFE6]/45 mt-1">我亲手交付</span>
             </h2>
-            <div className="pt-2 font-mono-tech text-[13px] text-[#DFB27C] min-h-[24px]">
+            <div className="pt-1 font-mono-tech text-[13.5px] text-[#DFB27C] min-h-[24px]">
               {CAPABILITY_ITEMS[activeRounded]?.sub}
             </div>
           </div>

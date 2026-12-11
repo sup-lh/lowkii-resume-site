@@ -1,18 +1,24 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { motion } from 'motion/react'
-import { ArrowLeft, ArrowRight } from 'lucide-react'
+import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react'
 import {
   EDITORIAL_CHAPTERS,
   type EditorialChapter,
 } from '../data/editorialChapters'
 import type { RevealOrigin } from '../App'
-import { AnimatedMetricValue } from './AnimatedMetricValue'
 import { ChapterEditorialBand } from './ChapterEditorialBands'
 import { LowkiiSignature } from './LowkiiSignature'
 import { PaperGrainOverlay } from './PaperStageBackdrop'
 import { hapticSound } from '../utils/hapticSound'
 
 const EASE_EDITORIAL: [number, number, number, number] = [0.22, 1, 0.36, 1]
+
+const CHAPTER_SHORT_LABELS: Record<string, string> = {
+  'fde-engine': '团队',
+  'flagship-clients': '客户',
+  'smart-nib-matrix': '架构',
+  'builder-craft': '系统',
+}
 
 function getRelativeTop(scroller: HTMLElement, target: HTMLElement): number {
   return target.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop
@@ -34,11 +40,13 @@ export function EditorialDetailView({
   onOpenReel,
 }: EditorialDetailViewProps) {
   const scrollerRef = useRef<HTMLDivElement>(null)
+  const coverRef = useRef<HTMLElement>(null)
   const sectionRefs = useRef<Record<string, HTMLElement | null>>({})
   const [activeAnchor, setActiveAnchor] = useState<string>('overview')
   const [readProgress, setReadProgress] = useState(0)
+  const [navDark, setNavDark] = useState(true)
 
-  // MicroCraft Origin-Aware Circular Wavefront Radius (`clip-path: circle()`)
+  // Origin-Aware Circular Wavefront Radius (`clip-path: circle()`)
   const wavefront = useMemo(() => {
     const w = typeof window !== 'undefined' ? window.innerWidth : 1440
     const h = typeof window !== 'undefined' ? window.innerHeight : 900
@@ -60,6 +68,7 @@ export function EditorialDetailView({
       scrollerRef.current.scrollTop = 0
       setActiveAnchor('overview')
       setReadProgress(0)
+      setNavDark(true)
     }
   }, [chapter.id])
 
@@ -79,14 +88,17 @@ export function EditorialDetailView({
     sectionRefs.current[id] = el
   }, [])
 
-  // Track smooth native scroll position & active reading anchor (accurate across nested relative bands)
+  // Track smooth native scroll position, active TOC anchor & floating nav polarity
   const handleScroll = () => {
     const el = scrollerRef.current
     if (!el) return
     const maxScroll = Math.max(1, el.scrollHeight - el.clientHeight)
     setReadProgress(Math.min(1, Math.max(0, el.scrollTop / maxScroll)))
 
-    const probeY = el.scrollTop + 210
+    const coverH = coverRef.current?.offsetHeight ?? 440
+    setNavDark(el.scrollTop < coverH - 60)
+
+    const probeY = el.scrollTop + 220
     const orderedIds = ['overview', 'rec-0', 'rec-1', 'rec-2', 'rec-3', 'colophon']
     let current = 'overview'
     if (el.scrollTop + el.clientHeight >= el.scrollHeight - 24) {
@@ -108,7 +120,7 @@ export function EditorialDetailView({
     if (!scroller || !target) return
     hapticSound.tick(640)
     scroller.scrollTo({
-      top: Math.max(0, getRelativeTop(scroller, target) - 84),
+      top: Math.max(0, getRelativeTop(scroller, target) - 96),
       behavior: 'smooth',
     })
   }
@@ -118,23 +130,24 @@ export function EditorialDetailView({
       key={`detail-${chapter.id}`}
       ref={scrollerRef}
       onScroll={handleScroll}
+      data-lenis-prevent
       data-detail-scroller="true"
       initial={{ clipPath: `circle(0px at ${wavefront.x}px ${wavefront.y}px)` }}
       animate={{ clipPath: `circle(${wavefront.maxRadius}px at ${wavefront.x}px ${wavefront.y}px)` }}
       exit={{ clipPath: `circle(0px at ${wavefront.x}px ${wavefront.y}px)` }}
-      transition={{ duration: 0.62, ease: EASE_EDITORIAL }}
-      className="fixed inset-0 z-40 overflow-y-auto overscroll-y-contain will-change-[clip-path]"
+      transition={{ duration: 0.6, ease: EASE_EDITORIAL }}
+      className="fixed inset-0 z-50 overflow-y-auto overscroll-y-contain will-change-[clip-path]"
       style={{
-        backgroundColor: theme.bg,
-        backgroundImage: theme.paperWash,
-        color: theme.text,
+        backgroundColor: '#EFEAE2',
+        color: '#141413',
       }}
     >
-      {/* Fixed Subtle Archival Paper Grain locked across reading viewport */}
-      <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
-        <PaperGrainOverlay opacity={0.036} />
+      {/* Subtle Universal Film Grain */}
+      <div className="pointer-events-none fixed inset-0 z-[55] overflow-hidden">
+        <PaperGrainOverlay opacity={0.032} />
       </div>
-      {/* Expanding Origin Wavefront Halo Ring (`microcraft-six-interactions`) */}
+
+      {/* Expanding Origin Wavefront Halo Ring */}
       <motion.div
         aria-hidden="true"
         initial={{
@@ -142,108 +155,181 @@ export function EditorialDetailView({
           height: 18,
           x: wavefront.x - 9,
           y: wavefront.y - 9,
-          opacity: 0.85,
+          opacity: 0.8,
           scale: 1,
         }}
         animate={{
           scale: (wavefront.maxRadius * 2) / 18,
           opacity: 0,
         }}
-        transition={{ duration: 0.62, ease: EASE_EDITORIAL }}
-        style={{ borderColor: theme.accent }}
-        className="pointer-events-none fixed top-0 left-0 z-50 rounded-full border-2"
+        transition={{ duration: 0.6, ease: EASE_EDITORIAL }}
+        style={{ borderColor: '#C8552E' }}
+        className="pointer-events-none fixed top-0 left-0 z-[60] rounded-full border-2"
       />
-      {/* Top chapter pigment hairline + reading progress bar */}
-      <div className="fixed top-0 inset-x-0 z-50 h-[2px] pointer-events-none">
+
+      {/* Whisper-thin Top Reading Progress Bar */}
+      <div className="fixed top-0 inset-x-0 z-[60] h-[2px] pointer-events-none">
         <div
           className="h-full transition-[width] duration-75"
           style={{
             width: `${(readProgress * 100).toFixed(1)}%`,
-            backgroundColor: theme.accent,
+            backgroundColor: '#C8552E',
           }}
         />
       </div>
 
-      {/* Sticky Minimal Top Navigation */}
-      <header
-        className="sticky top-0 z-30 border-b backdrop-blur-md"
+      {/* ========================================================================
+          UNIFIED GEODE-STYLE FLOATING GLASS ISLAND NAVIGATION
+         ======================================================================== */}
+      <nav
+        aria-label="详情页导航"
+        className="fixed top-4 sm:top-5 left-1/2 -translate-x-1/2 z-[56] px-2 sm:px-3 py-1.5 rounded-full backdrop-blur-xl transition-all duration-500 flex items-center gap-1 sm:gap-2 whitespace-nowrap shadow-[0_14px_40px_-14px_rgba(0,0,0,0.32)]"
         style={{
-          backgroundColor: theme.isDark ? `${theme.bg}E6` : `${theme.bg}EC`,
-          borderColor: theme.rule,
+          backgroundColor: navDark ? 'rgba(24, 22, 20, 0.78)' : 'rgba(249, 246, 240, 0.84)',
+          border: navDark
+            ? '1px solid rgba(244, 239, 230, 0.14)'
+            : '1px solid rgba(20, 20, 19, 0.10)',
+          color: navDark ? '#F4EFE6' : '#141413',
         }}
       >
-        <div className="max-w-[1640px] mx-auto px-5 sm:px-8 lg:px-12 h-15 flex items-center justify-between gap-4">
+        <button
+          type="button"
+          onClick={onClose}
+          className="cursor-pointer shrink-0 inline-flex items-center gap-1.5 pl-3 pr-2.5 py-1.5 rounded-full text-[12.5px] font-medium hover:opacity-75 transition-opacity"
+        >
+          <ArrowLeft className="w-3.5 h-3.5" />
+          <span>返回展厅</span>
+        </button>
+
+        <span className="hidden sm:block w-[1px] h-4 opacity-15 bg-current" />
+
+        <div className="hidden sm:flex items-center gap-0.5 text-[12px]">
+          {EDITORIAL_CHAPTERS.map((c) => {
+            const active = c.id === chapter.id
+            return (
+              <button
+                key={c.id}
+                type="button"
+                onClick={(e) => onSelectChapter(c.id, { x: e.clientX, y: e.clientY })}
+                aria-label={`切换到 ${c.index} ${c.title}`}
+                className="cursor-pointer px-3 py-1.5 rounded-full transition-all duration-200 font-medium"
+                style={{
+                  backgroundColor: active
+                    ? navDark
+                      ? 'rgba(244, 239, 230, 0.14)'
+                      : 'rgba(20, 20, 19, 0.08)'
+                    : 'transparent',
+                  color: active ? (navDark ? '#DFB27C' : '#C8552E') : 'inherit',
+                  opacity: active ? 1 : 0.64,
+                }}
+              >
+                <span className="font-mono-tech text-[10.5px] mr-1 opacity-75">{c.index}</span>
+                <span>{CHAPTER_SHORT_LABELS[c.id] ?? c.title}</span>
+              </button>
+            )
+          })}
+        </div>
+
+        {onOpenReel ? (
           <button
             type="button"
-            onClick={onClose}
-            className="cursor-pointer inline-flex items-center gap-2 text-[clamp(13px,0.9vw,14.5px)] transition-opacity hover:opacity-65"
-            style={{ color: theme.text }}
+            onClick={onOpenReel}
+            className="cursor-pointer shrink-0 inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full text-[12px] font-medium transition-colors"
+            style={{
+              backgroundColor: navDark ? '#EFEAE2' : '#141413',
+              color: navDark ? '#11100F' : '#FAF8F4',
+            }}
           >
-            <ArrowLeft className="w-4 h-4" />
-            <span>返回展厅</span>
+            <span>演示</span>
+            <ArrowUpRight className="w-3 h-3" />
           </button>
-
-          <div
-            className="hidden md:flex items-center gap-2 text-[clamp(12px,0.84vw,13.5px)]"
-            style={{ color: theme.muted }}
-          >
-            <span className="font-mono-tech" style={{ color: theme.accent }}>{chapter.index}</span>
-            <span className="opacity-35">·</span>
-            <span style={{ color: theme.text }}>{chapter.title}</span>
-          </div>
-
-          <div className="flex items-center gap-1.5">
-            {[
-              EDITORIAL_CHAPTERS[0],
-              { id: '__reel__', index: '02', code: 'REEL.02', title: 'FDE 产物放映厅' } as const,
-              ...EDITORIAL_CHAPTERS.slice(1),
-            ].map((c) => {
-              const isReel = c.id === '__reel__'
-              const active = !isReel && c.id === chapter.id
-              return (
-                <button
-                  key={c.id}
-                  type="button"
-                  onClick={(e) => {
-                    if (isReel) {
-                      onOpenReel?.()
-                    } else {
-                      onSelectChapter(c.id, { x: e.clientX, y: e.clientY })
-                    }
-                  }}
-                  aria-label={`切换到 ${c.code} ${c.title}`}
-                  className="cursor-pointer font-mono-tech text-[12px] px-2.5 py-1 rounded transition-opacity hover:opacity-100"
-                  style={{
-                    color: active ? theme.text : theme.muted,
-                    opacity: active ? 1 : 0.58,
-                    backgroundColor: active ? theme.terminalBg : 'transparent',
-                  }}
-                >
-                  {c.index}
-                </button>
-              )
-            })}
-          </div>
-        </div>
-      </header>
+        ) : null}
+      </nav>
 
       {/* ========================================================================
-          MONOPRINT TWO-TRACK SHELL:
-          Left Sticky Margin TOC (xl) + Right Generous Editorial Reading Measure
+          BAND 1 · MONUMENTAL OBSIDIAN CASE STUDY COVER (#11100F)
          ======================================================================== */}
-      <div className="relative z-10 max-w-[1640px] mx-auto px-5 sm:px-8 lg:px-12 pb-28 xl:grid xl:grid-cols-12 xl:gap-16 items-start">
-        {/* Left Sticky Reading Margin Rail (xl only — clean architectural index) */}
-        <aside className="hidden xl:block xl:col-span-2 sticky top-24 pt-2 space-y-8">
-          <div>
-            <div
-              className="font-display-serif italic text-[clamp(44px,3.4vw,56px)] leading-none"
-              style={{ color: theme.accent }}
-            >
-              {chapter.index}
+      <section
+        ref={(el) => {
+          coverRef.current = el
+          sectionRefs.current['overview'] = el
+        }}
+        className="relative w-full bg-[#11100F] text-[#F4EFE6] pt-28 sm:pt-36 pb-16 sm:pb-24 px-6 sm:px-10 lg:px-16 overflow-hidden"
+      >
+        {/* Subtle Giant Low-Contrast Watermark */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none select-none absolute -top-6 right-[-2vw] font-archivo font-black uppercase leading-none tracking-[-0.05em] whitespace-nowrap"
+          style={{
+            fontSize: 'clamp(120px, 21vw, 320px)',
+            color: 'rgba(244, 239, 230, 0.032)',
+          }}
+        >
+          {chapter.index}
+        </div>
+
+        <div className="relative z-10 max-w-[1440px] mx-auto space-y-12 sm:space-y-16">
+          <div className="max-w-[980px] space-y-6">
+            <div className="inline-flex items-baseline gap-3">
+              <span className="font-display-serif italic text-[clamp(26px,2.4vw,38px)] leading-none text-[#DFB27C]">
+                {chapter.index}
+              </span>
+              <span className="w-8 h-[1px] bg-[#DFB27C]/40 self-center" />
+              <span className="font-mono-tech text-[11.5px] tracking-[0.14em] uppercase text-[#F4EFE6]/55">
+                {chapter.englishTitle}
+              </span>
             </div>
+
+            <h1 className="font-archivo text-[clamp(34px,4.8vw,72px)] font-black leading-[1.06] tracking-[-0.03em] [text-wrap:balance]">
+              {chapter.title}
+            </h1>
+
+            <p className="text-[clamp(15.5px,1.2vw,19px)] leading-[1.88] text-[#F4EFE6]/72 max-w-[64ch]">
+              {chapter.longDescription}
+            </p>
           </div>
 
-          <nav aria-label="本章阅读目录" className="relative space-y-3 border-l pl-4" style={{ borderColor: theme.rule }}>
+          {/* Open-Air Monumental Proof Figures (Zero Wireframe Boxes!) */}
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 sm:gap-12 pt-4">
+            {chapter.heroFigures.map((fig) => (
+              <div key={fig.label} className="space-y-2">
+                <div className="flex items-baseline gap-1.5">
+                  <span className="font-archivo font-black text-[clamp(38px,4.2vw,60px)] leading-none tracking-[-0.035em] text-[#F4EFE6]">
+                    {fig.prefix ?? ''}
+                    {fig.value}
+                  </span>
+                  {fig.unit ? (
+                    <span className="font-display-serif italic text-[clamp(18px,1.6vw,24px)] text-[#DFB27C]">
+                      {fig.unit}
+                    </span>
+                  ) : null}
+                </div>
+                <div className="text-[13.5px] text-[#F4EFE6]/58 leading-snug">{fig.label}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ========================================================================
+          VENTRA ATMOSPHERIC MIST BRIDGE (#11100F -> #EFEAE2, Zero Hard Cut!)
+         ======================================================================== */}
+      <div
+        aria-hidden="true"
+        className="w-full h-[140px] sm:h-[190px]"
+        style={{
+          background:
+            'linear-gradient(180deg, #11100F 0%, #24201C 26%, #887D70 60%, #EFEAE2 100%)',
+        }}
+      />
+
+      {/* ========================================================================
+          MONOPRINT TWO-TRACK SHELL ON WARM ALABASTER (#EFEAE2)
+         ======================================================================== */}
+      <div className="relative z-10 max-w-[1520px] mx-auto px-6 sm:px-10 lg:px-14 pb-24 xl:grid xl:grid-cols-12 xl:gap-14 items-start">
+        {/* Left Sticky Reading Margin Rail (xl only — ultra-clean architectural anchor) */}
+        <aside className="hidden xl:block xl:col-span-2 sticky top-28 pt-10 space-y-8">
+          <nav aria-label="本章阅读目录" className="relative space-y-3 pl-4 border-l" style={{ borderColor: theme.rule }}>
             {[
               { id: 'overview', num: '00', label: '本章导语' },
               ...chapter.records.map((r, i) => ({
@@ -260,36 +346,36 @@ export function EditorialDetailView({
                   type="button"
                   onClick={() => jumpToAnchor(navItem.id)}
                   className="relative cursor-pointer block w-full text-left py-0.5 transition-opacity hover:opacity-100"
-                  style={{ opacity: isAct ? 1 : 0.48 }}
+                  style={{ opacity: isAct ? 1 : 0.45 }}
                 >
                   {isAct ? (
                     <motion.span
                       layoutId="detail-toc-ridge"
                       transition={{ type: 'spring', stiffness: 460, damping: 36, mass: 0.7 }}
                       className="absolute -left-[17px] top-0.5 bottom-0.5 w-[2px]"
-                      style={{ backgroundColor: theme.accent }}
+                      style={{ backgroundColor: '#C8552E' }}
                     />
                   ) : null}
                   <div className="flex items-baseline gap-2 text-[12.5px] leading-snug">
                     <span
-                      className="font-mono-tech text-[11px] shrink-0"
-                      style={{ color: isAct ? theme.accent : theme.muted }}
+                      className="font-mono-tech text-[10.5px] shrink-0"
+                      style={{ color: isAct ? '#C8552E' : theme.muted }}
                     >
                       {navItem.num}
                     </span>
-                    <span className={isAct ? 'font-medium' : ''}>{navItem.label}</span>
+                    <span className={isAct ? 'font-medium text-[#141413]' : ''}>{navItem.label}</span>
                   </div>
                 </button>
               )
             })}
           </nav>
 
-          <div className="pt-4 border-t space-y-2 text-[12.5px]" style={{ borderColor: theme.rule }}>
+          <div className="pt-4 space-y-2.5 text-[12.5px]">
             {prevChapter ? (
               <button
                 type="button"
                 onClick={(e) => onSelectChapter(prevChapter.id, { x: e.clientX, y: e.clientY })}
-                className="cursor-pointer block text-left opacity-60 hover:opacity-100 transition-opacity"
+                className="cursor-pointer block text-left text-[#665E54] hover:text-[#141413] transition-colors"
               >
                 ← 上一章
               </button>
@@ -298,8 +384,7 @@ export function EditorialDetailView({
               <button
                 type="button"
                 onClick={(e) => onSelectChapter(nextChapter.id, { x: e.clientX, y: e.clientY })}
-                className="cursor-pointer block text-left opacity-80 hover:opacity-100 transition-opacity"
-                style={{ color: theme.accent }}
+                className="cursor-pointer block text-left text-[#C8552E] hover:opacity-75 transition-opacity font-medium"
               >
                 → 下一章
               </button>
@@ -310,72 +395,7 @@ export function EditorialDetailView({
         {/* Main Reading Column */}
         <main className="xl:col-span-10 min-w-0">
           {/* ====================================================================
-              BAND 1: Asymmetric Monograph Masthead (Zero Duplicate Illustration!)
-             ==================================================================== */}
-          <section
-            ref={(el) => {
-              sectionRefs.current['overview'] = el
-            }}
-            className="pt-12 sm:pt-16 pb-14 sm:pb-18 border-b"
-            style={{ borderColor: theme.rule }}
-          >
-            {/* Full-Measure Editorial Title Header (Zero duplicate eyebrow!) */}
-            <div className="pb-8 sm:pb-10 border-b" style={{ borderColor: theme.rule }}>
-              <h1 className="font-serif-cn text-[clamp(34px,3.2vw,54px)] font-semibold leading-[1.16] tracking-[-0.02em] [text-wrap:balance]">
-                {chapter.title}
-              </h1>
-            </div>
-
-            {/* Swiss Serene 7/5 Masthead: Left Editorial Prose | Right Hairline Proof Ledger (Zero fake CLI terminal!) */}
-            <div className="pt-8 sm:pt-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-              <div className="lg:col-span-7">
-                <p
-                  className="text-[clamp(16px,1.15vw,19px)] leading-[1.92]"
-                  style={{ color: theme.body }}
-                >
-                  {chapter.longDescription}
-                </p>
-              </div>
-
-              <div className="lg:col-span-5 lg:border-l lg:pl-10" style={{ borderColor: theme.rule }}>
-                {chapter.id === 'fde-engine' ? (
-                  <div className="divide-y" style={{ borderColor: theme.rule }}>
-                    {[
-                      { k: '职责定位', v: '广深 FDE 团队负责人' },
-                      { k: '所在坐标', v: '华南 T0 飞书生态伙伴' },
-                      { k: '履职区间', v: '2026.08 — 至今' },
-                    ].map((meta) => (
-                      <div key={meta.k} className="py-3.5 first:pt-0 last:pb-0 flex items-baseline justify-between gap-4" style={{ borderColor: theme.rule }}>
-                        <span className="text-[12.5px]" style={{ color: theme.muted }}>
-                          {meta.k}
-                        </span>
-                        <span className="font-serif-cn text-[16px] font-medium">
-                          {meta.v}
-                        </span>
-                      </div>
-                    ))}
-                  </div>
-                ) : (
-                  <div className="divide-y" style={{ borderColor: theme.rule }}>
-                    {chapter.heroFigures.map((fig) => (
-                      <div key={fig.label} className="py-3.5 first:pt-0 last:pb-0 flex items-baseline justify-between gap-4" style={{ borderColor: theme.rule }}>
-                        <span className="text-[13px]" style={{ color: theme.muted }}>
-                          {fig.label}
-                        </span>
-                        <div className="shrink-0">
-                          <AnimatedMetricValue metric={fig} roll size="detail" />
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </div>
-            </div>
-          </section>
-
-          {/* ====================================================================
-              BAND 2: Chapter-Native Editorial Archetype (One Mother-Body, Six Native Orders)
-              All 4 illustrations appear FRESH here (Zero duplicate, Zero SVG, Zero hover)
+              BAND 2: Chapter-Native Interactive Evidence & Records
              ==================================================================== */}
           <ChapterEditorialBand
             chapter={chapter}
@@ -383,13 +403,13 @@ export function EditorialDetailView({
           />
 
           {/* ====================================================================
-              BAND 3: Architectural Spec Ledger + Visual Next-Chapter Color Banner
+              BAND 3: Open-Air Architectural Summary (Zero Box Walls!)
              ==================================================================== */}
           <section
             ref={(el) => {
               sectionRefs.current['colophon'] = el
             }}
-            className="mt-6 pt-14 border-t grid grid-cols-1 md:grid-cols-3 gap-12"
+            className="mt-16 pt-14 border-t grid grid-cols-1 md:grid-cols-3 gap-10 lg:gap-14"
             style={{ borderColor: theme.ruleStrong }}
           >
             {[
@@ -397,17 +417,11 @@ export function EditorialDetailView({
               { label: '关键实绩', rows: chapter.specs.metrics },
               { label: '交付沉淀', rows: chapter.specs.deliverables },
             ].map((col) => (
-              <div key={col.label}>
-                <div
-                  className="text-[12.5px] font-medium tracking-[0.04em] mb-4"
-                  style={{ color: theme.muted }}
-                >
+              <div key={col.label} className="space-y-4">
+                <div className="text-[12.5px] font-semibold tracking-[0.04em] text-[#C8552E]">
                   {col.label}
                 </div>
-                <ul
-                  className="space-y-3 text-[clamp(14px,0.95vw,15.5px)] leading-[1.72]"
-                  style={{ color: theme.body }}
-                >
+                <ul className="space-y-3 text-[14.5px] leading-[1.78] text-[#48423B]">
                   {col.rows.map((r) => (
                     <li key={r}>{r}</li>
                   ))}
@@ -416,64 +430,50 @@ export function EditorialDetailView({
             ))}
           </section>
 
-          {/* Visual Next-Chapter Swatch Band (0px Swiss hairline, zero card lift) */}
+          {/* Sculpted Obsidian Next-Chapter Architectural Slab */}
           {nextChapter ? (
             <button
               type="button"
               onClick={(e) => onSelectChapter(nextChapter.id, { x: e.clientX, y: e.clientY })}
-              style={{
-                backgroundColor: nextChapter.theme.bg,
-                color: nextChapter.theme.text,
-                borderColor: nextChapter.theme.ruleStrong,
-              }}
-              className="group mt-14 cursor-pointer w-full text-left border px-6 sm:px-8 py-6 flex items-center justify-between gap-6"
+              className="group mt-16 cursor-pointer w-full text-left rounded-[28px] bg-[#11100F] text-[#F4EFE6] px-7 sm:px-10 py-8 sm:py-10 flex items-center justify-between gap-6 transition-transform duration-300 hover:-translate-y-0.5 shadow-[0_28px_70px_-24px_rgba(17,16,15,0.45)]"
             >
-              <div className="space-y-1.5 min-w-0">
-                <div
-                  className="font-mono-tech text-[12px]"
-                  style={{ color: nextChapter.theme.accent }}
-                >
+              <div className="space-y-2 min-w-0">
+                <div className="font-mono-tech text-[11.5px] tracking-[0.1em] text-[#DFB27C]">
                   下一章 · {nextChapter.index}
                 </div>
-                <div className="font-serif-cn text-[22px] sm:text-[26px] font-semibold leading-snug">
+                <div className="font-archivo text-[clamp(22px,2.4vw,32px)] font-extrabold leading-tight tracking-[-0.02em]">
                   {nextChapter.title}
                 </div>
-                <div
-                  className="text-[13.5px] line-clamp-1"
-                  style={{ color: nextChapter.theme.muted }}
-                >
+                <div className="text-[13.5px] text-[#F4EFE6]/58 line-clamp-1 max-w-[58ch]">
                   {nextChapter.oneLiner}
                 </div>
               </div>
 
               <div className="flex items-center gap-5 shrink-0">
-                <span
-                  className="hidden sm:block font-display-serif italic text-[52px] leading-none opacity-80"
-                  style={{ color: nextChapter.theme.accent }}
-                >
+                <span className="hidden sm:block font-display-serif italic text-[56px] leading-none text-[#DFB27C]/80">
                   {nextChapter.index}
                 </span>
-                <ArrowRight className="w-5 h-5 opacity-75 transition-transform duration-300 group-hover:translate-x-1" />
+                <span className="w-11 h-11 rounded-full bg-[#EFEAE2]/10 group-hover:bg-[#C8552E] transition-colors flex items-center justify-center">
+                  <ArrowRight className="w-5 h-5 text-[#F4EFE6] transition-transform duration-300 group-hover:translate-x-0.5" />
+                </span>
               </div>
             </button>
           ) : null}
 
           {/* Quiet Footer Row */}
           <footer
-            className="mt-12 pt-7 border-t flex flex-wrap items-center justify-between gap-4"
+            className="mt-14 pt-8 border-t flex flex-wrap items-center justify-between gap-4"
             style={{ borderColor: theme.rule }}
           >
-            <div className="flex items-center gap-4">
-              <LowkiiSignature className="w-[62px] h-[19px]" />
-            </div>
+            <LowkiiSignature className="w-[62px] h-[19px]" />
 
             <button
               type="button"
               onClick={onClose}
-              className="cursor-pointer inline-flex items-center gap-2 font-mono-tech text-[12px] opacity-75 hover:opacity-100 transition-opacity"
+              className="cursor-pointer inline-flex items-center gap-2 font-mono-tech text-[12px] text-[#665E54] hover:text-[#141413] transition-colors"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
-              <span>返回五维展厅</span>
+              <span>返回展厅</span>
             </button>
           </footer>
         </main>
