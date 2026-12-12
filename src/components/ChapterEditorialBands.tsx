@@ -112,10 +112,10 @@ const STILL_LOOP_STEPS = [
     matrix: '91.8%',
     unit: '',
     metricTitle: '跨部门协同与智能派单官方留痕',
-    metricSub: '168 / 183 线上闭环 · 覆盖广联智通 / 莎诺 199 表 / 目心智能等复杂项目',
+    metricSub: '168 / 183 线上留痕 · 覆盖广联智通 / 莎诺 199 表 / 目心智能等复杂项目',
     input: '142 家老客盘下销售、售前与 FDE 跨群口头派单，需求缺项且责任边界不清。',
     mechanism: '落地两阶段质量审核、案例精排、三维画像 ≥50 分自动拉群与四级技术升级兜底。',
-    output: '跨角色协同收口至线上可追踪闭环，官方有效服务留痕达 91.8%（168/183）。',
+    output: '跨角色协同收口至线上可追踪流程，官方有效服务留痕达 91.8%（168/183）。',
   },
   {
     id: 'mentoring',
@@ -150,15 +150,18 @@ function StillPrecisionBand({ chapter, registerSectionRef }: ChapterBandProps) {
 
   return (
     <section data-band="editorial-records" className="pt-8 sm:pt-12" aria-label="关键交付记录">
-      {/* Tonal North-Star Interactive 5×7 DotMatrix Metric Vessel (Zero Spreadsheet Boxes!) */}
-      <div className="mb-14 rounded-[28px] bg-[#E6DFD5]/60 p-6 sm:p-9 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
-        {/* Left North-Star Interactive 5×7 DotMatrix Metric */}
-        <div className="lg:col-span-5 flex flex-col justify-between gap-6">
+      {/* Open-Canvas Architectural Proof Field (Zero Nested Rounded Boxes, Zero Fake Progress Bars!) */}
+      <div
+        className="mb-14 py-8 border-y grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start"
+        style={{ borderColor: theme.ruleStrong }}
+      >
+        {/* Left 5 Cols: Interactive 5×7 DotMatrix Hero Anchor + Single Honest NDR Baseline */}
+        <div className="lg:col-span-5 flex flex-col justify-between gap-7">
           <div>
-            <div className="text-[12.5px] font-medium mb-3 text-[#C8552E]">
+            <div className="text-[13px] font-medium mb-3 text-[#C8552E]">
               {activeStep.metricTitle}
             </div>
-            <div className="inline-flex items-end gap-2 my-1">
+            <div className="inline-flex items-end gap-2.5 my-1">
               <DotMatrixNumber
                 value={activeStep.matrix}
                 size="xl"
@@ -166,72 +169,72 @@ function StillPrecisionBand({ chapter, registerSectionRef }: ChapterBandProps) {
                 inactiveColor="rgba(20, 20, 19, 0.075)"
               />
               {activeStep.unit ? (
-                <span className="font-sans text-[15px] font-medium opacity-75 mb-0.5">
+                <span className="font-display-serif italic text-[20px] text-[#C8552E] mb-0.5">
                   {activeStep.unit}
                 </span>
               ) : null}
             </div>
-            <div className="text-[13.5px] mt-3 leading-relaxed" style={{ color: theme.body }}>
+            <div className="text-[13.5px] mt-3.5 leading-relaxed" style={{ color: theme.body }}>
               {activeStep.metricSub}
             </div>
           </div>
 
-          {/* Quiet CSS BulletBar for Q4 NDR 106.65% vs 100% baseline */}
-          <div className="space-y-1.5">
-            <div className="flex items-center justify-between font-mono-tech text-[11px]" style={{ color: theme.muted }}>
+          <div className="pt-4 border-t space-y-2" style={{ borderColor: theme.rule }}>
+            <div className="flex items-center justify-between font-mono-tech text-[11.5px]" style={{ color: theme.muted }}>
               <span>Q4 实际净留存率 NDR</span>
-              <span style={{ color: theme.text }} className="font-medium">
+              <span style={{ color: theme.text }} className="font-semibold">
                 106.65%
               </span>
             </div>
-            <div className="relative h-[4px] w-full rounded-full overflow-hidden" style={{ backgroundColor: theme.rule }}>
+            <div className="relative h-[3px] w-full overflow-hidden" style={{ backgroundColor: theme.rule }}>
               <div
-                className="h-full rounded-full"
+                className="h-full"
                 style={{ width: '92%', backgroundColor: theme.accent }}
               />
             </div>
           </div>
         </div>
 
-        {/* Right 2×2 Open-Air Proof Tiles */}
-        <div className="lg:col-span-7 grid grid-cols-2 gap-3.5">
+        {/* Right 7 Cols: Borderless Hairline Metric Ledger (Zero Boxes, Clear Scale Contrast!) */}
+        <div
+          className="lg:col-span-7 lg:border-l lg:pl-10 grid grid-cols-2 gap-x-10 gap-y-8"
+          style={{ borderColor: theme.rule }}
+        >
           {[
-            { value: '1→9', unit: '人', label: '广深在岗梯队（11/11 认证）', fill: 100 },
-            { value: '137', unit: '项', label: 'FFCC 案例 · 58 套标准弹药', fill: 84 },
-            { value: '91.8', unit: '%', label: '售前派单留痕（168/183）', fill: 91.8 },
-            { value: '+240', unit: '%', label: '区域日消耗 8.8 万 → 30 万', fill: 88 },
+            { value: '1→9', unit: '人', label: '广深在岗梯队（11/11 认证）', major: true },
+            { value: '137', unit: '项', label: 'FFCC 案例 · 58 套标准套件', major: true },
+            { value: '91.8', unit: '%', label: '售前派单留痕（168/183）', major: false },
+            { value: '+240', unit: '%', label: '区域日消耗 8.8 万 → 30 万', major: false },
           ].map((cell, idx) => (
             <div
               key={cell.label}
-              className="rounded-[20px] bg-[#EFEAE2]/85 p-5 sm:p-6 flex flex-col justify-between gap-4"
+              className={idx >= 2 ? 'pt-6 border-t' : ''}
+              style={{ borderColor: theme.rule }}
             >
-              <div>
-                <AnimatedMetricValue
-                  metric={{ value: cell.value, unit: cell.unit, label: cell.label }}
-                  roll
-                  size="detail"
-                />
-                <div className="text-[12.5px] leading-snug mt-1" style={{ color: theme.muted }}>
-                  {cell.label}
-                </div>
+              <div className="flex items-baseline gap-1">
+                <span
+                  className={
+                    cell.major
+                      ? 'font-archivo font-black text-[clamp(32px,3.2vw,46px)] leading-none tracking-[-0.04em] text-[#141413]'
+                      : 'font-display-serif italic text-[clamp(30px,3vw,42px)] leading-none text-[#C8552E]'
+                  }
+                >
+                  {cell.value}
+                </span>
+                <span className="font-sans text-[13.5px] font-medium" style={{ color: theme.muted }}>
+                  {cell.unit}
+                </span>
               </div>
-              <div className="h-[2px] w-full rounded-full" style={{ backgroundColor: theme.rule }}>
-                <div
-                  className="h-full rounded-full"
-                  style={{
-                    width: `${cell.fill}%`,
-                    backgroundColor: idx === 2 ? theme.accent : theme.text,
-                    opacity: idx === 2 ? 0.95 : 0.38,
-                  }}
-                />
+              <div className="text-[13px] leading-snug mt-2" style={{ color: theme.body }}>
+                {cell.label}
               </div>
             </div>
           ))}
         </div>
       </div>
 
-      {/* Geode-Style Pill Loop Switcher + Soft Tonal Focal Vessel */}
-      <div className="mb-16 space-y-5">
+      {/* Interactive Step Switcher + Borderless Open-Canvas Readout (Zero 3-Col Card Wall!) */}
+      <div className="mb-16 space-y-6">
         <div className="flex flex-wrap items-center gap-2">
           {STILL_LOOP_STEPS.map((st, idx) => {
             const isSel = idx === activeVesselIdx
@@ -258,28 +261,31 @@ function StillPrecisionBand({ chapter, registerSectionRef }: ChapterBandProps) {
           })}
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div className="rounded-[20px] bg-[#E6DFD5]/55 p-6 min-h-[126px]">
-            <div className="text-[11.5px] mb-2" style={{ color: theme.muted }}>
+        <div
+          className="grid grid-cols-1 md:grid-cols-12 gap-8 pt-6 border-t items-start"
+          style={{ borderColor: theme.rule }}
+        >
+          <div className="md:col-span-4 space-y-1.5">
+            <div className="font-mono-tech text-[11.5px]" style={{ color: theme.muted }}>
               问题与约束
             </div>
-            <p className="text-[14px] leading-[1.76]" style={{ color: theme.body }}>
+            <p className="text-[14.5px] leading-[1.78]" style={{ color: theme.body }}>
               {activeStep.input}
             </p>
           </div>
-          <div className="rounded-[20px] bg-[#141413] text-[#F4EFE6] p-6 min-h-[126px]">
-            <div className="text-[11.5px] font-medium mb-2 text-[#DFB27C]">
+          <div className="md:col-span-5 md:border-l-2 md:border-[#C8552E] md:pl-6 space-y-1.5">
+            <div className="font-mono-tech text-[11.5px] font-medium text-[#C8552E]">
               机制与决策
             </div>
-            <p className="text-[14px] leading-[1.76] text-[#F4EFE6]/88">
+            <p className="text-[15px] leading-[1.78] font-medium text-[#141413]">
               {activeStep.mechanism}
             </p>
           </div>
-          <div className="rounded-[20px] bg-[#E6DFD5]/55 p-6 min-h-[126px]">
-            <div className="text-[11.5px] mb-2" style={{ color: theme.muted }}>
+          <div className="md:col-span-3 md:border-l md:pl-6 space-y-1.5" style={{ borderColor: theme.rule }}>
+            <div className="font-mono-tech text-[11.5px]" style={{ color: theme.muted }}>
               落地结果
             </div>
-            <p className="text-[14px] leading-[1.76]" style={{ color: theme.body }}>
+            <p className="text-[14px] leading-[1.78]" style={{ color: theme.body }}>
               {activeStep.output}
             </p>
           </div>
@@ -641,8 +647,8 @@ function BuilderDossierBand({ chapter, registerSectionRef }: ChapterBandProps) {
         </h2>
       </div>
 
-      {/* 2×2 Open-Air Architectural Breakdown Plinths (Zero Box Cages!) */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      {/* Open-Canvas Architectural Breakdown Ledger (Zero Gray Card Boxes!) */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-14 gap-y-12">
         {chapter.records.map((item, rIdx) => (
           <motion.article
             key={item.heading}
@@ -651,12 +657,13 @@ function BuilderDossierBand({ chapter, registerSectionRef }: ChapterBandProps) {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.15 }}
             transition={{ duration: 0.54, delay: (rIdx % 2) * 0.08, ease: EASE_EDITORIAL }}
-            className="rounded-[24px] bg-[#E6DFD5]/55 p-7 sm:p-9 flex flex-col justify-between gap-8"
+            className="pt-8 border-t flex flex-col justify-between gap-8"
+            style={{ borderColor: theme.ruleStrong }}
           >
             <div>
-              <div className="flex items-baseline gap-3.5 mb-5">
+              <div className="flex items-baseline gap-3.5 mb-4">
                 <span
-                  className="font-display-serif italic text-[38px] leading-none"
+                  className="font-display-serif italic text-[42px] leading-none"
                   style={{ color: theme.accent }}
                 >
                   0{rIdx + 1}
@@ -697,12 +704,16 @@ function BuilderDossierBand({ chapter, registerSectionRef }: ChapterBandProps) {
         ))}
       </div>
 
-      {/* Production Full-Stack Matrix */}
-      <div className="mt-12 rounded-[24px] bg-[#E6DFD5]/55 p-6 sm:p-8 divide-y divide-[#141413]/8">
+      {/* Borderless Production Full-Stack Spec Matrix */}
+      <div
+        className="mt-16 border-y divide-y"
+        style={{ borderColor: theme.ruleStrong }}
+      >
         {PRODUCTION_STACK.map((row) => (
           <div
             key={row.group}
-            className="py-4 first:pt-0 last:pb-0 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6 items-baseline"
+            className="py-4 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6 items-baseline"
+            style={{ borderColor: theme.rule }}
           >
             <div className="md:col-span-3 text-[13px] font-semibold text-[#C8552E]">
               {row.group}
@@ -714,10 +725,14 @@ function BuilderDossierBand({ chapter, registerSectionRef }: ChapterBandProps) {
         ))}
       </div>
 
-      {/* Compact Career & Education Timeline Anchor */}
-      <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-4">
+      {/* Borderless Career & Education Hairline Track */}
+      <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-10">
         {CAREER_TIMELINE.map((c, idx) => (
-          <div key={c.org} className="rounded-[20px] bg-[#E6DFD5]/55 p-6">
+          <div
+            key={c.org}
+            className="pt-5 border-t"
+            style={{ borderColor: idx === 0 ? theme.accent : theme.ruleStrong }}
+          >
             <div
               className="font-mono-tech text-[12px] mb-1.5"
               style={{ color: idx < 2 ? theme.accent : theme.muted }}

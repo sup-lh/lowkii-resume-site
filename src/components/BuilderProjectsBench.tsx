@@ -34,7 +34,7 @@ export const REAL_BUILT_PROJECTS: readonly RealBuiltProject[] = [
     problem: '多店铺经营数据分散，外挂聊天式 AI 易编造数字且存在行级越权风险。',
     decision: 'Go 1.27 双进程 + OpenAPI 3.0 契约优先（oapi-codegen）与 sqlc，Go AST 锁死 SQL 权限，AI 归因经 math/big.Rat 逐数验算并支持 LMDI 降级。',
     outcome: '在线覆盖 M1–M7 七大模块与 23 项 OKR，实现三态数据诚实隔离与三副本灾备恢复演练。',
-    proof: 'Go 1.27 双进程 (api/worker) · 三态数据诚实隔离 · 云库 + S3 age 加密 + NAS 三副本灾备',
+    proof: 'Go 1.27 (api/worker) · 三态数据隔离 · 云库 + S3 age 加密 + NAS 三副本灾备',
     highlights: [
       { value: 'big.Rat', label: '有理数精确验算防幻觉' },
       { value: 'M1–M7', label: '全链路经营与 23 项 OKR' },
@@ -101,7 +101,7 @@ export const REAL_BUILT_PROJECTS: readonly RealBuiltProject[] = [
     tagline: '企业 Wiki 治理 × 可追溯多租户',
     problem: '企业知识库文档分散、过期内容难排查，传统问答缺乏原文溯源难以信任。',
     decision: '以 Go 1.23 (Gin) + Next.js 14 + PostgreSQL + Redis 构建多租户治理平台，前置 Wiki 结构体检与质量分级。',
-    outcome: '支持跨租户知识质量盘点与精准定位原文段落的可追溯问答闭环。',
+    outcome: '支持跨租户知识质量盘点与精准定位原文段落的可追溯问答。',
     proof: '多租户企业知识治理架构 · 结构化质量分析 · 原文可追溯问答',
     highlights: [
       { value: '多租户', label: '面向企业级知识库治理' },
@@ -170,9 +170,9 @@ export function BuilderProjectsBench({ compact = false }: BuilderProjectsBenchPr
   const rule = 'rgba(20, 20, 19, 0.09)'
 
   return (
-    <div className={`flex flex-col ${compact ? 'gap-7' : 'justify-between gap-8 h-full'}`}>
-      {/* 2×3 Borderless Tonal Architectural System Tiles (KVART Inverse Highlight!) */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+    <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+      {/* Left 5 Cols: Borderless Inverse-Highlight System Index (Zero 2×3 Rounded Card Grid!) */}
+      <div className="lg:col-span-5 border-y divide-y" style={{ borderColor: 'rgba(20, 20, 19, 0.14)' }}>
         {REAL_BUILT_PROJECTS.map((proj, idx) => {
           const isSelected = proj.id === activeProject.id
           const isHighlightTag = proj.visibility === '在线' || proj.visibility === '开源'
@@ -191,59 +191,46 @@ export function BuilderProjectsBench({ compact = false }: BuilderProjectsBenchPr
                 hapticSound.tick(520 + idx * 45)
                 setActiveId(proj.id)
               }}
-              className={`relative cursor-pointer text-left rounded-[20px] transition-all duration-300 flex flex-col justify-between ${
-                compact ? 'px-5 py-4 gap-3' : 'p-5 sm:p-6 gap-4'
-              }`}
+              className="relative cursor-pointer w-full text-left px-4 py-4 transition-colors duration-200 flex items-center justify-between gap-4"
               style={{
-                backgroundColor: isSelected ? '#141413' : 'rgba(230, 223, 213, 0.62)',
+                borderColor: 'rgba(20, 20, 19, 0.09)',
+                backgroundColor: isSelected ? '#141413' : 'transparent',
                 color: isSelected ? '#F4EFE6' : inkText,
               }}
             >
-              <div className="flex items-center justify-between gap-2 text-[11px]">
-                <span
-                  className="font-mono-tech shrink-0 whitespace-nowrap"
-                  style={{
-                    color: isSelected
-                      ? '#DFB27C'
-                      : isHighlightTag
-                        ? terracotta
-                        : inkMuted,
-                  }}
-                >
-                  {proj.visibility}
-                </span>
-                <span
-                  className="font-mono-tech truncate"
-                  style={{ color: isSelected ? 'rgba(244, 239, 230, 0.58)' : inkMuted }}
-                >
-                  {proj.stack}
-                </span>
-              </div>
-
-              <div>
-                <div
-                  className={`font-archivo font-bold leading-snug ${
-                    compact ? 'text-[16px] whitespace-nowrap' : 'text-[17px]'
-                  }`}
-                >
+              <div className="min-w-0 space-y-0.5">
+                <div className="font-archivo text-[16px] font-bold leading-snug truncate">
                   {proj.name}
                 </div>
                 {!compact ? (
                   <div
-                    className="text-[12.5px] mt-1 leading-snug whitespace-nowrap overflow-hidden text-ellipsis"
-                    style={{ color: isSelected ? 'rgba(244, 239, 230, 0.68)' : inkMuted }}
+                    className="text-[12px] truncate"
+                    style={{ color: isSelected ? 'rgba(244, 239, 230, 0.62)' : inkMuted }}
                   >
                     {proj.tagline}
                   </div>
                 ) : null}
               </div>
+
+              <span
+                className="font-mono-tech text-[11px] shrink-0 whitespace-nowrap"
+                style={{
+                  color: isSelected
+                    ? '#DFB27C'
+                    : isHighlightTag
+                      ? terracotta
+                      : inkMuted,
+                }}
+              >
+                {proj.visibility}
+              </span>
             </button>
           )
         })}
       </div>
 
-      {/* Stationary Focal Project Detail Vessel (Open-Air Tonal Plinth, Zero Borders!) */}
-      <div className="rounded-[24px] bg-[#E6DFD5]/58 p-6 sm:p-8 flex flex-col justify-between gap-6">
+      {/* Right 7 Cols: Open-Canvas Architectural Specification Readout (Zero Box Container!) */}
+      <div className="lg:col-span-7 lg:border-l lg:pl-10 flex flex-col justify-between gap-6" style={{ borderColor: rule }}>
         <AnimatePresence mode="wait">
           <motion.div
             key={activeProject.id}

@@ -278,15 +278,9 @@ export function EditorialDetailView({
         </div>
 
         <div className="relative z-10 max-w-[1440px] mx-auto space-y-12 sm:space-y-16">
-          <div className="max-w-[980px] space-y-6">
-            <div className="inline-flex items-baseline gap-3">
-              <span className="font-display-serif italic text-[clamp(26px,2.4vw,38px)] leading-none text-[#DFB27C]">
-                {chapter.index}
-              </span>
-              <span className="w-8 h-[1px] bg-[#DFB27C]/40 self-center" />
-              <span className="font-mono-tech text-[11.5px] tracking-[0.14em] uppercase text-[#F4EFE6]/55">
-                {chapter.englishTitle}
-              </span>
+          <div className="max-w-[980px] space-y-5">
+            <div className="font-display-serif italic text-[clamp(26px,2.4vw,38px)] leading-none text-[#DFB27C]">
+              {chapter.index}
             </div>
 
             <h1 className="font-archivo text-[clamp(34px,4.8vw,72px)] font-black leading-[1.06] tracking-[-0.03em] [text-wrap:balance]">
@@ -298,24 +292,55 @@ export function EditorialDetailView({
             </p>
           </div>
 
-          {/* Open-Air Monumental Proof Figures (Zero Wireframe Boxes!) */}
-          <div className="grid grid-cols-3 gap-4 sm:gap-10 lg:gap-12 pt-4">
-            {chapter.heroFigures.map((fig) => (
-              <div key={fig.label} className="space-y-1.5 sm:space-y-2">
-                <div className="flex items-baseline gap-1 sm:gap-1.5 flex-wrap">
-                  <span className="font-archivo font-black text-[clamp(26px,4.2vw,60px)] leading-none tracking-[-0.035em] text-[#F4EFE6]">
-                    {fig.prefix ?? ''}
-                    {fig.value}
-                  </span>
-                  {fig.unit ? (
-                    <span className="font-display-serif italic text-[clamp(14px,1.6vw,24px)] text-[#DFB27C]">
-                      {fig.unit}
-                    </span>
-                  ) : null}
-                </div>
-                <div className="text-[11.5px] sm:text-[13.5px] text-[#F4EFE6]/58 leading-snug">{fig.label}</div>
-              </div>
-            ))}
+          {/* Asymmetric Big × Medium × Small Open-Air Proof Figures (Zero Equal 3-Col Shelf!) */}
+          <div className="relative pt-8 border-t border-[#F4EFE6]/12">
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 items-end">
+              {chapter.heroFigures.map((fig, idx) => {
+                const isHero = idx === 0
+                const isMid = idx === 1
+                return (
+                  <div
+                    key={fig.label}
+                    className={
+                      isHero
+                        ? 'md:col-span-5 space-y-2'
+                        : isMid
+                          ? 'md:col-span-4 md:border-l md:border-[#F4EFE6]/12 md:pl-8 space-y-1.5'
+                          : 'md:col-span-3 md:border-l md:border-[#F4EFE6]/12 md:pl-7 space-y-1.5'
+                    }
+                  >
+                    <div className="flex items-baseline gap-1.5 flex-wrap">
+                      <span
+                        className={
+                          isHero
+                            ? 'font-archivo font-black text-[clamp(48px,6vw,84px)] leading-[0.9] tracking-[-0.045em] text-[#F4EFE6]'
+                            : isMid
+                              ? 'font-display-serif italic font-normal text-[clamp(38px,4.2vw,60px)] leading-[0.94] tracking-[-0.025em] text-[#DFB27C]'
+                              : 'font-archivo font-extrabold text-[clamp(28px,3vw,42px)] leading-none tracking-[-0.03em] text-[#F4EFE6]/90'
+                        }
+                      >
+                        {fig.prefix ?? ''}
+                        {fig.value}
+                      </span>
+                      {fig.unit ? (
+                        <span
+                          className={
+                            isHero
+                              ? 'font-display-serif italic text-[clamp(20px,2vw,28px)] text-[#DFB27C]'
+                              : 'font-sans text-[14px] sm:text-[15px] text-[#F4EFE6]/65'
+                          }
+                        >
+                          {fig.unit}
+                        </span>
+                      ) : null}
+                    </div>
+                    <div className="text-[12.5px] sm:text-[13.5px] text-[#F4EFE6]/58 leading-snug">
+                      {fig.label}
+                    </div>
+                  </div>
+                )
+              })}
+            </div>
           </div>
         </div>
       </section>

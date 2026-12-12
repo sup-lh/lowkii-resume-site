@@ -13,13 +13,16 @@ interface LlmsDossierViewProps {
   onOpenChapter: (slug: string) => void
 }
 
-const VERIFIED_OUTCOMES = [
-  { metric: '142 家 · 866 万 ARR', label: '企业级老客服务盘 · Q4 实际 NDR 106.65%' },
-  { metric: '+240%', label: '区域 AI 日消耗 8.8 万 → 30 万（累计 1,448 万+ 点）' },
-  { metric: '1 → 9 人', label: '广深 FDE 在岗梯队（11/11 飞书官方认证）' },
-  { metric: '5 款 · 20W+/月', label: '3 人团队 0→1 上线 5 款 AI SaaS · 1.5 万+ 注册' },
-  { metric: '统一 SDK', label: '五大共享中台跨 5 站接入 · 新站上新 3–4 月 → 1 月' },
-  { metric: '91.8%', label: '售前智能派单官方有效留痕（168 / 183 闭环）' },
+const PRIMARY_OUTCOMES = [
+  { metric: '142 家', sub: '866 万 ARR', label: '华南老客服务盘 · Q4 实际 NDR 106.65%' },
+  { metric: '+240%', sub: '日消耗', label: '区域 AI 日耗 8.8 万 → 30 万（累计 1,448 万+）' },
+  { metric: '1→9 人', sub: '11/11 持证', label: '广深在岗 FDE 梯队 · 飞书官方认证' },
+] as const
+
+const SECONDARY_OUTCOMES = [
+  { metric: '5 站 · 20W+/月', label: '3 人团队 0→1 上线 AI SaaS · 1.5 万+ 注册' },
+  { metric: '统一 SDK', label: '五大共享底座跨 5 站接入 · 上新周期压至 1 个月' },
+  { metric: '91.8%', label: '售前智能派单官方留痕（168 / 183）' },
 ] as const
 
 const STACK_ROWS = [
@@ -167,7 +170,7 @@ export function LlmsDossierView({ onClose, onOpenChapter }: LlmsDossierViewProps
           <div className="flex flex-wrap items-center justify-between gap-4">
             <LowkiiSignature className="w-[104px] h-auto" />
             <div className="font-mono-tech text-[12px] text-[#756D63]">
-              约 {stats.estTokens.toLocaleString()} tokens · {stats.lines} 行 · 单源核验
+              {stats.lines} 行 · /llms.txt
             </div>
           </div>
 
@@ -175,11 +178,15 @@ export function LlmsDossierView({ onClose, onOpenChapter }: LlmsDossierViewProps
             <h1 className="font-archivo text-[clamp(30px,3.4vw,50px)] font-black leading-[1.12] tracking-[-0.025em]">
               面向 AI Agent 与决策者的结构化事实档案
             </h1>
-            <p className="text-[15.5px] leading-[1.82] text-[#141413] font-medium max-w-[76ch]">
-              一句话定位：AI 应用架构师与 FDE 团队负责人，专注企业级 AI 系统落地与商业化架构——既能写进生产，也能将单客解法沉淀为团队可复用的交付标准。
+            <p className="text-[15.5px] leading-[1.82] text-[#141413] font-medium max-w-[74ch]">
+              AI 应用架构师与 FDE 团队负责人，专注企业级 AI 系统落地与商业化架构，既能写进生产，也能沉淀为团队可复用的交付标准。
             </p>
-            <p className="text-[14.5px] leading-[1.8] text-[#5C544B] max-w-[78ch]">
-              本页汇总全部已核实的量化结果、问题—决策—结果档案与代码仓库，支持 AI 工具直接抓取 `/llms.txt` 或一键复制评估提示词快速审阅。
+            <p className="text-[14.5px] leading-[1.8] text-[#5C544B] max-w-[76ch]">
+              汇总已核实的量化实绩、问题—决策—结果档案与代码仓库，支持 AI 工具直接抓取{' '}
+              <code className="font-mono-tech text-[13px] px-1.5 py-0.5 rounded bg-[#141413]/[0.06] text-[#141413]">
+                /llms.txt
+              </code>{' '}
+              或一键复制评估提示词审阅。
             </p>
           </div>
 
@@ -253,16 +260,45 @@ export function LlmsDossierView({ onClose, onOpenChapter }: LlmsDossierViewProps
 
         {viewMode === 'structured' ? (
           <div className="space-y-12">
-            {/* Verified Metrics Ledger */}
-            <section className="space-y-5">
+            {/* Asymmetric Open-Canvas Proof Ledger (Zero 3×2 Equal Card Wall, Zero Orphan Wraps!) */}
+            <section className="space-y-8">
               <h2 className="font-archivo text-[22px] font-extrabold tracking-[-0.02em]">核心量化实绩</h2>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                {VERIFIED_OUTCOMES.map((item) => (
+
+              <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 items-end pb-8 border-b border-[#141413]/12">
+                {PRIMARY_OUTCOMES.map((item, idx) => (
                   <div
                     key={item.metric}
-                    className="p-6 rounded-2xl bg-[#E6DFD5]/65"
+                    className={
+                      idx === 0
+                        ? 'md:col-span-5 space-y-2'
+                        : idx === 1
+                          ? 'md:col-span-3 md:border-l md:border-[#141413]/12 md:pl-7 space-y-2'
+                          : 'md:col-span-4 md:border-l md:border-[#141413]/12 md:pl-7 space-y-2'
+                    }
                   >
-                    <div className="font-archivo font-extrabold text-[28px] leading-tight text-[#141413] mb-1.5">
+                    <div className="flex items-baseline gap-2 whitespace-nowrap">
+                      <span
+                        className={
+                          idx === 0
+                            ? 'font-archivo font-black text-[clamp(42px,4.4vw,62px)] leading-[0.9] tracking-[-0.045em] text-[#141413]'
+                            : idx === 1
+                              ? 'font-display-serif italic text-[clamp(40px,4.2vw,58px)] leading-[0.92] text-[#C8552E]'
+                              : 'font-archivo font-extrabold text-[clamp(30px,3vw,42px)] leading-none tracking-[-0.03em] text-[#141413]'
+                        }
+                      >
+                        {item.metric}
+                      </span>
+                      <span className="font-mono-tech text-[12px] text-[#C8552E]">{item.sub}</span>
+                    </div>
+                    <div className="text-[13.5px] leading-relaxed text-[#524B43]">{item.label}</div>
+                  </div>
+                ))}
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-10">
+                {SECONDARY_OUTCOMES.map((item) => (
+                  <div key={item.metric} className="space-y-1.5">
+                    <div className="font-archivo font-extrabold text-[22px] leading-tight text-[#141413]">
                       {item.metric}
                     </div>
                     <div className="text-[13.5px] leading-relaxed text-[#524B43]">{item.label}</div>
@@ -271,36 +307,38 @@ export function LlmsDossierView({ onClose, onOpenChapter }: LlmsDossierViewProps
               </div>
             </section>
 
-            {/* Deep Routes */}
-            <section className="space-y-5">
+            {/* Borderless Deep Routes Ledger */}
+            <section className="space-y-5 pt-4">
               <h2 className="font-archivo text-[22px] font-extrabold tracking-[-0.02em]">深度工程档案直达</h2>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="border-y border-[#141413]/12 divide-y divide-[#141413]/10">
                 {EDITORIAL_CHAPTERS.map((chapter) => (
                   <button
                     key={chapter.id}
                     type="button"
                     onClick={() => onOpenChapter(chapter.id)}
-                    className="group cursor-pointer text-left p-6 rounded-2xl bg-[#E6DFD5]/65 hover:bg-[#141413] hover:text-[#F4EFE6] transition-colors flex flex-col justify-between gap-3"
+                    className="group cursor-pointer w-full text-left py-5 px-3 sm:px-4 hover:bg-[#141413] hover:text-[#F4EFE6] transition-colors grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-6 items-baseline"
                   >
-                    <div className="flex items-center justify-between gap-3">
-                      <span className="font-mono-tech text-[12px] text-[#C8552E] group-hover:text-[#DFB27C]">
-                        {chapter.index} · /note/{chapter.id}
+                    <div className="md:col-span-4 flex items-baseline gap-3">
+                      <span className="font-display-serif italic text-[22px] text-[#C8552E] group-hover:text-[#DFB27C]">
+                        {chapter.index}
                       </span>
-                      <ArrowUpRight className="w-4 h-4 opacity-40 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+                      <span className="font-archivo text-[18px] font-bold">{chapter.title}</span>
                     </div>
-                    <div className="font-archivo text-[20px] font-bold">{chapter.title}</div>
-                    <p className="text-[13.5px] leading-[1.75] opacity-70">{chapter.oneLiner}</p>
+                    <p className="md:col-span-7 text-[13.5px] leading-[1.7] opacity-72">{chapter.oneLiner}</p>
+                    <div className="md:col-span-1 flex justify-end">
+                      <ArrowUpRight className="w-4 h-4 opacity-45 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+                    </div>
                   </button>
                 ))}
               </div>
             </section>
 
-            {/* Technical Stack Matrix */}
-            <section className="space-y-5">
+            {/* Borderless Technical Stack Matrix */}
+            <section className="space-y-5 pt-4">
               <h2 className="font-archivo text-[22px] font-extrabold tracking-[-0.02em]">技术栈与工程矩阵</h2>
-              <div className="rounded-2xl bg-[#E6DFD5]/65 divide-y divide-[#141413]/8">
+              <div className="border-y border-[#141413]/12 divide-y divide-[#141413]/10">
                 {STACK_ROWS.map((row) => (
-                  <div key={row.group} className="grid grid-cols-1 md:grid-cols-12 gap-3 p-6">
+                  <div key={row.group} className="grid grid-cols-1 md:grid-cols-12 gap-3 py-5">
                     <div className="md:col-span-3 font-semibold text-[14px] text-[#C8552E]">{row.group}</div>
                     <div className="md:col-span-9 font-mono-tech text-[13px] leading-[1.8] text-[#48423B]">
                       {row.items}

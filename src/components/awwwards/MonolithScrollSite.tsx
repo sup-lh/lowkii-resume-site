@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import Lenis from 'lenis'
-import { ArrowDown, ArrowUp, ArrowUpRight, Volume2, VolumeX } from 'lucide-react'
+import { ArrowUp, ArrowUpRight, Volume2, VolumeX } from 'lucide-react'
 import type { RevealOrigin } from '../../App'
 import { LowkiiSignature } from '../LowkiiSignature'
 import { PaperGrainOverlay } from '../PaperStageBackdrop'
@@ -42,19 +42,19 @@ const MONOLITH_PILLARS = [
   {
     num: '01',
     title: '1→9 人 FDE 梯队',
-    sub: '142 家老客 · 866 万 ARR',
+    sub: '一线打样 · 派单门禁 · 主副带教',
     slug: 'fde-engine',
   },
   {
     num: '02',
     title: '标杆客户架构交付',
-    sub: '澎尼 · 广联智通 · 白鹿会',
+    sub: '澎尼 · 广联智通 · 白鹿会 · 一方蔚',
     slug: 'flagship-clients',
   },
   {
     num: '03',
     title: '独立架构系统与工具链',
-    sub: 'REEYO · Miutenn · 8 服务 DDD',
+    sub: 'REEYO · Miutenn · 8 服务 Go DDD',
     slug: 'builder-craft',
   },
 ] as const
@@ -365,14 +365,6 @@ export function MonolithScrollSite({
               <span className="font-archivo text-[clamp(13.5px,1.45vw,22px)] font-bold tracking-[-0.015em] text-[#DFB27C]">
                 AI 应用架构师 · FDE 团队负责人
               </span>
-              <button
-                type="button"
-                onClick={() => scrollToId('monoliths')}
-                className="cursor-pointer inline-flex items-center gap-2 font-mono-tech text-[11px] sm:text-[11.5px] uppercase tracking-[0.18em] text-[#F4EFE6]/62 hover:text-[#DFB27C] transition-colors"
-              >
-                <span>Scroll to explore</span>
-                <ArrowDown className="w-3.5 h-3.5 animate-bounce" />
-              </button>
             </div>
 
             <h1 className="font-archivo font-black uppercase leading-[0.95] tracking-[-0.04em] text-[clamp(32px,6.3vw,104px)] flex flex-wrap items-baseline gap-x-3 sm:gap-x-6">
@@ -555,7 +547,7 @@ export function MonolithScrollSite({
               </span>
             </h2>
             <p className="font-serif-cn text-[clamp(17px,1.5vw,22px)] text-[#4A443D] text-center max-w-[46ch] mx-auto pt-3 leading-[1.82] [text-wrap:balance]">
-              先在一线验证边界条件与运维成本，再将有效方案抽离为共享底座与标准套件，让团队能够稳定复用。
+              所有架构取舍都从权限、成本与运维约束出发；经一线项目验证后，再将公共能力沉淀为共享底座与标准套件，供团队直接复用。
             </p>
           </div>
 
@@ -576,35 +568,11 @@ export function MonolithScrollSite({
                 </p>
               </div>
 
-              {/* Geode-Style Minimal Pills */}
-              <div className="flex flex-wrap gap-2">
-                {ARCH_LAYERS.map((layer, idx) => {
-                  const active = idx === activeLayer
-                  return (
-                    <button
-                      key={layer.id}
-                      type="button"
-                      onClick={() => {
-                        hapticSound.tick(540 + idx * 80)
-                        setActiveLayer(idx)
-                      }}
-                      className="cursor-pointer px-4 py-2 rounded-full text-[12.5px] font-medium transition-all duration-200"
-                      style={{
-                        backgroundColor: active ? '#141413' : 'rgba(20, 20, 19, 0.06)',
-                        color: active ? '#FAF8F4' : '#4E4840',
-                      }}
-                    >
-                      {layer.code.split(' · ')[1]}
-                    </button>
-                  )
-                })}
-              </div>
-
               <button
                 type="button"
                 data-cursor="OPEN"
                 onClick={(e) => onOpenChapter('smart-nib-matrix', { x: e.clientX, y: e.clientY })}
-                className="group cursor-pointer inline-flex items-center gap-2 text-[14px] font-semibold text-[#141413] hover:text-[#C8552E] transition-colors"
+                className="group cursor-pointer inline-flex items-center gap-2 text-[14px] font-semibold text-[#141413] hover:text-[#C8552E] transition-colors pt-1"
               >
                 <span className="border-b border-[#141413]/35 pb-0.5 group-hover:border-[#C8552E]">
                   进入三层架构完整剖面
@@ -666,26 +634,74 @@ export function MonolithScrollSite({
             </div>
           </div>
 
-          {/* 4C · ShieldFont-Style Monumental Numbers Floating Freely in Open Air (Zero Boxes!) */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-12 lg:gap-16 pt-8">
-            {[
-              { big: '142', unit: '家', title: '华南老客盘统筹', sub: '866 万 ARR · Q4 NDR 106.65%' },
-              { big: '20W+', unit: '/月', title: '智能笔尖主营收 GMV', sub: '5 站商业矩阵 · 1.5 万+ 注册' },
-              { big: '8', unit: '服务', title: 'Go DDD 自研微服务集群', sub: '叠加 REEYO 与 Miutenn 线上闭环' },
-            ].map((m) => (
-              <div key={m.title} className="space-y-3">
-                <div className="flex items-baseline gap-2">
-                  <span className="font-archivo font-black text-[clamp(64px,7.2vw,110px)] leading-none tracking-[-0.045em] text-[#141413]">
-                    {m.big}
+          {/* 4C · Asymmetric Big × Medium × Small Datum-Breakout Composition (Zero Equal 3-Col Shelf!) */}
+          <div className="relative pt-14 lg:pt-20">
+            {/* Open Horizontal Architectural Datum Line — broken physically by the Hero Anchor below */}
+            <div
+              aria-hidden="true"
+              className="hidden lg:block absolute inset-x-0 top-20 h-[1px] bg-[#141413]/14 pointer-events-none"
+            />
+
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-start">
+              {/* HERO ANCHOR (Big ~2.5x): Giant 142 breaking physically across the datum line */}
+              <div className="lg:col-span-6 relative z-10 lg:-mt-14 space-y-4">
+                <div className="inline-flex items-baseline gap-2.5 bg-[#EFEAE2] pr-5">
+                  <span className="font-archivo font-black text-[clamp(84px,11vw,164px)] leading-[0.86] tracking-[-0.055em] text-[#141413]">
+                    142
                   </span>
-                  <span className="font-display-serif italic text-[clamp(24px,2.2vw,34px)] text-[#C8552E]">
-                    {m.unit}
+                  <span className="font-display-serif italic text-[clamp(28px,2.8vw,44px)] text-[#C8552E]">
+                    家
                   </span>
                 </div>
-                <div className="font-serif-cn text-[18px] font-semibold text-[#141413]">{m.title}</div>
-                <div className="text-[13.5px] leading-relaxed text-[#5C554C] max-w-[30ch]">{m.sub}</div>
+                <div className="space-y-1.5 pt-1">
+                  <div className="font-serif-cn text-[21px] sm:text-[23px] font-semibold text-[#141413]">
+                    华南企业级 AI 交付盘
+                  </div>
+                  <div className="text-[14px] sm:text-[15px] leading-relaxed text-[#5C554C]">
+                    866 万 ARR · Q4 NDR 106.65% · 1→9 人 FDE 梯队
+                  </div>
+                </div>
               </div>
-            ))}
+
+              {/* ASYMMETRIC RIGHT FIELD: Medium Italic Serif Counterweight + Compact Tertiary Anchor */}
+              <div className="lg:col-span-6 lg:pt-6 grid grid-cols-1 sm:grid-cols-12 gap-10 sm:gap-8 items-end">
+                {/* MEDIUM COUNTERWEIGHT: Dual typographic voice (Italic Instrument Serif in terracotta) */}
+                <div className="sm:col-span-7 space-y-2.5">
+                  <div className="flex items-baseline gap-1.5">
+                    <span className="font-display-serif italic font-normal text-[clamp(58px,6.2vw,96px)] leading-[0.88] tracking-[-0.03em] text-[#C8552E]">
+                      20W+
+                    </span>
+                    <span className="font-archivo font-bold text-[18px] sm:text-[20px] text-[#141413]/70">
+                      /月
+                    </span>
+                  </div>
+                  <div className="font-serif-cn text-[18px] font-semibold text-[#141413]">
+                    智能笔尖主营收 GMV
+                  </div>
+                  <div className="text-[13.5px] leading-relaxed text-[#5C554C]">
+                    5 站商业矩阵 · 1.5 万+ 注册用户
+                  </div>
+                </div>
+
+                {/* TERTIARY ANCHOR (~42% scale, compact diagonal close) */}
+                <div className="sm:col-span-5 sm:border-l sm:border-[#141413]/12 sm:pl-7 space-y-2">
+                  <div className="flex items-baseline gap-1.5">
+                    <span className="font-archivo font-black text-[clamp(40px,3.8vw,58px)] leading-none tracking-[-0.04em] text-[#141413]">
+                      8
+                    </span>
+                    <span className="font-display-serif italic text-[20px] text-[#C8552E]">
+                      服务
+                    </span>
+                  </div>
+                  <div className="font-serif-cn text-[16px] font-semibold text-[#141413]">
+                    Go DDD 微服务集群
+                  </div>
+                  <div className="text-[13px] leading-relaxed text-[#5C554C]">
+                    叠加 REEYO 与 Miutenn 在线运行
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -732,10 +748,10 @@ export function MonolithScrollSite({
         className="relative w-full min-h-[86svh] bg-[#EFEAE2] text-[#141413] pt-16 sm:pt-24 pb-0 px-6 sm:px-10 lg:px-16 flex flex-col justify-between overflow-hidden"
       >
         <div className="relative z-10 max-w-[1200px] mx-auto w-full text-center space-y-9 my-auto py-12">
-          <h2 className="font-archivo font-black text-[clamp(44px,6.8vw,108px)] leading-[0.98] tracking-[-0.04em]">
-            Let&apos;s build something
-            <span className="font-display-serif italic font-normal text-[#C8552E] block mt-1">
-              that actually ships.
+          <h2 className="font-archivo font-black text-[clamp(40px,6.2vw,96px)] leading-[1.04] tracking-[-0.035em]">
+            有系统要落地，
+            <span className="font-display-serif italic font-normal text-[#C8552E] block mt-2">
+              直接聊架构。
             </span>
           </h2>
 

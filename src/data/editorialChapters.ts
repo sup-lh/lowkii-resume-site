@@ -130,11 +130,11 @@ export const EDITORIAL_CHAPTERS: readonly EditorialChapter[] = [
         problem: '142 家老客盘下销售、售前与 FDE 跨群口头喊人，需求缺项、责任不清且进度难追踪。',
         decision:
           '在广联智通、莎诺 199 表迁移与目心智能等复杂项目基础上，落地「两阶段质量审核 + 案例精排 + 三维画像 ≥50 分自动拉群 + 四级技术升级兜底」。',
-        outcome: '跨角色协同收口至线上闭环，官方有效服务留痕达 91.8%（168 / 183）。',
+        outcome: '跨角色协同收口至线上可追踪流程，官方有效服务留痕达 91.8%（168 / 183）。',
         body: '落地两阶段派单审核、案例精排与四级技术升级兜底，跨部门协作官方有效留痕达 91.8%（168/183）。',
         metrics: [
           { value: '91.8', unit: '%', label: '跨角色派单官方有效留痕' },
-          { value: '168/183', label: '线上闭环协同交付单' },
+          { value: '168/183', label: '线上留痕协同交付单' },
           { value: '4', unit: '级', label: '疑难项目技术升级兜底' },
         ],
         illustration: '/illustrations/fde-02.webp',
@@ -270,7 +270,7 @@ export const EDITORIAL_CHAPTERS: readonly EditorialChapter[] = [
       },
       {
         indexTag: 'Multi-Agent · 防幻觉盲审',
-        heading: '一方蔚、氦星与云泽：硬红线与盲审评估闭环',
+        heading: '一方蔚、氦星与云泽：硬红线与盲审校验',
         problem: '跨境选品与主图调优高度依赖人工经验，单条超长提示词易漂移且缺乏量化评估口径。',
         decision:
           '一方蔚（v0→v4.2）前置认证/侵权硬红线与 10 组离线盲测；氦星将 4 万字提示词拆为五段流水线 + 四角色圆桌盲审；云泽引入白底主图止损阀并配套浏览器 RPA。',
@@ -283,7 +283,7 @@ export const EDITORIAL_CHAPTERS: readonly EditorialChapter[] = [
           { value: '12', unit: '项', label: '方案研究院双审上架课题' },
         ],
         illustration: '/illustrations/rag-02.webp',
-        illustrationAlt: '多智能体盲审闭环',
+        illustrationAlt: '多智能体盲审校验',
       },
     ],
     specs: {

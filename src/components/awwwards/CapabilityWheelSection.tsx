@@ -8,7 +8,7 @@ const CAPABILITY_ITEMS = [
   { title: 'Multi-Agent 硬红线盲审', sub: '一方蔚 30→60% · 氦星 2–3h → 10–15m' },
   { title: 'Meta API 跨境增长', sub: '本地 PG17 <5ms × 韩国节点 7 Cron' },
   { title: 'Swift 蓝牙端侧转写', sub: '开源豆桥 Apache-2.0 · 纯内存 whisper.cpp' },
-  { title: '1→9 广深 FDE 梯队', sub: '142 家老客 · 866 万 ARR · NDR 106.65%' },
+  { title: '双轨派单与标准套件', sub: '两阶段门禁 91.8% 留痕 · 58 套标准复刻套件' },
 ] as const
 
 /**
@@ -74,9 +74,9 @@ export function CapabilityWheelSection() {
         <div className="relative z-10 w-full max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 items-center gap-6 lg:gap-8">
           {/* Fixed Left / Top Sculptural Anchor */}
           <div className="lg:col-span-5 space-y-4 lg:space-y-6">
-            <h2 className="font-archivo text-[clamp(28px,5.2vw,52px)] font-black leading-[1.12] tracking-[-0.025em]">
-              从架构设计到线上运行，
-              <span className="block text-[#F4EFE6]/45 mt-1">核心工程覆盖</span>
+            <h2 className="font-archivo text-[clamp(28px,4.2vw,52px)] font-black leading-[1.14] tracking-[-0.025em]">
+              <span className="block whitespace-nowrap">从架构到上线，</span>
+              <span className="block text-[#F4EFE6]/45 mt-1.5 whitespace-nowrap">核心工程覆盖</span>
             </h2>
             <div className="pt-0.5 font-mono-tech text-[12.5px] sm:text-[13.5px] text-[#DFB27C] min-h-[24px] leading-relaxed">
               {CAPABILITY_ITEMS[activeRounded]?.sub}

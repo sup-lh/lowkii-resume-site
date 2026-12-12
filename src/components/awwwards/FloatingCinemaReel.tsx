@@ -467,10 +467,8 @@ export function FloatingCinemaReel({ onOpenChapter }: FloatingCinemaReelProps) {
               transition={{ duration: 0.28, ease: EASE_LUX }}
               className="space-y-3"
             >
-              <div className="inline-flex items-center gap-2 font-mono-tech text-[11px] text-[#DFB27C]">
-                <span>{activeFilm.category}</span>
-                <span className="opacity-35">·</span>
-                <span className="text-[#F4EFE6]/45">{activeFilm.date}</span>
+              <div className="font-mono-tech text-[11.5px] text-[#DFB27C]">
+                {activeFilm.category}
               </div>
               <div className="font-serif-cn text-[21px] sm:text-[23px] font-semibold leading-snug text-[#F4EFE6]">
                 {activeFilm.title}
