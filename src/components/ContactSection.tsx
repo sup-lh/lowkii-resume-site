@@ -22,6 +22,14 @@ export function ContactSection() {
 
   const rows = [
     {
+      key: 'detail',
+      label: '详情版',
+      value: 'lowkii.exonflow.com · 3D 架构展厅与 10 支 FDE 实拍演示',
+      href: RESUME_PROFILE.detailSiteUrl,
+      external: true,
+      cursorLabel: 'FULL',
+    },
+    {
       key: 'email',
       label: 'Email',
       value: RESUME_PROFILE.email,
@@ -40,7 +48,7 @@ export function ContactSection() {
     {
       key: 'llms',
       label: 'LLMs',
-      value: '/llms.txt · AI Agent 结构化索引',
+      value: '/llms.txt · AI Agent 结构化事实档案',
       href: '/llms.txt',
       external: true,
       cursorLabel: 'READ',

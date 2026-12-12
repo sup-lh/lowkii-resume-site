@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react'
 import type { InputMode } from '../types'
 import { BoySvgTracker } from './BoySvgTracker'
 import { DahonBikeSvg } from './DahonBikeSvg'
-import Magnet from './reactbits/Magnet'
 
 interface HeroStageProps {
   mode: InputMode
@@ -12,8 +11,7 @@ interface HeroStageProps {
   clientY: number
   headlightOn: boolean
   onToggleHeadlight: () => void
-  onExploreClick?: () => void
-  /** Starts the serif line rise once the Venetian blinds lift (default true) */
+  /** Starts the serif line rise once the curtain lifts (default true) */
   revealed?: boolean
 }
 
@@ -25,7 +23,6 @@ export function HeroStage({
   clientY,
   headlightOn,
   onToggleHeadlight,
-  onExploreClick,
   revealed = true,
 }: HeroStageProps) {
   const sectionRef = useRef<HTMLElement>(null)
@@ -186,26 +183,6 @@ export function HeroStage({
                 </span>
               </span>
             </h1>
-
-            {/* Desktop & Tablet scroll cue tucked below headline */}
-            <div className="hidden sm:block sm:mt-10 md:mt-14 lg:mt-20">
-              <Magnet padding={44} magnetStrength={4} maxOffset={5}>
-                <a
-                  href="#works"
-                  onClick={(e) => {
-                    e.preventDefault()
-                    onExploreClick?.()
-                  }}
-                  data-cursor-label="SCROLL"
-                  className="cursor-target group inline-flex items-center gap-2 py-1 px-1.5 -ml-1.5 text-[13px] tracking-[0.12em] text-[var(--ink-faint)] hover:text-[var(--ink)] transition-colors"
-                >
-                  <span className="transition-transform duration-200 group-hover:translate-y-0.5">
-                    ↓
-                  </span>
-                  <span>往下滑</span>
-                </a>
-              </Magnet>
-            </div>
           </div>
 
           {/* COMPANION GROUP:
@@ -262,21 +239,6 @@ export function HeroStage({
                 className="w-full h-full"
               />
             </div>
-          </div>
-
-          {/* Mobile-only centered bottom scroll cue below the Boy + Bike illustration */}
-          <div className="sm:hidden mt-14 flex justify-center">
-            <a
-              href="#works"
-              onClick={(e) => {
-                e.preventDefault()
-                onExploreClick?.()
-              }}
-              className="inline-flex items-center gap-2 py-2 px-3 text-[13px] tracking-[0.14em] text-[var(--ink-faint)] active:text-[var(--ink)] transition-colors"
-            >
-              <span>↓</span>
-              <span>往下滑</span>
-            </a>
           </div>
         </div>
       </div>

@@ -33,18 +33,31 @@ export function StorySections({
             </span>
           </p>
 
-          {/* 5x7 Dot-Matrix Numerals */}
-          <div className="mt-10 sm:mt-14 pt-8 sm:pt-9 border-t border-[var(--rule)] grid grid-cols-1 sm:grid-cols-3 gap-7 sm:gap-6">
-            {KEY_STATS.map((stat) => (
-              <div key={stat.dotValue}>
+          {/* Asymmetric Big × Medium × Small 5x7 Dot-Matrix Proof */}
+          <div className="mt-10 sm:mt-14 pt-8 sm:pt-9 border-t border-[var(--rule)] grid grid-cols-1 sm:grid-cols-[1.35fr_1.15fr_0.9fr] gap-8 sm:gap-6 items-start">
+            {KEY_STATS.map((stat, idx) => (
+              <div
+                key={stat.dotValue}
+                className={
+                  idx === 0
+                    ? ''
+                    : idx === 1
+                      ? 'sm:border-l sm:border-[var(--rule)] sm:pl-6 sm:pt-3'
+                      : 'sm:border-l sm:border-[var(--rule)] sm:pl-6 sm:pt-6'
+                }
+              >
                 <div className="flex items-end gap-2">
                   <DotMatrixNumber
                     value={stat.dotValue}
-                    size="lg"
-                    revealOnScroll={true}
+                    size={stat.size}
+                    revealOnScroll={false}
                   />
                   {stat.unit && (
-                    <span className="text-[15px] font-semibold text-[var(--ink)] leading-none pb-[2px] whitespace-nowrap">
+                    <span
+                      className={`font-semibold text-[var(--ink)] leading-none pb-[2px] whitespace-nowrap ${
+                        idx === 0 ? 'text-[16px]' : idx === 1 ? 'text-[14.5px]' : 'text-[13.5px]'
+                      }`}
+                    >
                       {stat.unit}
                     </span>
                   )}
@@ -71,13 +84,10 @@ export function StorySections({
             01
           </span>
 
-          <div className="relative z-10 mb-8 flex flex-wrap items-baseline gap-x-4 gap-y-2">
+          <div className="relative z-10 mb-8">
             <h2 className="text-[32px] sm:text-[38px] font-bold tracking-[-0.03em] text-[var(--ink)] oil-tab-active inline-block leading-none pb-1">
               作品与机制
             </h2>
-            <span className="text-[13.5px] text-[var(--ink-faint)]">
-              点击封面直接翻开专著 · 逐页阅读
-            </span>
           </div>
         </div>
 
@@ -102,13 +112,10 @@ export function StorySections({
             02
           </span>
 
-          <div className="relative z-10 mb-10 flex flex-wrap items-baseline gap-x-4 gap-y-2">
+          <div className="relative z-10 mb-10">
             <h2 className="text-[32px] sm:text-[38px] font-bold tracking-[-0.03em] text-[var(--ink)] oil-tab-active inline-block leading-none pb-1">
               构建观
             </h2>
-            <span className="text-[13.5px] text-[var(--ink-faint)]">
-              判断在工具之前，系统在代码之上
-            </span>
           </div>
 
           <div className="relative z-10 border-t border-[var(--rule)]">
@@ -153,13 +160,10 @@ export function StorySections({
             03
           </span>
 
-          <div className="relative z-10 mb-10 flex flex-wrap items-baseline gap-x-4 gap-y-2">
+          <div className="relative z-10 mb-10">
             <h2 className="text-[32px] sm:text-[38px] font-bold tracking-[-0.03em] text-[var(--ink)] oil-tab-active inline-block leading-none pb-1">
               轨迹
             </h2>
-            <span className="text-[13.5px] text-[var(--ink-faint)]">
-              点开任意阶段，查阅完整项目明细档案
-            </span>
           </div>
 
           <div className="relative z-10 border-t border-[var(--rule)]">
@@ -183,8 +187,15 @@ export function StorySections({
                       {exp.shortCompany}
                     </h3>
 
-                    <div className="mt-1 text-[14.5px] sm:text-[15px] font-medium text-[var(--ink-secondary)]">
-                      {exp.position}
+                    <div className="mt-1 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[14.5px] sm:text-[15px] font-medium text-[var(--ink-secondary)]">
+                      {exp.position.split(' → ').map((role, rIdx, arr) => (
+                        <span key={role} className="inline-flex items-center gap-1.5 whitespace-nowrap">
+                          <span>{role}</span>
+                          {rIdx < arr.length - 1 && (
+                            <span className="text-[var(--ink-faint)]">→</span>
+                          )}
+                        </span>
+                      ))}
                     </div>
 
                     <p className="mt-3.5 text-[15px] leading-[1.8] text-[var(--ink-muted)]">

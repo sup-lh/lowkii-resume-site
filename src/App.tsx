@@ -1,6 +1,6 @@
 import { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react'
 import Lenis from 'lenis'
-import { Github } from 'lucide-react'
+import { ArrowUpRight, Github } from 'lucide-react'
 import { RESUME_PROFILE } from './data/resumeData'
 import { useMotionInput } from './hooks/useMotionInput'
 import { AmbientDaylight } from './components/AmbientDaylight'
@@ -246,6 +246,17 @@ export function App() {
 
             <span className="inline-block w-px h-3.5 bg-[var(--rule-strong)]" />
 
+            <a
+              href={RESUME_PROFILE.detailSiteUrl}
+              target="_blank"
+              rel="noreferrer"
+              data-cursor-label="FULL"
+              className="cursor-target inline-flex items-center gap-0.5 py-1 px-0.5 text-[var(--ink-secondary)] hover:text-[var(--ink)] transition-colors"
+            >
+              <span>详情版</span>
+              <ArrowUpRight className="w-3.5 h-3.5 opacity-75" />
+            </a>
+
             <Magnet padding={34} magnetStrength={4} maxOffset={4}>
               <a
                 href={RESUME_PROFILE.githubUrl}
@@ -277,7 +288,6 @@ export function App() {
           clientY={motion.clientY}
           headlightOn={headlightOn}
           onToggleHeadlight={() => setHeadlightOn((v) => !v)}
-          onExploreClick={() => jumpTo('works')}
           revealed={revealed}
         />
 

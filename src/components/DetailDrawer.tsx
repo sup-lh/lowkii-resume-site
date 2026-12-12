@@ -99,7 +99,7 @@ export function DetailDrawer({
         <div className="shrink-0 px-5 sm:px-9 pb-3.5 border-b border-[var(--rule)] flex items-center justify-between gap-3">
           <div className="flex items-center gap-3 sm:gap-5 overflow-x-auto ribbon-scroll">
             <span className="hidden sm:inline-block font-mono-tech text-[11.5px] text-[var(--ink-faint)]">
-              [ 轨迹档案 ]
+              轨迹档案
             </span>
             <span className="hidden sm:inline-block w-px h-3.5 bg-[var(--rule-strong)]" />
             {RESUME_EXPERIENCES.map((exp) => {
@@ -128,7 +128,7 @@ export function DetailDrawer({
             data-cursor-label="ESC"
             className="cursor-target inline-flex items-center gap-1.5 px-2 py-1 font-mono-tech text-[12px] text-[var(--ink-muted)] hover:text-[var(--ink)] transition-colors cursor-pointer shrink-0"
           >
-            <span className="hidden sm:inline">[Esc]</span>
+            <span className="hidden sm:inline text-[var(--ink-faint)]">Esc</span>
             <span>关闭</span>
             <X className="w-4 h-4" />
           </button>
@@ -179,14 +179,14 @@ function ExperienceFolioSpread({ experience }: { experience: ResumeExperience })
         <BoyBikeScene id={experience.doodle} className="w-[210px] sm:w-[240px] shrink-0" />
       </div>
 
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+      <div className="border-y border-[var(--rule)] grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-[var(--rule-subtle)]">
         {experience.keyMetrics.map((m, i) => (
           <div
             key={m}
-            className="bg-white border border-[var(--rule)] rounded-[10px] px-3.5 py-2.5"
+            className="py-3 px-1 lg:px-4 first:lg:pl-0 last:lg:pr-0"
           >
-            <div className="font-mono-tech text-[10.5px] text-[var(--ink-faint)]">0{i + 1}</div>
-            <div className="mt-0.5 text-[13px] font-semibold text-[var(--ink)] leading-snug">
+            <div className="font-mono-tech text-[10.5px] text-[var(--ember)]">0{i + 1}</div>
+            <div className="mt-1 text-[13.5px] font-semibold text-[var(--ink)] leading-snug">
               {m}
             </div>
           </div>
@@ -236,11 +236,11 @@ function ExperienceFolioSpread({ experience }: { experience: ResumeExperience })
               {stage.summary}
             </p>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+            <div className="border-t border-[var(--rule)] grid grid-cols-1 md:grid-cols-2 gap-x-8">
               {stage.projects.map((p, idx) => (
                 <div
                   key={p.name}
-                  className="bg-white border border-[var(--rule)] rounded-[12px] p-4 space-y-1.5 hover:border-[var(--rule-strong)] transition-colors"
+                  className="py-4 border-b border-[var(--rule-subtle)] space-y-1.5"
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div className="flex items-baseline gap-2 min-w-0">

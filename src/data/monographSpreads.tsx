@@ -91,7 +91,7 @@ function DispatchScoreSandbox() {
       className="space-y-3 pt-4 border-t border-[var(--rule-subtle)]"
     >
       <div className="flex items-center justify-between gap-2 font-mono-tech text-[10px]">
-        <span className="text-[var(--ink-faint)]">DISPATCH SIMULATOR · 拖动测试派单</span>
+        <span className="text-[var(--ink-faint)]">三维画像派单评分</span>
         <span
           className={`font-bold whitespace-nowrap shrink-0 ${triggered ? 'text-[var(--ember)]' : 'text-[var(--ink-muted)]'}`}
         >
@@ -153,7 +153,7 @@ function SapGuardrailTester() {
     >
       <div className="flex items-center justify-between gap-2">
         <span className="font-mono-tech text-[10px] text-[var(--ink-faint)]">
-          SECURITY REDLINE · 试试触发写回拦截
+          SAP 只读安全红线
         </span>
         <button
           type="button"
@@ -185,37 +185,37 @@ function SapGuardrailTester() {
   )
 }
 
-/** Interactive 5 Mid-Platforms Inspector for Vol.04 Ch.03 */
+/** Interactive 5 Mid-Platforms Inspector for Vol.03 Ch.03 */
 const MIDPLATFORMS = [
   {
     code: '01',
     name: '用户中心',
     short: '多租户 · businessId 隔离',
-    detail: '承接单账号多店铺、单店铺多应用权限体系与 businessId 业务隔离，封装统一 SDK 供 5 站直调。',
+    detail: '承接单账号多店铺、单店铺多应用权限模型与 businessId 行级隔离，封装统一 SDK 供 5 站直调。',
   },
   {
     code: '02',
     name: '支付中心',
-    short: '三级计费 · 支付状态机',
-    detail: '「平台币 + 会员 + 应用积分」三级计费与严格支付状态机，打通订单、会员与分销结算对齐财务。',
+    short: '单向状态机 · 幂等防超扣',
+    detail: '「平台币 + 会员 + 积分」三级计费，配合单向支付状态机、回调幂等校验与原子扣减防并发超扣。',
   },
   {
     code: '03',
-    name: '数据中心',
-    short: '媒体文章与交易流水',
-    detail: '统一沉淀各平台媒体文章、用户使用记录与购买流水，反哺矩阵产品热点选题与运营决策。',
+    name: '笔尖数据（兼第 5 站）',
+    short: '独立数据站 · 全站中台',
+    detail: '兼具独立域名数据站（bijiandata.com）与全站数据中台双重角色，沉淀跨平台爆款内容与业务流水。',
   },
   {
     code: '04',
     name: 'SSO 单点登录',
     short: 'JWE 令牌 · 5 站互通',
-    detail: '基于 SSO / JWE 统一令牌与鉴权限流，实现 aibijian / tutu / jxxy / bijiandata / aiawaken 无缝互通。',
+    detail: '基于 JWE 统一令牌实现 5 个独立域名站点的统一登录态与鉴权限流。',
   },
   {
     code: '05',
-    name: '创作中心',
-    short: 'AI 网关 · 开放 apikey',
-    detail: '中心化 AI 创作网关，统一多模型调度、Key 管控与成本监控，对外开放 B 端/第三方 apikey。',
+    name: 'AI 创作网关',
+    short: '多模型路由 · B 端 APIKey',
+    detail: '中心化 AI 创作网关，统一多模型路由降级、Key 管控与成本监控，对外开放 B 端 APIKey。',
   },
 ] as const
 
@@ -287,8 +287,8 @@ function StandardRightChapter({
 }) {
   return (
     <div className="space-y-4">
-      <div className="font-mono-tech text-[10px] tracking-[0.06em] text-[var(--ink-faint)]">
-        [ {label} ]
+      <div className="font-mono-tech text-[10.5px] tracking-[0.04em] text-[var(--ink-faint)]">
+        {label}
       </div>
 
       <ol className="divide-y divide-[var(--rule-subtle)] border-y border-[var(--rule)]">
@@ -304,7 +304,10 @@ function StandardRightChapter({
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-0.5">
         <div>
-          <div className="font-mono-tech text-[10px] text-[var(--ink-faint)]">--- {beforeLabel}</div>
+          <div className="font-mono-tech text-[10px] text-[var(--ink-faint)] inline-flex items-center gap-1.5">
+            <span className="w-1.5 h-1.5 rounded-full bg-[var(--ink-faint)]/45" />
+            {beforeLabel}
+          </div>
           <p className="mt-1 text-[12.5px] leading-[1.66] text-[var(--ink-muted)]">{before}</p>
         </div>
         <div className="sm:border-l sm:border-[var(--rule-subtle)] sm:pl-3.5">
@@ -332,8 +335,8 @@ function ColophonSpread(
 ): BookSpread {
   const left = (
     <div className="space-y-4">
-      <div className="font-mono-tech text-[10px] tracking-[0.06em] text-[var(--ember)] font-semibold">
-        [ VERIFIED OUTCOMES · 可验证产出总表 ]
+      <div className="font-mono-tech text-[10.5px] tracking-[0.04em] text-[var(--ember)] font-semibold">
+        可核实产出总览
       </div>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
         {project.proofPoints.map((pt, i) => (
@@ -358,8 +361,8 @@ function ColophonSpread(
   const right = (
     <div className="h-full flex flex-col justify-between gap-5">
       <div className="space-y-4">
-        <div className="font-mono-tech text-[10px] tracking-[0.06em] text-[var(--ink-faint)]">
-          [ COLOPHON · 技术底座与版权页 ]
+        <div className="font-mono-tech text-[10.5px] tracking-[0.04em] text-[var(--ink-faint)]">
+          技术栈与交付物
         </div>
         <h3 className="font-display-serif text-[24px] leading-tight text-[var(--ink)]">
           {project.shortTitle}
@@ -367,7 +370,6 @@ function ColophonSpread(
         <p className="text-[13px] leading-[1.72] text-[var(--ink-secondary)]">{project.summary}</p>
 
         <div className="pt-3 border-t border-[var(--rule)] space-y-2">
-          <div className="font-mono-tech text-[10px] text-[var(--ink-faint)]">TECH STACK & MECHANISMS</div>
           <div className="flex flex-wrap gap-1.5">
             {project.techStack.map((t) => (
               <span
@@ -446,16 +448,16 @@ export function buildMonographSpreads(
   if (project.id === 'fde-delivery-engine') {
     const ch1Left = (
       <div className="space-y-4">
-        <div className="font-mono-tech text-[10px] text-[var(--ember)] font-semibold">
-          [ CH.01 · 资产工业化 ]
+        <div className="font-mono-tech text-[10.5px] text-[var(--ember)] font-semibold">
+          01 · 一线实践与标准套件
         </div>
         <h3 className="text-[20px] font-bold tracking-[-0.025em] text-[var(--ink)]">
-          把一线交付沉淀成标准弹药库
+          先在一线打通 P0，再沉淀全队标准套件
         </h3>
         <div className="flex flex-wrap items-end gap-3 pt-1">
           <DotMatrixNumber value="137" size="md" revealOnScroll={false} />
           <span className="font-mono-tech text-[11.5px] text-[var(--ink-muted)] pb-0.5">
-            案例 · 58 弹药 · 61 旗舰方案
+            案例（主笔 39）· 58 标准套件 · 61 方案
           </span>
         </div>
         <PortfolioLampMatrix />
@@ -465,30 +467,30 @@ export function buildMonographSpreads(
       <StandardRightChapter
         label="执行链路与机制对照"
         steps={[
-          '发起并主导 FFCC 案例中心扩至 137 项（个人直接署名 39 项）',
-          '抽象 58 套标准复刻弹药（13 套 10m 演示 + 37 套 1–2 天部署）',
-          '批量输出 61 份旗舰级对客方案，新人交付质量脱离个人方差',
+          '先亲手完成澎尼内网 Dify、广联智通跨端审批与财税交付，摸清真实边界',
+          '抽离 58 套标准套件（含 1 小时财税套件，落地 5+ 企业）与 137 项 FFCC 案例',
+          '批量沉淀 61 份对客方案，让新人直接复用已验证的架构红线',
         ]}
         beforeLabel="机制建立前"
-        before="单兵咨询靠个人经验从零写方案，新人与实习生交付质量方差大"
+        before="单客经验留在个人手里，换一个客户同类需求仍需从零试错"
         afterLabel="落地机制"
-        after="FFCC 案例中心 + 58 套标准弹药库 + 61 份旗舰方案，让一线即开即用"
-        principle="把单次攻坚沉淀成团队复用资产，不把经验锁在个人脑子里。"
+        after="FFCC 案例库 + 58 套标准套件 + 61 份方案，团队交付方差大幅收敛"
+        principle="一线实战打底，标准套件与架构红线全部来自现场实测。"
       />
     )
 
     const ch2Left = (
       <div className="space-y-4">
-        <div className="font-mono-tech text-[10px] text-[var(--ember)] font-semibold">
-          [ CH.02 · 自动派单智能体 ]
+        <div className="font-mono-tech text-[10.5px] text-[var(--ember)] font-semibold">
+          02 · 跨角色协同与派单门禁
         </div>
         <h3 className="text-[20px] font-bold tracking-[-0.025em] text-[var(--ink)]">
-          三维画像自动拉群派单机制
+          三维画像自动拉群派单与升级兜底
         </h3>
         <div className="flex flex-wrap items-end gap-3">
-          <DotMatrixNumber value="50+" size="md" revealOnScroll={false} />
+          <DotMatrixNumber value="91.8%" size="md" revealOnScroll={false} />
           <span className="font-mono-tech text-[11.5px] text-[var(--ink-muted)] pb-0.5">
-            评分 ≥50 自动拉群 · 91.8% 有效服务
+            官方留痕（168/183）· 评分 ≥50 自动拉群
           </span>
         </div>
         <DispatchScoreSandbox />
@@ -496,82 +498,82 @@ export function buildMonographSpreads(
     )
     const ch2Right = (
       <StandardRightChapter
-        label="全销售组织上线闭环"
+        label="全销售组织线上流转"
         steps={[
-          '销售建单进入两阶段质量审核（缺项一次退回补齐）',
-          '全量案例库粗筛精排，按企业体量 × 痛点 × 窗口期三维打分',
-          '贡献者画像 ≥50 分自动拉群立项派单 + 卡片留痕（168/183）',
+          '销售建单先过两阶段质量审核，缺项一次退回补齐',
+          '全量案例库精排匹配，按企业体量、痛点与窗口期三维打分',
+          '贡献者画像 ≥50 分自动拉群立项，疑难单触发四级技术升级兜底',
         ]}
         beforeLabel="机制建立前"
-        before="售前线索靠跨群口头喊人分配，高潜大客户响应慢、跟进断层"
+        before="142 家老客盘下销售、售前与 FDE 跨群口头喊人，需求缺项且责任不清"
         afterLabel="落地机制"
-        after="上线「售前 FDE 派单智能体」，终结口头派单混乱，有效留痕率 91.8%"
-        principle="机制跑在流程里，不靠主管肉眼盯群，把好钢精准派给高潜商机。"
+        after="跨角色协同收口至线上可追踪流程，官方有效服务留痕达 91.8%（168/183）"
+        principle="把协作规则写进派单门禁与升级机制，减少跨部门口头扯皮。"
       />
     )
 
     const ch3Left = (
       <div className="space-y-4">
-        <div className="font-mono-tech text-[10px] text-[var(--ember)] font-semibold">
-          [ CH.03 · 数字同事管团队 ]
+        <div className="font-mono-tech text-[10.5px] text-[var(--ember)] font-semibold">
+          03 · 梯队带教与数字同事减负
         </div>
         <h3 className="text-[20px] font-bold tracking-[-0.025em] text-[var(--ink)]">
-          用 Lowkii / Lulon 亲自督办团队日常
+          实战手册、主副带教与常规督办自动化
         </h3>
         <div className="flex flex-wrap items-end gap-3">
-          <DotMatrixNumber value="24/7" size="md" revealOnScroll={false} />
+          <DotMatrixNumber value="1.2W" size="md" revealOnScroll={false} />
           <span className="font-mono-tech text-[11.5px] text-[var(--ink-muted)] pb-0.5">
-            Lowkii · Lulon 双引擎协同
+            字实战手册 · Lowkii / Lulon 日常巡检
           </span>
         </div>
         <div className="space-y-2 pt-3 border-t border-[var(--rule-subtle)] font-mono-tech text-[11px]">
           <div className="p-2.5 rounded-[6px] bg-[#FAF9F4] border border-[var(--rule-subtle)]">
-            <span className="text-[var(--ember)] font-semibold">[Lowkii]</span> 自动扫描会议纪要 → 私聊催办工作坊筹备进度
+            <span className="text-[var(--ember)] font-semibold">Lowkii</span> · 自动扫描会议纪要，私聊提醒工作坊筹备进度
           </div>
           <div className="p-2.5 rounded-[6px] bg-[#FAF9F4] border border-[var(--rule-subtle)]">
-            <span className="text-[var(--ink)] font-semibold">[Lulon]</span> 新人带教巡检 → 实时排查 FDE 认证卡点
+            <span className="text-[var(--ink)] font-semibold">Lulon</span> · 新人带教巡检，及时定位 FDE 认证卡点
           </div>
           <div className="p-2.5 rounded-[6px] bg-[#FAF9F4] border border-[var(--rule-subtle)]">
-            <span className="text-[var(--ink)] font-semibold">[Action Tag]</span> 飞书协同指令 ⇄ 本地 Codex 深度执行
+            <span className="text-[var(--ink)] font-semibold">Action Tag</span> · 飞书协同指令联动本地 Codex 深度执行
           </div>
         </div>
       </div>
     )
     const ch3Right = (
       <StandardRightChapter
-        label="实战管理 → 全员布道"
+        label="带教体系与工具减负"
         steps={[
-          '自建 Lowkii（进度督办）与 Lulon（新人带教）数字同事',
-          '以 Action Tag + 本地 Codex/Claude 跑通“飞书协同 + 本地深度执行”',
-          '主笔主讲 1.2 万字《Tag 能力全景与实战》纳入全公司必修考核',
+          '编写 1.2 万字《Tag 能力全景与实战》作为全员必修底稿',
+          '通过主副带教、双周实战工作坊与架构评审带新人进入复杂项目',
+          '自建 Lowkii / Lulon 数字同事承接常规督办，释放架构评审精力',
         ]}
         beforeLabel="机制建立前"
-        before="广深双城 9 人团队与多场工作坊筹备靠主管逐个私聊催进度"
+        before="新人直接进复杂项目上手慢，日常纪要与催办持续挤占评审时间"
         afterLabel="落地机制"
-        after="自己先用数字同事管团队，再将一线实战沉淀成全公司标准课程"
-        principle="管理杠杆来自把日常督办封装进数字同事，而非主管无限加班。"
+        after="标准化教材配合主副带教，常规巡检交给数字同事处理"
+        principle="把重复督办交给工具，管理精力集中在架构评审与关键卡点。"
       />
     )
 
     const ch4Left = (
       <div className="space-y-4">
-        <div className="font-mono-tech text-[10px] text-[var(--ember)] font-semibold">
-          [ CH.04 · 双轨量化考核 ]
+        <div className="font-mono-tech text-[10.5px] text-[var(--ember)] font-semibold">
+          04 · 双轨考核与商业结果
         </div>
         <h3 className="text-[20px] font-bold tracking-[-0.025em] text-[var(--ink)]">
-          从 1 人扩编广深 9 人 · 100% 官方认证
+          从 1→9 人梯队到 866 万 ARR 交付
         </h3>
         <div className="flex flex-wrap items-end gap-3">
-          <DotMatrixNumber value="100%" size="md" revealOnScroll={false} />
+          <DotMatrixNumber value="11/11" size="md" revealOnScroll={false} />
           <span className="font-mono-tech text-[11.5px] text-[var(--ink-muted)] pb-0.5">
-            11 / 11 累计带教全员通关
+            累计带教全员通过飞书官方 FDE 认证
           </span>
         </div>
         <div className="grid grid-cols-2 gap-2.5 pt-3 border-t border-[var(--rule-subtle)]">
           {[
-            { k: '广深在岗', v: '1 → 9 人' },
+            { k: '广深在岗梯队', v: '1 → 9 人' },
             { k: '官方 FDE 认证', v: '11 / 11' },
-            { k: '服务企业盘', v: '142 家 / 866 万' },
+            { k: '统筹服务盘', v: '142 家 / 866 万' },
             { k: 'Q4 实际 NDR', v: '106.65%' },
           ].map((m) => (
             <div key={m.k} className="p-2.5 rounded-[6px] bg-[#FAF9F4] border border-[var(--rule-subtle)]">
@@ -584,24 +586,24 @@ export function buildMonographSpreads(
     )
     const ch4Right = (
       <StandardRightChapter
-        label="梯队建设与考核体系"
+        label="组织机制与商业指标"
         steps={[
-          '亲自把关广深两地招聘一面、任务调度与转正答辩拍板',
-          '独立制定实习生（6 个月）与试用期双轨量化考核 SOP',
-          '将客户 AI 消耗达标与成长阶梯直接挂钩，推动 45 家客户达标',
+          '负责广深两地招聘一面、任务调度与转正答辩评估',
+          '落地「一线交付实绩 + 案例反哺沉淀」双轨量化考核 SOP',
+          '推动区域 AI 日消耗由 8.8 万提至 30 万（+240%，累计 1,448 万+）',
         ]}
-        beforeLabel="机制建立前"
-        before="实习生与试用期成员成长路径模糊，难以衡量独当一面的进度"
-        afterLabel="落地机制"
-        after="透明双轨量化标尺：11 名带教成员全员通过官方认证，稳托 866 万 ARR"
-        principle="梯队靠透明标尺长出来，好机制让新人也能稳定交付大客户。"
+        beforeLabel="单兵瓶颈"
+        before="仅靠个人救火存在带宽上限，难以支撑 142 家企业盘持续增耗"
+        afterLabel="团队结果"
+        after="11/11 全员持证，统筹 142 家老客 / 866 万 ARR，达成 Q4 NDR 106.65%"
+        principle="带团队是为了将已验证的工程方案放大为组织级产能。"
       />
     )
 
     return [
-      { id: 'fde-1', chLabel: '01', tabTitle: '资产工业化', leftPage: ch1Left, rightPage: ch1Right, mobilePage: <div className="space-y-5">{ch1Left}<div className="pt-4 border-t border-[var(--rule)]">{ch1Right}</div></div> },
+      { id: 'fde-1', chLabel: '01', tabTitle: '标准套件', leftPage: ch1Left, rightPage: ch1Right, mobilePage: <div className="space-y-5">{ch1Left}<div className="pt-4 border-t border-[var(--rule)]">{ch1Right}</div></div> },
       { id: 'fde-2', chLabel: '02', tabTitle: '自动派单', leftPage: ch2Left, rightPage: ch2Right, mobilePage: <div className="space-y-5">{ch2Left}<div className="pt-4 border-t border-[var(--rule)]">{ch2Right}</div></div> },
-      { id: 'fde-3', chLabel: '03', tabTitle: '数字同事', leftPage: ch3Left, rightPage: ch3Right, mobilePage: <div className="space-y-5">{ch3Left}<div className="pt-4 border-t border-[var(--rule)]">{ch3Right}</div></div> },
+      { id: 'fde-3', chLabel: '03', tabTitle: '带教减负', leftPage: ch3Left, rightPage: ch3Right, mobilePage: <div className="space-y-5">{ch3Left}<div className="pt-4 border-t border-[var(--rule)]">{ch3Right}</div></div> },
       { id: 'fde-4', chLabel: '04', tabTitle: '双轨考核', leftPage: ch4Left, rightPage: ch4Right, mobilePage: <div className="space-y-5">{ch4Left}<div className="pt-4 border-t border-[var(--rule)]">{ch4Right}</div></div> },
       ColophonSpread(project, onNextVolume, onClose),
     ]
@@ -610,8 +612,8 @@ export function buildMonographSpreads(
   if (project.id === 'enterprise-ai-systems') {
     const ch1Left = (
       <div className="space-y-4">
-        <div className="font-mono-tech text-[10px] text-[var(--ember)] font-semibold">
-          [ CH.01 · INTRANET ISOLATION ]
+        <div className="font-mono-tech text-[10.5px] text-[var(--ember)] font-semibold">
+          01 · 内网隔离与异步审批
         </div>
         <h3 className="text-[20px] font-bold tracking-[-0.025em] text-[var(--ink)]">
           澎尼科技 · 内网私有化 Dify 重构
@@ -619,7 +621,7 @@ export function buildMonographSpreads(
         <div className="flex flex-wrap items-end gap-3">
           <DotMatrixNumber value="156" size="md" revealOnScroll={false} />
           <span className="font-mono-tech text-[11.5px] text-[var(--ink-muted)] pb-0.5">
-            AI 峰值月活 · 消耗率 68.43%
+            AI 峰值月活（月均 146）· 消耗率 68.43%
           </span>
         </div>
         <div className="space-y-2 pt-3 border-t border-[var(--rule-subtle)] font-mono-tech text-[11px]">
@@ -634,32 +636,32 @@ export function buildMonographSpreads(
     )
     const ch1Right = (
       <StandardRightChapter
-        label="内网私有化落地拆解"
+        label="内网私有化拆解"
         steps={[
-          '内网 Docker 私有化部署 Dify 引擎，直连企业自研 ERP 业务库',
-          '通过 OpenAPI 接入豆包工作伙伴 + 一键部署 Skill 稳定降本',
-          '长连接异步 PDF 审批 + 长上下文校验，后续上线报关预制单机器人',
+          '内网 Docker 私有化部署 Dify，直连企业自研 ERP 业务库',
+          '通过 OpenAPI 接入豆包工作伙伴，仅在关键推理节点调用模型',
+          '长连接异步 PDF 审批与长上下文校验，并配套报关预制单机器人',
         ]}
-        beforeLabel="现场瓶颈"
-        before="纯云端工作流排队延迟、Token 损耗高，且安全红线禁止内网系统暴露公网"
-        afterLabel="生产架构"
-        after="内网 Docker Dify + OpenAPI 接豆包，AI 月活 146（峰值 156），消耗率 68.4%"
-        principle="仅关键决策节点调用 AI，用长上下文规则校验突破原生审批条件分支上限。"
+        beforeLabel="现场约束"
+        before="纯云端工作流排队慢、Token 消耗高，且数据不出内网"
+        afterLabel="生产结果"
+        after="内网稳定运行，AI 月活 146（峰值 156），场景实际消耗率 68.43%"
+        principle="在数据合规与成本边界内，把大模型收敛到最有价值的推理节点。"
       />
     )
 
     const ch2Left = (
       <div className="space-y-4">
-        <div className="font-mono-tech text-[10px] text-[var(--ember)] font-semibold">
-          [ CH.02 · READ-ONLY REDLINE ]
+        <div className="font-mono-tech text-[10.5px] text-[var(--ember)] font-semibold">
+          02 · 跨生态审批与只读红线
         </div>
         <h3 className="text-[20px] font-bold tracking-[-0.025em] text-[var(--ink)]">
-          广联智通 GL.iNet · 跨生态与 SAP 只读对账
+          广联智通 · 500+ 人跨端与 SAP 只读对账
         </h3>
         <div className="flex flex-wrap items-end gap-3">
           <DotMatrixNumber value="616" size="md" revealOnScroll={false} />
           <span className="font-mono-tech text-[11.5px] text-[var(--ink-muted)] pb-0.5">
-            500+ 人 · 套件 MAU 616 / AI 月活 83
+            套件月活 · AI 月活 83 · 零写回事故
           </span>
         </div>
         <SapGuardrailTester />
@@ -667,220 +669,73 @@ export function buildMonographSpreads(
     )
     const ch2Right = (
       <StandardRightChapter
-        label="跨生态协同与财务红线"
+        label="跨端集成与财税复刻"
         steps={[
-          '放弃脆弱页面嵌入，落地飞书统一发起 + 双端应用 + Python 中转同步',
-          '打通 500+ 员工钉钉-飞书双向审批 + IT 工单 4 步自助闭环',
-          '上线电商-SAP 只读零幻觉对账助手 + 举办豆包专场工作坊',
+          '放弃脆弱 iframe 嵌入，落地飞书统一入口 + 双端应用 + Python 中转',
+          '打通 500+ 人双向审批与 IT 自助工单，代码层锁死 SAP 只读红线',
+          '同期沉淀 1 小时财税套件复用于柯达尔（99.50%）与什方（97.97%）',
         ]}
-        beforeLabel="现场瓶颈"
-        before="钉钉与飞书双生态并存审批割裂，财务严禁 AI 直接写回核心 SAP 库"
-        afterLabel="生产架构"
-        after="接口级 Python 中转同步 + SAP 只读安全红线，先建财务与 IT 信任再推广"
-        principle="先用确定性只读边界赢下组织信任，比盲目全自动更能真正上线。"
+        beforeLabel="现场约束"
+        before="钉钉与飞书双生态审批割裂，财务严禁 AI 直接写回核心 SAP 库"
+        afterLabel="生产结果"
+        after="套件月活 616 且零写回事故，配套莎诺 199 表零损迁移与 A888 返图"
+        principle="先用代码层只读红线建起财务与 IT 信任，系统才推得动。"
       />
     )
 
     const ch3Left = (
       <div className="space-y-4">
-        <div className="font-mono-tech text-[10px] text-[var(--ember)] font-semibold">
-          [ CH.03 · 1-HOUR REPLICATION KIT ]
+        <div className="font-mono-tech text-[10.5px] text-[var(--ember)] font-semibold">
+          03 · RAG 三代务实演进
         </div>
         <h3 className="text-[20px] font-bold tracking-[-0.025em] text-[var(--ink)]">
-          多模态财税 1 小时复刻 · 多客户满耗
+          白鹿会 · 弃自研转零运维，再以 MCP 补齐边界
         </h3>
-        <div className="space-y-2.5 pt-2">
-          {[
-            { name: '柯达尔', pct: 99.5, note: '财税 + 广告/报关/质检' },
-            { name: '什方智造', pct: 97.97, note: '79% → 97.97%' },
-            { name: '新引力', pct: 92.27, note: '1 小时跨企复刻' },
-            { name: '两三事', pct: 85.55, note: '多模态财税落地' },
-          ].map((g) => (
-            <div key={g.name} className="space-y-1">
-              <div className="flex items-baseline justify-between text-[12.5px]">
-                <span className="font-semibold text-[var(--ink)]">
-                  {g.name}
-                  <span className="ml-1.5 font-normal text-[11px] text-[var(--ink-faint)]">
-                    {g.note}
-                  </span>
-                </span>
-                <span className="font-mono-tech font-bold text-[var(--ink)] tabular-nums">
-                  {g.pct.toFixed(2)}%
-                </span>
-              </div>
-              <div className="h-1.5 bg-[var(--surface-muted)] rounded-full overflow-hidden">
-                <div
-                  className="h-full rounded-full"
-                  style={{
-                    width: `${g.pct}%`,
-                    backgroundColor: g.pct >= 95 ? 'var(--ember)' : 'var(--butter)',
-                  }}
-                />
-              </div>
-            </div>
-          ))}
+        <div className="flex flex-wrap items-end gap-3">
+          <DotMatrixNumber value="01→03" size="sm" revealOnScroll={false} />
+          <span className="font-mono-tech text-[11.5px] text-[var(--ink-muted)] pb-0.5">
+            Go+pgvector → 飞书零运维 → MCP 桥接
+          </span>
+        </div>
+        <div className="space-y-2 pt-3 border-t border-[var(--rule-subtle)] text-[12px] leading-[1.65]">
+          <div className="p-2.5 rounded-[6px] bg-[#FAF9F4] border border-[var(--rule-subtle)]">
+            <strong className="text-[var(--ink)]">V1 自研站：</strong>Go 1.25 (Gin) + pgvector + Redis + Next.js（双协程检索、Rerank 门控与单设备互斥）。
+          </div>
+          <div className="p-2.5 rounded-[6px] bg-[#FFF5EE] border border-[var(--ember)]/35">
+            <strong className="text-[var(--ember)]">V2→V3 演进：</strong>因客户无专职 IT 主动停掉独立服务器迁回零运维飞书空间，再以单库复用 + MCP 补齐原图检索与小程序边界。
+          </div>
         </div>
       </div>
     )
     const ch3Right = (
       <StandardRightChapter
-        label="财税套件复刻 & 莎诺 A888"
+        label="按组织运维能力做取舍"
         steps={[
-          '用原生多模态 AI + 发票查重池替代高成本外采 OCR，1 小时配置复刻',
-          '批量复刻至 5+ 企业，柯达尔 99.50%、什方智造 97.97% 稳定跑满',
-          '莎诺 199 张 WPS 报表零损迁移 + A888 返图 Skill（2 分 49 秒实测）',
+          'V1 交付 ai.bailuclub.com，跑通语义命题切片与微信白名单访问',
+          'V2 识别客户缺少专职运维，迁回飞书知识空间 + 三轨意图路由与毛利 BI',
+          'V3 避免维护双库，规划单知识库复用 + MCP / OpenAPI 轻桥接',
         ]}
-        beforeLabel="现场瓶颈"
-        before="外采 OCR 成本高且不稳；客户采购 AI 点数后缺少高频刚需抓手"
-        afterLabel="生产架构"
-        after="原生多模态标准套件 1 小时跨企复刻，同步覆盖跨境服装返图协同"
-        principle="高频刚需标准套件比炫技大定制更能稳定跑出满耗与续费。"
+        beforeLabel="核心权衡"
+        before="自研独立站虽功能完整，但缺乏专职 IT 难以承担长期运维与更新"
+        afterLabel="架构演进"
+        after="V2 释放独立服务器维护成本，V3 保留多模态与小程序扩展路径"
+        principle="架构服从客户的真实运维承载力，必要时敢于停掉自己的代码。"
       />
     )
 
     const ch4Left = (
       <div className="space-y-4">
-        <div className="font-mono-tech text-[10px] text-[var(--ember)] font-semibold">
-          [ CH.04 · 10/10 META API & TAG ]
+        <div className="font-mono-tech text-[10.5px] text-[var(--ember)] font-semibold">
+          04 · Multi-Agent 盲审与研究院课题
         </div>
         <h3 className="text-[20px] font-bold tracking-[-0.025em] text-[var(--ink)]">
-          Miutenn 海外赛马 & 翰林 3 大 Tag 闭环
-        </h3>
-        <div className="flex flex-wrap items-end gap-3">
-          <DotMatrixNumber value="10/10" size="md" revealOnScroll={false} />
-          <span className="font-mono-tech text-[11.5px] text-[var(--ink-muted)] pb-0.5">
-            Meta v25.0 绿灯 · 翰林 100% 消耗
-          </span>
-        </div>
-        <div className="grid grid-cols-3 gap-2 pt-3 border-t border-[var(--rule-subtle)]">
-          {['业财一体核算', '详情页审批前置', '店铺合规守夜人'].map((t, i) => (
-            <div key={t} className="p-2.5 rounded-[6px] bg-[#FAF9F4] border border-[var(--rule-subtle)]">
-              <div className="font-mono-tech text-[9.5px] text-[var(--ember)]">TAG 0{i + 1}</div>
-              <div className="mt-1 text-[12px] font-semibold text-[var(--ink)] leading-snug">{t}</div>
-            </div>
-          ))}
-        </div>
-      </div>
-    )
-    const ch4Right = (
-      <StandardRightChapter
-        label="外部增长与内部协同贯通"
-        steps={[
-          '翰林 4 部门 94 项需求收敛为 3 大可复用 Tag 闭环（AI 消耗率 100%）',
-          'Miutenn 搭建飞书 4 表中控台，直连 Meta Graph & Marketing API v25.0',
-          '10/10 权限实测绿灯，$10→$50 四素材广告赛马手册已开源至 GitHub',
-        ]}
-        beforeLabel="现场瓶颈"
-        before="跨部门需求散乱；海外品牌社媒发帖与广告测款割裂在多套后台"
-        afterLabel="生产架构"
-        after="把外部增长 API 与内部协同多维表接成一张实时看板，业务直接掌控"
-        principle="把复杂 API 封装进业务团队每天打开的表格，自动化才真正活起来。"
-      />
-    )
-
-    return [
-      { id: 'ent-1', chLabel: '01', tabTitle: '澎尼内网', leftPage: ch1Left, rightPage: ch1Right, mobilePage: <div className="space-y-5">{ch1Left}<div className="pt-4 border-t border-[var(--rule)]">{ch1Right}</div></div> },
-      { id: 'ent-2', chLabel: '02', tabTitle: 'GL.iNet', leftPage: ch2Left, rightPage: ch2Right, mobilePage: <div className="space-y-5">{ch2Left}<div className="pt-4 border-t border-[var(--rule)]">{ch2Right}</div></div> },
-      { id: 'ent-3', chLabel: '03', tabTitle: '财税满耗', leftPage: ch3Left, rightPage: ch3Right, mobilePage: <div className="space-y-5">{ch3Left}<div className="pt-4 border-t border-[var(--rule)]">{ch3Right}</div></div> },
-      { id: 'ent-4', chLabel: '04', tabTitle: 'Miutenn', leftPage: ch4Left, rightPage: ch4Right, mobilePage: <div className="space-y-5">{ch4Left}<div className="pt-4 border-t border-[var(--rule)]">{ch4Right}</div></div> },
-      ColophonSpread(project, onNextVolume, onClose),
-    ]
-  }
-
-  if (project.id === 'rag-multiagent-craft') {
-    const ch1Left = (
-      <div className="space-y-4">
-        <div className="font-mono-tech text-[10px] text-[var(--ember)] font-semibold">
-          [ CH.01 · BAILU RAG V1 ]
-        </div>
-        <h3 className="text-[20px] font-bold tracking-[-0.025em] text-[var(--ink)]">
-          V1 自研全栈 RAG 平台（ai.bailuclub.com）
-        </h3>
-        <div className="flex flex-wrap items-end gap-3">
-          <DotMatrixNumber value="01" size="md" revealOnScroll={false} />
-          <span className="font-mono-tech text-[11.5px] text-[var(--ink-muted)] pb-0.5">
-            Go(Gin) + pgvector + Redis + Next.js
-          </span>
-        </div>
-        <div className="grid grid-cols-2 gap-2 pt-3 border-t border-[var(--rule-subtle)]">
-          {['向量/联网双协程', 'Rerank 阈值门控', 'PDF 语义命题切片', '单设备会话互斥'].map((m, i) => (
-            <div key={m} className="p-2.5 rounded-[6px] bg-[#FAF9F4] border border-[var(--rule-subtle)]">
-              <div className="font-mono-tech text-[9.5px] text-[var(--ember)]">MOD 0{i + 1}</div>
-              <div className="mt-0.5 text-[12px] font-semibold text-[var(--ink)]">{m}</div>
-            </div>
-          ))}
-        </div>
-      </div>
-    )
-    const ch1Right = (
-      <StandardRightChapter
-        label="从零交付与边界洞察"
-        steps={[
-          '面向 6 年跨境头部社群（原系统仅支持标题搜索、会员使用率 <10%）',
-          '独立交付查询改写 → 向量与联网双协程 → Rerank 门控 → SSE 时间线溯源',
-          '落地微信扫码零门槛访问、四级权限与单设备会话互斥防共享风控',
-        ]}
-        beforeLabel="触发演进的边界"
-        before="客户缺乏专职 IT 运维，自研独立站服务器成本与日常文档更新门槛高"
-        afterLabel="架构克制决策"
-        after="不恋战自己写的代码，V2 果断亲手推翻重来切换至零运维飞书底座"
-        principle="好的架构从不为炫技服务，而永远服从客户组织的真实运维承载力。"
-      />
-    )
-
-    const ch2Left = (
-      <div className="space-y-4">
-        <div className="font-mono-tech text-[10px] text-[var(--ember)] font-semibold">
-          [ CH.02 · BAILU RAG V2 → V3 ]
-        </div>
-        <h3 className="text-[20px] font-bold tracking-[-0.025em] text-[var(--ink)]">
-          零运维第二大脑 & MCP 小程序混合桥接
-        </h3>
-        <div className="flex flex-wrap items-end gap-3">
-          <DotMatrixNumber value="02→03" size="sm" revealOnScroll={false} />
-          <span className="font-mono-tech text-[11.5px] text-[var(--ink-muted)] pb-0.5">
-            服务器成本 → 0 · 杜绝双库维护
-          </span>
-        </div>
-        <div className="space-y-2 pt-3 border-t border-[var(--rule-subtle)] text-[12px] leading-[1.65]">
-          <div className="p-2.5 rounded-[6px] bg-[#FAF9F4] border border-[var(--rule-subtle)]">
-            <strong className="text-[var(--ink)]">V2 零运维迁移：</strong>飞书知识空间 + Aily 智能体，对内/对外隔离 + 三轨意图路由与元数据防注入熔断。
-          </div>
-          <div className="p-2.5 rounded-[6px] bg-[#FFF5EE] border border-[var(--ember)]/35">
-            <strong className="text-[var(--ember)]">V3 混合扩展：</strong>精准诊断“文档图片检索”与“微信小程序登录态”两大边界，规划单库复用 + MCP/OpenAPI 桥接。
-          </div>
-        </div>
-      </div>
-    )
-    const ch2Right = (
-      <StandardRightChapter
-        label="零运维与多端演进"
-        steps={[
-          '彻底释放独立服务器运维成本，运营人员零代码维护知识库更新',
-          '同期交付白鹿会电商学院全流程多维表格与全局毛利 BI 看板',
-          'V3 规划单一知识空间复用 + MCP/OpenAPI + 多模态后端回传小程序',
-        ]}
-        beforeLabel="V2 原生边界"
-        before="原生文本切片难以检索文档内图片；Web SDK 强绑定登录态难嵌小程序"
-        afterLabel="V3 混合演进"
-        after="避免维护两套知识库，用 MCP/OpenAPI 桥接平滑打通多模态与微信触达"
-        principle="既敢做减法退回零运维，也能精准定位平台天花板做外科手术式补齐。"
-      />
-    )
-
-    const ch3Left = (
-      <div className="space-y-4">
-        <div className="font-mono-tech text-[10px] text-[var(--ember)] font-semibold">
-          [ CH.03 · CROSS-BORDER MULTI-AGENT ]
-        </div>
-        <h3 className="text-[20px] font-bold tracking-[-0.025em] text-[var(--ink)]">
-          氦星四角色圆桌盲审 & 一方蔚硬红线熔断
+          一方蔚、氦星、云泽 & 研究院 12 项课题
         </h3>
         <div className="space-y-3 pt-2">
           {[
+            { title: '一方蔚选品盲测准确率', before: '30%', after: '60%', pct: 60, color: 'var(--butter)' },
             { title: '氦星选品决策耗时', before: '2–3 小时', after: '10–15 分钟', pct: 12, color: 'var(--ember)' },
-            { title: '氦星通用竞品流水线', before: '3–4 小时', after: '38 分钟', pct: 20, color: 'var(--ember)' },
-            { title: '一方蔚选品判断成功率', before: '30%', after: '60%', pct: 60, color: 'var(--butter)' },
+            { title: '云泽主图 Prompt 调优', before: '2 周', after: '2 天', pct: 15, color: 'var(--ember)' },
           ].map((r) => (
             <div key={r.title} className="space-y-1">
               <div className="flex justify-between text-[12px]">
@@ -898,239 +753,372 @@ export function buildMonographSpreads(
         </div>
       </div>
     )
-    const ch3Right = (
+    const ch4Right = (
       <StandardRightChapter
-        label="确定性护栏锁死幻觉"
+        label="硬红线熔断与课题沉淀"
         steps={[
-          '氦星：拆解 4 万字超长 Prompt 为五段流水线 + 多维表状态中枢 + 四角色圆桌盲审',
-          '一方蔚（v0→v4.2）：题材雷达/赛道分析双 Skill + 认证/侵权硬红线熔断 + 10 组盲测',
-          '覆盖英国站 9 大品类，完整架构与评估规范移交客户 6–10 人研发团队',
+          '一方蔚（v0→v4.2）前置认证/侵权硬红线与 10 组盲测，移交客户 6–10 人研发',
+          '氦星拆解 4 万字 Prompt 为五段流水线 + 四角色圆桌盲审，竞品压至 38 分钟',
+          '云泽引入白底主图止损阀与 95%+ RPA 采数；研究院双审上架 12 项课题',
         ]}
-        beforeLabel="纯自主 Agent 陷阱"
-        before="纯自主 Agent 易陷入死循环与算力损耗；4 万字长 Prompt 引发上下文失真"
-        afterLabel="务实工程收敛"
-        after="用硬规则熔断、双 AI 博弈与离线盲测把准确率翻倍（30%→60%）"
-        principle="让大模型只做最擅长的一步，把红线和状态控制交回确定性工程。"
+        beforeLabel="现场瓶颈"
+        before="超长单条提示词易漂移，缺乏硬规则与量化盲测难以稳定交付"
+        afterLabel="生产结果"
+        after="准确率翻倍、耗时压至分钟级，形成 Browser Harness / Hook 溯源等 12 项课题"
+        principle="把红线判定与状态控制放回确定性代码，把评估交给离线盲测。"
       />
     )
 
-    const ch4Left = (
+    return [
+      { id: 'ent-1', chLabel: '01', tabTitle: '澎尼内网', leftPage: ch1Left, rightPage: ch1Right, mobilePage: <div className="space-y-5">{ch1Left}<div className="pt-4 border-t border-[var(--rule)]">{ch1Right}</div></div> },
+      { id: 'ent-2', chLabel: '02', tabTitle: '广联智通', leftPage: ch2Left, rightPage: ch2Right, mobilePage: <div className="space-y-5">{ch2Left}<div className="pt-4 border-t border-[var(--rule)]">{ch2Right}</div></div> },
+      { id: 'ent-3', chLabel: '03', tabTitle: '白鹿 RAG', leftPage: ch3Left, rightPage: ch3Right, mobilePage: <div className="space-y-5">{ch3Left}<div className="pt-4 border-t border-[var(--rule)]">{ch3Right}</div></div> },
+      { id: 'ent-4', chLabel: '04', tabTitle: '盲审课题', leftPage: ch4Left, rightPage: ch4Right, mobilePage: <div className="space-y-5">{ch4Left}<div className="pt-4 border-t border-[var(--rule)]">{ch4Right}</div></div> },
+      ColophonSpread(project, onNextVolume, onClose),
+    ]
+  }
+
+  if (project.id === 'aibijian') {
+    const ch1Left = (
       <div className="space-y-4">
-        <div className="font-mono-tech text-[10px] text-[var(--ember)] font-semibold">
-          [ CH.04 · WHITE-BOX & AI INSTITUTE ]
+        <div className="font-mono-tech text-[10.5px] text-[var(--ember)] font-semibold">
+          01 · L3 前台主营收应用
         </div>
         <h3 className="text-[20px] font-bold tracking-[-0.025em] text-[var(--ink)]">
-          云泽白盒生图 & 内部 AI 研究院 12 课题
+          智能笔尖（aibijian.com）图文创作平台
         </h3>
         <div className="flex flex-wrap items-end gap-3">
-          <DotMatrixNumber value="12" size="md" revealOnScroll={false} />
+          <DotMatrixNumber value="20W+" size="md" revealOnScroll={false} />
           <span className="font-mono-tech text-[11.5px] text-[var(--ink-muted)] pb-0.5">
-            已发布核心课题 · 云泽调优 2 周 → 2 天
+            月均 GMV · 1.5 万+ 注册 · 千级日活
           </span>
         </div>
-        <div className="grid grid-cols-2 gap-2 pt-3 border-t border-[var(--rule-subtle)]">
-          {['Browser Harness', 'Hook 调用溯源台账', 'Codex 多智能体', 'Tag + Codex 双引擎'].map((t, i) => (
-            <div key={t} className="p-2.5 rounded-[6px] bg-[#FAF9F4] border border-[var(--rule-subtle)]">
-              <div className="font-mono-tech text-[9.5px] text-[var(--ember)]">TOPIC 0{i + 1}</div>
-              <div className="mt-0.5 text-[12px] font-semibold text-[var(--ink)]">{t}</div>
+        <div className="flex flex-wrap items-center gap-1.5 py-2.5 px-3 rounded-[8px] bg-[#FAF9F4] border border-[var(--rule-subtle)] font-mono-tech text-[11.5px] text-[var(--ink-secondary)]">
+          {['热点选题', 'AI 写作', '配图与排版', '多平台分发 (<1 分钟)'].map((s, i, arr) => (
+            <span key={s} className="inline-flex items-center gap-1.5">
+              <span className={i === arr.length - 1 ? 'font-semibold text-[var(--ink)]' : undefined}>
+                {s}
+              </span>
+              {i < arr.length - 1 && <span className="text-[var(--ember)]">→</span>}
+            </span>
+          ))}
+        </div>
+      </div>
+    )
+    const ch1Right = (
+      <StandardRightChapter
+        label="L3 三端应用落地"
+        steps={[
+          '知墨觉醒架构部 3 人核心团队，独立主导分布式架构与商业化上线',
+          '智能笔尖单篇图文成稿压至 1 分钟内，落地会员订阅、风格商城与优惠券',
+          '超级图图以 RocketMQ 解耦异步生图峰值，觉醒学院承接学习留存',
+        ]}
+        beforeLabel="业务约束"
+        before="图文生产链路分散，AI 生图耗时波动大，同步阻塞易拖垮主站响应"
+        afterLabel="商业结果"
+        after="1.5 万+ 注册用户与千级日活，贡献团队 20W+/月主营收 GMV"
+        principle="异步解耦与完整工作流体验并重，撑住商业化站点日常流量。"
+      />
+    )
+
+    const ch2Left = (
+      <div className="space-y-4">
+        <div className="font-mono-tech text-[10.5px] text-[var(--ember)] font-semibold">
+          02 · 5 站三层矩阵架构
+        </div>
+        <h3 className="text-[20px] font-bold tracking-[-0.025em] text-[var(--ink)]">
+          L3 三端 + L2 应用商城 + L1 笔尖数据站
+        </h3>
+        <div className="divide-y divide-[var(--rule-subtle)] border-y border-[var(--rule)]">
+          {[
+            { name: 'L3 · 三大前台应用', domain: 'aibijian / tutu / jxxy', desc: '图文创作、AI 作图与学习中心，支持域名直达或商城进入' },
+            { name: 'L2 · 应用商城（第 4 站）', domain: 'aiawaken.com', desc: '多租户控制面，businessId 行级隔离与三级分销结算' },
+            { name: 'L1 · 笔尖数据（第 5 站）', domain: 'bijiandata.com', desc: '兼具独立数据站点与全站数据中台双重角色' },
+          ].map((p, i) => (
+            <div key={p.name} className="py-2.5 space-y-0.5">
+              <div className="flex items-baseline justify-between gap-2">
+                <span className="text-[13px] font-semibold text-[var(--ink)]">
+                  <span className="font-mono-tech text-[10px] text-[var(--ember)] mr-1.5">0{i + 1}</span>
+                  {p.name}
+                </span>
+                <span className="font-mono-tech text-[10.5px] text-[var(--ink-faint)]">{p.domain}</span>
+              </div>
+              <div className="text-[11.5px] text-[var(--ink-muted)] pl-5">{p.desc}</div>
             </div>
           ))}
         </div>
       </div>
     )
+    const ch2Right = (
+      <StandardRightChapter
+        label="多租户控制面治理"
+        steps={[
+          '应用商城（第 4 站）集中管理入口分发、权限配置与三级分销结算',
+          '通过 businessId 实现单账号多店铺行级隔离，前台三端零重复建后台',
+          '笔尖数据（第 5 站）同时服务外部数据查询与全站内容选题',
+        ]}
+        beforeLabel="单站局限"
+        before="多站点各自维护账号、权限、计费与后台会导致口径割裂与重复开发"
+        afterLabel="矩阵结构"
+        after="三层职责清晰，3 人核心团队一年内支撑 5 个独立域名站点持续迭代"
+        principle="把多租户控制面与共享数据下沉，小团队才能稳步扩站。"
+      />
+    )
+
+    const ch3Left = (
+      <div className="space-y-4">
+        <div className="font-mono-tech text-[10.5px] text-[var(--ember)] font-semibold">
+          03 · 五大共享底座与统一 SDK
+        </div>
+        <h3 className="text-[20px] font-bold tracking-[-0.025em] text-[var(--ink)]">
+          五大公共能力封装统一 SDK
+        </h3>
+        <div className="flex flex-wrap items-end gap-3">
+          <DotMatrixNumber value="3→1" size="md" revealOnScroll={false} />
+          <span className="font-mono-tech text-[11.5px] text-[var(--ink-muted)] pb-0.5">
+            新站研发上线周期由 3–4 个月压至 1 个月
+          </span>
+        </div>
+        <MidPlatformInteractivePage />
+      </div>
+    )
+    const ch3Right = (
+      <StandardRightChapter
+        label="分布式基建与统一 SDK"
+        steps={[
+          'SpringBoot + Nacos + RocketMQ + OpenResty + Docker 分布式底座',
+          '沉淀用户、支付、笔尖数据、JWE SSO 与 AI 创作网关五大中台',
+          '封装统一 SDK 供 5 站直接依赖接入，统一维护升级与监控告警',
+        ]}
+        beforeLabel="工程约束"
+        before="3 人核心团队需连续上线 5 个独立站点并独立承接运维"
+        afterLabel="工程结果"
+        after="新站无需重写底层基建，上线周期由 3–4 个月压缩至 1 个月"
+        principle="克制的中台抽象只抽真正跨站共用的能力，避免过度设计。"
+      />
+    )
+
+    const ch4Left = (
+      <div className="space-y-4">
+        <div className="font-mono-tech text-[10.5px] text-[var(--ember)] font-semibold">
+          04 · 支付状态机与创作网关
+        </div>
+        <h3 className="text-[20px] font-bold tracking-[-0.025em] text-[var(--ink)]">
+          三级计费幂等防超扣 & 中心化 AI 网关
+        </h3>
+        <div className="grid grid-cols-3 gap-2 pt-2">
+          {[
+            { k: 'L1', v: '平台币', sub: '跨站通用余额' },
+            { k: 'L2', v: '会员订阅', sub: '权益与周期' },
+            { k: 'L3', v: '应用积分', sub: '按量消耗配额' },
+          ].map((b) => (
+            <div key={b.v} className="p-3 rounded-[8px] bg-[#FAF9F4] border border-[var(--rule-subtle)]">
+              <div className="font-mono-tech text-[9.5px] text-[var(--ember)]">{b.k}</div>
+              <div className="mt-1 text-[14px] font-bold text-[var(--ink)]">{b.v}</div>
+              <div className="mt-0.5 text-[11px] text-[var(--ink-faint)]">{b.sub}</div>
+            </div>
+          ))}
+        </div>
+        <div className="p-3 rounded-[8px] bg-[#FFFDF2] border border-[var(--butter)] text-[12px] leading-[1.65] text-[var(--ink-secondary)]">
+          <strong className="text-[var(--ink)]">中心化 AI 创作网关：</strong>统一多模型路由降级、密钥管控与成本监控，并对外开放 B 端 <code className="font-mono-tech">APIKey</code> 接入。
+        </div>
+      </div>
+    )
     const ch4Right = (
       <StandardRightChapter
-        label="视觉止损阀与研究院沉淀"
+        label="账务一致性与模型治理"
         steps={[
-          '云泽 Beelink：设立“白底主图止损阀门” + 物理属性硬约束，调优 2 周 → 2 天',
-          '配套 Python + 浏览器 RPA 采集 6 类亚马逊运营数据（准确度 95%+）',
-          '从 0 筹建内部 AI 方案研究院，制定“业务 + 技术双审上架”机制发布 12 课题',
+          '三级计费配合单向支付状态机，避免状态回退与重复通知记账',
+          '引入回调幂等校验与原子扣减，防止高并发下的余额超扣',
+          '通过中心化 AI 网关统一控本、容灾切换并对外输出 B 端 APIKey',
         ]}
-        beforeLabel="黑盒抽卡痛点"
-        before="全量黑盒生图损耗高、硬件商品合规幻觉频发；前沿方案散落难复用"
-        afterLabel="闭环与底座"
-        after="白盒止损阀 + 95% RPA 采数，跨部门沟通提效 50%；12 课题沉淀团队底座"
-        principle="把一线打出来的确定性套路沉淀成研究院课题，团队才不会重复踩坑。"
+        beforeLabel="生产风险"
+        before="异步回调重复通知、并发超扣与多模型密钥分散直接威胁账务安全"
+        afterLabel="工程兜底"
+        after="订单、退款与三级分销账务一致，多模型路由与调用成本实时可控"
+        principle="商业化底座必须先守住账务幂等与成本可见。"
       />
     )
 
     return [
-      { id: 'rag-1', chLabel: '01', tabTitle: 'RAG V1', leftPage: ch1Left, rightPage: ch1Right, mobilePage: <div className="space-y-5">{ch1Left}<div className="pt-4 border-t border-[var(--rule)]">{ch1Right}</div></div> },
-      { id: 'rag-2', chLabel: '02', tabTitle: 'V2 → V3', leftPage: ch2Left, rightPage: ch2Right, mobilePage: <div className="space-y-5">{ch2Left}<div className="pt-4 border-t border-[var(--rule)]">{ch2Right}</div></div> },
-      { id: 'rag-3', chLabel: '03', tabTitle: '选品盲审', leftPage: ch3Left, rightPage: ch3Right, mobilePage: <div className="space-y-5">{ch3Left}<div className="pt-4 border-t border-[var(--rule)]">{ch3Right}</div></div> },
-      { id: 'rag-4', chLabel: '04', tabTitle: '12 项课题', leftPage: ch4Left, rightPage: ch4Right, mobilePage: <div className="space-y-5">{ch4Left}<div className="pt-4 border-t border-[var(--rule)]">{ch4Right}</div></div> },
+      { id: 'saas-1', chLabel: '01', tabTitle: '智能笔尖', leftPage: ch1Left, rightPage: ch1Right, mobilePage: <div className="space-y-5">{ch1Left}<div className="pt-4 border-t border-[var(--rule)]">{ch1Right}</div></div> },
+      { id: 'saas-2', chLabel: '02', tabTitle: '5 站矩阵', leftPage: ch2Left, rightPage: ch2Right, mobilePage: <div className="space-y-5">{ch2Left}<div className="pt-4 border-t border-[var(--rule)]">{ch2Right}</div></div> },
+      { id: 'saas-3', chLabel: '03', tabTitle: '五大底座', leftPage: ch3Left, rightPage: ch3Right, mobilePage: <div className="space-y-5">{ch3Left}<div className="pt-4 border-t border-[var(--rule)]">{ch3Right}</div></div> },
+      { id: 'saas-4', chLabel: '04', tabTitle: '计费网关', leftPage: ch4Left, rightPage: ch4Right, mobilePage: <div className="space-y-5">{ch4Left}<div className="pt-4 border-t border-[var(--rule)]">{ch4Right}</div></div> },
       ColophonSpread(project, onNextVolume, onClose),
     ]
   }
 
-  // VOL.04: Aibijian SaaS Matrix
+  // VOL.04: Builder Craft (5 Independently Architected Systems + 1 Engineering Toolchain)
   const ch1Left = (
     <div className="space-y-4">
-      <div className="font-mono-tech text-[10px] text-[var(--ember)] font-semibold">
-        [ CH.01 · FLAGSHIP SAAS ]
+      <div className="font-mono-tech text-[10.5px] text-[var(--ember)] font-semibold">
+        01 · REEYO 经营决策工作台（在线）
       </div>
       <h3 className="text-[20px] font-bold tracking-[-0.025em] text-[var(--ink)]">
-        智能笔尖（aibijian.com）主营收闭环
+        Go 1.27 + big.Rat 精确验算与 AST 权限测试
       </h3>
       <div className="flex flex-wrap items-end gap-3">
-        <DotMatrixNumber value="20W+" size="md" revealOnScroll={false} />
+        <DotMatrixNumber value="23" size="md" revealOnScroll={false} />
         <span className="font-mono-tech text-[11.5px] text-[var(--ink-muted)] pb-0.5">
-          月均 GMV · 1.5 万+ 注册 · 千级日活
+          项 OKR 自动核算 · M1–M7 · tkpanel.exonflow.com
         </span>
       </div>
-      <div className="flex flex-wrap items-center gap-1.5 py-2.5 px-3 rounded-[8px] bg-[#FAF9F4] border border-[var(--rule-subtle)] font-mono-tech text-[11.5px] text-[var(--ink-secondary)]">
-        {['热榜选题', 'AI 写作', '自动配图 & 排版', '多平台分发 (<1 分钟)'].map((s, i, arr) => (
-          <span key={s} className="inline-flex items-center gap-1.5">
-            <span className={i === arr.length - 1 ? 'font-semibold text-[var(--ink)]' : undefined}>
-              {s}
-            </span>
-            {i < arr.length - 1 && <span className="text-[var(--ember)]">→</span>}
-          </span>
+      <div className="grid grid-cols-2 gap-2 pt-3 border-t border-[var(--rule-subtle)]">
+        {['OpenAPI 3.0 + sqlc', 'Go AST 行级权限锁', 'big.Rat 防幻觉验算', 'S3 age + NAS 三副本'].map((m, i) => (
+          <div key={m} className="p-2.5 rounded-[6px] bg-[#FAF9F4] border border-[var(--rule-subtle)]">
+            <div className="font-mono-tech text-[9.5px] text-[var(--ember)]">0{i + 1}</div>
+            <div className="mt-0.5 text-[12px] font-semibold text-[var(--ink)]">{m}</div>
+          </div>
         ))}
       </div>
     </div>
   )
   const ch1Right = (
     <StandardRightChapter
-      label="0→1 全栈与商业化"
+      label="确定性财务与权限边界"
       steps={[
-        '3 人核心团队中独立负责产品规划、前后端全栈开发与商业化闭环',
-        '把自媒体「选题 → 写作 → 配图 → 排版 → 多平台发布」压缩至 1 分钟内',
-        '完整落地多平台账号管理、会员订阅、风格商城、优惠券与成就体系',
+        'Go 1.27 单仓双进程（api/worker）+ OpenAPI 3.0 契约优先（oapi-codegen）与 sqlc',
+        '用 Go AST 静态测试锁死 permission.Scope SQL 行级权限隔离',
+        'AI 归因经 math/big.Rat 有理数逐数验算，不通过自动降级确定性 LMDI',
       ]}
-      beforeLabel="创作者痛点"
-      before="自媒体与中小企业内容生产跨多工具切换，单篇图文耗时半天、成本高"
-      afterLabel="商业验证"
-      after="沉淀 1.5 万+ 注册用户与千级日活，贡献团队 20W+/月主营收"
-      principle="商业化产品不只拼模型效果，更拼端到端工作流体验与变现闭环。"
+      beforeLabel="业务约束"
+      before="多店铺经营数据分散，外挂聊天式 AI 易编造数字且存在越权风险"
+      afterLabel="线上运行"
+      after="在线运行于 tkpanel.exonflow.com，三态数据隔离并完成三副本灾备演练"
+      principle="财务与归因数字必须经确定性代码验算，绝不裸奔输出模型推测。"
     />
   )
 
   const ch2Left = (
     <div className="space-y-4">
-      <div className="font-mono-tech text-[10px] text-[var(--ember)] font-semibold">
-        [ CH.02 · 5 LIVE SAAS MATRIX ]
+      <div className="font-mono-tech text-[10.5px] text-[var(--ember)] font-semibold">
+        02 · Miutenn 海外增长工作台（在线）
       </div>
       <h3 className="text-[20px] font-bold tracking-[-0.025em] text-[var(--ink)]">
-        同期 0→1 上线的 4 款矩阵产品
+        本地 PG17 毫秒直读 × 韩国执行节点 × Meta API
       </h3>
-      <div className="divide-y divide-[var(--rule-subtle)] border-y border-[var(--rule)]">
-        {[
-          { name: '超级图图', domain: 'tutu.aismrti.com', desc: 'AI 图像创作 · 提示工程 · 异步排程 · 版权校验' },
-          { name: '觉醒学院', domain: 'jxxy.aismrti.com', desc: '内容学习平台 · 架构与中台服务对接' },
-          { name: '笔尖数据', domain: 'bijiandata.com', desc: '跨平台媒体文章数据中心 · 反哺矩阵选题' },
-          { name: '应用商城 / 平台中心', domain: 'aiawaken.com', desc: '多租户店铺 · 单账号多站点 · businessId 隔离' },
-        ].map((p, i) => (
-          <div key={p.name} className="py-2 space-y-0.5">
-            <div className="flex items-baseline justify-between gap-2">
-              <span className="text-[13px] font-semibold text-[var(--ink)]">
-                <span className="font-mono-tech text-[10px] text-[var(--ember)] mr-1.5">0{i + 2}</span>
-                {p.name}
-              </span>
-              <span className="font-mono-tech text-[10.5px] text-[var(--ink-faint)]">{p.domain}</span>
-            </div>
-            <div className="text-[11.5px] text-[var(--ink-muted)] pl-5">{p.desc}</div>
-          </div>
-        ))}
+      <div className="flex flex-wrap items-end gap-3">
+        <DotMatrixNumber value="10/10" size="md" revealOnScroll={false} />
+        <span className="font-mono-tech text-[11.5px] text-[var(--ink-muted)] pb-0.5">
+          Meta API v25.0 探活 · 读库 &lt;5ms · 韩国 7 Cron
+        </span>
+      </div>
+      <div className="space-y-2 pt-3 border-t border-[var(--rule-subtle)] text-[12px] leading-[1.65]">
+        <div className="p-2.5 rounded-[6px] bg-[#FAF9F4] border border-[var(--rule-subtle)]">
+          <strong className="text-[var(--ink)]">双区架构：</strong>Node 22 边缘网关直连本地 PG17，联动韩国节点 7 条 systemd Cron。
+        </div>
+        <div className="p-2.5 rounded-[6px] bg-[#FFF5EE] border border-[var(--ember)]/35">
+          <strong className="text-[var(--ember)]">在线与开源：</strong>运行于 miutenn.exonflow.com，同步开源 miutenn-social-playbook 工程手册。
+        </div>
       </div>
     </div>
   )
   const ch2Right = (
     <StandardRightChapter
-      label="多租户平台化扩展"
+      label="海外投放与排期自动化"
       steps={[
-        '平台中心采用多租户数据模型，支持单账号多店铺、单店铺多应用上架',
-        '依托 businessId 统一管理使用记录、购买记录、令牌、平台币与分销隔离',
-        '新业务平台研发上线周期由 3–4 个月压缩至 1 个月，3 人独立运维',
+        '本地 PG17 承接低延迟读取（<5ms），韩国节点定时执行海外发布与拉数',
+        '打通 Meta Graph & Marketing API v25.0 10/10 端点与飞书 6 表双向同步',
+        '支撑 4 素材广告赛马预算裁决与 41 条视频 14 天 07:00 FB/IG 自动双发',
       ]}
-      beforeLabel="单品局限"
-      before="每做一个新 AI 工具都从零重写账号、支付、分销与后台，迭代极慢"
-      afterLabel="矩阵复利"
-      after="以平台中心为底座孵化 5 款独立域名商业产品，研发效率提升 3–4 倍"
-      principle="小团队打赢矩阵战的唯一解法，是把多租户与公共能力下沉成底座。"
+      beforeLabel="现场痛点"
+      before="海外社媒排期、广告调预算与飞书表台账割裂，跨区接口维护成本高"
+      afterLabel="线上结果"
+      after="10/10 端点探活稳定，海外内容分发与广告赛马台账统一收口"
+      principle="把跨区网络与复杂 API 封装在稳定执行节点里，业务只面对清晰台账。"
     />
   )
 
   const ch3Left = (
     <div className="space-y-4">
-      <div className="font-mono-tech text-[10px] text-[var(--ember)] font-semibold">
-        [ CH.03 · FIVE SHARED MID-PLATFORMS ]
+      <div className="font-mono-tech text-[10.5px] text-[var(--ember)] font-semibold">
+        03 · Go DDD 集群与异步编排（私有）
       </div>
       <h3 className="text-[20px] font-bold tracking-[-0.025em] text-[var(--ink)]">
-        五大通用中台与统一 SDK（点选细看）
+        DoudouAI 8 服务、TK 视频编译与飞书知识官
       </h3>
       <div className="flex flex-wrap items-end gap-3">
-        <DotMatrixNumber value="100%" size="md" revealOnScroll={false} />
+        <DotMatrixNumber value="08" size="md" revealOnScroll={false} />
         <span className="font-mono-tech text-[11.5px] text-[var(--ink-muted)] pb-0.5">
-          核心模块跨 5 站 100% 复用
+          Go DDD 微服务 · gRPC Stream · Asynq · OTel
         </span>
       </div>
-      <MidPlatformInteractivePage />
+      <div className="divide-y divide-[var(--rule-subtle)] border-y border-[var(--rule)] text-[12px]">
+        {[
+          { k: 'DoudouAI', v: '8 微服务 DDD + Consul + RabbitMQ + Wire + OTel' },
+          { k: 'TK 视频平台', v: '4–6 Shot DSL 强校验 + Asynq 回调幂等与死信追踪' },
+          { k: '飞书知识官', v: 'Go 1.23 + Next.js 14 多租户 Wiki 体检与溯源问答' },
+        ].map((r) => (
+          <div key={r.k} className="py-2 flex items-baseline justify-between gap-3">
+            <span className="font-semibold text-[var(--ink)] shrink-0">{r.k}</span>
+            <span className="text-[var(--ink-muted)] text-right">{r.v}</span>
+          </div>
+        ))}
+      </div>
     </div>
   )
   const ch3Right = (
     <StandardRightChapter
-      label="分布式微服务底座"
+      label="分布式后端工程储备"
       steps={[
-        'Java（SpringBoot）+ Nacos 服务治理 + RocketMQ 削峰填谷 + OpenResty 网关',
-        '沉淀用户 / 支付 / 数据 / SSO 单点登录 / 创作五大中台并封装统一 SDK',
-        '落地 Docker 容器化、Git 分支规范与 Webhook 监控告警，支撑万级并发',
+        'DoudouAI 拆分 Gateway、Auth、User、Billing、Creation、Flow 等 8 大服务',
+        'TK AI 视频平台以 LLM 编译 Shot DSL + Asynq 异步调度 Kling 与成本看板',
+        '飞书 AI 知识官前置 Wiki 结构体检与质量分级，支持原文段落精准溯源',
       ]}
-      beforeLabel="运维挑战"
-      before="3 人极小创业团队要同时扛住 5 个线上站点的高并发与日常迭代"
-      afterLabel="工程结果"
-      after="统一 SDK + 容器化监控告警，3 人团队稳定承接万级并发与月度上新"
-      principle="克制而扎实的中台抽象，让 3 个人跑出 15 人团队的产品交付速度。"
+      beforeLabel="工程难点"
+      before="计费权益耦合、长耗时生成回调重复记账与企业过期知识污染检索"
+      afterLabel="系统沉淀"
+      after="沉淀可复用的 Go 微服务骨架、确定性异步管线与多租户治理模型"
+      principle="异步任务必须有强 Schema 校验、回调幂等与死信可观测。"
     />
   )
 
   const ch4Left = (
     <div className="space-y-4">
-      <div className="font-mono-tech text-[10px] text-[var(--ember)] font-semibold">
-        [ CH.04 · BILLING & AI GATEWAY ]
+      <div className="font-mono-tech text-[10.5px] text-[var(--ember)] font-semibold">
+        04 · 原生端侧与工程工具链（开源）
       </div>
       <h3 className="text-[20px] font-bold tracking-[-0.025em] text-[var(--ink)]">
-        三级计费状态机 & 中心化 AI 创作网关
+        豆桥 Swift 端侧转写、CDP 聚类与 17+ Skills
       </h3>
-      <div className="grid grid-cols-3 gap-2 pt-2">
-        {[
-          { k: 'LEVEL 01', v: '平台币', sub: '跨站通用余额' },
-          { k: 'LEVEL 02', v: '会员订阅', sub: '权益与周期' },
-          { k: 'LEVEL 03', v: '应用积分', sub: '按量消耗配额' },
-        ].map((b) => (
-          <div key={b.v} className="p-3 rounded-[8px] bg-[#FAF9F4] border border-[var(--rule-subtle)]">
-            <div className="font-mono-tech text-[9.5px] text-[var(--ember)]">{b.k}</div>
-            <div className="mt-1 text-[14px] font-bold text-[var(--ink)]">{b.v}</div>
-            <div className="mt-0.5 text-[11px] text-[var(--ink-faint)]">{b.sub}</div>
+      <div className="flex flex-wrap items-end gap-3">
+        <DotMatrixNumber value="65" size="md" revealOnScroll={false} />
+        <span className="font-mono-tech text-[11.5px] text-[var(--ink-muted)] pb-0.5">
+          项端侧自动化测试 · 17+ Skills · 10 支演示片
+        </span>
+      </div>
+      <div className="grid grid-cols-2 gap-2 pt-3 border-t border-[var(--rule-subtle)]">
+        {['豆桥 Swift 5.10', '纯内存 whisper.cpp', 'CDP 公开话题聚类', 'StillCast 10 支实拍'].map((t, i) => (
+          <div key={t} className="p-2.5 rounded-[6px] bg-[#FAF9F4] border border-[var(--rule-subtle)]">
+            <div className="font-mono-tech text-[9.5px] text-[var(--ember)]">0{i + 1}</div>
+            <div className="mt-0.5 text-[12px] font-semibold text-[var(--ink)]">{t}</div>
           </div>
         ))}
-      </div>
-      <div className="p-3 rounded-[8px] bg-[#FFFDF2] border border-[var(--butter)] text-[12px] leading-[1.65] text-[var(--ink-secondary)]">
-        <strong className="text-[var(--ink)]">中心化 AI 创作网关：</strong>统一多模型调度、密钥管控、配额与成本监控，并对外开放产品 <code className="font-mono-tech">apikey</code> 支持第三方与 B 端接口包装。
       </div>
     </div>
   )
   const ch4Right = (
     <StandardRightChapter
-      label="账务强一致与模型治理"
+      label="端侧原生与自动化工具"
       steps={[
-        '设计「平台币 + 会员 + 应用积分」三级计费体系与严格支付状态机',
-        '确保订单、会员与多店铺分销结算全链路账务严格对齐财务',
-        '通过中心化 AI 网关统一控本并开放 B 端 API 变现通道',
+        'Apache-2.0 开源「豆桥」：macOS Swift 5.10 + CoreBluetooth + 纯内存 whisper.cpp',
+        '基于 CDP 驱动本机浏览器完成社媒公开话题 VOC 采集清洗与语义聚类',
+        '沉淀 17+ 渐进披露生产 Skills 与 StillCast 多平台发布台',
       ]}
-      beforeLabel="商业化风险"
-      before="多模型 API 费用失控、多租户分账易出坏账、重复扣费客诉风险高"
-      afterLabel="系统兜底"
-      after="严格支付状态机保账务一致，中心化网关统一降本并拓展 B 端 API"
-      principle="商业化底座必须先守住账务一致与成本可见，增长才没有后顾之忧。"
+      beforeLabel="日常瓶颈"
+      before="高频语音输入延迟、第三方采集接口失稳与多平台分发重复耗力"
+      afterLabel="工具产出"
+      after="豆桥开源且含 65 项测试，CDP 工具零第三方 API 依赖，支撑 10 部实拍短片"
+      principle="高频重复的工程步骤值得做成轻量化、可测试的长期工具。"
     />
   )
 
   return [
-    { id: 'saas-1', chLabel: '01', tabTitle: '智能笔尖', leftPage: ch1Left, rightPage: ch1Right, mobilePage: <div className="space-y-5">{ch1Left}<div className="pt-4 border-t border-[var(--rule)]">{ch1Right}</div></div> },
-    { id: 'saas-2', chLabel: '02', tabTitle: '矩阵产品', leftPage: ch2Left, rightPage: ch2Right, mobilePage: <div className="space-y-5">{ch2Left}<div className="pt-4 border-t border-[var(--rule)]">{ch2Right}</div></div> },
-    { id: 'saas-3', chLabel: '03', tabTitle: '五大中台', leftPage: ch3Left, rightPage: ch3Right, mobilePage: <div className="space-y-5">{ch3Left}<div className="pt-4 border-t border-[var(--rule)]">{ch3Right}</div></div> },
-    { id: 'saas-4', chLabel: '04', tabTitle: '计费网关', leftPage: ch4Left, rightPage: ch4Right, mobilePage: <div className="space-y-5">{ch4Left}<div className="pt-4 border-t border-[var(--rule)]">{ch4Right}</div></div> },
+    { id: 'craft-1', chLabel: '01', tabTitle: 'REEYO', leftPage: ch1Left, rightPage: ch1Right, mobilePage: <div className="space-y-5">{ch1Left}<div className="pt-4 border-t border-[var(--rule)]">{ch1Right}</div></div> },
+    { id: 'craft-2', chLabel: '02', tabTitle: 'Miutenn', leftPage: ch2Left, rightPage: ch2Right, mobilePage: <div className="space-y-5">{ch2Left}<div className="pt-4 border-t border-[var(--rule)]">{ch2Right}</div></div> },
+    { id: 'craft-3', chLabel: '03', tabTitle: 'Go DDD', leftPage: ch3Left, rightPage: ch3Right, mobilePage: <div className="space-y-5">{ch3Left}<div className="pt-4 border-t border-[var(--rule)]">{ch3Right}</div></div> },
+    { id: 'craft-4', chLabel: '04', tabTitle: '工具链', leftPage: ch4Left, rightPage: ch4Right, mobilePage: <div className="space-y-5">{ch4Left}<div className="pt-4 border-t border-[var(--rule)]">{ch4Right}</div></div> },
     ColophonSpread(project, onNextVolume, onClose),
   ]
 }

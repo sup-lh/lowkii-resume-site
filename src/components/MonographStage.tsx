@@ -8,7 +8,6 @@ interface MonographEdition {
   vol: string
   englishTitle: string
   ribbonLabel: string
-  supTag: string
   coverBg: string
   spineBg: string
   textColor: string
@@ -22,8 +21,7 @@ const EDITIONS: Record<ResumeProject['id'], MonographEdition> = {
   'fde-delivery-engine': {
     vol: 'VOL.01',
     englishTitle: 'FDE Delivery Engine',
-    ribbonLabel: 'FDE 交付引擎',
-    supTag: 'Mech',
+    ribbonLabel: 'FDE 团队与机制',
     coverBg: '#1E231F',
     spineBg: '#151916',
     textColor: '#F5F0E4',
@@ -35,8 +33,7 @@ const EDITIONS: Record<ResumeProject['id'], MonographEdition> = {
   'enterprise-ai-systems': {
     vol: 'VOL.02',
     englishTitle: 'Enterprise Private AI',
-    ribbonLabel: '企业级私有化 AI',
-    supTag: 'Ent',
+    ribbonLabel: '标杆客户架构',
     coverBg: '#1A232E',
     spineBg: '#121922',
     textColor: '#F4F6F8',
@@ -45,11 +42,22 @@ const EDITIONS: Record<ResumeProject['id'], MonographEdition> = {
     mistStyle:
       'radial-gradient(ellipse 62% 58% at 50% 50%, rgba(182, 200, 216, 0.46) 0%, rgba(206, 217, 228, 0.2) 48%, transparent 76%)',
   },
-  'rag-multiagent-craft': {
+  aibijian: {
     vol: 'VOL.03',
-    englishTitle: 'RAG & Multi-Agent',
-    ribbonLabel: 'RAG 与多智能体',
-    supTag: 'Arch',
+    englishTitle: 'Aibijian 5-Site SaaS',
+    ribbonLabel: '智能笔尖五站矩阵',
+    coverBg: '#221C19',
+    spineBg: '#171311',
+    textColor: '#FAF5EC',
+    mutedColor: 'rgba(250, 245, 236, 0.64)',
+    accentColor: '#FFE382',
+    mistStyle:
+      'radial-gradient(ellipse 62% 58% at 50% 50%, rgba(246, 216, 146, 0.5) 0%, rgba(238, 198, 168, 0.22) 48%, transparent 76%)',
+  },
+  'builder-craft': {
+    vol: 'VOL.04',
+    englishTitle: 'Systems & Toolchain',
+    ribbonLabel: '自研系统与工具链',
     coverBg: '#F1EADB',
     spineBg: '#E1D8C2',
     textColor: '#191918',
@@ -58,19 +66,6 @@ const EDITIONS: Record<ResumeProject['id'], MonographEdition> = {
     isLightCover: true,
     mistStyle:
       'radial-gradient(ellipse 62% 58% at 50% 50%, rgba(203, 212, 196, 0.5) 0%, rgba(229, 223, 206, 0.24) 48%, transparent 76%)',
-  },
-  aibijian: {
-    vol: 'VOL.04',
-    englishTitle: 'Aibijian SaaS Matrix',
-    ribbonLabel: '智能笔尖 SaaS',
-    supTag: 'SaaS',
-    coverBg: '#221C19',
-    spineBg: '#171311',
-    textColor: '#FAF5EC',
-    mutedColor: 'rgba(250, 245, 236, 0.64)',
-    accentColor: '#FFE382',
-    mistStyle:
-      'radial-gradient(ellipse 62% 58% at 50% 50%, rgba(246, 216, 146, 0.5) 0%, rgba(238, 198, 168, 0.22) 48%, transparent 76%)',
   },
 }
 
@@ -113,58 +108,61 @@ function BookCoverArtwork({ id }: { id: ResumeProject['id'] }) {
     )
   }
 
-  if (id === 'rag-multiagent-craft') {
+  if (id === 'aibijian') {
     return (
       <svg viewBox="0 0 220 180" className="w-full h-full" fill="none" aria-hidden="true">
-        <g stroke="#191918" strokeOpacity="0.28" strokeWidth="0.9">
-          <circle cx="136" cy="96" r="54" />
-          <circle cx="136" cy="96" r="34" strokeDasharray="2 3" />
-          <circle cx="88" cy="112" r="40" />
-          <line x1="20" y1="96" x2="200" y2="96" strokeOpacity="0.18" />
-        </g>
-        <path
-          d="M 14 28 L 58 64 L 94 56 L 128 96 L 176 74 L 210 92"
-          stroke="#C89B3C"
-          strokeWidth="1.8"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-        <path
-          d="M 94 56 L 82 114 L 116 156 L 146 172"
-          stroke="#C89B3C"
-          strokeWidth="1.5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-        <path
-          d="M 128 96 L 166 138 L 208 148"
-          stroke="#C89B3C"
-          strokeWidth="1.25"
-          strokeOpacity="0.78"
-        />
-        <circle cx="128" cy="96" r="3.5" fill="#FF6B1A" />
+        <path d="M 24 128 C 24 62, 62 28, 110 28 C 158 28, 196 62, 196 128" stroke="#FFE382" strokeOpacity="0.7" strokeWidth="1.4" />
+        <path d="M 44 128 C 44 74, 72 46, 110 46 C 148 46, 176 74, 176 128" stroke="#FF6B1A" strokeOpacity="0.85" strokeWidth="1.6" />
+        <path d="M 64 128 C 64 88, 84 64, 110 64 C 136 64, 156 88, 156 128" stroke="#FFE382" strokeOpacity="0.85" strokeWidth="1.4" />
+        <path d="M 84 128 C 84 102, 95 84, 110 84 C 125 84, 136 102, 136 128" stroke="#FAF5EC" strokeOpacity="0.5" strokeWidth="1.2" />
+        {[26, 62, 98, 134, 170].map((x, i) => (
+          <rect
+            key={x}
+            x={x}
+            y="140"
+            width="24"
+            height="14"
+            rx="2"
+            fill={i % 2 === 0 ? '#FFE382' : '#FF6B1A'}
+            fillOpacity={i % 2 === 0 ? 0.85 : 0.9}
+          />
+        ))}
       </svg>
     )
   }
 
   return (
     <svg viewBox="0 0 220 180" className="w-full h-full" fill="none" aria-hidden="true">
-      <path d="M 24 128 C 24 62, 62 28, 110 28 C 158 28, 196 62, 196 128" stroke="#FFE382" strokeOpacity="0.7" strokeWidth="1.4" />
-      <path d="M 44 128 C 44 74, 72 46, 110 46 C 148 46, 176 74, 176 128" stroke="#FF6B1A" strokeOpacity="0.85" strokeWidth="1.6" />
-      <path d="M 64 128 C 64 88, 84 64, 110 64 C 136 64, 156 88, 156 128" stroke="#FFE382" strokeOpacity="0.85" strokeWidth="1.4" />
-      <path d="M 84 128 C 84 102, 95 84, 110 84 C 125 84, 136 102, 136 128" stroke="#FAF5EC" strokeOpacity="0.5" strokeWidth="1.2" />
-      {[26, 62, 98, 134, 170].map((x, i) => (
-        <rect
-          key={x}
-          x={x}
-          y="140"
-          width="24"
-          height="14"
-          rx="2"
-          fill={i % 2 === 0 ? '#FFE382' : '#FF6B1A'}
-          fillOpacity={i % 2 === 0 ? 0.85 : 0.9}
-        />
-      ))}
+      <g stroke="#191918" strokeOpacity="0.24" strokeWidth="0.9">
+        <circle cx="136" cy="96" r="54" />
+        <circle cx="136" cy="96" r="34" strokeDasharray="2 3" />
+        <circle cx="84" cy="112" r="38" />
+        <line x1="18" y1="96" x2="202" y2="96" strokeOpacity="0.18" />
+      </g>
+      <path
+        d="M 16 34 L 58 66 L 94 58 L 128 96 L 174 74 L 206 90"
+        stroke="#C89B3C"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M 94 58 L 82 114 L 118 154 L 152 168"
+        stroke="#C89B3C"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M 128 96 L 166 138 L 204 148"
+        stroke="#C89B3C"
+        strokeWidth="1.25"
+        strokeOpacity="0.78"
+      />
+      <circle cx="58" cy="66" r="2.8" fill="#191918" />
+      <circle cx="128" cy="96" r="3.8" fill="#FF6B1A" />
+      <circle cx="174" cy="74" r="2.8" fill="#191918" />
+      <circle cx="82" cy="114" r="2.8" fill="#191918" />
     </svg>
   )
 }
@@ -199,7 +197,7 @@ function HardcoverFrontFace({
             className="font-mono-tech text-[9.5px] tracking-[0.12em] uppercase"
             style={{ color: edition.mutedColor }}
           >
-            LOWKII MONOGRAPH · {edition.vol}
+            {edition.vol}
           </div>
           <div className="mt-1.5 font-display-serif text-[25px] sm:text-[29px] leading-[1.04] tracking-[-0.01em]">
             {edition.englishTitle}
@@ -509,13 +507,13 @@ export function MonographStage({ projects, onOpenChange }: MonographStageProps) 
     <div className="space-y-4">
       {/* 1. Publisher Top Metadata Rule (centered max-w-[780px] aligned with page rhythm) */}
       <div className="max-w-[780px] mx-auto space-y-3">
-        <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-[var(--ink)]/20 font-mono-tech text-[11px] sm:text-[11.5px] tracking-[0.04em] text-[var(--ink-muted)]">
+        <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-[var(--rule)] font-mono-tech text-[11px] sm:text-[11.5px] tracking-[0.04em] text-[var(--ink-muted)]">
           <span className="whitespace-nowrap">
-            [ <span className="hidden sm:inline">01 · SELECTED </span>MONOGRAPHS ]
+            {project.kindTag}
           </span>
           <div className="flex items-center gap-2 sm:gap-3 shrink-0">
             <span className="tabular-nums text-[var(--ink)] whitespace-nowrap">
-              [ {edition.vol} / 0{projects.length} ]
+              0{activeIdx + 1} / 0{projects.length}
             </span>
             <div className="flex items-center gap-1">
               <button
@@ -538,7 +536,7 @@ export function MonographStage({ projects, onOpenChange }: MonographStageProps) 
           </div>
         </div>
 
-        {/* 2. Stripe Press Editorial Italic/Upright Serif Title Ribbon */}
+        {/* 2. Editorial Title Ribbon */}
         <div className="ribbon-scroll flex items-baseline justify-start sm:justify-between gap-4 sm:gap-2 overflow-x-auto py-1 -mx-1 px-1">
           {projects.map((p, i) => {
             const ed = EDITIONS[p.id]
@@ -548,22 +546,19 @@ export function MonographStage({ projects, onOpenChange }: MonographStageProps) 
                 key={p.id}
                 type="button"
                 onClick={() => selectVolume(i)}
-                className={`cursor-target group shrink-0 inline-flex items-baseline gap-0.5 transition-all duration-300 cursor-pointer pb-1 ${
+                className={`cursor-target group shrink-0 inline-flex items-baseline transition-all duration-300 cursor-pointer pb-1 ${
                   active
                     ? 'text-[var(--ink)]'
                     : 'text-[var(--ink-faint)] hover:text-[var(--ink-secondary)]'
                 }`}
               >
                 <span
-                  className={`text-[17px] sm:text-[18.5px] tracking-[-0.025em] leading-none transition-all ${
+                  className={`text-[16.5px] sm:text-[18px] tracking-[-0.025em] leading-none transition-all ${
                     active ? 'font-bold not-italic oil-tab-active' : 'font-normal italic'
                   }`}
                 >
                   {ed.ribbonLabel}
                 </span>
-                <sup className="font-display-serif italic text-[10.5px] opacity-70 -top-2">
-                  ({ed.supTag})
-                </sup>
               </button>
             )
           })}
@@ -718,7 +713,7 @@ export function MonographStage({ projects, onOpenChange }: MonographStageProps) 
                 data-cursor-label="ESC"
                 className="cursor-target inline-flex items-center gap-1.5 px-2 py-1 font-mono-tech text-[12px] text-[var(--ink-muted)] hover:text-[var(--ink)] transition-colors cursor-pointer"
               >
-                <span className="hidden sm:inline">[Esc]</span>
+                <span className="hidden sm:inline text-[var(--ink-faint)]">Esc</span>
                 <span>合上专著</span>
                 <X className="w-4 h-4" />
               </button>
@@ -927,16 +922,16 @@ export function MonographStage({ projects, onOpenChange }: MonographStageProps) 
         )}
 
       {/* 4. Publisher Bottom Action Bar on Main Page (aligned cleanly with 780px editorial column) */}
-      <div className="max-w-[780px] mx-auto pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-t border-[var(--rule)] pt-4">
+      <div className="max-w-[780px] mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-t border-[var(--rule)] pt-4">
         <div className="space-y-1 min-w-0">
-          <div className="font-mono-tech text-[11.5px] tracking-[0.04em] text-[var(--ink)] flex items-center gap-2">
-            <span className="text-[var(--ember)]">[▶]</span>
+          <div className="font-mono-tech text-[12px] tracking-[0.02em] text-[var(--ink)] flex items-center gap-2">
+            <span className="w-1.5 h-1.5 rounded-full bg-[var(--ember)] shrink-0" />
             <span className="font-semibold truncate">{project.shortTitle}</span>
             <span className="hidden sm:inline text-[var(--ink-faint)]">
               · {project.heroMetric}
             </span>
           </div>
-          <p className="text-[13.5px] leading-[1.68] text-[var(--ink-muted)] max-w-[540px]">
+          <p className="text-[13.5px] leading-[1.68] text-[var(--ink-muted)] max-w-[560px]">
             {project.oneLiner}
           </p>
         </div>
@@ -945,10 +940,10 @@ export function MonographStage({ projects, onOpenChange }: MonographStageProps) 
           type="button"
           onClick={handleOpenBook}
           data-cursor-label="OPEN"
-          className="cursor-target shrink-0 inline-flex items-center gap-1.5 py-1.5 font-mono-tech text-[12.5px] text-[var(--ink)] font-semibold hover:text-[var(--ember)] transition-colors cursor-pointer"
+          className="cursor-target group shrink-0 inline-flex items-center gap-1.5 py-1.5 font-mono-tech text-[12.5px] text-[var(--ink)] font-semibold hover:text-[var(--ember)] transition-colors cursor-pointer"
         >
           <span>翻开专著</span>
-          <span>[+]</span>
+          <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
         </button>
       </div>
     </div>
