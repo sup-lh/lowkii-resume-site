@@ -809,6 +809,15 @@ export function MonolithScrollSite({
                 </button>
               ) : null}
               <span className="opacity-30">·</span>
+              <a
+                href="https://minilowkii.exonflow.com"
+                target="_blank"
+                rel="noreferrer"
+                className="hover:text-[#C8552E] transition-colors"
+              >
+                简历简略版 ↗
+              </a>
+              <span className="opacity-30">·</span>
               <button
                 type="button"
                 onClick={() => scrollToId('hero')}

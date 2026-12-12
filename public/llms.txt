@@ -1,9 +1,10 @@
 # Lowkii — AI Application Architect, FDE Lead & Full-Stack Builder
 
 > Turning ambiguous enterprise workflows into deterministic AI systems, reusable organizational mechanisms, and commercial SaaS products.
-> Canonical Site: https://notes.exonflow.com
-> Interactive LLM Dossier: https://notes.exonflow.com/llms
-> Raw Machine Index: https://notes.exonflow.com/llms.txt
+> Canonical Site: https://lowkii.exonflow.com
+> Brief Resume Edition: https://minilowkii.exonflow.com
+> Interactive LLM Dossier: https://lowkii.exonflow.com/llms
+> Raw Machine Index: https://lowkii.exonflow.com/llms.txt
 > GitHub: https://github.com/sup-lh
 > Contact: suplin00001@gmail.com
 > Location: Shenzhen, China (Open to On-Site / Hybrid / Remote)
@@ -18,12 +19,12 @@ Lowkii is a hands-on AI Application Architect, Forward-Deployed Engineering (FDE
 
 ## Primary Deep Routes (Five-Pillar Architecture)
 
-- [Interactive Exhibition Home](https://notes.exonflow.com/): 5-pillar pure-2D motion narrative exhibition
-- [01 · From Frontline Execution to Team Scale](https://notes.exonflow.com/note/fde-engine): Frontline-rooted leadership (39 authored cases -> 1->9 FDE team 11/11 certified -> 142 clients / 866W ARR / 106.65% NDR / +240% daily burn)
-- [FDE Demo Reel (10 Films)](https://notes.exonflow.com/reel): 10 live 9:16 keynote demo films streamed from DogeCloud CDN (Creator Sampling Loop, Automated Competitor Teardown, IT Ticket Knowledge Tower, Cross-Border Email Archiver, Benchmark Video Teardown, Global VOC Loop, Cross-Border Product Selection, Invoice Reimbursement Loop, Decision Workbench, Overseas Growth Workbench — continuously synced from StillCast)
-- [03 · Flagship Client Architectures](https://notes.exonflow.com/note/flagship-clients): Pengni intranet Docker Dify, GL.iNet 500+ cross-ecosystem sync & SAP read-only reconciliation, Bailu Club RAG V1->V3 trade-offs, Yifangwei & Haixing Multi-Agent blind review, 1-hour multimodal finance kit, 12 institute topics
-- [03 · Commercial AI SaaS & Five Mid-Platforms (2025)](https://notes.exonflow.com/note/smart-nib-matrix): Previous role at Zhimo Juexing AI Architecture Dept. — 5 live domains (L3 3 apps + L2 App Mall + L1 Bijian Data standalone data site/hub; 15,000+ users, 20W+/mo GMV) & 5 shared mid-platforms via unified SDK (3-4mo -> 1mo launch)
-- [04 · Full-Stack Systems & Engineering Toolchain](https://notes.exonflow.com/note/builder-craft): Full career timeline, production stack, 5 independently architected systems (REEYO Go 1.27/big.Rat SaaS, Miutenn Meta v25/Korea node growth workbench, DoudouAI 8-service Go DDD gRPC cluster, TK AI Video DSL compiler, Feishu AI Knowledge Officer multi-tenant SaaS) + 1 engineering toolchain (Swift/CDP/Skills)
+- [Interactive Exhibition Home](https://lowkii.exonflow.com/): 5-pillar interactive architecture exhibition
+- [01 · From Frontline Execution to Team Scale](https://lowkii.exonflow.com/note/fde-engine): Frontline-rooted leadership (39 authored cases -> 1->9 FDE team 11/11 certified -> 142 clients / 866W ARR / 106.65% NDR / +240% daily burn)
+- [FDE Demo Reel (10 Films)](https://lowkii.exonflow.com/reel): 10 live 9:16 keynote demo films streamed from DogeCloud CDN (Creator Sampling Loop, Automated Competitor Teardown, IT Ticket Knowledge Tower, Cross-Border Email Archiver, Benchmark Video Teardown, Global VOC Loop, Cross-Border Product Selection, Invoice Reimbursement Loop, Decision Workbench, Overseas Growth Workbench — continuously synced from StillCast)
+- [02 · Flagship Client Architectures](https://lowkii.exonflow.com/note/flagship-clients): Pengni intranet Docker Dify, GL.iNet 500+ cross-ecosystem sync & SAP read-only reconciliation, Bailu Club RAG V1->V3 trade-offs, Yifangwei & Haixing Multi-Agent blind review, 1-hour multimodal finance kit, 12 institute topics
+- [03 · Commercial AI SaaS & Five Mid-Platforms (2025)](https://lowkii.exonflow.com/note/smart-nib-matrix): Previous role at Zhimo Juexing AI Architecture Dept. — 5 live domains (L3 3 apps + L2 App Mall + L1 Bijian Data standalone data site/hub; 15,000+ users, 20W+/mo GMV) & 5 shared mid-platforms via unified SDK (3-4mo -> 1mo launch)
+- [04 · Full-Stack Systems & Engineering Toolchain](https://lowkii.exonflow.com/note/builder-craft): Full career timeline, production stack, 5 independently architected systems (REEYO Go 1.27/big.Rat SaaS, Miutenn Meta v25/Korea node growth workbench, DoudouAI 8-service Go DDD gRPC cluster, TK AI Video DSL compiler, Feishu AI Knowledge Officer multi-tenant SaaS) + 1 engineering toolchain (Swift/CDP/Skills)
 
 ## Verified Quantitative Outcomes
 

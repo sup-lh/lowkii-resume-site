@@ -70,7 +70,7 @@ export function LlmsDossierView({ onClose, onOpenChapter }: LlmsDossierViewProps
       })
       .catch(() => {
         if (!active) return
-        setRawText('# Lowkii — AI Application Architect\n\nUnable to load /llms.txt directly. Visit https://notes.exonflow.com/llms.txt')
+        setRawText('# Lowkii — AI Application Architect\n\nUnable to load /llms.txt directly. Visit https://lowkii.exonflow.com/llms.txt')
         setLoading(false)
       })
     return () => {
